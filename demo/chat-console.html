@@ -32,9 +32,16 @@
 
 <header class="chat-topbar">
   <span class="chat-brand">Tessera</span>
-  <nav class="segmented" data-i18n-aria-label="chatdemo.mode.label">
+  <nav class="segmented mode-switcher" data-i18n-aria-label="chatdemo.mode.label">
     <a href="chat-console.html" aria-current="page" data-i18n="chatdemo.mode.console"></a>
-    <a href="chat-copilot.html" data-i18n="chatdemo.mode.copilot"></a>
+    <button type="button" data-menu aria-controls="copilot-menu" aria-expanded="false" data-i18n="chatdemo.mode.copilot"></button>
+    <div class="menu" id="copilot-menu" role="menu" hidden>
+      <a role="menuitem" href="chat-copilot.html" data-i18n="chatdemo.scenario.nlq"></a>
+      <button role="menuitem" type="button" aria-disabled="true"><span data-i18n="chatdemo.scenario.article"></span><span class="badge" data-i18n="chatdemo.scenario.planned"></span></button>
+      <button role="menuitem" type="button" aria-disabled="true"><span data-i18n="chatdemo.scenario.cad"></span><span class="badge" data-i18n="chatdemo.scenario.planned"></span></button>
+      <button role="menuitem" type="button" aria-disabled="true"><span data-i18n="chatdemo.scenario.three"></span><span class="badge" data-i18n="chatdemo.scenario.planned"></span></button>
+      <button role="menuitem" type="button" aria-disabled="true"><span data-i18n="chatdemo.scenario.slides"></span><span class="badge" data-i18n="chatdemo.scenario.planned"></span></button>
+    </div>
   </nav>
   <div class="chat-controls">
     <label class="picker">

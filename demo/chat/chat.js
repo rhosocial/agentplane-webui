@@ -8,8 +8,14 @@ import { WebUiArtifactPanel } from "../../src/rhosocial/webui/static/js/artifact
 import { WebUiChatClient } from "../../src/rhosocial/webui/static/js/chat-client.js";
 import { WebUiChatStore } from "../../src/rhosocial/webui/static/js/chat-store.js";
 import { WebUiComposer } from "../../src/rhosocial/webui/static/js/composer.js";
+import { WebUiDialog } from "../../src/rhosocial/webui/static/js/dialog.js";
+import { WebUiDisclosure } from "../../src/rhosocial/webui/static/js/disclosure.js";
 import { WebUiI18n } from "../../src/rhosocial/webui/static/js/i18n.js";
+import { WebUiMenu } from "../../src/rhosocial/webui/static/js/menu.js";
+import { WebUiShortcut } from "../../src/rhosocial/webui/static/js/shortcut.js";
 import { WebUiSplit } from "../../src/rhosocial/webui/static/js/split.js";
+import { WebUiTabs } from "../../src/rhosocial/webui/static/js/tabs.js";
+import { WebUiTooltip } from "../../src/rhosocial/webui/static/js/tooltip.js";
 import { ChatRenderer } from "./render.js";
 
 (() => {
@@ -251,6 +257,39 @@ import { ChatRenderer } from "./render.js";
     thinkingToggle.setAttribute("aria-pressed", String(!pressed));
   });
 
+  // ---- workspace (Copilot): the work surface is primary -------------------
+  const workspaceForm = document.getElementById("workspace-query");
+  const workspaceInput = document.getElementById("workspace-input");
+  const workspaceResult = document.getElementById("workspace-result");
+  const workspaceEmpty = document.getElementById("workspace-empty");
+
+  if (workspaceForm && workspaceInput) {
+    workspaceForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const text = workspaceInput.value.trim();
+      if (!text || !client) return;
+      void client.send(text, [], { thinking: false });
+      workspaceInput.value = "";
+    });
+  }
+
+  // The work surface mirrors the conversation's latest result: the chat is
+  // the timeline, the workspace is where the answer is actually used.
+  const renderWorkspace = () => {
+    if (!workspaceResult) return;
+    workspaceResult.querySelectorAll(":scope > :not(#workspace-empty)").forEach((node) => node.remove());
+    let latest = null;
+    for (let index = store.messages.length - 1; index >= 0 && !latest; index -= 1) {
+      const message = store.messages[index];
+      const parts = message.parts.filter((part) => ["result-table", "receipt"].includes(part.type));
+      if (parts.length) latest = { message, parts };
+    }
+    if (workspaceEmpty) workspaceEmpty.hidden = Boolean(latest);
+    if (latest) {
+      latest.parts.forEach((part) => workspaceResult.append(renderer.part(part, latest.message)));
+    }
+  };
+
   // ---- artifact panel -----------------------------------------------------
   const referenceArtifact = (artifactId) => {
     const artifact = store.artifact(artifactId);
@@ -335,6 +374,7 @@ import { ChatRenderer } from "./render.js";
     const nearBottom =
       messages.scrollHeight - messages.scrollTop - messages.clientHeight < 140;
     renderer.render(messages);
+    renderWorkspace();
     empty.hidden = store.messages.length > 0;
     status.textContent = store.running ? i18n.t("chatdemo.status.generating") : "";
     composer.setBusy(store.running);
@@ -344,6 +384,14 @@ import { ChatRenderer } from "./render.js";
   i18n.subscribe(() => {
     renderer.render(messages);
   });
+
+  // ---- shared interactive components --------------------------------------
+  WebUiDisclosure.enhanceAll();
+  WebUiTooltip.enhanceAll(document, { i18n });
+  WebUiMenu.enhanceAll();
+  WebUiDialog.enhanceAll();
+  WebUiTabs.enhanceAll();
+  WebUiShortcut.enhanceAll();
 
   new WebUiSplit({
     root: shell,

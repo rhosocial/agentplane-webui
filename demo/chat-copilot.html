@@ -32,9 +32,16 @@
 
 <header class="chat-topbar">
   <span class="chat-brand">Tessera</span>
-  <nav class="segmented" data-i18n-aria-label="chatdemo.mode.label">
+  <nav class="segmented mode-switcher" data-i18n-aria-label="chatdemo.mode.label">
     <a href="chat-console.html" data-i18n="chatdemo.mode.console"></a>
-    <a href="chat-copilot.html" aria-current="page" data-i18n="chatdemo.mode.copilot"></a>
+    <button type="button" data-menu aria-controls="copilot-menu" aria-expanded="false" aria-current="page" data-i18n="chatdemo.mode.copilot"></button>
+    <div class="menu" id="copilot-menu" role="menu" hidden>
+      <a role="menuitem" href="chat-copilot.html" data-i18n="chatdemo.scenario.nlq"></a>
+      <button role="menuitem" type="button" aria-disabled="true"><span data-i18n="chatdemo.scenario.article"></span><span class="badge" data-i18n="chatdemo.scenario.planned"></span></button>
+      <button role="menuitem" type="button" aria-disabled="true"><span data-i18n="chatdemo.scenario.cad"></span><span class="badge" data-i18n="chatdemo.scenario.planned"></span></button>
+      <button role="menuitem" type="button" aria-disabled="true"><span data-i18n="chatdemo.scenario.three"></span><span class="badge" data-i18n="chatdemo.scenario.planned"></span></button>
+      <button role="menuitem" type="button" aria-disabled="true"><span data-i18n="chatdemo.scenario.slides"></span><span class="badge" data-i18n="chatdemo.scenario.planned"></span></button>
+    </div>
   </nav>
   <div class="chat-controls">
     <label class="picker">
@@ -137,6 +144,47 @@
       <p class="small muted" data-i18n="chatdemo.copilot.hint"></p>
     </div>
   </aside>
+
+  <section class="workspace" id="workspace" aria-labelledby="workspace-title">
+    <header class="workspace__head">
+      <h1 id="workspace-title" data-i18n="chatdemo.workspace.title"></h1>
+      <span class="badge badge--ok">analytics-prod</span>
+      <span class="badge" data-i18n="chatdemo.copilot.readOnly"></span>
+    </header>
+
+    <form class="card workspace__query" id="workspace-query">
+      <label for="workspace-input" data-i18n="chatdemo.workspace.query"></label>
+      <textarea class="textarea" id="workspace-input" rows="2" data-i18n-placeholder="chatdemo.workspace.placeholder"></textarea>
+      <div class="cluster">
+        <button class="button button--primary" type="submit" data-i18n="chatdemo.workspace.run"></button>
+        <span class="chip">quarterly-failures</span>
+        <span class="chip">30d</span>
+      </div>
+    </form>
+
+    <section class="card workspace__result" aria-labelledby="workspace-result-title">
+      <h2 id="workspace-result-title" data-i18n="chatdemo.workspace.result"></h2>
+      <div id="workspace-result" class="stack">
+        <p class="muted" id="workspace-empty" data-i18n="chatdemo.workspace.empty"></p>
+      </div>
+    </section>
+
+    <section class="card workspace__executions" aria-labelledby="workspace-executions-title">
+      <h2 id="workspace-executions-title" data-i18n="chatdemo.workspace.executions"></h2>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Executions" data-i18n-aria-label="table.region">
+        <table class="table">
+          <thead>
+            <tr><th scope="col" data-i18n="table.id"></th><th scope="col" data-i18n="table.status"></th><th scope="col" data-i18n="table.rows"></th><th scope="col" data-i18n="table.latency"></th></tr>
+          </thead>
+          <tbody>
+            <tr><td>#1042</td><td><span class="badge badge--ok">succeeded</span></td><td>3</td><td class="numeric">412 ms</td></tr>
+            <tr><td>#1041</td><td><span class="badge badge--warn">rate_limited</span></td><td>0</td><td class="numeric">88 ms</td></tr>
+            <tr><td>#1040</td><td><span class="badge badge--error">failed</span></td><td>0</td><td class="numeric">1.2 s</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </section>
 
   <section class="chat-panel" aria-labelledby="conversation-title">
     <header class="chat-panel__head">

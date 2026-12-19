@@ -152,5 +152,18 @@
   "chatdemo.answer.export": "Preparing the result export:",
   "chatdemo.elicit.url.message": "The identity provider needs one confirmation before exporting.",
   "chatdemo.tool.export.result": "Export complete: exec_1042.csv.",
-  "chatdemo.error.export": "The export is too large; narrow the window and retry."
+  "chatdemo.error.export": "The export is too large; narrow the window and retry.",
+  "chatdemo.scenario.nlq": "Database queries",
+  "chatdemo.scenario.article": "Article editing",
+  "chatdemo.scenario.cad": "CAD drawings",
+  "chatdemo.scenario.three": "3D effects",
+  "chatdemo.scenario.slides": "Slide editing",
+  "chatdemo.scenario.planned": "Planned",
+  "chatdemo.workspace.title": "Workspace",
+  "chatdemo.workspace.query": "Query",
+  "chatdemo.workspace.placeholder": "Describe the data you need…",
+  "chatdemo.workspace.run": "Run",
+  "chatdemo.workspace.result": "Result",
+  "chatdemo.workspace.empty": "Results appear here after a query runs.",
+  "chatdemo.workspace.executions": "Executions"
 }

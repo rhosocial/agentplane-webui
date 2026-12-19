@@ -61,6 +61,29 @@
   line-height: 1;
 }
 
+/* The Copilot button opens the sub-scenario menu. */
+.mode-switcher {
+  position: relative;
+  overflow: visible;
+}
+
+.mode-switcher .menu {
+  position: absolute;
+  inset-block-start: calc(100% + var(--space-1));
+  inset-inline-end: 0;
+  z-index: 50;
+  min-inline-size: 14rem;
+}
+
+.mode-switcher .menu [role="menuitem"] {
+  justify-content: space-between;
+}
+
+.mode-switcher [data-menu][aria-expanded="true"] {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
 /* ---- shell --------------------------------------------------------------- */
 .chat-shell {
   --artifact-width: 24rem;
@@ -70,7 +93,60 @@
 }
 
 .chat-shell[data-mode="copilot"] {
-  grid-template-columns: 18rem minmax(0, 1fr);
+  grid-template-columns: 18rem minmax(0, 1fr) minmax(20rem, 26rem);
+}
+
+/* In Copilot the work surface is primary and the conversation is a side
+   timeline; in Console the conversation is primary. */
+.workspace {
+  display: none;
+}
+
+.chat-shell[data-mode="copilot"] .workspace {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-inline-size: 0;
+  min-block-size: 0;
+  padding: var(--space-4);
+  overflow-y: auto;
+}
+
+.chat-shell[data-mode="copilot"] .chat-panel {
+  border-inline-start: var(--border-width) solid var(--border);
+}
+
+.workspace__head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  align-items: center;
+}
+
+.workspace__head h1 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+.workspace__query {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+}
+
+.workspace__query label {
+  font-weight: 600;
+}
+
+.workspace__result,
+.workspace__executions {
+  margin: 0;
+}
+
+.workspace__result h2,
+.workspace__executions h2 {
+  font-size: 1rem;
 }
 
 .chat-shell[data-artifact="closed"]:not([data-mode="copilot"]) {
@@ -290,6 +366,20 @@ body[data-mode="console"] #role-picker {
   .chat-shell[data-mode="copilot"] {
     grid-template-columns: minmax(0, 1fr);
     block-size: auto;
+  }
+
+  .chat-shell[data-mode="copilot"] .workspace {
+    order: 1;
+  }
+
+  .chat-shell[data-mode="copilot"] .chat-panel {
+    order: 2;
+    border-inline-start: 0;
+    border-block-start: var(--border-width) solid var(--border);
+  }
+
+  .chat-shell[data-mode="copilot"] .chat-rail {
+    order: 0;
   }
 
   .chat-rail {

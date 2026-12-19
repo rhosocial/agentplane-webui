@@ -152,5 +152,18 @@
   "chatdemo.answer.export": "准备导出结果：",
   "chatdemo.elicit.url.message": "导出前需要在身份提供方完成一次确认。",
   "chatdemo.tool.export.result": "导出完成：exec_1042.csv。",
-  "chatdemo.error.export": "导出文件过大，请缩小时间窗口后重试。"
+  "chatdemo.error.export": "导出文件过大，请缩小时间窗口后重试。",
+  "chatdemo.scenario.nlq": "数据库查询",
+  "chatdemo.scenario.article": "文章编辑",
+  "chatdemo.scenario.cad": "CAD 图编辑",
+  "chatdemo.scenario.three": "三维效果",
+  "chatdemo.scenario.slides": "PPT 编辑",
+  "chatdemo.scenario.planned": "计划中",
+  "chatdemo.workspace.title": "工作区",
+  "chatdemo.workspace.query": "查询",
+  "chatdemo.workspace.placeholder": "用自然语言描述要查询的数据…",
+  "chatdemo.workspace.run": "运行",
+  "chatdemo.workspace.result": "结果",
+  "chatdemo.workspace.empty": "运行一次查询后，结果会出现在这里。",
+  "chatdemo.workspace.executions": "执行记录"
 }
