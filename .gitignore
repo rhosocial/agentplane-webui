@@ -46,3 +46,8 @@ htmlcov/
 
 # Runtime artifacts
 logs/
+
+# Demo apps are reference implementations kept local; only the gallery is tracked.
+demo/*
+!demo/index.html
+

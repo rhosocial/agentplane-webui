@@ -81,4 +81,5 @@ warn_redundant_casts = true
 warn_unused_ignores = true
 
 [tool.pytest.ini_options]
-pythonpath = ["src", "demo"]
+pythonpath = ["src"]
+testpaths = ["tests"]

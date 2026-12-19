@@ -103,10 +103,6 @@ Components own their own strings: `WebUiPagination` declares
 `toast.close`, and every component that renders text accepts an `i18n`
 instance instead of hardcoding a language.
 
-The demo conversation is configuration, not code: `demo/chat-script.json`
-names the message keys and the catalogues hold the text, for both the browser
-simulation and the SSE server.
-
 ## Usage
 
 ```python
