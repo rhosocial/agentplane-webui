@@ -120,16 +120,33 @@ body.article-page {
   white-space: nowrap;
 }
 
+.outline-item--h1 {
+  color: var(--text);
+  font-weight: 700;
+}
+
 .outline-item--h2 {
   font-weight: 700;
 }
 
 .outline-item--h3 {
-  padding-inline-start: calc(var(--space-2) + 0.6rem);
+  font-weight: 600;
 }
 
 .outline-item--h4 {
-  padding-inline-start: calc(var(--space-2) + 1.2rem);
+  color: var(--muted);
+}
+
+.outline-sublist {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  margin-block-start: 2px;
+  padding: 0;
+  padding-inline-start: var(--space-3);
+  border-inline-start: 1px solid var(--border);
+  list-style: none;
 }
 
 /* ---- document canvas ----------------------------------------------------- */
@@ -156,6 +173,7 @@ body.article-page {
 
 .doc-head {
   margin-block-end: var(--space-5);
+  scroll-margin-block-start: var(--space-6);
 }
 
 .doc-eyebrow {
@@ -197,6 +215,7 @@ textarea:focus-visible {
   gap: var(--space-1);
   padding-block: var(--space-1);
   border-radius: var(--radius-sm);
+  scroll-margin-block-start: var(--space-6);
 }
 
 .block.is-selected {

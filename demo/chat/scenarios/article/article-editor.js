@@ -60,6 +60,14 @@ export class ArticleEditor {
     this.canvas = elements.canvas;
     this.container = elements.blocks;
     this.outline = elements.outline;
+    this.outlineCurrentId = "doc-head";
+    this.outlineFrame = null;
+    if (this.canvas) {
+      this.canvas.addEventListener("scroll", () => this.scheduleOutlineSync(), {
+        passive: true,
+      });
+    }
+    window.addEventListener("scroll", () => this.scheduleOutlineSync(), { passive: true });
 
     this.renderer = new BlockRenderer({
       i18n,
@@ -121,6 +129,7 @@ export class ArticleEditor {
     this.saveState = "saved";
     this.sequence = 0;
     this.selectedId = this.blocks.length ? this.blocks[0].id : null;
+    this.outlineCurrentId = "doc-head";
     this.doc.setAttribute("lang", this.contentLanguage);
     this.renderAll();
     this.renderMeta();
@@ -154,6 +163,13 @@ export class ArticleEditor {
   nextId() {
     this.sequence += 1;
     return `block-${Date.now().toString(36)}-${this.sequence}`;
+  }
+
+  //: A heading shows its level (H2-H4) in the badge, every other block its type.
+  blockTypeLabel(block) {
+    if (block.type !== "heading") return this.renderer.typeLabel(block.type);
+    const level = Math.min(4, Math.max(2, Number(block.level) || 2));
+    return `H${level}`;
   }
 
   get reducedMotion() {
@@ -192,7 +208,7 @@ export class ArticleEditor {
     wrapper.tabIndex = -1;
     if (block.id === this.selectedId) wrapper.classList.add("is-selected");
     const label = this.t("article.doc.blockLabel", {
-      type: this.renderer.typeLabel(block.type),
+      type: this.blockTypeLabel(block),
       index: this.i18n.number(this.indexOf(block.id) + 1),
     });
     wrapper.setAttribute("aria-label", label);
@@ -216,7 +232,9 @@ export class ArticleEditor {
     const toolbar = this.el("div", "block__toolbar");
     toolbar.setAttribute("role", "toolbar");
     toolbar.setAttribute("aria-label", this.t("block.toolbar.label"));
-    toolbar.append(this.el("span", "badge block__type", this.renderer.typeLabel(block.type)));
+    const badge = this.el("span", "badge block__type", this.blockTypeLabel(block));
+    if (block.type === "heading") badge.title = this.renderer.typeLabel("heading");
+    toolbar.append(badge);
     const actions = [
       ["inspect", "⚙", "block.action.inspect"],
       ["up", "↑", "block.action.up"],
@@ -246,29 +264,142 @@ export class ArticleEditor {
     current.replaceWith(replacement);
   }
 
-  renderOutline() {
-    const items = this.blocks.map((block) => {
-      const item = this.el("li");
-      const button = this.el("button", "outline-item outline-item--block");
-      button.type = "button";
-      button.dataset.target = block.id;
-      if (block.type === "heading") {
-        button.classList.add(`outline-item--h${Math.min(4, block.level || 2)}`);
-      }
-      if (block.id === this.selectedId) button.setAttribute("aria-current", "location");
-      const type = this.el("span", "outline-item__type", BlockModel.ICONS[block.type] || "+");
-      type.setAttribute("aria-hidden", "true");
-      const text = this.el(
-        "span",
-        "outline-item__text",
-        BlockModel.summary(block) || this.renderer.typeLabel(block.type)
-      );
-      button.append(type, text);
-      button.addEventListener("click", () => this.focusBlock(block.id));
-      item.append(button);
-      return item;
+  // ---- outline -------------------------------------------------------------
+  // The outline is the article's section tree: the document title is the H1
+  // root and every heading block nests under the last shallower one. Only
+  // headings appear, as nested lists, so the level is both visible (H2, H3)
+  // and announced by the list structure.
+  outlineTree() {
+    const root = { level: 0, id: null, title: "", children: [] };
+    const title = {
+      level: 1,
+      id: "doc-head",
+      title: this.title || this.t("article.doc.titleLabel"),
+      children: [],
+    };
+    root.children.push(title);
+    const stack = [root, title];
+    this.blocks.forEach((block) => {
+      if (block.type !== "heading") return;
+      const level = Math.min(4, Math.max(1, Number(block.level) || 2));
+      const node = {
+        level,
+        id: block.id,
+        title: block.text || this.renderer.typeLabel("heading"),
+        children: [],
+      };
+      while (stack.length > 1 && stack[stack.length - 1].level >= level) stack.pop();
+      stack[stack.length - 1].children.push(node);
+      stack.push(node);
     });
-    this.outline.replaceChildren(...items);
+    return root;
+  }
+
+  renderOutline() {
+    if (!this.outline) return;
+    const tree = this.outlineTree();
+    this.outline.replaceChildren(...tree.children.map((node) => this.outlineItem(node)));
+    this.syncOutlineCurrent();
+  }
+
+  outlineItem(node) {
+    const item = this.el("li", "outline-node");
+    const button = this.el("button", `outline-item outline-item--h${node.level}`);
+    button.type = "button";
+    button.dataset.target = node.id;
+    const type = this.el("span", "outline-item__type", `H${node.level}`);
+    type.setAttribute("aria-hidden", "true");
+    const text = this.el("span", "outline-item__text", node.title);
+    button.append(type, text);
+    button.addEventListener("click", () => this.jumpTo(node.id));
+    item.append(button);
+    if (node.children.length) item.append(this.outlineList(node));
+    return item;
+  }
+
+  outlineList(node) {
+    const list = this.el("ol", "outline-sublist");
+    list.append(...node.children.map((child) => this.outlineItem(child)));
+    return list;
+  }
+
+  jumpTo(target) {
+    if (target === "doc-head") {
+      const title = this.elements.docTitle;
+      if (title) {
+        title.scrollIntoView({
+          block: "start",
+          behavior: this.reducedMotion ? "auto" : "smooth",
+        });
+        title.focus({ preventScroll: true });
+      }
+      this.setOutlineCurrent(target);
+      return;
+    }
+    this.focusBlock(target);
+  }
+
+  setOutlineCurrent(target) {
+    this.outlineCurrentId = target;
+    this.syncOutlineCurrent();
+  }
+
+  syncOutlineCurrent() {
+    if (!this.outline) return;
+    this.outline.querySelectorAll("[data-target]").forEach((button) => {
+      if (button.dataset.target === this.outlineCurrentId) {
+        button.setAttribute("aria-current", "location");
+      } else {
+        button.removeAttribute("aria-current");
+      }
+    });
+  }
+
+  sectionIdFor(blockId) {
+    const index = this.indexOf(blockId);
+    if (index < 0) return "doc-head";
+    for (let cursor = index; cursor >= 0; cursor -= 1) {
+      if (this.blocks[cursor].type === "heading") return this.blocks[cursor].id;
+    }
+    return "doc-head";
+  }
+
+  scheduleOutlineSync() {
+    if (this.outlineFrame) return;
+    this.outlineFrame = window.requestAnimationFrame(() => {
+      this.outlineFrame = null;
+      this.syncOutlineToScroll();
+    });
+  }
+
+  syncOutlineToScroll() {
+    if (!this.blocks.length) return;
+    const scroller = this.scrollContainer();
+    const line = scroller ? scroller.getBoundingClientRect().top + 96 : 96;
+    let current = "doc-head";
+    for (const block of this.blocks) {
+      if (block.type !== "heading") continue;
+      const element = this.container.querySelector(`[data-block-id="${block.id}"]`);
+      if (!element) continue;
+      if (element.getBoundingClientRect().top <= line) current = block.id;
+      else break;
+    }
+    const atBottom = scroller
+      ? scroller.scrollTop + scroller.clientHeight >= scroller.scrollHeight - 8
+      : window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 8;
+    if (atBottom) {
+      const headings = this.blocks.filter((block) => block.type === "heading");
+      if (headings.length) current = headings[headings.length - 1].id;
+    }
+    if (current !== this.outlineCurrentId) this.setOutlineCurrent(current);
+  }
+
+  //: Below 60rem the canvas stops scrolling and the page does instead; the
+  //: outline follows whichever element owns the scroll.
+  scrollContainer() {
+    if (!this.canvas) return null;
+    const overflow = window.getComputedStyle(this.canvas).overflowY;
+    return overflow === "auto" || overflow === "scroll" ? this.canvas : null;
   }
 
   // ---- selection -----------------------------------------------------------
@@ -277,10 +408,7 @@ export class ArticleEditor {
     this.container.querySelectorAll(".block").forEach((element) => {
       element.classList.toggle("is-selected", element.dataset.blockId === blockId);
     });
-    this.outline.querySelectorAll("[data-target]").forEach((button) => {
-      if (button.dataset.target === blockId) button.setAttribute("aria-current", "location");
-      else button.removeAttribute("aria-current");
-    });
+    this.setOutlineCurrent(this.sectionIdFor(blockId));
     const block = this.block(blockId);
     this.inspector.render(block ? BlockModel.clone(block) : null);
     this.updateStatusSection(blockId);
@@ -419,6 +547,7 @@ export class ArticleEditor {
     title.addEventListener("input", () => {
       this.title = title.textContent.trim();
       if (this.elements.metaTitle) this.elements.metaTitle.value = this.title;
+      this.renderOutline();
       this.markDirty();
     });
     title.addEventListener("keydown", (event) => {
@@ -441,6 +570,7 @@ export class ArticleEditor {
       metaTitle.addEventListener("input", () => {
         this.title = metaTitle.value;
         if (this.elements.docTitle) this.elements.docTitle.textContent = metaTitle.value;
+        this.renderOutline();
         this.markDirty();
       });
     }
@@ -784,6 +914,7 @@ export class ArticleEditor {
     const value =
       field.tagName === "TEXTAREA" ? field.value : field.textContent;
     BlockModel.setFieldValue(block, field.dataset.field, value);
+    if (block.type === "heading" && field.dataset.field === "text") this.renderOutline();
     this.markDirty();
     this.scheduleWordCount();
   }

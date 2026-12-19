@@ -33,7 +33,12 @@ export class BlockInspector {
     const form = this.el("div", "form inspector");
     const head = this.el("header", "inspector__head");
     head.append(this.el("h3", "inspector__title", this.t("inspector.selected")));
-    head.append(this.el("span", "badge", this.t(`block.type.${block.type}`)));
+    const badge = this.el(
+      "span",
+      "badge",
+      block.type === "heading" ? `H${block.level || 2}` : this.t(`block.type.${block.type}`)
+    );
+    head.append(badge);
     form.append(head);
     const fields = this.fields(block);
     if (fields.length) fields.forEach((field) => form.append(field));
@@ -53,6 +58,7 @@ export class BlockInspector {
           ["4", "H4"],
         ])
       );
+      list.push(this.el("p", "field__hint", this.t("inspector.levelHint")));
     } else if (block.type === "list") {
       list.push(this.checkbox("ordered", "inspector.ordered", Boolean(block.ordered)));
     } else if (block.type === "code") {

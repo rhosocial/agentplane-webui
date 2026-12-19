@@ -105,6 +105,56 @@
       "text": "Compact is not cramped: 80 m² holds three bedrooms, one bathroom and a 2.4 m² corridor. What decides the experience is not the area but whether that one corridor can serve all three bedrooms."
     },
     {
+      "id": "d1",
+      "type": "heading",
+      "level": 2,
+      "text": "Plan details"
+    },
+    {
+      "id": "d2",
+      "type": "paragraph",
+      "text": "The demo model measures 9548 × 11238 mm overall, and the labelled areas total 80.0 m². Areas come from the reference plan's labels; the layout is the demo model."
+    },
+    {
+      "id": "d3",
+      "type": "heading",
+      "level": 3,
+      "text": "Dimension chains"
+    },
+    {
+      "id": "d4",
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "Top: 1758 + 1804 + 2904 + 3082 = 9548",
+        "Bottom: 2771 + 3655 + 3082 = 9508",
+        "Left: 2108 + 1804 + 1774 + 1023 + 3105 + 1364 = 11178",
+        "Right: 3482 + 2264 + 4128 + 1364 = 11238"
+      ]
+    },
+    {
+      "id": "d5",
+      "type": "heading",
+      "level": 3,
+      "text": "Layout"
+    },
+    {
+      "id": "d6",
+      "type": "paragraph",
+      "text": "The entrance is on the north side, with the kitchen open to the dining room; dining room and living room are open through the middle, and the south balcony opens off the living room; the three bedrooms sit south-west, north-east and south-east; the bathroom and corridor cluster on the east side of the middle."
+    },
+    {
+      "id": "d7",
+      "type": "heading",
+      "level": 3,
+      "text": "Model statistics"
+    },
+    {
+      "id": "d8",
+      "type": "paragraph",
+      "text": "Demo model: 20 wall segments (120 / 240 mm thick), 6 doors, 10 windows, 15 columns."
+    },
+    {
       "id": "t13",
       "type": "heading",
       "level": 2,

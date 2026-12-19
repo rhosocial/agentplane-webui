@@ -23,13 +23,13 @@
     {
       "id": "o2",
       "type": "paragraph",
-      "text": "这套平层的外轮廓接近椭圆：墙体沿弧线转折，房间的进深因此各不相同。图上共标注 27 个空间，合计约 358.8 m²；电梯厅在正中心，西翼是客厅与餐厅，东翼是卧室群。原图没有指北针，东西两翼按图面左右描述。"
+      "text": "这套平层的外轮廓接近椭圆：墙体沿弧线转折，房间的进深因此各不相同。图上共标注 27 个空间，合计约 358.8 m²；电梯厅在正中心，西翼是客厅 B，餐厅在西北角，东翼是卧室群。原图没有指北针，本文按图面描述：上方为北，东西两翼即左右两侧。"
     },
     {
       "id": "o3",
       "type": "image",
       "src": "assets/oval-full-floor.png",
-      "alt": "椭圆外轮廓的平层户型图：中心是电梯厅，西侧是客厅与餐厅，东侧是卧室群，每个房间都标注了面积。",
+      "alt": "椭圆外轮廓的平层户型图：中心是电梯厅，西侧是客厅 B，西北角是餐厅，东侧是卧室群，每个房间都标注了面积。",
       "caption": "椭圆大平层：27 个空间，合计约 358.8 m²。"
     },
     {
@@ -90,7 +90,7 @@
       "id": "o8",
       "type": "markdown",
       "caption": "Markdown 区块",
-      "text": "先看**外轮廓**，再看中心的电梯厅：西翼是 `客厅 B 57.8 m²` 与 `餐厅 22.5 m²`，东翼是卧室 A–E，各自带衣帽间或卫生间。\n\n```text\n西翼 客厅 B 57.8 → 餐厅 22.5 → 厨房 8.5\n中心 电梯 57.1\n东翼 卧室 A–E + 衣帽间 + 卫生间\n```\n\n原图上的尺寸链是毫米，房间内标注的是平方米。"
+      "text": "先看**外轮廓**，再看中心的电梯厅：西翼是 `客厅 B 57.8 m²`；餐厅 `22.5 m²` 在西北角，紧邻厨房 `8.5 m²`，东翼是卧室 A–E，各自带衣帽间或卫生间。\n\n```text\n西翼 客厅 B 57.8\n北侧 餐厅 22.5 → 厨房 8.5\n中心 电梯 57.1\n东翼 卧室 A–E + 衣帽间 + 卫生间\n```\n\n原图上的尺寸链是毫米，房间内标注的是平方米；图面上方为北。"
     },
     {
       "id": "o9",
@@ -102,8 +102,8 @@
       "id": "o10",
       "type": "mermaid",
       "caption": "从门厅到两翼",
-      "description": "门厅进入电梯厅后分成东西两翼：西翼通向客厅、餐厅与阳台，东翼通向卧室、衣帽间与卫生间。",
-      "text": "foyer[门厅 5.7 m²] --> hall[电梯厅 57.1 m²]\nhall --> west[西翼：客厅 B 57.8 + 餐厅 22.5]\nhall --> east[东翼：卧室 A–E]\neast --> bath[卫生间 ×8]\nwest --> balcony[阳台 14.6 m²]"
+      "description": "门厅进入电梯厅后通向四组空间：西翼客厅、北侧餐厅与厨房、东翼卧室群、西南阳台与服务组。",
+      "text": "foyer[门厅 5.7 m²] --> hall[电梯厅 57.1 m²]\nhall --> west[西翼：客厅 B 57.8]\nhall --> north[北侧：餐厅 22.5 + 厨房 8.5]\nhall --> east[东翼：卧室 A–E]\neast --> bath[卫生间 ×8]\nhall --> southwest[西南：阳台 14.6 + 卧室 E 服务组]"
     },
     {
       "id": "o11",
@@ -111,9 +111,9 @@
       "ordered": false,
       "items": [
         "门厅 5.7 m² 进来，先到电梯厅 57.1 m²。",
-        "西翼：客厅 B 57.8 m² 连着餐厅 22.5 m²，餐厅紧邻厨房 8.5 m²。",
+        "西翼：客厅 B 57.8 m²；餐厅 22.5 m² 在西北角，紧邻厨房 8.5 m²。",
         "东翼：卧室 A–E 从 10.7 m² 到 19.0 m²，配 3 个衣帽间与 8 个卫生间。",
-        "阳台 14.6 m² 与客厅 B 相邻，是图上唯一的户外空间。",
+        "阳台 14.6 m² 在西南角，挨着卧室 E 一侧的服务组，是图上唯一的户外空间。",
         "卫生间最密的一段在卧室群一侧：C 4.5 m²、D 3.8 m²、E 9.9 m²。"
       ]
     },
@@ -121,6 +121,39 @@
       "id": "o12",
       "type": "paragraph",
       "text": "读完之后再回头看合计：27 个空间平均 13.3 m²，最大的客厅 B 有 57.8 m²，是平均值的四倍多。椭圆轮廓牺牲了一部分方正空间，换来的是几乎没有尽头的环形动线。"
+    },
+    {
+      "id": "d1",
+      "type": "heading",
+      "level": 2,
+      "text": "图纸细节"
+    },
+    {
+      "id": "d2",
+      "type": "paragraph",
+      "text": "户型图顶边的尺寸链合计 27090 mm，只是顶边宽度，不是最宽处（左边链同理不是最高处）。三维重建的外轮廓约为 31513 × 20274 mm，房间并集约 29513 × 18275 mm。面积有三种口径：图上逐间标注合计 358.8 m²（27 个空间，含中央电梯厅 57.1 m²，不含约 301.7 m²）；三维重建逐间测算合计 381.3 m²（26 间，含中央楼梯厅 59.1 m²）；营销面积约 420 m²。文章中的面积取自图上标注，位置按图面（上方为北）。"
+    },
+    {
+      "id": "d3",
+      "type": "heading",
+      "level": 3,
+      "text": "中央电梯厅与环廊"
+    },
+    {
+      "id": "d4",
+      "type": "paragraph",
+      "text": "一梯一户式的整层大平层：电梯厅 57.1 m² 居中，入口在中央厅西侧边缘，外围一圈房间以环廊连通。西翼整片是带弧形外墙的客厅 B 57.8 m²；南中是第二客厅（客厅 A 34.8 m²）；卧室群沿东侧外圈，从北东的卧室 A 到南东的卧室 D，卧室 B、C 与卫生间 C、D、过道 A 都在东侧；北侧服务带由餐厅（西北角）、厨房、门厅、储物间与卫生间组成；西南是阳台、卧室 E 及其衣帽间、卫生间组成的服务组。"
+    },
+    {
+      "id": "d5",
+      "type": "heading",
+      "level": 3,
+      "text": "模型统计"
+    },
+    {
+      "id": "d6",
+      "type": "paragraph",
+      "text": "演示模型：墙 65 段（厚 120 / 200 mm），门 28，柱 8；外壳窗在本模型中未单独建模。"
     },
     {
       "id": "o13",
@@ -177,11 +210,11 @@
   ],
   "variants": {
     "o2": {
-      "rewrite": "这套平层的外轮廓接近椭圆，墙体沿弧线转折，房间进深各不相同。图上标注 27 个空间，合计约 358.8 m²：电梯厅在正中心，西翼是客厅与餐厅，东翼是卧室群。",
-      "shorten": "椭圆轮廓的平层，27 个空间合计约 358.8 m²：电梯厅居中，西翼客厅与餐厅，东翼卧室群。"
+      "rewrite": "这套平层的外轮廓接近椭圆，墙体沿弧线转折，房间进深各不相同。图上标注 27 个空间，合计约 358.8 m²：电梯厅在正中心，西翼是客厅 B，餐厅在西北角，东翼是卧室群；图面上方为北。",
+      "shorten": "椭圆轮廓的平层，27 个空间合计约 358.8 m²：电梯厅居中，西翼客厅 B，餐厅在西北角，东翼卧室群。"
     }
   },
   "translations": {
-    "o2": "This flat has an almost oval outline: the walls turn along arcs, so room depths differ. The plan labels 27 spaces for about 358.8 m²: an elevator hall at the centre, living and dining rooms to the west, bedrooms to the east. The plan has no compass, so west and east follow the left and right of the drawing."
+    "o2": "This flat has an almost oval outline: the walls turn along arcs, so room depths differ. The plan labels 27 spaces for about 358.8 m²: an elevator hall at the centre, living room B in the west wing, the dining room in the north-west corner, bedrooms to the east. The plan has no compass, so this article reads the drawing north-up: west and east are its left and right."
   }
 }
