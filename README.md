@@ -80,6 +80,13 @@ Each theme declares the schemes it supports (a theme may be inherently dark)
 and `resolve` never returns a scheme the chosen theme cannot render; each font
 pack only sets `--font-*` variables.
 
+A theme carries more than colour: it may also override the shape and display
+tokens (`--radius-*`, `--border-width`, `--control-*`, `--badge-transform`,
+`--heading-*`, `--font-display-*`). That is how a reference theme keeps its
+square corners, pill buttons, uppercase headings or italic display type while
+components stay unchanged. Font packs set the family stacks and the display
+metrics (`--font-display-weight/tracking/leading`).
+
 ## Internationalization
 
 The markup names text, it never contains it: a string is a key

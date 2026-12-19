@@ -4,9 +4,9 @@
 
 .alert {
   padding: var(--space-3) var(--space-4);
-  border: 1px solid var(--border);
+  border: var(--border-width) solid var(--border);
   border-inline-start-width: 4px;
-  border-radius: var(--radius);
+  border-radius: var(--radius-card);
   margin-block-end: var(--space-3);
 }
 

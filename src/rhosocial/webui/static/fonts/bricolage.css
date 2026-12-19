@@ -1,11 +1,15 @@
 /* src/rhosocial/webui/static/fonts/bricolage.css
    Bricolage: Bricolage Grotesque with IBM Plex Mono.
-   Only font variables are set; the display metrics of the source pack
-   (weight, tracking, leading) are not tokens in this system. */
+   Only font variables are set: family stacks and the display metrics
+   (weight, tracking, leading) the source pack declares. */
 
 :root[data-font="bricolage"] {
   --font-sans:
     'Bricolage Grotesque', system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
   --font-mono:
     'IBM Plex Mono', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-display: 'Bricolage Grotesque', sans-serif;
+  --font-display-weight: 800;
+  --font-display-tracking: -0.03em;
+  --font-display-leading: 0.98;
 }

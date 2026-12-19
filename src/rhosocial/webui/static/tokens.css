@@ -25,9 +25,22 @@
   --backdrop: rgb(0 0 0 / 0.45);
 
   /* Shape */
-  --radius: 10px;
-  --radius-sm: 7px;
+  --radius: 12px;
+  --radius-sm: 6px;
   --radius-pill: 999px;
+  --radius-card: var(--radius);
+  --radius-control: var(--radius-sm);
+  --radius-code: var(--radius);
+  --radius-badge: var(--radius-pill);
+  --radius-tab: var(--radius-control);
+  --badge-transform: none;
+  --border-width: 1px;
+
+  /* Control metrics */
+  --control-padding-block: var(--space-2);
+  --control-padding-inline: var(--space-3);
+  --control-weight: 600;
+  --control-transform: none;
 
   /* Spacing */
   --space-1: 0.25rem;
@@ -40,6 +53,12 @@
   /* Type */
   --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-display: var(--font-sans);
+  --font-display-weight: 700;
+  --font-display-tracking: -0.01em;
+  --font-display-leading: 1.15;
+  --heading-style: normal;
+  --heading-transform: none;
 }
 
 @media (prefers-color-scheme: dark) {

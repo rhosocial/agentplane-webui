@@ -14,4 +14,7 @@
   --warn: #ffd166;
   --on-accent: #000000;
   --on-danger: #000000;
+  --heading-transform: uppercase;
+  --font-display-weight: 700;
+  --font-display-tracking: 0.02em;
 }

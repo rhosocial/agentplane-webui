@@ -31,7 +31,12 @@ a:hover {
 
 h1, h2, h3, h4, h5, h6 {
   margin-block: 0 0.5em;
-  line-height: 1.25;
+  font-family: var(--font-display);
+  font-weight: var(--font-display-weight);
+  letter-spacing: var(--font-display-tracking);
+  line-height: var(--font-display-leading);
+  font-style: var(--heading-style);
+  text-transform: var(--heading-transform);
 }
 
 h1 { font-size: 1.6rem; }
@@ -51,8 +56,8 @@ pre {
   overflow-x: auto;
   padding: var(--space-3);
   background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius-code);
 }
 
 hr {
@@ -75,9 +80,9 @@ select,
 textarea {
   background: var(--surface);
   color: var(--text);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  padding: var(--space-2) var(--space-3);
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius-control);
+  padding: var(--control-padding-block) var(--control-padding-inline);
   font-size: 0.9rem;
   transition: border-color 150ms ease, box-shadow 150ms ease;
 }
@@ -95,24 +100,17 @@ textarea::placeholder {
   color: var(--muted);
 }
 
-/* One chevron drawn with the text colour, so it follows every theme. */
+/* One chevron drawn as an inline SVG, like the reference surfaces. */
 select:not([multiple]) {
   appearance: none;
   padding-inline-end: 28px;
-  background-image:
-    linear-gradient(45deg, transparent 50%, currentColor 50%),
-    linear-gradient(135deg, currentColor 50%, transparent 50%);
-  background-position:
-    calc(100% - 12px) calc(50% + 1px),
-    calc(100% - 8px) calc(50% + 1px);
-  background-size: 5px 5px, 5px 5px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='none' stroke='%23888' stroke-width='1.5' d='m3 5 3 3 3-3'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
+  background-position: calc(100% - 10px) center;
 }
 
 [dir="rtl"] select:not([multiple]) {
-  background-position:
-    12px calc(50% + 1px),
-    8px calc(50% + 1px);
+  background-position: 10px center;
 }
 
 select:hover,
@@ -136,20 +134,22 @@ input[type="radio"] {
   inline-size: auto;
 }
 
-/* One shared look for the boolean controls, across themes and fonts. */
+/* One shared look for the boolean controls, across themes and fonts.
+   Checked means filled: the mark is drawn in the on-accent colour. */
 input[type="checkbox"],
 input[type="radio"] {
   appearance: none;
   display: inline-grid;
   place-content: center;
-  inline-size: 1.05rem;
-  block-size: 1.05rem;
+  inline-size: 1rem;
+  block-size: 1rem;
   margin: 0;
-  border: 1px solid var(--border);
-  border-radius: 4px;
-  background: var(--surface);
+  border: 1.5px solid var(--muted);
+  border-radius: 3px;
+  background: var(--bg);
   cursor: pointer;
   flex: none;
+  transition: background-color 150ms ease, border-color 150ms ease;
 }
 
 input[type="radio"] {
@@ -159,22 +159,30 @@ input[type="radio"] {
 input[type="checkbox"]::before,
 input[type="radio"]::before {
   content: "";
-  inline-size: 0.55rem;
-  block-size: 0.55rem;
+  inline-size: 0.5rem;
+  block-size: 0.5rem;
   transform: scale(0);
-  transition: transform 100ms ease;
-  background: var(--accent);
+  transition: transform 120ms ease;
+  background: var(--on-accent);
+}
+
+input[type="checkbox"]::before {
   clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
 }
 
 input[type="radio"]::before {
   border-radius: 50%;
-  clip-path: none;
+}
+
+input[type="checkbox"]:hover,
+input[type="radio"]:hover {
+  border-color: var(--text);
 }
 
 input[type="checkbox"]:checked,
 input[type="radio"]:checked {
   border-color: var(--accent);
+  background: var(--accent);
 }
 
 input[type="checkbox"]:checked::before,
@@ -184,13 +192,20 @@ input[type="radio"]:checked::before {
 
 input[type="checkbox"]:indeterminate {
   border-color: var(--accent);
+  background: var(--accent);
 }
 
 input[type="checkbox"]:indeterminate::before {
-  inline-size: 0.6rem;
+  inline-size: 0.55rem;
   block-size: 2px;
   clip-path: none;
   transform: scale(1);
+}
+
+input[type="checkbox"]:focus-visible,
+input[type="radio"]:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
 input[type="checkbox"]:disabled,
@@ -200,6 +215,8 @@ input[type="radio"]:disabled {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  input[type="checkbox"],
+  input[type="radio"],
   input[type="checkbox"]::before,
   input[type="radio"]::before {
     transition: none;

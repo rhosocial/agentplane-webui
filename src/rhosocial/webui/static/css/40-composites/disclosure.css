@@ -4,8 +4,8 @@
    native details/summary, which stays the no-script baseline. */
 
 .disclosure {
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius-card);
   background: var(--surface);
   margin-block-end: var(--space-3);
 }

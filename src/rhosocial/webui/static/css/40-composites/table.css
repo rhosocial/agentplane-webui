@@ -5,8 +5,8 @@
 .table-scroll {
   overflow-x: auto;
   scrollbar-gutter: stable;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius-card);
 }
 
 .table-scroll:focus-visible {

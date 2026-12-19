@@ -4,4 +4,8 @@
 
 :root[data-font="geometric"] {
   --font-sans: "Futura", "Century Gothic", "Avenir Next", "Noto Sans", sans-serif;
+  --font-display: 'Space Grotesk', sans-serif;
+  --font-display-weight: 700;
+  --font-display-tracking: -0.025em;
+  --font-display-leading: 1.02;
 }

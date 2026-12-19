@@ -15,4 +15,9 @@
   --warn: #8a5a00;
   --font-sans: 'Newsreader', Georgia, "Noto Serif", serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --radius-control: 2px;
+  --radius-card: 2px;
+  --radius-code: 2px;
+  --radius-badge: 2px;
+  --font-display-weight: 600;
 }

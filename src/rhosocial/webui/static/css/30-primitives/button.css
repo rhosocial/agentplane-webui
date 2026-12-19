@@ -6,16 +6,17 @@
   gap: 0.4rem;
   align-items: center;
   justify-content: center;
-  padding: 0.4rem 0.8rem;
-  border: 1px solid transparent;
-  border-radius: var(--radius-sm);
+  padding: var(--control-padding-block) var(--control-padding-inline);
+  border: var(--border-width) solid transparent;
+  border-radius: var(--radius-control);
   background: var(--border);
   color: var(--text);
   font: inherit;
   font-size: 0.9rem;
-  font-weight: 600;
+  font-weight: var(--control-weight);
   line-height: 1.2;
   text-decoration: none;
+  text-transform: var(--control-transform);
   cursor: pointer;
   transition: filter 120ms ease, transform 120ms ease;
 }

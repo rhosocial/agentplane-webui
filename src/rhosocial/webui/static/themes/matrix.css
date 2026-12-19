@@ -17,4 +17,13 @@
   --on-danger: #000000;
   --font-sans: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --radius-control: 0;
+  --radius-card: 0;
+  --radius-code: 0;
+  --radius-badge: 0;
+  --radius-tab: 0;
+  --control-weight: 700;
+  --control-transform: uppercase;
+  --heading-transform: uppercase;
+  --font-display-tracking: 0.02em;
 }

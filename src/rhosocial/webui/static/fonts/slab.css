@@ -4,4 +4,8 @@
 
 :root[data-font="slab"] {
   --font-sans: "Rockwell", "Roboto Slab", "Noto Serif", Georgia, serif;
+  --font-display: 'Roboto Slab', Georgia, serif;
+  --font-display-weight: 800;
+  --font-display-tracking: -0.02em;
+  --font-display-leading: 1.02;
 }

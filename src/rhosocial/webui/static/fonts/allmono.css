@@ -1,9 +1,13 @@
 /* src/rhosocial/webui/static/fonts/allmono.css
    All Mono: JetBrains Mono everywhere.
-   Only font variables are set; the display metrics of the source pack
-   (weight, tracking, leading) are not tokens in this system. */
+   Only font variables are set: family stacks and the display metrics
+   (weight, tracking, leading) the source pack declares. */
 
 :root[data-font="allmono"] {
   --font-sans: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-display: 'JetBrains Mono', monospace;
+  --font-display-weight: 700;
+  --font-display-tracking: -0.03em;
+  --font-display-leading: 1.05;
 }

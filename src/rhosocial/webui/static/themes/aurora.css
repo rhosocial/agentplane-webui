@@ -17,4 +17,6 @@
   --on-danger: #000000;
   --font-sans: 'Inter Tight', system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-display-weight: 400;
+  --font-display-tracking: -0.02em;
 }

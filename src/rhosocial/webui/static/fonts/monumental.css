@@ -1,9 +1,13 @@
 /* src/rhosocial/webui/static/fonts/monumental.css
    Monumental: Unbounded display over Space Grotesk.
-   Only font variables are set; the display metrics of the source pack
-   (weight, tracking, leading) are not tokens in this system. */
+   Only font variables are set: family stacks and the display metrics
+   (weight, tracking, leading) the source pack declares. */
 
 :root[data-font="monumental"] {
   --font-sans: 'Unbounded', system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-display: 'Unbounded', sans-serif;
+  --font-display-weight: 800;
+  --font-display-tracking: -0.02em;
+  --font-display-leading: 1.0;
 }

@@ -3,4 +3,8 @@
 
 :root[data-font="serif"] {
   --font-sans: Georgia, "Times New Roman", "Noto Serif", serif;
+  --font-display: 'Fraunces', 'Times New Roman', serif;
+  --font-display-weight: 600;
+  --font-display-tracking: -0.025em;
+  --font-display-leading: 0.98;
 }

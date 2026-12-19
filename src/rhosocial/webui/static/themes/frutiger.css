@@ -16,4 +16,12 @@
   --on-accent: #000000;
   --font-sans: 'Inter Tight', system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --radius-control: var(--radius-pill);
+  --radius-card: 20px;
+  --radius-code: 20px;
+  --radius-badge: var(--radius-pill);
+  --radius-tab: var(--radius-pill);
+  --control-padding-block: 12px;
+  --control-padding-inline: 26px;
+  --control-weight: 600;
 }

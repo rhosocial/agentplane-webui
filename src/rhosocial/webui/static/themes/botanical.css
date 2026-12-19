@@ -17,4 +17,12 @@
   --on-danger: #000000;
   --font-sans: 'Inter Tight', system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --radius-card: 6px;
+  --radius-code: 6px;
+  --radius-badge: 4px;
+  --control-padding-block: 12px;
+  --control-padding-inline: 24px;
+  --control-weight: 500;
+  --badge-transform: none;
+  --font-display-weight: 500;
 }

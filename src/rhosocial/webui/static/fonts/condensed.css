@@ -4,4 +4,8 @@
 
 :root[data-font="condensed"] {
   --font-sans: "Arial Narrow", "Roboto Condensed", "Noto Sans", sans-serif;
+  --font-display: 'Oswald', 'Archivo Narrow', sans-serif;
+  --font-display-weight: 700;
+  --font-display-tracking: -0.01em;
+  --font-display-leading: 1.0;
 }

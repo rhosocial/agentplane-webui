@@ -1,9 +1,13 @@
 /* src/rhosocial/webui/static/fonts/pixel.css
    Pixel: VT323 terminal face.
-   Only font variables are set; the display metrics of the source pack
-   (weight, tracking, leading) are not tokens in this system. */
+   Only font variables are set: family stacks and the display metrics
+   (weight, tracking, leading) the source pack declares. */
 
 :root[data-font="pixel"] {
   --font-sans: 'VT323', 'Courier New', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --font-mono: 'VT323', 'Courier New', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-display: 'VT323', 'Courier New', monospace;
+  --font-display-weight: 400;
+  --font-display-tracking: 0;
+  --font-display-leading: 0.92;
 }

@@ -16,4 +16,14 @@
   --on-accent: #000000;
   --font-sans: 'Kalam', 'Comic Sans MS', cursive;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --radius-control: 6px;
+  --radius-card: 8px;
+  --radius-code: 8px;
+  --radius-badge: var(--radius-pill);
+  --radius-tab: 4px;
+  --control-padding-block: 10px;
+  --control-padding-inline: 20px;
+  --control-weight: 700;
+  --control-transform: none;
+  --font-display-weight: 700;
 }

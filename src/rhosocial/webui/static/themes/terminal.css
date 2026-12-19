@@ -16,4 +16,9 @@
   --font-sans: var(--font-mono);
   --on-accent: #000000;
   --on-danger: #000000;
+  --radius-control: 0;
+  --radius-card: 0;
+  --radius-code: 0;
+  --radius-badge: 0;
+  --control-transform: uppercase;
 }

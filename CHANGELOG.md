@@ -23,6 +23,11 @@
 - Ten more themes (Nord, Solarized, Dracula, Gruvbox, Rosé Pine, Tokyo Night,
   Catppuccin, Monokai, GitHub, high contrast) and six more font packs
   (humanist, geometric, rounded, slab, condensed, handwriting).
+- 24 further themes and 21 font packs ported from the reference site, with
+  their shape and display-type decisions: radius, border width, control
+  padding and weight, badge and tab shape, heading style/case and display
+  metrics are tokens (`--radius-*`, `--control-*`, `--heading-*`,
+  `--font-display-*`), not hardcoded per component.
 - `ThemeRegistry.schemes_for` and scheme fallback in `WebUiPreferences.resolve`,
   so a dark-only theme never resolves to light.
 - Tests for bundle freshness, theme contrast (WCAG), gallery markup

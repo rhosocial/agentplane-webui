@@ -15,4 +15,11 @@
   --warn: #8a5a00;
   --font-sans: 'EB Garamond', 'Cormorant Garamond', "Noto Serif", serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --radius-control: var(--radius-pill);
+  --radius-card: 16px;
+  --radius-code: 16px;
+  --radius-badge: var(--radius-pill);
+  --radius-tab: var(--radius-pill);
+  --control-weight: 600;
+  --font-display-weight: 600;
 }

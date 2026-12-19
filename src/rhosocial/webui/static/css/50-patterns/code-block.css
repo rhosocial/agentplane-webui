@@ -5,8 +5,8 @@
 
 .code-block {
   overflow: hidden;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius-code);
   background: var(--surface);
   margin-block-end: var(--space-3);
 }

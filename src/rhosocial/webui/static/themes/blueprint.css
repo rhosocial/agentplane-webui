@@ -18,4 +18,14 @@
   --font-sans:
     'Space Grotesk', system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --radius-control: 0;
+  --radius-card: 0;
+  --radius-code: 0;
+  --radius-badge: 0;
+  --radius-tab: 0;
+  --control-weight: 500;
+  --control-transform: uppercase;
+  --heading-transform: uppercase;
+  --font-display-weight: 500;
+  --font-display-tracking: 0.01em;
 }

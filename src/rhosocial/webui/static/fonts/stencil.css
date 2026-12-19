@@ -1,11 +1,15 @@
 /* src/rhosocial/webui/static/fonts/stencil.css
    Stencil: Major Mono Display over JetBrains Mono.
-   Only font variables are set; the display metrics of the source pack
-   (weight, tracking, leading) are not tokens in this system. */
+   Only font variables are set: family stacks and the display metrics
+   (weight, tracking, leading) the source pack declares. */
 
 :root[data-font="stencil"] {
   --font-sans:
     'Major Mono Display', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo,
     Consolas, monospace;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-display: 'Major Mono Display', 'JetBrains Mono', monospace;
+  --font-display-weight: 400;
+  --font-display-tracking: -0.02em;
+  --font-display-leading: 1.0;
 }
