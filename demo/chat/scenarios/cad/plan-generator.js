@@ -236,8 +236,10 @@ class FloorBuilder {
     this.arc(`${id}-swing`, "doors", hinge.x, hinge.y, radius, start, end);
   }
 
-  // Every wall end should land on, or meet, another wall.
+  // Every wall end should land on, or meet, another wall. A freestanding
+  // wall (a screen inside a room) is deliberate and exempt.
   checkConnections(wall) {
+    if (wall.freestanding) return;
     const tolerance = 60;
     const shell = this.floor.shell;
     const onShell = (point) => {

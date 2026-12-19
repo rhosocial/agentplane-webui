@@ -74,6 +74,8 @@ used by the project picker and the backend.
   (left is the positive normal `(-dy, dx)`). The arc always sweeps 90°.
 - `sill` is the window sill height in mm. It is kept for the model and the
   inspector but does not affect the 2D drawing.
+- `freestanding`: a wall that stands alone (a screen inside a room) is exempt
+  from the "wall ends must meet" check.
 - `kind` is `door`, `window` or `sliding`; a missing `kind` is treated as an
   opening without a symbol.
 

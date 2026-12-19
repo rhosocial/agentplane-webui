@@ -1062,7 +1062,7 @@
             {
               "id": "conn-3",
               "kind": "door",
-              "offset": 30,
+              "offset": 1820.5,
               "width": 900,
               "hinge": "start",
               "swing": "right"
@@ -1097,7 +1097,7 @@
             {
               "id": "conn-24",
               "kind": "door",
-              "offset": 30,
+              "offset": 166,
               "width": 900,
               "hinge": "start",
               "swing": "left"
@@ -1128,7 +1128,16 @@
             "y": 7100
           },
           "thickness": 120,
-          "openings": []
+          "openings": [
+            {
+              "id": "conn-11",
+              "kind": "door",
+              "offset": 481,
+              "width": 900,
+              "hinge": "start",
+              "swing": "right"
+            }
+          ]
         },
         {
           "id": "wall-15",
@@ -1141,16 +1150,7 @@
             "y": 7100
           },
           "thickness": 120,
-          "openings": [
-            {
-              "id": "conn-11",
-              "kind": "door",
-              "offset": 30,
-              "width": 900,
-              "hinge": "start",
-              "swing": "left"
-            }
-          ]
+          "openings": []
         },
         {
           "id": "wall-16",
@@ -1167,7 +1167,7 @@
             {
               "id": "conn-25",
               "kind": "door",
-              "offset": 30,
+              "offset": 293,
               "width": 900,
               "hinge": "start",
               "swing": "left"
@@ -1185,7 +1185,16 @@
             "y": 5620
           },
           "thickness": 120,
-          "openings": []
+          "openings": [
+            {
+              "id": "conn-27",
+              "kind": "door",
+              "offset": 700.5039113362459,
+              "width": 900,
+              "hinge": "start",
+              "swing": "left"
+            }
+          ]
         },
         {
           "id": "wall-18",
@@ -1215,7 +1224,7 @@
             {
               "id": "conn-26",
               "kind": "door",
-              "offset": 30,
+              "offset": 2360.0711734758606,
               "width": 900,
               "hinge": "start",
               "swing": "left"
@@ -1341,7 +1350,7 @@
             {
               "id": "conn-19",
               "kind": "opening",
-              "offset": 30,
+              "offset": 1910,
               "width": 1800,
               "hinge": "start",
               "swing": "left"
@@ -1363,10 +1372,10 @@
             {
               "id": "conn-1",
               "kind": "door",
-              "offset": 30,
+              "offset": 1844.55,
               "width": 900,
               "hinge": "start",
-              "swing": "left"
+              "swing": "right"
             }
           ]
         },
@@ -1398,7 +1407,7 @@
             {
               "id": "conn-13",
               "kind": "door",
-              "offset": 30,
+              "offset": 542.5555400077114,
               "width": 900,
               "hinge": "start",
               "swing": "left"
@@ -1433,7 +1442,7 @@
             {
               "id": "conn-12",
               "kind": "door",
-              "offset": 30,
+              "offset": 225.5,
               "width": 900,
               "hinge": "start",
               "swing": "left"
@@ -1455,7 +1464,7 @@
             {
               "id": "conn-20",
               "kind": "opening",
-              "offset": 30,
+              "offset": 2146.5,
               "width": 1800,
               "hinge": "start",
               "swing": "left"
@@ -1503,7 +1512,7 @@
             {
               "id": "conn-2",
               "kind": "door",
-              "offset": 30,
+              "offset": 837.5,
               "width": 900,
               "hinge": "start",
               "swing": "left"
@@ -1590,7 +1599,7 @@
             {
               "id": "conn-18",
               "kind": "door",
-              "offset": 30,
+              "offset": 534.5,
               "width": 900,
               "hinge": "start",
               "swing": "left"
@@ -1612,7 +1621,7 @@
             {
               "id": "conn-14",
               "kind": "door",
-              "offset": 30,
+              "offset": 730.8,
               "width": 900,
               "hinge": "start",
               "swing": "left"
@@ -1682,16 +1691,7 @@
             "y": 2599
           },
           "thickness": 120,
-          "openings": [
-            {
-              "id": "conn-21",
-              "kind": "door",
-              "offset": 30,
-              "width": 900,
-              "hinge": "start",
-              "swing": "left"
-            }
-          ]
+          "openings": []
         },
         {
           "id": "wall-50",
@@ -1825,7 +1825,7 @@
             {
               "id": "conn-7",
               "kind": "door",
-              "offset": 30,
+              "offset": 850,
               "width": 900,
               "hinge": "start",
               "swing": "left"
@@ -1899,7 +1899,7 @@
             {
               "id": "conn-8",
               "kind": "door",
-              "offset": 30,
+              "offset": 779.0152032162993,
               "width": 900,
               "hinge": "start",
               "swing": "left"
@@ -2064,7 +2064,7 @@
             {
               "id": "conn-9",
               "kind": "door",
-              "offset": 30,
+              "offset": 2401.62,
               "width": 900,
               "hinge": "start",
               "swing": "left"
@@ -2112,7 +2112,7 @@
             {
               "id": "conn-5",
               "kind": "door",
-              "offset": 30,
+              "offset": 1387.5,
               "width": 900,
               "hinge": "start",
               "swing": "left"
@@ -2199,7 +2199,7 @@
             {
               "id": "conn-22",
               "kind": "door",
-              "offset": 30,
+              "offset": 187.5,
               "width": 900,
               "hinge": "start",
               "swing": "left"
@@ -2221,7 +2221,7 @@
             {
               "id": "conn-10",
               "kind": "door",
-              "offset": 30,
+              "offset": 510.5,
               "width": 900,
               "hinge": "start",
               "swing": "left"
@@ -2308,7 +2308,7 @@
             {
               "id": "conn-15",
               "kind": "door",
-              "offset": 30,
+              "offset": 449.74999999999994,
               "width": 900,
               "hinge": "start",
               "swing": "left"
@@ -2356,7 +2356,7 @@
             {
               "id": "conn-16",
               "kind": "door",
-              "offset": 30,
+              "offset": 667.5,
               "width": 900,
               "hinge": "start",
               "swing": "left"
@@ -2378,7 +2378,7 @@
             {
               "id": "conn-17",
               "kind": "door",
-              "offset": 30,
+              "offset": 60,
               "width": 840,
               "hinge": "start",
               "swing": "left"
@@ -2413,7 +2413,7 @@
             {
               "id": "conn-6",
               "kind": "door",
-              "offset": 30,
+              "offset": 990,
               "width": 900,
               "hinge": "start",
               "swing": "left"
@@ -2500,7 +2500,7 @@
             {
               "id": "conn-4",
               "kind": "door",
-              "offset": 30,
+              "offset": 1046.5,
               "width": 900,
               "hinge": "start",
               "swing": "right"
@@ -2574,7 +2574,7 @@
             {
               "id": "conn-23",
               "kind": "door",
-              "offset": 30,
+              "offset": 225.5,
               "width": 900,
               "hinge": "start",
               "swing": "left"
@@ -2645,6 +2645,42 @@
           },
           "thickness": 120,
           "openings": []
+        },
+        {
+          "id": "wall-entry-screen",
+          "start": {
+            "x": 8135,
+            "y": 8412
+          },
+          "end": {
+            "x": 8135,
+            "y": 11012
+          },
+          "thickness": 120,
+          "freestanding": true,
+          "openings": []
+        },
+        {
+          "id": "wall-bathG-west",
+          "start": {
+            "x": 8342,
+            "y": 3874
+          },
+          "end": {
+            "x": 8342,
+            "y": 5750
+          },
+          "thickness": 120,
+          "openings": [
+            {
+              "id": "door-bathG",
+              "kind": "door",
+              "offset": 538,
+              "width": 800,
+              "hinge": "start",
+              "swing": "left"
+            }
+          ]
         }
       ],
       "columns": [],
