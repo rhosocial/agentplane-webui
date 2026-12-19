@@ -1,0 +1,16 @@
+/* src/rhosocial/webui/static/themes/paper.css
+   Paper: a light-only theme with a warm print palette and a serif body. */
+
+:root[data-theme="paper"] {
+  color-scheme: light;
+  --bg: #faf7f0;
+  --surface: #fffdf7;
+  --border: #e5ddcc;
+  --text: #2b2620;
+  --muted: #7a6f5d;
+  --accent: #8a4b2a;
+  --danger: #a3241c;
+  --ok: #2f6b3a;
+  --warn: #8a6d1f;
+  --font-sans: Georgia, "Times New Roman", "Noto Serif", serif;
+}

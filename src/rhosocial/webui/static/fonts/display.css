@@ -1,0 +1,7 @@
+/* src/rhosocial/webui/static/fonts/display.css
+   Optional typography pack: it only changes the font variables. */
+
+:root[data-font="display"] {
+  --font-sans: "Segoe UI Display", "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --font-mono: "Cascadia Code", "Fira Code", ui-monospace, monospace;
+}

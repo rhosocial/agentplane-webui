@@ -1,0 +1,15 @@
+/* src/rhosocial/webui/static/themes/synthwave.css
+   Synthwave: a dark-only theme with a neon palette. */
+
+:root[data-theme="synthwave"] {
+  color-scheme: dark;
+  --bg: #140b24;
+  --surface: #1d1133;
+  --border: #3a2266;
+  --text: #f4e9ff;
+  --muted: #a892c9;
+  --accent: #ff4ecd;
+  --danger: #ff6b6b;
+  --ok: #3ddc97;
+  --warn: #ffd166;
+}

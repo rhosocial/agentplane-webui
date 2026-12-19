@@ -57,7 +57,7 @@ def test_preferences_defaults() -> None:
         "data-scheme": "auto",
         "data-font": "sans",
     }
-    assert resolved.show_theme is False
+    assert resolved.show_theme is True
     assert resolved.show_scheme is True
     assert resolved.show_font is True
 
@@ -118,12 +118,15 @@ def test_every_registry_entry_has_a_stylesheet() -> None:
 
 
 def test_theme_stylesheets_define_every_color_token() -> None:
-    for theme in ThemeRegistry.ids():
-        text = WebUiAssets.theme_stylesheet(theme).read_text(encoding="utf-8")
-        for scheme in ("light", "dark"):
-            assert f'[data-scheme="{scheme}"]' in text, (theme, scheme)
+    for entry in ThemeRegistry.THEMES:
+        text = WebUiAssets.theme_stylesheet(entry.id).read_text(encoding="utf-8")
+        if entry.id == "default":
+            # The default theme is implicit: it styles by scheme alone.
+            assert any(f'[data-scheme="{scheme}"]' in text for scheme in entry.schemes)
+        else:
+            assert f'[data-theme="{entry.id}"]' in text, entry.id
         for token in REQUIRED_COLOR_TOKENS:
-            assert text.count(f"{token}:") >= 2, (theme, token)
+            assert text.count(f"{token}:") >= len(entry.schemes), (entry.id, token)
 
 
 def test_font_packs_only_set_font_variables() -> None:

@@ -45,7 +45,12 @@ class ThemeRegistry:
     """The built-in themes; an application may add its own files."""
 
     SCHEMES: tuple[Scheme, ...] = ("auto", "light", "dark")
-    THEMES: tuple[Theme, ...] = (Theme(id="default", label="Default", schemes=("light", "dark")),)
+    THEMES: tuple[Theme, ...] = (
+        Theme(id="default", label="Default", schemes=("light", "dark")),
+        Theme(id="terminal", label="Terminal", schemes=("dark",), default_font="mono"),
+        Theme(id="synthwave", label="Synthwave", schemes=("dark",)),
+        Theme(id="paper", label="Paper", schemes=("light",), default_font="serif"),
+    )
 
     @classmethod
     def ids(cls) -> tuple[str, ...]:
@@ -67,6 +72,7 @@ class FontRegistry:
         FontPack(id="sans", label="Sans"),
         FontPack(id="serif", label="Serif"),
         FontPack(id="mono", label="Mono"),
+        FontPack(id="display", label="Display"),
     )
 
     @classmethod

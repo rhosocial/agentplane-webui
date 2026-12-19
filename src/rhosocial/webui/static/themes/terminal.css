@@ -1,0 +1,17 @@
+/* src/rhosocial/webui/static/themes/terminal.css
+   Terminal: a dark-only theme. Its single scheme is declared in the registry,
+   so an application does not offer light mode for it. */
+
+:root[data-theme="terminal"] {
+  color-scheme: dark;
+  --bg: #0a0f0a;
+  --surface: #0f160f;
+  --border: #1f3a1f;
+  --text: #c8f0c8;
+  --muted: #6d9a6d;
+  --accent: #35d07f;
+  --danger: #ff6b6b;
+  --ok: #35d07f;
+  --warn: #e0b341;
+  --font-sans: var(--font-mono);
+}
