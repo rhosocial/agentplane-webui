@@ -581,36 +581,154 @@
         </p>
       </section>
 
-      <section class="card">
+      <section class="card form">
         <div class="card__head"><h2 data-i18n="components.formControls.title"></h2><span class="badge">T2</span></div>
-        <div class="field-row">
-          <div class="field"><label for="demo-date" data-i18n="components.formControls.date"></label><input class="input" id="demo-date" type="date" value="2026-12-19"></div>
-          <div class="field"><label for="demo-time" data-i18n="components.formControls.time"></label><input class="input" id="demo-time" type="time" value="14:30"></div>
-          <div class="field"><label for="demo-datetime" data-i18n="components.formControls.datetime"></label><input class="input" id="demo-datetime" type="datetime-local" value="2026-12-19T14:30"></div>
-        </div>
-        <div class="field-row">
-          <div class="field"><label for="demo-month" data-i18n="components.formControls.month"></label><input class="input" id="demo-month" type="month" value="2026-12"></div>
-          <div class="field"><label for="demo-week" data-i18n="components.formControls.week"></label><input class="input" id="demo-week" type="week" value="2026-W51"></div>
-          <div class="field"><label for="demo-search" data-i18n="components.formControls.search"></label><input class="input" id="demo-search" type="search" data-i18n-placeholder="components.formControls.searchPlaceholder"></div>
-        </div>
-        <div class="field-row">
-          <div class="field">
-            <label for="demo-color" data-i18n="components.formControls.color"></label>
-            <div class="color-field">
-              <input id="demo-color" type="color" value="#2f6fed">
-              <input class="input" id="demo-hex" value="#2f6fed" data-i18n-aria-label="components.formControls.hex" aria-describedby="demo-hex-hint">
-              <span class="muted small" id="demo-hex-hint" data-i18n="components.formControls.colorHint"></span>
+
+        <fieldset>
+          <legend>text · email · tel · url · password · number · search · textarea · datalist</legend>
+          <div class="field-row">
+            <div class="field"><label for="demo-text">text</label><input class="input" id="demo-text" type="text" placeholder="placeholder"></div>
+            <div class="field"><label for="demo-email">email</label><input class="input" id="demo-email" type="email" placeholder="name@example.com" autocomplete="email"></div>
+            <div class="field"><label for="demo-tel">tel</label><input class="input" id="demo-tel" type="tel" inputmode="tel" placeholder="+86 138 0000 0000" autocomplete="tel"></div>
+            <div class="field"><label for="demo-url">url</label><input class="input" id="demo-url" type="url" placeholder="https://example.com" autocomplete="url"></div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="demo-password">password <span class="required" aria-hidden="true">*</span></label>
+              <input class="input" id="demo-password" type="password" value="correct horse" minlength="8" required aria-describedby="demo-password-hint">
+              <p class="field__hint" id="demo-password-hint">required · minlength=8</p>
+            </div>
+            <div class="field">
+              <label for="demo-number">number</label>
+              <input class="input" id="demo-number" type="number" min="0" max="100" step="5" value="25" aria-describedby="demo-number-hint">
+              <p class="field__hint" id="demo-number-hint">min=0 · max=100 · step=5</p>
+            </div>
+            <div class="field"><label for="demo-search" data-i18n="components.formControls.search"></label><input class="input" id="demo-search" type="search" data-i18n-placeholder="components.formControls.searchPlaceholder"></div>
+            <div class="field"><label for="demo-autocomplete">autocomplete</label><input class="input" id="demo-autocomplete" autocomplete="email" placeholder="autocomplete=email"></div>
+          </div>
+          <div class="field-row">
+            <div class="field"><label for="demo-textarea">textarea</label><textarea class="textarea" id="demo-textarea" rows="3" placeholder="textarea"></textarea></div>
+            <div class="field">
+              <label for="demo-datalist">datalist</label>
+              <input class="input" id="demo-datalist" list="demo-language-list" placeholder="choose or type">
+              <datalist id="demo-language-list">
+                <option value="Python"></option>
+                <option value="Rust"></option>
+                <option value="TypeScript"></option>
+              </datalist>
+            </div>
+            <div class="field">
+              <label for="demo-pattern">pattern</label>
+              <input class="input" id="demo-pattern" pattern="[A-Z]{3}-[0-9]{4}" placeholder="ABC-1234" aria-describedby="demo-pattern-hint">
+              <p class="field__hint" id="demo-pattern-hint">pattern=[A-Z]{3}-[0-9]{4}</p>
+            </div>
+            <div class="field"><label for="demo-inputmode">inputmode</label><input class="input" id="demo-inputmode" inputmode="numeric" placeholder="inputmode=numeric"></div>
+          </div>
+          <div class="field-row">
+            <div class="field"><label for="demo-readonly">readonly</label><input class="input" id="demo-readonly" value="readonly" readonly></div>
+            <div class="field"><label for="demo-disabled">disabled</label><input class="input" id="demo-disabled" value="disabled" disabled></div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>checkbox · radio · select · hidden</legend>
+          <div class="field-row">
+            <fieldset>
+              <legend>checkbox</legend>
+              <label class="check"><input type="checkbox" checked> <span>checked</span></label>
+              <label class="check"><input type="checkbox"> <span>unchecked</span></label>
+              <label class="check"><input type="checkbox" disabled> <span>disabled</span></label>
+            </fieldset>
+            <fieldset>
+              <legend>radio</legend>
+              <label class="check"><input type="radio" name="demo-radio" value="a" checked> <span>radio a</span></label>
+              <label class="check"><input type="radio" name="demo-radio" value="b"> <span>radio b</span></label>
+            </fieldset>
+            <div class="field">
+              <label for="demo-select">select · optgroup</label>
+              <select class="select" id="demo-select">
+                <optgroup label="Languages">
+                  <option>Python</option>
+                  <option>Rust</option>
+                  <option>TypeScript</option>
+                </optgroup>
+                <optgroup label="Markup">
+                  <option>HTML</option>
+                  <option>Markdown</option>
+                </optgroup>
+              </select>
+            </div>
+            <div class="field">
+              <label for="demo-select-multiple">select multiple · size=3</label>
+              <select class="select" id="demo-select-multiple" multiple size="3">
+                <option selected>Python</option>
+                <option>Rust</option>
+                <option>TypeScript</option>
+              </select>
             </div>
           </div>
           <div class="field">
-            <label for="demo-range" data-i18n="components.formControls.range"></label>
-            <div class="cluster">
-              <input id="demo-range" type="range" min="0" max="100" value="64">
-              <output for="demo-range" id="demo-range-value">64</output>
-            </div>
+            <span class="muted small">hidden · not rendered</span>
+            <input type="hidden" id="demo-hidden" name="demo-hidden" value="token" aria-label="hidden">
           </div>
-          <div class="field"><label for="demo-file" data-i18n="components.formControls.file"></label><input id="demo-file" type="file"></div>
-        </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>date · time · datetime-local · month · week · range · color · file</legend>
+          <div class="field-row">
+            <div class="field"><label for="demo-date" data-i18n="components.formControls.date"></label><input class="input" id="demo-date" type="date" value="2026-12-19"></div>
+            <div class="field"><label for="demo-time" data-i18n="components.formControls.time"></label><input class="input" id="demo-time" type="time" value="14:30"></div>
+            <div class="field"><label for="demo-datetime" data-i18n="components.formControls.datetime"></label><input class="input" id="demo-datetime" type="datetime-local" value="2026-12-19T14:30"></div>
+          </div>
+          <div class="field-row">
+            <div class="field"><label for="demo-month" data-i18n="components.formControls.month"></label><input class="input" id="demo-month" type="month" value="2026-12"></div>
+            <div class="field"><label for="demo-week" data-i18n="components.formControls.week"></label><input class="input" id="demo-week" type="week" value="2026-W51"></div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="demo-color" data-i18n="components.formControls.color"></label>
+              <div class="color-field">
+                <input id="demo-color" type="color" value="#2f6fed">
+                <input class="input" id="demo-hex" value="#2f6fed" data-i18n-aria-label="components.formControls.hex" aria-describedby="demo-hex-hint">
+                <span class="muted small" id="demo-hex-hint" data-i18n="components.formControls.colorHint"></span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="demo-range" data-i18n="components.formControls.range"></label>
+              <div class="cluster">
+                <input id="demo-range" type="range" min="0" max="100" value="64">
+                <output for="demo-range" id="demo-range-value">64</output>
+              </div>
+            </div>
+            <div class="field"><label for="demo-file" data-i18n="components.formControls.file"></label><input id="demo-file" type="file"></div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>output · progress · meter · fieldset · label · button</legend>
+          <div class="field-row">
+            <div class="field"><label for="demo-output">output</label><output id="demo-output" for="demo-number">25</output></div>
+            <div class="field"><label for="demo-progress">progress</label><progress id="demo-progress" max="100" value="64" style="inline-size: 100%">64%</progress></div>
+            <div class="field"><label for="demo-meter">meter</label><meter id="demo-meter" min="0" max="100" low="25" high="75" optimum="50" value="64" style="inline-size: 100%">64%</meter></div>
+          </div>
+          <div class="field-row">
+            <fieldset>
+              <legend>fieldset / legend</legend>
+              <label class="check"><input type="checkbox" checked> <span>option</span></label>
+            </fieldset>
+            <div class="field">
+              <label for="demo-label-target">label · for</label>
+              <input class="input" id="demo-label-target" value="label for=id">
+            </div>
+            <label class="check"><input type="checkbox"> <span>label · wrapping</span></label>
+          </div>
+          <div class="form-actions">
+            <button class="button button--primary" type="submit">submit</button>
+            <button class="button" type="reset">reset</button>
+            <button class="button button--ghost" type="button">button</button>
+            <button class="button" type="button" disabled>disabled</button>
+          </div>
+        </fieldset>
       </section>
 
       <section class="card">
@@ -633,6 +751,22 @@
         <div class="tabpanel" role="tabpanel" id="demo-tabpanel-1" aria-labelledby="demo-tab-1" tabindex="0" data-i18n="components.tabs.overviewBody"></div>
         <div class="tabpanel" role="tabpanel" id="demo-tabpanel-2" aria-labelledby="demo-tab-2" tabindex="0" hidden data-i18n="components.tabs.membersBody"></div>
         <div class="tabpanel" role="tabpanel" id="demo-tabpanel-3" aria-labelledby="demo-tab-3" tabindex="0" hidden data-i18n="components.tabs.settingsBody"></div>
+      </section>
+
+      <section class="card">
+        <div class="card__head"><h2 data-i18n="components.tagInput.title"></h2><span class="badge">T3 + JS</span></div>
+        <div class="tag-input" data-tag-input data-tag-input-max="5">
+          <label class="tag-input__label" for="demo-tags-field" data-i18n="components.tagInput.label"></label>
+          <div class="tag-input__control">
+            <ul class="tag-input__list" role="list" data-tag-input-list></ul>
+            <input class="tag-input__field" id="demo-tags-field" type="text" autocomplete="off"
+                   data-tag-input-field data-i18n-placeholder="components.tagInput.placeholder">
+          </div>
+          <input type="hidden" name="topics" value="design-system, css" data-tag-input-value
+                 data-i18n-aria-label="components.tagInput.label">
+          <p class="tag-input__hint" data-i18n="components.tagInput.hint"></p>
+        </div>
+        <p class="small muted" id="demo-tags-output" aria-live="polite"></p>
       </section>
 
       <section class="card">
@@ -741,6 +875,35 @@ resolved = preferences.resolve(font=cookie_font)</code></pre>
 <script type="module">
   import { WebUiWorkspaceShell } from "../src/rhosocial/webui/static/js/workspace-shell.js";
   WebUiWorkspaceShell.enhanceAll(document, { storageKey: "webui-demo-artifact-width" });
+</script>
+<script type="module">
+  import { WebUiI18n } from "../src/rhosocial/webui/static/js/i18n.js";
+  import { WebUiTagInput } from "../src/rhosocial/webui/static/js/tag-input.js";
+
+  // demo.js keeps its i18n instance private; the tag showcase loads the same
+  // catalogues into a small instance and re-renders when the page language
+  // changes, so the generated remove labels follow the selected language.
+  const root = document.querySelector("[data-tag-input]");
+  const i18n = new WebUiI18n();
+  const tags = new WebUiTagInput(root, { i18n });
+  const output = document.getElementById("demo-tags-output");
+  const show = () => { output.textContent = tags.values.join(" · "); };
+  root.addEventListener("tag:add", show);
+  root.addEventListener("tag:remove", show);
+  show();
+  const sync = async () => {
+    const language = document.documentElement.lang || "en";
+    if (!i18n.hasCatalog(language)) {
+      await i18n.load(language, `locales/${language}.json`);
+    }
+    i18n.current = language;
+    tags.render();
+  };
+  void sync();
+  new MutationObserver(sync).observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ["lang"],
+  });
 </script>
 </body>
 </html>

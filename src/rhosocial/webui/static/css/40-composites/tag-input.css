@@ -1,0 +1,87 @@
+/* src/rhosocial/webui/static/css/40-composites/tag-input.css
+   Editable tag group: chips and a text field on one line. WebUiTagInput
+   (js/tag-input.js) owns the values, the hidden form input and the keyboard
+   model: Enter or comma adds, Backspace on the empty field removes the last
+   tag. The list is display: contents, so the field flows after the chips. */
+
+.tag-input {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.tag-input__label {
+  font-weight: 600;
+}
+
+.tag-input__control {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  align-items: center;
+  padding: var(--space-1) var(--space-2);
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  cursor: text;
+}
+
+.tag-input__control:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 20%, transparent);
+}
+
+.tag-input[data-disabled] .tag-input__control {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.tag-input__list {
+  display: contents;
+}
+
+.tag-input__item {
+  display: inline-flex;
+  max-inline-size: 100%;
+}
+
+.tag-input__item .chip {
+  max-inline-size: 100%;
+}
+
+.tag-input__item .chip__remove {
+  flex: none;
+}
+
+.tag-input__item .chip__remove:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.tag-input__tag {
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tag-input__field {
+  flex: 1 1 7rem;
+  min-inline-size: 5rem;
+  padding: var(--space-1) 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.tag-input__field:focus-visible {
+  outline: none;
+  border: 0;
+  box-shadow: none;
+}
+
+.tag-input__hint {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
