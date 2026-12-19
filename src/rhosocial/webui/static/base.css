@@ -200,6 +200,13 @@ th {
 .mono { font-family: var(--font-mono); font-size: 0.85rem; }
 .small { font-size: 0.85rem; }
 
+/* Numbers, ids and units keep their internal order inside RTL text. */
+.numeric {
+  direction: ltr;
+  unicode-bidi: isolate;
+  font-variant-numeric: tabular-nums;
+}
+
 .sr-only {
   position: absolute;
   inline-size: 1px;

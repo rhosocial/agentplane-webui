@@ -51,6 +51,16 @@ class WebUiAssets:
         return cls.static_directory() / "fonts"
 
     @classmethod
+    def js_directory(cls) -> Path:
+        """The directory holding the optional framework-free ES modules."""
+        return cls.static_directory() / "js"
+
+    @classmethod
+    def i18n_script(cls) -> Path:
+        """The browser i18n module (catalogue loading, RTL, translation)."""
+        return cls.js_directory() / "i18n.js"
+
+    @classmethod
     def theme_stylesheet(cls, name: str) -> Path:
         """The stylesheet of one theme id (``default`` ships built in)."""
         return cls.themes_directory() / f"{name}.css"

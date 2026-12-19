@@ -89,3 +89,12 @@ def test_stylesheets_end_with_lf(name: str) -> None:
     data = (WebUiAssets.static_directory() / name).read_bytes()
     assert b"\r\n" not in data
     assert data.endswith(b"\n")
+
+
+def test_i18n_module_ships_and_is_framework_free() -> None:
+    path = WebUiAssets.i18n_script()
+    assert path.is_file()
+    text = path.read_text(encoding="utf-8")
+    assert "export class WebUiI18n" in text
+    assert "import " not in text
+    assert "\r\n" not in text

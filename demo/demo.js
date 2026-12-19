@@ -1,7 +1,9 @@
+import { WebUiI18n } from "../src/rhosocial/webui/static/js/i18n.js";
+
 // demo/demo.js
-// Scenario gallery behaviour: tabs, presentation switchers and a scripted
-// chat stream. No backend and no model call -- the stream is a timer over a
-// fixed script so the demo stays deterministic and offline.
+// Scenario gallery behaviour: tabs, presentation switchers and the chat
+// stream. The demo server streams a scripted answer over SSE; without it the
+// page falls back to a local timer over the same script. No model call.
 (() => {
   "use strict";
 
@@ -27,30 +29,88 @@
     });
   });
 
+  // ---- language catalogs --------------------------------------------------
+  const i18n = new WebUiI18n({
+    languages: ["zh-CN", "en", "ar", "fr", "ru", "es"],
+    defaultLanguage: "zh-CN",
+  });
+  i18n.collect();
+
+  const applyLanguage = async (lang) => {
+    if (lang !== "zh-CN" && !i18n.hasCatalog(lang)) {
+      await i18n.load(lang, `locales/${lang}.json`);
+    }
+    i18n.apply(lang);
+  };
+
   // ---- presentation axes --------------------------------------------------
   const root = document.documentElement;
   const axes = [
-    { id: "theme-select", attribute: "data-theme", key: "webui-demo-theme" },
-    { id: "font-select", attribute: "data-font", key: "webui-demo-font" },
+    { id: "theme-select", attribute: "data-theme", key: "webui-demo-theme", links: "theme" },
+    { id: "scheme-select", attribute: "data-scheme", key: "webui-demo-scheme" },
+    { id: "font-select", attribute: "data-font", key: "webui-demo-font", links: "font" },
     { id: "lang-select", attribute: "lang", key: "webui-demo-lang" },
   ];
 
-  axes.forEach(({ id, attribute, key }) => {
+  const toggleLinks = (prefix, selected) => {
+    document.querySelectorAll(`link[id^="${prefix}-"]`).forEach((link) => {
+      link.disabled = link.id !== `${prefix}-${selected}`;
+    });
+  };
+
+  axes.forEach(({ id, attribute, key, links }) => {
     const control = document.getElementById(id);
     if (!control) return;
     const stored = window.localStorage.getItem(key);
-    if (stored !== null) control.value = stored;
+    const known = Array.from(control.options).some((option) => option.value === stored);
+    if (stored !== null && known) control.value = stored;
     const apply = () => {
       root.setAttribute(attribute, control.value);
+      if (links) toggleLinks(links, control.value);
       if (id === "lang-select") {
         const option = control.selectedOptions[0];
         root.setAttribute("dir", option && option.dir ? option.dir : "ltr");
+        void applyLanguage(control.value);
       }
       window.localStorage.setItem(key, control.value);
     };
     control.addEventListener("change", apply);
     apply();
   });
+
+  // ---- pagination with a busy state ---------------------------------------
+  const pageState = { page: 1, pages: 14, size: 3, total: 42 };
+  const pageStatus = document.getElementById("page-status");
+  const prevPage = document.getElementById("prev-page");
+  const nextPage = document.getElementById("next-page");
+
+  const renderPage = () => {
+    if (!pageStatus || !prevPage || !nextPage) return;
+    const first = (pageState.page - 1) * pageState.size + 1;
+    const last = Math.min(pageState.page * pageState.size, pageState.total);
+    pageStatus.textContent = `显示 ${first}–${last} / 共 ${pageState.total} 条`;
+    prevPage.disabled = pageState.page === 1;
+    nextPage.disabled = pageState.page === pageState.pages;
+  };
+
+  const turnPage = (button, delta) => {
+    if (!button || button.classList.contains("is-busy")) return;
+    button.classList.add("is-busy");
+    button.setAttribute("aria-busy", "true");
+    if (prevPage) prevPage.disabled = true;
+    if (nextPage) nextPage.disabled = true;
+    if (pageStatus) pageStatus.textContent = "正在加载…";
+    window.setTimeout(() => {
+      pageState.page = Math.min(Math.max(1, pageState.page + delta), pageState.pages);
+      button.classList.remove("is-busy");
+      button.removeAttribute("aria-busy");
+      renderPage();
+    }, 800);
+  };
+
+  if (nextPage) nextPage.addEventListener("click", () => turnPage(nextPage, 1));
+  if (prevPage) prevPage.addEventListener("click", () => turnPage(prevPage, -1));
+  renderPage();
 
   // ---- scripted chat stream ----------------------------------------------
   const ANSWER = `合并重叠区间的做法是：先按起点排序，再依次扫描，当前区间的起点不超过已合并区间的终点时就合并，否则追加新区间。
@@ -81,7 +141,9 @@ def merge_intervals(intervals):
   const versionSelect = document.getElementById("artifact-version");
   const sendButton = document.getElementById("send-button");
   const stopButton = document.getElementById("stop-button");
+  const chatStatus = document.getElementById("chat-status");
   let timer = null;
+  let source = null;
   let position = 0;
 
   const renderArtifact = () => {
@@ -90,9 +152,17 @@ def merge_intervals(intervals):
     artifactBody.textContent = VERSIONS[key] || VERSIONS.v3;
   };
 
+  const setStatus = (text) => {
+    if (chatStatus) chatStatus.textContent = text;
+  };
+
   const stop = () => {
     if (timer !== null) window.clearInterval(timer);
     timer = null;
+    if (source !== null) {
+      source.close();
+      source = null;
+    }
     if (stopButton) stopButton.hidden = true;
     if (sendButton) sendButton.hidden = false;
   };
@@ -107,15 +177,65 @@ def merge_intervals(intervals):
     }
   };
 
-  function startChat() {
+  const startSimulation = () => {
     if (timer !== null || !textNode) return;
+    position = 0;
+    timer = window.setInterval(tick, 24);
+  };
+
+  // The SSE backend is optional: the demo server serves /demo/stream, a plain
+  // static server does not, and the page falls back to the local simulation.
+  const backendAvailable = async () => {
+    try {
+      const controller = new AbortController();
+      const timeout = window.setTimeout(() => controller.abort(), 800);
+      const response = await fetch("health", { signal: controller.signal });
+      window.clearTimeout(timeout);
+      return response.ok;
+    } catch {
+      return false;
+    }
+  };
+
+  const connectStream = async () => {
+    if (!window.EventSource || !(await backendAvailable())) return false;
+    let received = false;
+    source = new EventSource("stream");
+    source.addEventListener("delta", (event) => {
+      received = true;
+      if (textNode) textNode.textContent += JSON.parse(event.data).delta;
+    });
+    source.addEventListener("artifact", (event) => {
+      VERSIONS.v3 = JSON.parse(event.data).code;
+      if (versionSelect) versionSelect.value = "v3（最新）";
+      renderArtifact();
+    });
+    source.addEventListener("done", () => stop());
+    source.onerror = () => {
+      const hadData = received;
+      stop();
+      if (!hadData) {
+        setStatus("演示后端未运行：使用本地模拟");
+        startSimulation();
+      }
+    };
+    return true;
+  };
+
+  const startChat = async () => {
+    if (timer !== null || source !== null || !textNode) return;
     position = 0;
     textNode.textContent = "";
     if (stopButton) stopButton.hidden = false;
     if (sendButton) sendButton.hidden = true;
-    timer = window.setInterval(tick, 24);
     renderArtifact();
-  }
+    if (await connectStream()) {
+      setStatus("演示后端已连接：SSE 流式输出");
+      return;
+    }
+    setStatus("演示后端未运行：使用本地模拟");
+    startSimulation();
+  };
 
   if (sendButton) {
     sendButton.addEventListener("click", () => {
