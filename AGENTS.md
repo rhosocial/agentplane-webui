@@ -1,4 +1,4 @@
-# python-webui -- Agent Guide
+# agentplane-webui -- Agent Guide
 
 Independent private project: the shared design system of the RhoSocial web
 surfaces. Distribution `rhosocial-webui`, import package `rhosocial.webui`.

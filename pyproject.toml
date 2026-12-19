@@ -39,8 +39,8 @@ dev = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/rhosocial/python-webui"
-Repository = "https://github.com/rhosocial/python-webui"
+Homepage = "https://github.com/rhosocial/agentplane-webui"
+Repository = "https://github.com/rhosocial/agentplane-webui"
 
 [tool.setuptools.packages.find]
 where = ["src"]

@@ -1,4 +1,4 @@
-# python-webui
+# agentplane-webui
 
 Shared design system for the RhoSocial web surfaces. Distribution
 `rhosocial-webui`, import package `rhosocial.webui`.
