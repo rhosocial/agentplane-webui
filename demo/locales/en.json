@@ -270,5 +270,18 @@
   "toast.close": "Close",
   "components.toast.quota": "Quota almost exhausted.",
   "components.toast.show": "Show a toast",
-  "components.toast.dynamic": "Saved: the demo toast dismisses itself."
+  "components.toast.dynamic": "Saved: the demo toast dismisses itself.",
+  "components.formControls.title": "Form controls",
+  "components.formControls.date": "Date",
+  "components.formControls.time": "Time",
+  "components.formControls.datetime": "Date and time",
+  "components.formControls.month": "Month",
+  "components.formControls.week": "Week",
+  "components.formControls.search": "Search",
+  "components.formControls.searchPlaceholder": "Type a keyword?",
+  "components.formControls.color": "Color",
+  "components.formControls.hex": "Hex value",
+  "components.formControls.colorHint": "the text is the source",
+  "components.formControls.range": "Range",
+  "components.formControls.file": "File"
 }

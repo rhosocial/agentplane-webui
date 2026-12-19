@@ -542,6 +542,38 @@
       </section>
 
       <section class="card">
+        <div class="card__head"><h2 data-i18n="components.formControls.title"></h2><span class="badge">T2</span></div>
+        <div class="field-row">
+          <div class="field"><label for="demo-date" data-i18n="components.formControls.date"></label><input class="input" id="demo-date" type="date" value="2026-12-19"></div>
+          <div class="field"><label for="demo-time" data-i18n="components.formControls.time"></label><input class="input" id="demo-time" type="time" value="14:30"></div>
+          <div class="field"><label for="demo-datetime" data-i18n="components.formControls.datetime"></label><input class="input" id="demo-datetime" type="datetime-local" value="2026-12-19T14:30"></div>
+        </div>
+        <div class="field-row">
+          <div class="field"><label for="demo-month" data-i18n="components.formControls.month"></label><input class="input" id="demo-month" type="month" value="2026-12"></div>
+          <div class="field"><label for="demo-week" data-i18n="components.formControls.week"></label><input class="input" id="demo-week" type="week" value="2026-W51"></div>
+          <div class="field"><label for="demo-search" data-i18n="components.formControls.search"></label><input class="input" id="demo-search" type="search" data-i18n-placeholder="components.formControls.searchPlaceholder"></div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="demo-color" data-i18n="components.formControls.color"></label>
+            <div class="color-field">
+              <input id="demo-color" type="color" value="#2f6fed">
+              <input class="input" id="demo-hex" value="#2f6fed" data-i18n-aria-label="components.formControls.hex" aria-describedby="demo-hex-hint">
+              <span class="muted small" id="demo-hex-hint" data-i18n="components.formControls.colorHint"></span>
+            </div>
+          </div>
+          <div class="field">
+            <label for="demo-range" data-i18n="components.formControls.range"></label>
+            <div class="cluster">
+              <input id="demo-range" type="range" min="0" max="100" value="64">
+              <output for="demo-range" id="demo-range-value">64</output>
+            </div>
+          </div>
+          <div class="field"><label for="demo-file" data-i18n="components.formControls.file"></label><input id="demo-file" type="file"></div>
+        </div>
+      </section>
+
+      <section class="card">
         <div class="card__head"><h2 data-i18n="components.plural.title"></h2><span class="badge">Intl</span></div>
         <div class="cluster">
           <span class="badge" data-i18n="components.plural.items" data-i18n-params='{"count": 1}'></span>

@@ -270,5 +270,18 @@
   "toast.close": "关闭",
   "components.toast.quota": "配额即将用尽。",
   "components.toast.show": "显示一条吐司",
-  "components.toast.dynamic": "已保存：演示吐司会自动消失。"
+  "components.toast.dynamic": "已保存：演示吐司会自动消失。",
+  "components.formControls.title": "表单控件",
+  "components.formControls.date": "日期",
+  "components.formControls.time": "时间",
+  "components.formControls.datetime": "日期时间",
+  "components.formControls.month": "月份",
+  "components.formControls.week": "周",
+  "components.formControls.search": "搜索",
+  "components.formControls.searchPlaceholder": "输入关键字…",
+  "components.formControls.color": "颜色",
+  "components.formControls.hex": "十六进制值",
+  "components.formControls.colorHint": "文本是主数据源",
+  "components.formControls.range": "滑块",
+  "components.formControls.file": "文件"
 }

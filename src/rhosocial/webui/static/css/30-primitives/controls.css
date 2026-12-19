@@ -1,0 +1,138 @@
+/* src/rhosocial/webui/static/css/30-primitives/controls.css
+   Native date, time, colour, range, file and search controls. The browser
+   keeps the behaviour and the picker UI; this file only makes them match the
+   tokens, the focus ring and the two colour schemes. */
+
+input:disabled,
+select:disabled,
+textarea:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+input[type="date"],
+input[type="time"],
+input[type="datetime-local"],
+input[type="month"],
+input[type="week"] {
+  font-variant-numeric: tabular-nums;
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator,
+input[type="time"]::-webkit-calendar-picker-indicator,
+input[type="datetime-local"]::-webkit-calendar-picker-indicator,
+input[type="month"]::-webkit-calendar-picker-indicator,
+input[type="week"]::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+  opacity: 0.65;
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator:hover,
+input[type="time"]::-webkit-calendar-picker-indicator:hover,
+input[type="datetime-local"]::-webkit-calendar-picker-indicator:hover,
+input[type="month"]::-webkit-calendar-picker-indicator:hover,
+input[type="week"]::-webkit-calendar-picker-indicator:hover {
+  opacity: 1;
+}
+
+/* Colour: the swatch plus a text field that carries the actual value. */
+.color-field {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+input[type="color"] {
+  flex: none;
+  inline-size: 2.75rem;
+  block-size: 2.25rem;
+  padding: 3px;
+  cursor: pointer;
+}
+
+input[type="color"]::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+
+input[type="color"]::-webkit-color-swatch,
+input[type="color"]::-moz-color-swatch {
+  border: 0;
+  border-radius: calc(var(--radius-sm) - 2px);
+}
+
+.color-field .input {
+  font-family: var(--font-mono);
+  text-transform: lowercase;
+}
+
+/* Range: a token track and an accent thumb, in both engines. */
+input[type="range"] {
+  inline-size: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+input[type="range"]::-webkit-slider-runnable-track {
+  block-size: 0.4rem;
+  border-radius: var(--radius-pill);
+  background: var(--border);
+}
+
+input[type="range"]::-moz-range-track {
+  block-size: 0.4rem;
+  border-radius: var(--radius-pill);
+  background: var(--border);
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  appearance: none;
+  inline-size: 1rem;
+  block-size: 1rem;
+  margin-block-start: -0.3rem;
+  border: 2px solid var(--surface);
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+}
+
+input[type="range"]::-moz-range-thumb {
+  inline-size: 0.8rem;
+  block-size: 0.8rem;
+  border: 2px solid var(--surface);
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+}
+
+input[type="range"]:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: var(--radius-pill);
+}
+
+/* File: the button is the only part we restyle; the name stays native. */
+input[type="file"] {
+  padding: var(--space-1);
+  font-size: 0.85rem;
+}
+
+input[type="file"]::file-selector-button {
+  margin-inline-end: var(--space-2);
+  padding: 0.2rem 0.6rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+
+input[type="file"]::file-selector-button:hover {
+  border-color: var(--muted);
+}
+
+/* Search: the native clear affordance follows the text colour. */
+input[type="search"]::-webkit-search-cancel-button {
+  cursor: pointer;
+}

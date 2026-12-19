@@ -315,6 +315,24 @@ import { WebUiTooltip } from "../src/rhosocial/webui/static/js/tooltip.js";
     }
   });
 
+  // ---- native form controls ----------------------------------------------
+  const colour = document.getElementById("demo-color");
+  const hex = document.getElementById("demo-hex");
+  if (colour && hex) {
+    colour.addEventListener("input", () => { hex.value = colour.value; });
+    hex.addEventListener("input", () => {
+      if (/^#[0-9a-f]{6}$/i.test(hex.value)) colour.value = hex.value;
+    });
+  }
+
+  const range = document.getElementById("demo-range");
+  const rangeValue = document.getElementById("demo-range-value");
+  if (range && rangeValue) {
+    range.addEventListener("input", () => {
+      rangeValue.textContent = i18n.number(Number(range.value));
+    });
+  }
+
   // ---- shared interactive components --------------------------------------
   WebUiDisclosure.enhanceAll();
   WebUiTooltip.enhanceAll(document, { i18n });
