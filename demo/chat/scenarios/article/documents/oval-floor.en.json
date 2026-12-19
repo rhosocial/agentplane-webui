@@ -41,7 +41,7 @@
     {
       "id": "o5",
       "type": "table",
-      "caption": "Main spaces and the total (as labelled on the plan)",
+      "caption": "Every space and its area (as labelled on the plan)",
       "head": ["Space", "Area m²", "Notes"],
       "rows": [
         ["Living room B", "57.8", "West wing main hall"],
@@ -49,13 +49,28 @@
         ["Dining room", "22.5", "Next to the kitchen"],
         ["Kitchen", "8.5", "Off the dining room"],
         ["Elevator hall", "57.1", "Central circulation core"],
+        ["Foyer", "5.7", "Entry"],
+        ["Corridor A", "14.0", "Links the east wing"],
+        ["Corridor B", "3.1", "By bedroom E"],
         ["Bedroom A", "14.4", "Beside walk-in closet A"],
+        ["Walk-in closet A", "4.5", "Off bedroom A"],
+        ["Bathroom A", "2.7", "Near the entry"],
+        ["Bathroom H", "6.9", "Off the dining room"],
         ["Bedroom B", "17.9", "Beside bathrooms C and D"],
+        ["Bathroom C", "4.5", "Between bedrooms B and C"],
+        ["Bathroom D", "3.8", "Between bedrooms B and C"],
         ["Bedroom C", "15.8", "Bedroom wing"],
         ["Bedroom D", "19.0", "Beside walk-in closet B and bathroom E"],
+        ["Walk-in closet B", "9.1", "Off bedroom D"],
+        ["Bathroom E", "9.9", "Off bedroom D"],
         ["Bedroom E", "10.7", "By the balcony"],
+        ["Walk-in closet C", "2.7", "Off bedroom E"],
+        ["Bathroom F", "3.4", "Off bedroom E"],
+        ["Bathroom G", "3.1", "Off corridor B"],
         ["Balcony", "14.6", "Outdoor space"],
-        ["Remaining 16 spaces", "85.7", "8 bathrooms, 3 walk-in closets, 2 storage rooms, 2 corridors, foyer"],
+        ["Storage A", "3.1", "Off the kitchen"],
+        ["Storage B", "4.8", "Off the foyer"],
+        ["Bathroom B", "4.4", "Off bedroom A"],
         ["Total", "358.8", "27 spaces"]
       ]
     },
@@ -106,6 +121,58 @@
       "id": "o12",
       "type": "paragraph",
       "text": "Look back at the total: 27 spaces average 13.3 m², and the largest, living room B, is 57.8 m², more than four times the mean. The oval outline gives up some square corners in exchange for a ring of circulation that almost never dead-ends."
+    },
+    {
+      "id": "o13",
+      "type": "heading",
+      "level": 2,
+      "text": "How to renovate it"
+    },
+    {
+      "id": "o14",
+      "type": "paragraph",
+      "text": "The ring of circulation is this flat's biggest asset: the elevator hall is central and both wings are reachable. Keep that ring when renovating instead of folding corridors into rooms. The advice below covers layout, materials, lighting, storage and wet areas."
+    },
+    {
+      "id": "o15",
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "Layout and circulation: keep the elevator hall 57.1 m² as the circulation core; no partition between living room B and the dining room; corridor A 14.0 m² is long, so use full-height cabinets to break it up but keep 1.2 m clear.",
+        "Materials and colour: lay one floor across living room B 57.8 m² and the dining room 22.5 m² (large matte tiles or timber), use acoustic carpet in the bedrooms, and keep the curved outer walls pale and low-saturation so they do not feel heavy.",
+        "Lighting: layer the centre with ambient and accent light, one dimmable main fixture each in living room B and the dining room; motion night lights in corridor A and corridor B; 2700–3000 K warm light in every bedroom.",
+        "Storage: storage A 3.1 m², storage B 4.8 m² and walk-in closets A 4.5, B 9.1, C 2.7 m² are enough, so do not turn bedrooms into cabinet walls; a full-height shoe cabinet fits the foyer 5.7 m².",
+        "Wet areas: of the 8 bathrooms, C, D and E sit by the bedrooms and should become the main and secondary bathrooms; A and H serve guests; the small ones (A 2.7, F 3.4, G 3.1 m²) take a shower rather than a large tub.",
+        "Budget order: insulation and waterproofing on the curved walls first, then floors and lighting, then soft furnishing."
+      ]
+    },
+    {
+      "id": "o16",
+      "type": "alert",
+      "tone": "info",
+      "title": "One trade-off",
+      "text": "The elevator hall 57.1 m² is large, but it is the only circulation core. Turn it into a room and the ring breaks: keep it rather than trade circulation for one more room."
+    },
+    {
+      "id": "o17",
+      "type": "heading",
+      "level": 3,
+      "text": "What each room suits"
+    },
+    {
+      "id": "o18",
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "Living room B 57.8 m²: the main reception room; a long table and two sofas fit.",
+        "Living room A 34.8 m²: home cinema or study, closer to the bedrooms.",
+        "Dining room 22.5 m²: a big table plus a western-kitchen island, linked to the kitchen 8.5 m².",
+        "Bedroom A 14.4 m²: a room for grandparents, with walk-in closet A.",
+        "Bedroom D 19.0 m²: the main bedroom, with walk-in closet B and bathroom E.",
+        "Bedroom B 17.9 m² / bedroom C 15.8 m²: children's rooms or guest rooms.",
+        "Bedroom E 10.7 m²: a second bedroom or study, next to the balcony.",
+        "Balcony 14.6 m²: laundry plus plants; keep the drain and the openable window."
+      ]
     }
   ],
   "variants": {
