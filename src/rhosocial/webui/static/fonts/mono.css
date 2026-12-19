@@ -1,0 +1,6 @@
+/* src/rhosocial/webui/static/fonts/mono.css
+   Optional typography pack: it only changes the font variables. */
+
+:root[data-font="mono"] {
+  --font-sans: var(--font-mono);
+}

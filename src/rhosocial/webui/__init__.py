@@ -11,5 +11,16 @@ Importing this package pulls in no web framework.
 from __future__ import annotations
 
 from .assets import WebUiAssets
+from .preferences import ResolvedPreferences, WebUiPreferences
+from .registries import FontPack, FontRegistry, Scheme, Theme, ThemeRegistry
 
-__all__ = ["WebUiAssets"]
+__all__ = [
+    "FontPack",
+    "FontRegistry",
+    "ResolvedPreferences",
+    "Scheme",
+    "Theme",
+    "ThemeRegistry",
+    "WebUiAssets",
+    "WebUiPreferences",
+]

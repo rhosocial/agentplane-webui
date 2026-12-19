@@ -24,8 +24,10 @@ classifiers = [
     "Programming Language :: Python :: 3.13",
     "Programming Language :: Python :: 3.14",
 ]
-# Pure assets: importing the package pulls in no web framework.
-dependencies = []
+# Typed value objects only: importing the package pulls in no web framework.
+dependencies = [
+    "pydantic>=2.7",
+]
 
 [project.optional-dependencies]
 templates = ["jinja2>=3.1"]
@@ -49,7 +51,7 @@ where = ["src"]
 namespaces = true
 
 [tool.setuptools.package-data]
-"rhosocial.webui" = ["py.typed", "static/*.css", "templates/*.html"]
+"rhosocial.webui" = ["py.typed", "static/*.css", "static/*/*.css", "templates/*.html"]
 
 [tool.ruff]
 line-length = 100

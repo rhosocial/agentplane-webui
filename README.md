@@ -24,10 +24,42 @@ package stays the stable, framework-free core they all can share.
 ```
 src/rhosocial/webui/
 ├── assets.py          WebUiAssets: where the stylesheets live
+├── registries.py      ThemeRegistry, FontRegistry: the shipped ids
+├── preferences.py     WebUiPreferences: an application's allowed subset
 └── static/
     ├── tokens.css     design tokens (light + dark)
-    └── base.css       element-level styles
+    ├── base.css       element-level styles
+    ├── themes/        one stylesheet per theme id (explicit schemes)
+    └── fonts/         one stylesheet per optional font pack
 ```
+
+## Themes, schemes, fonts and languages
+
+Four orthogonal axes, decided by each application and validated by
+`WebUiPreferences`:
+
+| Axis | HTML | Registry |
+|---|---|---|
+| theme | `data-theme` | `ThemeRegistry` |
+| colour scheme | `data-scheme` (`auto`, `light`, `dark`) | `ThemeRegistry.SCHEMES` |
+| font pack | `data-font` | `FontRegistry` |
+| language / direction | `lang`, `dir` | the application's own locale policy |
+
+```python
+from rhosocial.webui import WebUiPreferences
+
+preferences = WebUiPreferences(fonts=("sans", "serif"))
+resolved = preferences.resolve(scheme=cookie_scheme, font=cookie_font)
+# Unknown cookie values fall back to the defaults; resolved.attributes() is
+# {"data-theme": ..., "data-scheme": ..., "data-font": ...}
+```
+
+An application decides whether an axis is selectable at all and which values it
+offers; a selector is only shown when there is more than one option. Cookie
+values are registry ids, validated against that subset -- never a path.
+
+Each theme declares the schemes it supports (a theme may be inherently dark)
+and each font pack only sets `--font-*` variables.
 
 ## Usage
 

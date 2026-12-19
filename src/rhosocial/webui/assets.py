@@ -39,3 +39,23 @@ class WebUiAssets:
     def stylesheet_names(cls) -> tuple[str, ...]:
         """The stylesheet file names, for a static mount."""
         return tuple(path.name for path in cls.stylesheets())
+
+    @classmethod
+    def themes_directory(cls) -> Path:
+        """The directory holding one stylesheet per theme id."""
+        return cls.static_directory() / "themes"
+
+    @classmethod
+    def fonts_directory(cls) -> Path:
+        """The directory holding one stylesheet per font pack id."""
+        return cls.static_directory() / "fonts"
+
+    @classmethod
+    def theme_stylesheet(cls, name: str) -> Path:
+        """The stylesheet of one theme id (``default`` ships built in)."""
+        return cls.themes_directory() / f"{name}.css"
+
+    @classmethod
+    def font_stylesheet(cls, name: str) -> Path:
+        """The stylesheet of one font pack id (``sans`` needs none)."""
+        return cls.fonts_directory() / f"{name}.css"
