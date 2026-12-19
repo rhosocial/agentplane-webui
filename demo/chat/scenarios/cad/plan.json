@@ -1,0 +1,2453 @@
+{
+  "id": "plan-a",
+  "version": 1,
+  "units": "mm",
+  "layers": [
+    {
+      "id": "walls",
+      "nameKey": "cad.layer.walls",
+      "colorId": "layer-1",
+      "visible": true,
+      "locked": false
+    },
+    {
+      "id": "doors",
+      "nameKey": "cad.layer.doors",
+      "colorId": "layer-3",
+      "visible": true,
+      "locked": false
+    },
+    {
+      "id": "windows",
+      "nameKey": "cad.layer.windows",
+      "colorId": "layer-5",
+      "visible": true,
+      "locked": false
+    },
+    {
+      "id": "dimensions",
+      "nameKey": "cad.layer.dimensions",
+      "colorId": "layer-4",
+      "visible": true,
+      "locked": false
+    },
+    {
+      "id": "labels",
+      "nameKey": "cad.layer.labels",
+      "colorId": "layer-6",
+      "visible": true,
+      "locked": false
+    },
+    {
+      "id": "furniture",
+      "nameKey": "cad.layer.furniture",
+      "colorId": "layer-2",
+      "visible": true,
+      "locked": false
+    }
+  ],
+  "entities": [
+    {
+      "kind": "polyline",
+      "id": "wall-west-south",
+      "layerId": "walls",
+      "points": [
+        {
+          "x": 0,
+          "y": 1500
+        },
+        {
+          "x": 240,
+          "y": 1500
+        },
+        {
+          "x": 240,
+          "y": 7600
+        },
+        {
+          "x": 0,
+          "y": 7600
+        }
+      ],
+      "closed": true
+    },
+    {
+      "kind": "polyline",
+      "id": "wall-west-north",
+      "layerId": "walls",
+      "points": [
+        {
+          "x": 0,
+          "y": 8600
+        },
+        {
+          "x": 240,
+          "y": 8600
+        },
+        {
+          "x": 240,
+          "y": 12600
+        },
+        {
+          "x": 0,
+          "y": 12600
+        }
+      ],
+      "closed": true
+    },
+    {
+      "kind": "polyline",
+      "id": "wall-east",
+      "layerId": "walls",
+      "points": [
+        {
+          "x": 12960,
+          "y": 1500
+        },
+        {
+          "x": 13200,
+          "y": 1500
+        },
+        {
+          "x": 13200,
+          "y": 12600
+        },
+        {
+          "x": 12960,
+          "y": 12600
+        }
+      ],
+      "closed": true
+    },
+    {
+      "kind": "polyline",
+      "id": "wall-south-west",
+      "layerId": "walls",
+      "points": [
+        {
+          "x": 240,
+          "y": 1500
+        },
+        {
+          "x": 900,
+          "y": 1500
+        },
+        {
+          "x": 900,
+          "y": 1740
+        },
+        {
+          "x": 240,
+          "y": 1740
+        }
+      ],
+      "closed": true
+    },
+    {
+      "kind": "polyline",
+      "id": "wall-south-living",
+      "layerId": "walls",
+      "points": [
+        {
+          "x": 2900,
+          "y": 1500
+        },
+        {
+          "x": 4200,
+          "y": 1500
+        },
+        {
+          "x": 4200,
+          "y": 1740
+        },
+        {
+          "x": 2900,
+          "y": 1740
+        }
+      ],
+      "closed": true
+    },
+    {
+      "kind": "polyline",
+      "id": "wall-south-master",
+      "layerId": "walls",
+      "points": [
+        {
+          "x": 7800,
+          "y": 1500
+        },
+        {
+          "x": 9600,
+          "y": 1500
+        },
+        {
+          "x": 9600,
+          "y": 1740
+        },
+        {
+          "x": 7800,
+          "y": 1740
+        }
+      ],
+      "closed": true
+    },
+    {
+      "kind": "polyline",
+      "id": "wall-south-east",
+      "layerId": "walls",
+      "points": [
+        {
+          "x": 12000,
+          "y": 1500
+        },
+        {
+          "x": 12960,
+          "y": 1500
+        },
+        {
+          "x": 12960,
+          "y": 1740
+        },
+        {
+          "x": 12000,
+          "y": 1740
+        }
+      ],
+      "closed": true
+    },
+    {
+      "kind": "polyline",
+      "id": "wall-north-west",
+      "layerId": "walls",
+      "points": [
+        {
+          "x": 240,
+          "y": 12360
+        },
+        {
+          "x": 900,
+          "y": 12360
+        },
+        {
+          "x": 900,
+          "y": 12600
+        },
+        {
+          "x": 240,
+          "y": 12600
+        }
+      ],
+      "closed": true
+    },
+    {
+      "kind": "polyline",
+      "id": "wall-north-entry",
+      "layerId": "walls",
+      "points": [
+        {
+          "x": 2900,
+          "y": 12360
+        },
+        {
+          "x": 5600,
+          "y": 12360
+        },
+        {
+          "x": 5600,
+          "y": 12600
+        },
+        {
+          "x": 2900,
+          "y": 12600
+        }
+      ],
+      "closed": true
+    },
+    {
+      "kind": "polyline",
+      "id": "wall-north-middle",
+      "layerId": "walls",
+      "points": [
+        {
+          "x": 6600,
+          "y": 12360
+        },
+        {
+          "x": 9600,
+          "y": 12360
+        },
+        {
+          "x": 9600,
+          "y": 12600
+        },
+        {
+          "x": 6600,
+          "y": 12600
+        }
+      ],
+      "closed": true
+    },
+    {
+      "kind": "polyline",
+      "id": "wall-north-east",
+      "layerId": "walls",
+      "points": [
+        {
+          "x": 12000,
+          "y": 12360
+        },
+        {
+          "x": 12960,
+          "y": 12360
+        },
+        {
+          "x": 12960,
+          "y": 12600
+        },
+        {
+          "x": 12000,
+          "y": 12600
+        }
+      ],
+      "closed": true
+    },
+    {
+      "kind": "polyline",
+      "id": "wall-v1-south",
+      "layerId": "walls",
+      "points": [
+        {
+          "x": 3480,
+          "y": 1740
+        },
+        {
+          "x": 3600,
+          "y": 1740
+        },
+        {
+          "x": 3600,
+          "y": 7600
+        },
+        {
+          "x": 3480,
+          "y": 7600
+        }
+      ],
+      "closed": true
+    },
+    {
+      "kind": "polyline",
+      "id": "wall-v1-north",
+      "layerId": "walls",
+      "points": [
+        {
+          "x": 3480,
+          "y": 8800
+        },
+        {
+          "x": 3600,
+          "y": 8800
+        },
+        {
+          "x": 3600,
+          "y": 12360
+        },
+        {
+          "x": 3480,
+          "y": 12360
+        }
+      ],
+      "closed": true
+    },
+    {
+      "kind": "polyline",
+      "id": "wall-v2-south",
+      "layerId": "walls",
+      "points": [
+        {
+          "x": 8400,
+          "y": 1740
+        },
+        {
+          "x": 8600,
+          "y": 1740
+        },
+        {
+          "x": 8600,
+          "y": 5600
+        },
+        {
+          "x": 8400,
+          "y": 5600
+        }
+      ],
+      "closed": true
+    },
+    {
+      "kind": "polyline",
+      "id": "wall-v2-middle",
+      "layerId": "walls",
+      "points": [
+        {
+          "x": 8400,
+          "y": 6500
+        },
+        {
+          "x": 8600,
+          "y": 6500
+        },
+        {
+          "x": 8600,
+          "y": 10500
+        },
+        {
+          "x": 8400,
+          "y": 10500
+        }
+      ],
+      "closed": true
+    },
+    {
+      "kind": "polyline",
+      "id": "wall-v2-north",
+      "layerId": "walls",
+      "points": [
+        {
+          "x": 8400,
+          "y": 11400
+        },
+        {
+          "x": 8600,
+          "y": 11400
+        },
+        {
+          "x": 8600,
+          "y": 12360
+        },
+        {
+          "x": 8400,
+          "y": 12360
+        }
+      ],
+      "closed": true
+    },
+    {
+      "kind": "polyline",
+      "id": "wall-h1-west",
+      "layerId": "walls",
+      "points": [
+        {
+          "x": 240,
+          "y": 6720
+        },
+        {
+          "x": 2500,
+          "y": 6720
+        },
+        {
+          "x": 2500,
+          "y": 6840
+        },
+        {
+          "x": 240,
+          "y": 6840
+        }
+      ],
+      "closed": true
+    },
+    {
+      "kind": "polyline",
+      "id": "wall-h1-living",
+      "layerId": "walls",
+      "points": [
+        {
+          "x": 3400,
+          "y": 6720
+        },
+        {
+          "x": 4200,
+          "y": 6720
+        },
+        {
+          "x": 4200,
+          "y": 6840
+        },
+        {
+          "x": 3400,
+          "y": 6840
+        }
+      ],
+      "closed": true
+    },
+    {
+      "kind": "polyline",
+      "id": "wall-h1-dining",
+      "layerId": "walls",
+      "points": [
+        {
+          "x": 7800,
+          "y": 6720
+        },
+        {
+          "x": 9100,
+          "y": 6720
+        },
+        {
+          "x": 9100,
+          "y": 6840
+        },
+        {
+          "x": 7800,
+          "y": 6840
+        }
+      ],
+      "closed": true
+    },
+    {
+      "kind": "polyline",
+      "id": "wall-h1-bath",
+      "layerId": "walls",
+      "points": [
+        {
+          "x": 10000,
+          "y": 6720
+        },
+        {
+          "x": 11500,
+          "y": 6720
+        },
+        {
+          "x": 11500,
+          "y": 6840
+        },
+        {
+          "x": 10000,
+          "y": 6840
+        }
+      ],
+      "closed": true
+    },
+    {
+      "kind": "polyline",
+      "id": "wall-h1-east",
+      "layerId": "walls",
+      "points": [
+        {
+          "x": 12400,
+          "y": 6720
+        },
+        {
+          "x": 12960,
+          "y": 6720
+        },
+        {
+          "x": 12960,
+          "y": 6840
+        },
+        {
+          "x": 12400,
+          "y": 6840
+        }
+      ],
+      "closed": true
+    },
+    {
+      "kind": "polyline",
+      "id": "wall-h2-west",
+      "layerId": "walls",
+      "points": [
+        {
+          "x": 240,
+          "y": 9540
+        },
+        {
+          "x": 2500,
+          "y": 9540
+        },
+        {
+          "x": 2500,
+          "y": 9660
+        },
+        {
+          "x": 240,
+          "y": 9660
+        }
+      ],
+      "closed": true
+    },
+    {
+      "kind": "polyline",
+      "id": "wall-h2-middle",
+      "layerId": "walls",
+      "points": [
+        {
+          "x": 3400,
+          "y": 9540
+        },
+        {
+          "x": 4800,
+          "y": 9540
+        },
+        {
+          "x": 4800,
+          "y": 9660
+        },
+        {
+          "x": 3400,
+          "y": 9660
+        }
+      ],
+      "closed": true
+    },
+    {
+      "kind": "polyline",
+      "id": "wall-h2-east",
+      "layerId": "walls",
+      "points": [
+        {
+          "x": 7200,
+          "y": 9540
+        },
+        {
+          "x": 12960,
+          "y": 9540
+        },
+        {
+          "x": 12960,
+          "y": 9660
+        },
+        {
+          "x": 7200,
+          "y": 9660
+        }
+      ],
+      "closed": true
+    },
+    {
+      "kind": "polyline",
+      "id": "wall-guest-bath-south",
+      "layerId": "walls",
+      "points": [
+        {
+          "x": 2280,
+          "y": 6840
+        },
+        {
+          "x": 2400,
+          "y": 6840
+        },
+        {
+          "x": 2400,
+          "y": 7800
+        },
+        {
+          "x": 2280,
+          "y": 7800
+        }
+      ],
+      "closed": true
+    },
+    {
+      "kind": "polyline",
+      "id": "wall-guest-bath-north",
+      "layerId": "walls",
+      "points": [
+        {
+          "x": 2280,
+          "y": 8700
+        },
+        {
+          "x": 2400,
+          "y": 8700
+        },
+        {
+          "x": 2400,
+          "y": 9540
+        },
+        {
+          "x": 2280,
+          "y": 9540
+        }
+      ],
+      "closed": true
+    },
+    {
+      "kind": "polyline",
+      "id": "wall-closet",
+      "layerId": "walls",
+      "points": [
+        {
+          "x": 10760,
+          "y": 6840
+        },
+        {
+          "x": 10880,
+          "y": 6840
+        },
+        {
+          "x": 10880,
+          "y": 9540
+        },
+        {
+          "x": 10760,
+          "y": 9540
+        }
+      ],
+      "closed": true
+    },
+    {
+      "kind": "polyline",
+      "id": "wall-balcony-south",
+      "layerId": "walls",
+      "points": [
+        {
+          "x": 3600,
+          "y": 0
+        },
+        {
+          "x": 8400,
+          "y": 0
+        },
+        {
+          "x": 8400,
+          "y": 100
+        },
+        {
+          "x": 3600,
+          "y": 100
+        }
+      ],
+      "closed": true
+    },
+    {
+      "kind": "polyline",
+      "id": "wall-balcony-west",
+      "layerId": "walls",
+      "points": [
+        {
+          "x": 3600,
+          "y": 100
+        },
+        {
+          "x": 3700,
+          "y": 100
+        },
+        {
+          "x": 3700,
+          "y": 1500
+        },
+        {
+          "x": 3600,
+          "y": 1500
+        }
+      ],
+      "closed": true
+    },
+    {
+      "kind": "polyline",
+      "id": "wall-balcony-east",
+      "layerId": "walls",
+      "points": [
+        {
+          "x": 8300,
+          "y": 100
+        },
+        {
+          "x": 8400,
+          "y": 100
+        },
+        {
+          "x": 8400,
+          "y": 1500
+        },
+        {
+          "x": 8300,
+          "y": 1500
+        }
+      ],
+      "closed": true
+    },
+    {
+      "kind": "line",
+      "id": "door-entry-leaf",
+      "layerId": "doors",
+      "a": {
+        "x": 5600,
+        "y": 12360
+      },
+      "b": {
+        "x": 5600,
+        "y": 11360
+      }
+    },
+    {
+      "kind": "arc",
+      "id": "door-entry-swing",
+      "layerId": "doors",
+      "center": {
+        "x": 5600,
+        "y": 12360
+      },
+      "radius": 1000,
+      "startAngle": -1.5707963267948966,
+      "endAngle": 0
+    },
+    {
+      "kind": "line",
+      "id": "door-second-leaf",
+      "layerId": "doors",
+      "a": {
+        "x": 2500,
+        "y": 6720
+      },
+      "b": {
+        "x": 2500,
+        "y": 5820
+      }
+    },
+    {
+      "kind": "arc",
+      "id": "door-second-swing",
+      "layerId": "doors",
+      "center": {
+        "x": 2500,
+        "y": 6720
+      },
+      "radius": 900,
+      "startAngle": -1.5707963267948966,
+      "endAngle": 0
+    },
+    {
+      "kind": "line",
+      "id": "door-study-leaf",
+      "layerId": "doors",
+      "a": {
+        "x": 2500,
+        "y": 9660
+      },
+      "b": {
+        "x": 2500,
+        "y": 10560
+      }
+    },
+    {
+      "kind": "arc",
+      "id": "door-study-swing",
+      "layerId": "doors",
+      "center": {
+        "x": 2500,
+        "y": 9660
+      },
+      "radius": 900,
+      "startAngle": 0,
+      "endAngle": 1.5707963267948966
+    },
+    {
+      "kind": "line",
+      "id": "door-guest-bath-leaf",
+      "layerId": "doors",
+      "a": {
+        "x": 2280,
+        "y": 7800
+      },
+      "b": {
+        "x": 1380,
+        "y": 7800
+      }
+    },
+    {
+      "kind": "arc",
+      "id": "door-guest-bath-swing",
+      "layerId": "doors",
+      "center": {
+        "x": 2280,
+        "y": 7800
+      },
+      "radius": 900,
+      "startAngle": 1.5707963267948966,
+      "endAngle": 3.141592653589793
+    },
+    {
+      "kind": "line",
+      "id": "door-master-bath-leaf",
+      "layerId": "doors",
+      "a": {
+        "x": 9100,
+        "y": 6840
+      },
+      "b": {
+        "x": 9100,
+        "y": 7740
+      }
+    },
+    {
+      "kind": "arc",
+      "id": "door-master-bath-swing",
+      "layerId": "doors",
+      "center": {
+        "x": 9100,
+        "y": 6840
+      },
+      "radius": 900,
+      "startAngle": 0,
+      "endAngle": 1.5707963267948966
+    },
+    {
+      "kind": "line",
+      "id": "door-closet-leaf",
+      "layerId": "doors",
+      "a": {
+        "x": 11500,
+        "y": 6840
+      },
+      "b": {
+        "x": 11500,
+        "y": 7740
+      }
+    },
+    {
+      "kind": "arc",
+      "id": "door-closet-swing",
+      "layerId": "doors",
+      "center": {
+        "x": 11500,
+        "y": 6840
+      },
+      "radius": 900,
+      "startAngle": 0,
+      "endAngle": 1.5707963267948966
+    },
+    {
+      "kind": "line",
+      "id": "door-kitchen-leaf",
+      "layerId": "doors",
+      "a": {
+        "x": 8600,
+        "y": 10500
+      },
+      "b": {
+        "x": 9500,
+        "y": 10500
+      }
+    },
+    {
+      "kind": "arc",
+      "id": "door-kitchen-swing",
+      "layerId": "doors",
+      "center": {
+        "x": 8600,
+        "y": 10500
+      },
+      "radius": 900,
+      "startAngle": 0,
+      "endAngle": 1.5707963267948966
+    },
+    {
+      "kind": "line",
+      "id": "door-balcony-panel-a",
+      "layerId": "doors",
+      "a": {
+        "x": 4200,
+        "y": 1590
+      },
+      "b": {
+        "x": 6100,
+        "y": 1590
+      }
+    },
+    {
+      "kind": "line",
+      "id": "door-balcony-panel-b",
+      "layerId": "doors",
+      "a": {
+        "x": 5900,
+        "y": 1650
+      },
+      "b": {
+        "x": 7800,
+        "y": 1650
+      }
+    },
+    {
+      "kind": "line",
+      "id": "window-second-1",
+      "layerId": "windows",
+      "a": {
+        "x": 900,
+        "y": 1560
+      },
+      "b": {
+        "x": 2900,
+        "y": 1560
+      }
+    },
+    {
+      "kind": "line",
+      "id": "window-second-2",
+      "layerId": "windows",
+      "a": {
+        "x": 900,
+        "y": 1620
+      },
+      "b": {
+        "x": 2900,
+        "y": 1620
+      }
+    },
+    {
+      "kind": "line",
+      "id": "window-second-3",
+      "layerId": "windows",
+      "a": {
+        "x": 900,
+        "y": 1680
+      },
+      "b": {
+        "x": 2900,
+        "y": 1680
+      }
+    },
+    {
+      "kind": "line",
+      "id": "window-master-1",
+      "layerId": "windows",
+      "a": {
+        "x": 9600,
+        "y": 1560
+      },
+      "b": {
+        "x": 12000,
+        "y": 1560
+      }
+    },
+    {
+      "kind": "line",
+      "id": "window-master-2",
+      "layerId": "windows",
+      "a": {
+        "x": 9600,
+        "y": 1620
+      },
+      "b": {
+        "x": 12000,
+        "y": 1620
+      }
+    },
+    {
+      "kind": "line",
+      "id": "window-master-3",
+      "layerId": "windows",
+      "a": {
+        "x": 9600,
+        "y": 1680
+      },
+      "b": {
+        "x": 12000,
+        "y": 1680
+      }
+    },
+    {
+      "kind": "line",
+      "id": "window-study-1",
+      "layerId": "windows",
+      "a": {
+        "x": 900,
+        "y": 12420
+      },
+      "b": {
+        "x": 2900,
+        "y": 12420
+      }
+    },
+    {
+      "kind": "line",
+      "id": "window-study-2",
+      "layerId": "windows",
+      "a": {
+        "x": 900,
+        "y": 12480
+      },
+      "b": {
+        "x": 2900,
+        "y": 12480
+      }
+    },
+    {
+      "kind": "line",
+      "id": "window-study-3",
+      "layerId": "windows",
+      "a": {
+        "x": 900,
+        "y": 12540
+      },
+      "b": {
+        "x": 2900,
+        "y": 12540
+      }
+    },
+    {
+      "kind": "line",
+      "id": "window-kitchen-1",
+      "layerId": "windows",
+      "a": {
+        "x": 9600,
+        "y": 12420
+      },
+      "b": {
+        "x": 12000,
+        "y": 12420
+      }
+    },
+    {
+      "kind": "line",
+      "id": "window-kitchen-2",
+      "layerId": "windows",
+      "a": {
+        "x": 9600,
+        "y": 12480
+      },
+      "b": {
+        "x": 12000,
+        "y": 12480
+      }
+    },
+    {
+      "kind": "line",
+      "id": "window-kitchen-3",
+      "layerId": "windows",
+      "a": {
+        "x": 9600,
+        "y": 12540
+      },
+      "b": {
+        "x": 12000,
+        "y": 12540
+      }
+    },
+    {
+      "kind": "line",
+      "id": "window-guest-bath-1",
+      "layerId": "windows",
+      "a": {
+        "x": 60,
+        "y": 7600
+      },
+      "b": {
+        "x": 60,
+        "y": 8600
+      }
+    },
+    {
+      "kind": "line",
+      "id": "window-guest-bath-2",
+      "layerId": "windows",
+      "a": {
+        "x": 120,
+        "y": 7600
+      },
+      "b": {
+        "x": 120,
+        "y": 8600
+      }
+    },
+    {
+      "kind": "line",
+      "id": "window-guest-bath-3",
+      "layerId": "windows",
+      "a": {
+        "x": 180,
+        "y": 7600
+      },
+      "b": {
+        "x": 180,
+        "y": 8600
+      }
+    },
+    {
+      "kind": "dimension",
+      "id": "dim-overall-width",
+      "layerId": "dimensions",
+      "dimKind": "linear",
+      "refs": [],
+      "a": {
+        "x": 0,
+        "y": 12600
+      },
+      "b": {
+        "x": 13200,
+        "y": 12600
+      },
+      "offset": 600
+    },
+    {
+      "kind": "dimension",
+      "id": "dim-overall-depth",
+      "layerId": "dimensions",
+      "dimKind": "linear",
+      "refs": [],
+      "a": {
+        "x": 13200,
+        "y": 0
+      },
+      "b": {
+        "x": 13200,
+        "y": 12600
+      },
+      "offset": -600
+    },
+    {
+      "kind": "dimension",
+      "id": "dim-living-width",
+      "layerId": "dimensions",
+      "dimKind": "linear",
+      "refs": [],
+      "a": {
+        "x": 3600,
+        "y": 1740
+      },
+      "b": {
+        "x": 8400,
+        "y": 1740
+      },
+      "offset": 300
+    },
+    {
+      "kind": "dimension",
+      "id": "dim-living-depth",
+      "layerId": "dimensions",
+      "dimKind": "linear",
+      "refs": [],
+      "a": {
+        "x": 8400,
+        "y": 1740
+      },
+      "b": {
+        "x": 8400,
+        "y": 6720
+      },
+      "offset": -300
+    },
+    {
+      "kind": "dimension",
+      "id": "dim-master-width",
+      "layerId": "dimensions",
+      "dimKind": "linear",
+      "refs": [],
+      "a": {
+        "x": 8600,
+        "y": 1740
+      },
+      "b": {
+        "x": 12960,
+        "y": 1740
+      },
+      "offset": 300
+    },
+    {
+      "kind": "dimension",
+      "id": "dim-second-width",
+      "layerId": "dimensions",
+      "dimKind": "linear",
+      "refs": [],
+      "a": {
+        "x": 240,
+        "y": 1740
+      },
+      "b": {
+        "x": 3480,
+        "y": 1740
+      },
+      "offset": 300
+    },
+    {
+      "kind": "dimension",
+      "id": "dim-balcony-width",
+      "layerId": "dimensions",
+      "dimKind": "linear",
+      "refs": [],
+      "a": {
+        "x": 3600,
+        "y": 0
+      },
+      "b": {
+        "x": 8400,
+        "y": 0
+      },
+      "offset": -300
+    },
+    {
+      "kind": "text",
+      "id": "label-living",
+      "layerId": "labels",
+      "position": {
+        "x": 6000,
+        "y": 5700
+      },
+      "textKey": "cad.room.living",
+      "height": 280
+    },
+    {
+      "kind": "text",
+      "id": "label-dining",
+      "layerId": "labels",
+      "position": {
+        "x": 6000,
+        "y": 9200
+      },
+      "textKey": "cad.room.dining",
+      "height": 240
+    },
+    {
+      "kind": "text",
+      "id": "label-foyer",
+      "layerId": "labels",
+      "position": {
+        "x": 6000,
+        "y": 11010
+      },
+      "textKey": "cad.room.foyer",
+      "height": 260
+    },
+    {
+      "kind": "text",
+      "id": "label-kitchen",
+      "layerId": "labels",
+      "position": {
+        "x": 10780,
+        "y": 11010
+      },
+      "textKey": "cad.room.kitchen",
+      "height": 260
+    },
+    {
+      "kind": "text",
+      "id": "label-master",
+      "layerId": "labels",
+      "position": {
+        "x": 10780,
+        "y": 4230
+      },
+      "textKey": "cad.room.master",
+      "height": 280
+    },
+    {
+      "kind": "text",
+      "id": "label-second",
+      "layerId": "labels",
+      "position": {
+        "x": 1860,
+        "y": 4230
+      },
+      "textKey": "cad.room.second",
+      "height": 280
+    },
+    {
+      "kind": "text",
+      "id": "label-study",
+      "layerId": "labels",
+      "position": {
+        "x": 1860,
+        "y": 11350
+      },
+      "textKey": "cad.room.study",
+      "height": 260
+    },
+    {
+      "kind": "text",
+      "id": "label-guestBath",
+      "layerId": "labels",
+      "position": {
+        "x": 1260,
+        "y": 8190
+      },
+      "textKey": "cad.room.guestBath",
+      "height": 200
+    },
+    {
+      "kind": "text",
+      "id": "label-masterBath",
+      "layerId": "labels",
+      "position": {
+        "x": 9680,
+        "y": 8190
+      },
+      "textKey": "cad.room.masterBath",
+      "height": 200
+    },
+    {
+      "kind": "text",
+      "id": "label-closet",
+      "layerId": "labels",
+      "position": {
+        "x": 12200,
+        "y": 8200
+      },
+      "textKey": "cad.room.closet",
+      "height": 200
+    },
+    {
+      "kind": "text",
+      "id": "label-hall",
+      "layerId": "labels",
+      "position": {
+        "x": 2940,
+        "y": 8190
+      },
+      "textKey": "cad.room.hall",
+      "height": 160
+    },
+    {
+      "kind": "text",
+      "id": "label-balcony",
+      "layerId": "labels",
+      "position": {
+        "x": 6000,
+        "y": 750
+      },
+      "textKey": "cad.room.balcony",
+      "height": 220
+    },
+    {
+      "kind": "circle",
+      "id": "label-north-ring",
+      "layerId": "labels",
+      "center": {
+        "x": 12200,
+        "y": 13650
+      },
+      "radius": 300
+    },
+    {
+      "kind": "polyline",
+      "id": "label-north-arrow",
+      "layerId": "labels",
+      "points": [
+        {
+          "x": 12200,
+          "y": 13960
+        },
+        {
+          "x": 12110,
+          "y": 13520
+        },
+        {
+          "x": 12200,
+          "y": 13580
+        },
+        {
+          "x": 12290,
+          "y": 13520
+        }
+      ],
+      "closed": true
+    },
+    {
+      "kind": "text",
+      "id": "label-north",
+      "layerId": "labels",
+      "position": {
+        "x": 12200,
+        "y": 14120
+      },
+      "textKey": "cad.label.north",
+      "height": 260
+    },
+    {
+      "kind": "line",
+      "id": "label-scale-base",
+      "layerId": "labels",
+      "a": {
+        "x": 600,
+        "y": 600
+      },
+      "b": {
+        "x": 3600,
+        "y": 600
+      }
+    },
+    {
+      "kind": "line",
+      "id": "label-scale-tick-0",
+      "layerId": "labels",
+      "a": {
+        "x": 600,
+        "y": 500
+      },
+      "b": {
+        "x": 600,
+        "y": 700
+      }
+    },
+    {
+      "kind": "text",
+      "id": "label-scale-0",
+      "layerId": "labels",
+      "position": {
+        "x": 600,
+        "y": 330
+      },
+      "textKey": "cad.scale.0m",
+      "height": 160
+    },
+    {
+      "kind": "line",
+      "id": "label-scale-tick-1",
+      "layerId": "labels",
+      "a": {
+        "x": 1600,
+        "y": 500
+      },
+      "b": {
+        "x": 1600,
+        "y": 700
+      }
+    },
+    {
+      "kind": "text",
+      "id": "label-scale-1",
+      "layerId": "labels",
+      "position": {
+        "x": 1600,
+        "y": 330
+      },
+      "textKey": "cad.scale.1m",
+      "height": 160
+    },
+    {
+      "kind": "line",
+      "id": "label-scale-tick-2",
+      "layerId": "labels",
+      "a": {
+        "x": 2600,
+        "y": 500
+      },
+      "b": {
+        "x": 2600,
+        "y": 700
+      }
+    },
+    {
+      "kind": "text",
+      "id": "label-scale-2",
+      "layerId": "labels",
+      "position": {
+        "x": 2600,
+        "y": 330
+      },
+      "textKey": "cad.scale.2m",
+      "height": 160
+    },
+    {
+      "kind": "line",
+      "id": "label-scale-tick-3",
+      "layerId": "labels",
+      "a": {
+        "x": 3600,
+        "y": 500
+      },
+      "b": {
+        "x": 3600,
+        "y": 700
+      }
+    },
+    {
+      "kind": "text",
+      "id": "label-scale-3",
+      "layerId": "labels",
+      "position": {
+        "x": 3600,
+        "y": 330
+      },
+      "textKey": "cad.scale.3m",
+      "height": 160
+    },
+    {
+      "kind": "polyline",
+      "id": "furn-sofa",
+      "layerId": "furniture",
+      "points": [
+        {
+          "x": 3720,
+          "y": 3200
+        },
+        {
+          "x": 4620,
+          "y": 3200
+        },
+        {
+          "x": 4620,
+          "y": 5400
+        },
+        {
+          "x": 3720,
+          "y": 5400
+        }
+      ],
+      "closed": true
+    },
+    {
+      "kind": "polyline",
+      "id": "furn-coffee-table",
+      "layerId": "furniture",
+      "points": [
+        {
+          "x": 4900,
+          "y": 3900
+        },
+        {
+          "x": 6100,
+          "y": 3900
+        },
+        {
+          "x": 6100,
+          "y": 4500
+        },
+        {
+          "x": 4900,
+          "y": 4500
+        }
+      ],
+      "closed": true
+    },
+    {
+      "kind": "polyline",
+      "id": "furn-tv-cabinet",
+      "layerId": "furniture",
+      "points": [
+        {
+          "x": 8160,
+          "y": 3300
+        },
+        {
+          "x": 8380,
+          "y": 3300
+        },
+        {
+          "x": 8380,
+          "y": 5300
+        },
+        {
+          "x": 8160,
+          "y": 5300
+        }
+      ],
+      "closed": true
+    },
+    {
+      "kind": "polyline",
+      "id": "furn-dining-table",
+      "layerId": "furniture",
+      "points": [
+        {
+          "x": 5400,
+          "y": 7600
+        },
+        {
+          "x": 7000,
+          "y": 7600
+        },
+        {
+          "x": 7000,
+          "y": 8500
+        },
+        {
+          "x": 5400,
+          "y": 8500
+        }
+      ],
+      "closed": true
+    },
+    {
+      "kind": "polyline",
+      "id": "furn-chair-nw",
+      "layerId": "furniture",
+      "points": [
+        {
+          "x": 5560,
+          "y": 8550
+        },
+        {
+          "x": 6010,
+          "y": 8550
+        },
+        {
+          "x": 6010,
+          "y": 9000
+        },
+        {
+          "x": 5560,
+          "y": 9000
+        }
+      ],
+      "closed": true
+    },
+    {
+      "kind": "polyline",
+      "id": "furn-chair-ne",
+      "layerId": "furniture",
+      "points": [
+        {
+          "x": 6390,
+          "y": 8550
+        },
+        {
+          "x": 6840,
+          "y": 8550
+        },
+        {
+          "x": 6840,
+          "y": 9000
+        },
+        {
+          "x": 6390,
+          "y": 9000
+        }
+      ],
+      "closed": true
+    },
+    {
+      "kind": "polyline",
+      "id": "furn-chair-sw",
+      "layerId": "furniture",
+      "points": [
+        {
+          "x": 5560,
+          "y": 7100
+        },
+        {
+          "x": 6010,
+          "y": 7100
+        },
+        {
+          "x": 6010,
+          "y": 7550
+        },
+        {
+          "x": 5560,
+          "y": 7550
+        }
+      ],
+      "closed": true
+    },
+    {
+      "kind": "polyline",
+      "id": "furn-chair-se",
+      "layerId": "furniture",
+      "points": [
+        {
+          "x": 6390,
+          "y": 7100
+        },
+        {
+          "x": 6840,
+          "y": 7100
+        },
+        {
+          "x": 6840,
+          "y": 7550
+        },
+        {
+          "x": 6390,
+          "y": 7550
+        }
+      ],
+      "closed": true
+    },
+    {
+      "kind": "polyline",
+      "id": "furn-shoe-cabinet",
+      "layerId": "furniture",
+      "points": [
+        {
+          "x": 6800,
+          "y": 12010
+        },
+        {
+          "x": 8000,
+          "y": 12010
+        },
+        {
+          "x": 8000,
+          "y": 12360
+        },
+        {
+          "x": 6800,
+          "y": 12360
+        }
+      ],
+      "closed": true
+    },
+    {
+      "kind": "polyline",
+      "id": "furn-second-bed",
+      "layerId": "furniture",
+      "points": [
+        {
+          "x": 900,
+          "y": 4720
+        },
+        {
+          "x": 2400,
+          "y": 4720
+        },
+        {
+          "x": 2400,
+          "y": 6720
+        },
+        {
+          "x": 900,
+          "y": 6720
+        }
+      ],
+      "closed": true
+    },
+    {
+      "kind": "polyline",
+      "id": "furn-second-nightstand",
+      "layerId": "furniture",
+      "points": [
+        {
+          "x": 2500,
+          "y": 6320
+        },
+        {
+          "x": 2900,
+          "y": 6320
+        },
+        {
+          "x": 2900,
+          "y": 6720
+        },
+        {
+          "x": 2500,
+          "y": 6720
+        }
+      ],
+      "closed": true
+    },
+    {
+      "kind": "polyline",
+      "id": "furn-second-wardrobe",
+      "layerId": "furniture",
+      "points": [
+        {
+          "x": 2880,
+          "y": 2000
+        },
+        {
+          "x": 3480,
+          "y": 2000
+        },
+        {
+          "x": 3480,
+          "y": 3800
+        },
+        {
+          "x": 2880,
+          "y": 3800
+        }
+      ],
+      "closed": true
+    },
+    {
+      "kind": "polyline",
+      "id": "furn-second-desk",
+      "layerId": "furniture",
+      "points": [
+        {
+          "x": 300,
+          "y": 2600
+        },
+        {
+          "x": 800,
+          "y": 2600
+        },
+        {
+          "x": 800,
+          "y": 3600
+        },
+        {
+          "x": 300,
+          "y": 3600
+        }
+      ],
+      "closed": true
+    },
+    {
+      "kind": "polyline",
+      "id": "furn-study-shelf",
+      "layerId": "furniture",
+      "points": [
+        {
+          "x": 500,
+          "y": 11960
+        },
+        {
+          "x": 2300,
+          "y": 11960
+        },
+        {
+          "x": 2300,
+          "y": 12360
+        },
+        {
+          "x": 500,
+          "y": 12360
+        }
+      ],
+      "closed": true
+    },
+    {
+      "kind": "polyline",
+      "id": "furn-study-desk",
+      "layerId": "furniture",
+      "points": [
+        {
+          "x": 1200,
+          "y": 10300
+        },
+        {
+          "x": 2600,
+          "y": 10300
+        },
+        {
+          "x": 2600,
+          "y": 10900
+        },
+        {
+          "x": 1200,
+          "y": 10900
+        }
+      ],
+      "closed": true
+    },
+    {
+      "kind": "polyline",
+      "id": "furn-study-chair",
+      "layerId": "furniture",
+      "points": [
+        {
+          "x": 1650,
+          "y": 9800
+        },
+        {
+          "x": 2100,
+          "y": 9800
+        },
+        {
+          "x": 2100,
+          "y": 10250
+        },
+        {
+          "x": 1650,
+          "y": 10250
+        }
+      ],
+      "closed": true
+    },
+    {
+      "kind": "polyline",
+      "id": "furn-master-bed",
+      "layerId": "furniture",
+      "points": [
+        {
+          "x": 10000,
+          "y": 4720
+        },
+        {
+          "x": 11800,
+          "y": 4720
+        },
+        {
+          "x": 11800,
+          "y": 6720
+        },
+        {
+          "x": 10000,
+          "y": 6720
+        }
+      ],
+      "closed": true
+    },
+    {
+      "kind": "polyline",
+      "id": "furn-master-nightstand-w",
+      "layerId": "furniture",
+      "points": [
+        {
+          "x": 9550,
+          "y": 6320
+        },
+        {
+          "x": 9950,
+          "y": 6320
+        },
+        {
+          "x": 9950,
+          "y": 6720
+        },
+        {
+          "x": 9550,
+          "y": 6720
+        }
+      ],
+      "closed": true
+    },
+    {
+      "kind": "polyline",
+      "id": "furn-master-nightstand-e",
+      "layerId": "furniture",
+      "points": [
+        {
+          "x": 11850,
+          "y": 6320
+        },
+        {
+          "x": 12250,
+          "y": 6320
+        },
+        {
+          "x": 12250,
+          "y": 6720
+        },
+        {
+          "x": 11850,
+          "y": 6720
+        }
+      ],
+      "closed": true
+    },
+    {
+      "kind": "polyline",
+      "id": "furn-master-wardrobe",
+      "layerId": "furniture",
+      "points": [
+        {
+          "x": 8720,
+          "y": 2200
+        },
+        {
+          "x": 9320,
+          "y": 2200
+        },
+        {
+          "x": 9320,
+          "y": 4600
+        },
+        {
+          "x": 8720,
+          "y": 4600
+        }
+      ],
+      "closed": true
+    },
+    {
+      "kind": "polyline",
+      "id": "furn-master-dresser",
+      "layerId": "furniture",
+      "points": [
+        {
+          "x": 12200,
+          "y": 2200
+        },
+        {
+          "x": 12800,
+          "y": 2200
+        },
+        {
+          "x": 12800,
+          "y": 2700
+        },
+        {
+          "x": 12200,
+          "y": 2700
+        }
+      ],
+      "closed": true
+    },
+    {
+      "kind": "polyline",
+      "id": "furn-master-tub",
+      "layerId": "furniture",
+      "points": [
+        {
+          "x": 8720,
+          "y": 8760
+        },
+        {
+          "x": 10320,
+          "y": 8760
+        },
+        {
+          "x": 10320,
+          "y": 9510
+        },
+        {
+          "x": 8720,
+          "y": 9510
+        }
+      ],
+      "closed": true
+    },
+    {
+      "kind": "polyline",
+      "id": "furn-master-vanity",
+      "layerId": "furniture",
+      "points": [
+        {
+          "x": 8720,
+          "y": 6960
+        },
+        {
+          "x": 9920,
+          "y": 6960
+        },
+        {
+          "x": 9920,
+          "y": 7510
+        },
+        {
+          "x": 8720,
+          "y": 7510
+        }
+      ],
+      "closed": true
+    },
+    {
+      "kind": "polyline",
+      "id": "furn-master-toilet",
+      "layerId": "furniture",
+      "points": [
+        {
+          "x": 10100,
+          "y": 6960
+        },
+        {
+          "x": 10480,
+          "y": 6960
+        },
+        {
+          "x": 10480,
+          "y": 7660
+        },
+        {
+          "x": 10100,
+          "y": 7660
+        }
+      ],
+      "closed": true
+    },
+    {
+      "kind": "polyline",
+      "id": "furn-guest-toilet",
+      "layerId": "furniture",
+      "points": [
+        {
+          "x": 300,
+          "y": 8600
+        },
+        {
+          "x": 680,
+          "y": 8600
+        },
+        {
+          "x": 680,
+          "y": 9300
+        },
+        {
+          "x": 300,
+          "y": 9300
+        }
+      ],
+      "closed": true
+    },
+    {
+      "kind": "polyline",
+      "id": "furn-guest-vanity",
+      "layerId": "furniture",
+      "points": [
+        {
+          "x": 300,
+          "y": 6960
+        },
+        {
+          "x": 900,
+          "y": 6960
+        },
+        {
+          "x": 900,
+          "y": 7510
+        },
+        {
+          "x": 300,
+          "y": 7510
+        }
+      ],
+      "closed": true
+    },
+    {
+      "kind": "polyline",
+      "id": "furn-guest-shower",
+      "layerId": "furniture",
+      "points": [
+        {
+          "x": 1200,
+          "y": 8560
+        },
+        {
+          "x": 2200,
+          "y": 8560
+        },
+        {
+          "x": 2200,
+          "y": 9460
+        },
+        {
+          "x": 1200,
+          "y": 9460
+        }
+      ],
+      "closed": true
+    },
+    {
+      "kind": "polyline",
+      "id": "furn-guest-washer",
+      "layerId": "furniture",
+      "points": [
+        {
+          "x": 1560,
+          "y": 6960
+        },
+        {
+          "x": 2160,
+          "y": 6960
+        },
+        {
+          "x": 2160,
+          "y": 7560
+        },
+        {
+          "x": 1560,
+          "y": 7560
+        }
+      ],
+      "closed": true
+    },
+    {
+      "kind": "polyline",
+      "id": "furn-kitchen-counter-n",
+      "layerId": "furniture",
+      "points": [
+        {
+          "x": 8720,
+          "y": 11760
+        },
+        {
+          "x": 12900,
+          "y": 11760
+        },
+        {
+          "x": 12900,
+          "y": 12360
+        },
+        {
+          "x": 8720,
+          "y": 12360
+        }
+      ],
+      "closed": true
+    },
+    {
+      "kind": "polyline",
+      "id": "furn-kitchen-counter-e",
+      "layerId": "furniture",
+      "points": [
+        {
+          "x": 12360,
+          "y": 9800
+        },
+        {
+          "x": 12960,
+          "y": 9800
+        },
+        {
+          "x": 12960,
+          "y": 11760
+        },
+        {
+          "x": 12360,
+          "y": 11760
+        }
+      ],
+      "closed": true
+    },
+    {
+      "kind": "polyline",
+      "id": "furn-kitchen-sink",
+      "layerId": "furniture",
+      "points": [
+        {
+          "x": 10000,
+          "y": 11860
+        },
+        {
+          "x": 10800,
+          "y": 11860
+        },
+        {
+          "x": 10800,
+          "y": 12260
+        },
+        {
+          "x": 10000,
+          "y": 12260
+        }
+      ],
+      "closed": true
+    },
+    {
+      "kind": "polyline",
+      "id": "furn-kitchen-stove",
+      "layerId": "furniture",
+      "points": [
+        {
+          "x": 11200,
+          "y": 11860
+        },
+        {
+          "x": 12000,
+          "y": 11860
+        },
+        {
+          "x": 12000,
+          "y": 12260
+        },
+        {
+          "x": 11200,
+          "y": 12260
+        }
+      ],
+      "closed": true
+    },
+    {
+      "kind": "polyline",
+      "id": "furn-kitchen-fridge",
+      "layerId": "furniture",
+      "points": [
+        {
+          "x": 8720,
+          "y": 9800
+        },
+        {
+          "x": 9320,
+          "y": 9800
+        },
+        {
+          "x": 9320,
+          "y": 10400
+        },
+        {
+          "x": 8720,
+          "y": 10400
+        }
+      ],
+      "closed": true
+    },
+    {
+      "kind": "polyline",
+      "id": "furn-closet-north",
+      "layerId": "furniture",
+      "points": [
+        {
+          "x": 11000,
+          "y": 8940
+        },
+        {
+          "x": 12840,
+          "y": 8940
+        },
+        {
+          "x": 12840,
+          "y": 9540
+        },
+        {
+          "x": 11000,
+          "y": 9540
+        }
+      ],
+      "closed": true
+    },
+    {
+      "kind": "polyline",
+      "id": "furn-closet-west",
+      "layerId": "furniture",
+      "points": [
+        {
+          "x": 11000,
+          "y": 7600
+        },
+        {
+          "x": 11600,
+          "y": 7600
+        },
+        {
+          "x": 11600,
+          "y": 8840
+        },
+        {
+          "x": 11000,
+          "y": 8840
+        }
+      ],
+      "closed": true
+    },
+    {
+      "kind": "polyline",
+      "id": "furn-balcony-planter",
+      "layerId": "furniture",
+      "points": [
+        {
+          "x": 3800,
+          "y": 300
+        },
+        {
+          "x": 4400,
+          "y": 300
+        },
+        {
+          "x": 4400,
+          "y": 800
+        },
+        {
+          "x": 3800,
+          "y": 800
+        }
+      ],
+      "closed": true
+    },
+    {
+      "kind": "polyline",
+      "id": "furn-balcony-washer",
+      "layerId": "furniture",
+      "points": [
+        {
+          "x": 7600,
+          "y": 300
+        },
+        {
+          "x": 8200,
+          "y": 300
+        },
+        {
+          "x": 8200,
+          "y": 900
+        },
+        {
+          "x": 7600,
+          "y": 900
+        }
+      ],
+      "closed": true
+    }
+  ]
+}

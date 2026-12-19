@@ -1,8 +1,9 @@
 // demo/chat/scenarios/slides/slides.js
 // Bootstrap of the slides Copilot demo: the presentation axes, the deck
 // model and view, the scripted conversation, the composer, the confirmation
-// dialog and the shell toggles. No backend: the timeline is local, and every
-// action goes through DeckModel so undo always works.
+// dialog and the shell toggles. The deck loads from and saves to the scenario
+// mock service when it is running, and every action goes through DeckModel so
+// undo always works; without the service the page keeps its local fixture.
 
 import { LANGUAGES } from "../../../languages.js";
 import { WebUiComposer } from "../../../../src/rhosocial/webui/static/js/composer.js";
@@ -12,18 +13,22 @@ import { WebUiMenu } from "../../../../src/rhosocial/webui/static/js/menu.js";
 import { WebUiSplit } from "../../../../src/rhosocial/webui/static/js/split.js";
 import { WebUiTabs } from "../../../../src/rhosocial/webui/static/js/tabs.js";
 import { WebUiTooltip } from "../../../../src/rhosocial/webui/static/js/tooltip.js";
+import { SlidesApi } from "./api.js";
 import { ChatTimeline } from "./chat.js";
 import { DeckModel, DeckView } from "./deck.js";
 
 class SlidesApp {
   constructor({ i18n }) {
     this.i18n = i18n;
+    this.api = new SlidesApi();
+    this.backend = true;
+    this.savedAt = null;
     this.shell = document.getElementById("deck-main");
     this.saveTimer = 0;
     this.saveToken = 0;
+    this.saveChain = Promise.resolve();
     this.pendingDeleteId = null;
-    this.deck = this.buildDeck();
-    this.model = new DeckModel({ deck: this.deck });
+    this.model = new DeckModel({ deck: this.buildDeck() });
     this.restructure = {
       moves: [{ id: "s4", toIndex: 1 }],
       retitles: [
@@ -44,6 +49,10 @@ class SlidesApp {
 
   get t() {
     return (key, params = {}) => this.i18n.t(key, params);
+  }
+
+  get deck() {
+    return this.model.deck;
   }
 
   // ---- initial deck -------------------------------------------------------
@@ -187,8 +196,9 @@ class SlidesApp {
       restructure: this.restructure,
       deleteTargetId: "s5",
       actions: {
-        applyRestructure: (spec) => this.applyRestructure(spec),
-        rejectRestructure: () => this.rejectRestructure(),
+        propose: () => this.propose(),
+        applyProposal: (proposal) => this.applyProposal(proposal),
+        rejectProposal: (proposal) => this.rejectProposal(proposal),
         deleteSlide: (id) => this.deleteSlide(id),
         announce: (key, params) => this.view.announce(key, params),
       },
@@ -467,19 +477,55 @@ class SlidesApp {
     if (at !== null) this.view.announce("live.duplicated", { index: this.i18n.number(at + 1) });
   }
 
-  applyRestructure(spec) {
-    const before = this.view.captureFilmstrip();
-    const changed = this.model.applyRestructure(spec, (key) => this.t(key));
-    this.view.animateFilmstrip(before);
-    return Promise.resolve({ changed, version: this.model.deck.version });
+  // The proposal is the service's when it answers; the local fixture is the
+  // fallback, so the card and its diff work with or without the demo server.
+  propose() {
+    if (!this.backend) return Promise.resolve(null);
+    const ids = [
+      ...new Set([
+        ...this.restructure.moves.map((move) => move.id),
+        ...this.restructure.retitles.map((item) => item.id),
+      ]),
+    ];
+    return this.api.propose({ slideIds: ids, intent: "restructure" });
   }
 
-  rejectRestructure() {
+  async applyProposal(proposal) {
+    const before = this.view.captureFilmstrip();
+    if (proposal && proposal.id && this.backend) {
+      const saved = await this.flushPendingSave();
+      if (saved) {
+        const result = await this.api.apply(proposal.id);
+        if (result) {
+          this.model.adopt(result.deck);
+          this.savedAt = typeof result.savedAt === "string" ? result.savedAt : this.savedAt;
+          this.view.animateFilmstrip(before);
+          this.view.setSaveState("saved", this.savedAt);
+          return { changed: this.affectedCount(proposal), version: this.model.deck.version };
+        }
+      }
+    }
+    const changed = this.model.applyRestructure(proposal || this.restructure, (key) =>
+      this.t(key)
+    );
+    this.view.animateFilmstrip(before);
+    return { changed, version: this.model.deck.version };
+  }
+
+  rejectProposal(proposal) {
+    const spec = proposal || this.restructure;
     const ids = [
-      ...this.restructure.moves.map((move) => move.id),
-      ...this.restructure.retitles.map((item) => item.id),
+      ...(spec.moves || []).map((move) => move.id),
+      ...(spec.retitles || []).map((item) => item.id),
     ];
-    this.view.flashRejected(ids);
+    this.view.flashRejected([...new Set(ids)]);
+  }
+
+  affectedCount(proposal) {
+    return new Set([
+      ...(proposal.moves || []).map((move) => move.id),
+      ...(proposal.retitles || []).map((item) => item.id),
+    ]).size;
   }
 
   deleteSlide(id) {
@@ -522,29 +568,82 @@ class SlidesApp {
 
   save() {
     window.clearTimeout(this.saveTimer);
-    this.view.setSaveState("saving");
-    window.setTimeout(() => {
-      this.model.markSaved();
-      this.view.setSaveState("saved");
-    }, 250);
+    this.saveToken += 1;
+    void this.queueSave(this.saveToken);
   }
 
-  // ---- reactions ----------------------------------------------------------
-  onModelChange(reason) {
-    if (reason !== "notes" && reason !== "saved") this.syncReferences();
-    if (reason === "saved") return;
-    this.view.setSaveState("unsaved");
+  scheduleSave() {
     window.clearTimeout(this.saveTimer);
     this.saveToken += 1;
     const token = this.saveToken;
     this.saveTimer = window.setTimeout(() => {
       this.view.setSaveState("saving");
+      void this.queueSave(token);
+    }, 700);
+  }
+
+  // Saves are serialized so an older response can never overwrite a newer one.
+  queueSave(token) {
+    const run = () => this.flushSave(token);
+    this.saveChain = this.saveChain.then(run, run).catch(() => false);
+    return this.saveChain;
+  }
+
+  async flushPendingSave() {
+    if (!this.backend) return false;
+    if (!this.model.dirty) return true;
+    window.clearTimeout(this.saveTimer);
+    this.saveToken += 1;
+    return this.queueSave(this.saveToken);
+  }
+
+  async flushSave(token) {
+    this.view.setSaveState("saving");
+    if (!this.backend) {
       window.setTimeout(() => {
         if (token !== this.saveToken) return;
         this.model.markSaved();
-        this.view.setSaveState("saved");
-      }, 300);
-    }, 700);
+        this.view.setSaveState("local");
+      }, 250);
+      return false;
+    }
+    const result = await this.api.saveDeck(JSON.parse(JSON.stringify(this.model.deck)));
+    if (token !== this.saveToken) return false;
+    if (!result) {
+      this.backend = false;
+      this.model.markSaved();
+      this.view.setSaveState("local");
+      this.note("deck.saveFailed");
+      return false;
+    }
+    if (Number.isInteger(result.version)) this.model.deck.version = result.version;
+    this.savedAt = typeof result.savedAt === "string" ? result.savedAt : null;
+    this.model.markSaved();
+    this.view.setSaveState("saved", this.savedAt);
+    return true;
+  }
+
+  async loadDeck() {
+    const data = await this.api.loadDeck(this.i18n.current);
+    if (!data) {
+      this.backend = false;
+      this.view.setSaveState("local");
+      this.note("deck.loadFailed");
+    } else {
+      this.model.reset(data.deck);
+      this.savedAt = typeof data.savedAt === "string" ? data.savedAt : null;
+      this.view.setSaveState("saved", this.savedAt);
+    }
+    this.chat.loadProposals();
+  }
+
+  // ---- reactions ----------------------------------------------------------
+  onModelChange(reason) {
+    if (reason === "saved") return;
+    if (reason !== "notes") this.syncReferences();
+    if (reason === "load" || reason === "applied") return;
+    this.view.setSaveState("unsaved");
+    this.scheduleSave();
     if (reason === "undo") this.view.announce("live.undo");
     if (reason === "redo") this.view.announce("live.redo");
   }
@@ -599,7 +698,8 @@ class SlidesApp {
       SlidesApp.loadCatalogues(i18n, stored),
     ]);
     i18n.apply(stored);
-    new SlidesApp({ i18n });
+    const app = new SlidesApp({ i18n });
+    await app.loadDeck();
   };
   void start();
 })();

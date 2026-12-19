@@ -1,7 +1,8 @@
 // demo/chat/scenarios/article/article.js
 // Entry of the article-editing Copilot demo: loads the shared, chat-shell and
-// scenario locale catalogues, wires the presentation axes and the role, and
-// composes the editor work surface with the conversation timeline.
+// scenario locale catalogues, wires the presentation axes and the role, loads
+// the document from the mock backend (with the static seed as fallback), and
+// composes the block editor with the conversation timeline.
 
 import { LANGUAGES } from "../../../languages.js";
 import { WebUiI18n } from "../../../../src/rhosocial/webui/static/js/i18n.js";
@@ -9,6 +10,8 @@ import { WebUiMenu } from "../../../../src/rhosocial/webui/static/js/menu.js";
 import { WebUiShortcut } from "../../../../src/rhosocial/webui/static/js/shortcut.js";
 import { WebUiSplit } from "../../../../src/rhosocial/webui/static/js/split.js";
 import { WebUiTabs } from "../../../../src/rhosocial/webui/static/js/tabs.js";
+import { WebUiTooltip } from "../../../../src/rhosocial/webui/static/js/tooltip.js";
+import { ArticleApi } from "./article-api.js";
 import { ArticleChat } from "./article-chat.js";
 import { ArticleEditor } from "./article-editor.js";
 
@@ -19,6 +22,8 @@ class ArticleDemo {
     article: (tag) => `/demo/chat/scenarios/article/locales/${tag}.json`,
   };
 
+  static DOCUMENT = "chat/scenarios/article/document.json";
+
   constructor() {
     this.i18n = new WebUiI18n({
       languages: LANGUAGES.map((language) => language.tag),
@@ -28,6 +33,8 @@ class ArticleDemo {
     this.catalogs = new Map();
     this.language = this.root.lang || "zh-CN";
     this.role = "author";
+    this.api = new ArticleApi();
+    this.tabs = null;
     this.editor = null;
     this.chat = null;
   }
@@ -37,11 +44,38 @@ class ArticleDemo {
     const stored = window.localStorage.getItem("chatdemo-lang");
     if (stored) this.language = stored;
     await this.setLanguage(this.language, { persist: false });
-    this.createSurfaces();
+    const seed = await this.loadSeed();
+    this.createSurfaces(seed);
     this.bindAxes();
     this.bindRole();
     this.enhance();
     this.bindShortcuts();
+    if (!seed) this.editor.raise(this.i18n.t("article.load.error"));
+  }
+
+  // ---- document ------------------------------------------------------------
+  async loadSeed() {
+    const remote = await this.api.document();
+    if (remote) return { ...remote, remote: true };
+    try {
+      const response = await fetch(ArticleDemo.DOCUMENT, { cache: "no-store" });
+      if (response.ok) return await response.json();
+    } catch {
+      // The empty seed below keeps the shell usable without a server.
+    }
+    return null;
+  }
+
+  emptySeed() {
+    return {
+      title: "",
+      locale: "en",
+      version: 0,
+      revision: 0,
+      blocks: [],
+      variants: {},
+      translations: {},
+    };
   }
 
   // ---- language ------------------------------------------------------------
@@ -158,20 +192,31 @@ class ArticleDemo {
   }
 
   // ---- surfaces ------------------------------------------------------------
-  createSurfaces() {
+  createSurfaces(seed) {
     const byId = (id) => document.getElementById(id);
     this.editor = new ArticleEditor({
       i18n: this.i18n,
       live: byId("status-live"),
+      alert: byId("alert-live"),
+      api: this.api,
+      seed: seed || this.emptySeed(),
       onAction: (action, selection) => {
         if (action === "discuss") this.chat.discuss(selection);
         else this.chat.act(action, selection);
       },
+      onInspect: () => {
+        if (!this.tabs) return;
+        this.tabs.activate(1);
+        const panel = byId("panel-inspector");
+        if (panel) panel.focus();
+      },
       elements: {
         doc: byId("doc"),
         canvas: byId("editor-canvas"),
+        blocks: byId("doc-blocks"),
         outline: byId("outline-list"),
         menu: byId("selection-menu"),
+        inspector: byId("inspector-body"),
         docTitle: byId("doc-title"),
         docStatus: byId("doc-status"),
         docLocale: byId("doc-locale"),
@@ -182,6 +227,7 @@ class ArticleDemo {
         statusWords: byId("status-words"),
         statusVersion: byId("status-version"),
         statusSave: byId("status-save"),
+        saveReload: byId("save-reload"),
         metaTitle: byId("meta-title"),
         metaSlug: byId("meta-slug"),
         metaSummary: byId("meta-summary"),
@@ -210,8 +256,9 @@ class ArticleDemo {
 
   enhance() {
     WebUiMenu.enhanceAll();
-    WebUiTabs.enhanceAll();
+    this.tabs = new WebUiTabs(document.querySelector(".editor-rail > .tabs"));
     WebUiShortcut.enhanceAll();
+    WebUiTooltip.enhanceAll(document, { i18n: this.i18n });
     const shell = document.getElementById("article-main");
     const handle = document.getElementById("rail-resizer");
     if (!shell || !handle) return;
@@ -228,11 +275,19 @@ class ArticleDemo {
   bindShortcuts() {
     document.addEventListener("keydown", (event) => {
       const mod = event.metaKey || event.ctrlKey;
-      if (!mod || event.key.toLowerCase() !== "j" || !this.editor || !this.chat) return;
-      const selection = this.editor.menu.capture();
-      if (!selection) return;
-      event.preventDefault();
-      this.chat.discuss(selection);
+      if (!mod) return;
+      const key = event.key.toLowerCase();
+      if (key === "j") {
+        if (!this.editor || !this.chat) return;
+        const selection = this.editor.menu.capture();
+        if (!selection) return;
+        event.preventDefault();
+        this.chat.discuss(selection);
+      } else if (key === "s") {
+        if (!this.editor) return;
+        event.preventDefault();
+        void this.editor.save({ announce: true });
+      }
     });
   }
 

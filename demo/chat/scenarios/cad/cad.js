@@ -1,14 +1,14 @@
 // demo/chat/scenarios/cad/cad.js
-// Entry point of the CAD Copilot demo: loads the scenario catalogues, wires
-// the presentation controls and composes the drawing model with the SVG
-// viewport, the drawing rail and the conversation timeline. The drawing is
-// the work surface; the conversation is the side timeline.
+// Entry point of the CAD Copilot demo: loads the scenario catalogues and the
+// apartment plan, wires the presentation controls and composes the drawing
+// model with the SVG viewport, the drawing rail and the conversation
+// timeline. The drawing is the work surface; the conversation is the side
+// timeline.
 
 import { LANGUAGES } from "../../../languages.js";
 import { WebUiI18n } from "../../../../src/rhosocial/webui/static/js/i18n.js";
 import { WebUiMenu } from "../../../../src/rhosocial/webui/static/js/menu.js";
 import {
-  CAD_DOCUMENT,
   CadDrawing,
   CadEntityView,
   CadProposal,
@@ -52,6 +52,21 @@ class CadCatalog {
   }
 }
 
+class CadPlanSource {
+  // plan.json is the single source of the apartment: the page draws it and
+  // the scenario backend serves it from the same file.
+  static URL = "chat/scenarios/cad/plan.json";
+
+  static async load() {
+    try {
+      const response = await fetch(CadPlanSource.URL, { cache: "no-store" });
+      return response.ok ? await response.json() : null;
+    } catch {
+      return null;
+    }
+  }
+}
+
 class CadApp {
   constructor() {
     this.i18n = new WebUiI18n({
@@ -60,9 +75,8 @@ class CadApp {
     });
     this.catalog = new CadCatalog();
     this.units = new CadUnits("zh-CN");
-    this.drawing = new CadDrawing(CAD_DOCUMENT);
+    this.drawing = new CadDrawing(CadDrawing.empty());
     this.selection = new CadSelection();
-    this.selection.set(["wall-a"], { anchorId: "wall-a" });
     this.activeLayer = "walls";
     this.selectionDismissed = false;
     this.role = "drafter";
@@ -83,6 +97,8 @@ class CadApp {
     this.bindPresentation();
     await this.applyLanguage(this.langSelect.value);
     this.captureElements();
+    const plan = await CadPlanSource.load();
+    if (plan) this.drawing = new CadDrawing(plan);
     this.createComponents();
     this.bindRole();
     this.bindUndo();
@@ -91,7 +107,12 @@ class CadApp {
     this.viewport.mount();
     this.workspace.render();
     this.contextBar.render();
-    this.chat.welcome();
+    if (plan) {
+      this.chat.welcome();
+      this.select(["door-entry-swing"], "replace");
+    } else {
+      this.chat.assistant("cad.chat.planUnavailable");
+    }
     this.updateVersion();
     this.updateStatus();
     this.componentsReady = true;
@@ -206,6 +227,7 @@ class CadApp {
     this.roleSelect.addEventListener("change", () => {
       this.role = this.roleSelect.value;
       this.refreshDrawing();
+      this.chat.render();
       this.announce("cad.announce.role", { role: this.t(`cad.role.${this.role}`) });
     });
   }
@@ -243,7 +265,7 @@ class CadApp {
   onSelection() {
     this.selectionDismissed = false;
     this.drawing.endGesture();
-    this.workspace.syncSelection();
+    this.workspace.selectionChanged();
     this.workspace.renderInspector();
     this.viewport.render();
     this.contextBar.render();
@@ -380,6 +402,10 @@ class CadApp {
 
   undoProposal(proposal) {
     if (proposal.state !== "applied") return;
+    if (proposal.appliedVersion !== this.drawing.version) {
+      this.chat.assistant("cad.chat.proposal.undoStale");
+      return;
+    }
     const version = this.drawing.undo();
     if (version === null) return;
     proposal.state = "undone";

@@ -1,8 +1,10 @@
 // demo/chat/scenarios/cad/workspace.js
 // The drawing rail: layer list, the entity listbox (the accessible
-// equivalent of the SVG canvas) and the property inspector. Selection is
-// owned by the app; this module only renders it and turns list gestures into
-// selection changes.
+// equivalent of the SVG canvas) and the property inspector. Entities are
+// grouped by layer so a full apartment plan stays navigable; groups collapse
+// from their header (mouse) or with ArrowLeft / ArrowRight on an option
+// (keyboard). Selection is owned by the app; this module only renders it and
+// turns list gestures into selection changes.
 
 import { WebUiTabs } from "../../../../src/rhosocial/webui/static/js/tabs.js";
 import { CadDom } from "./dom.js";
@@ -16,6 +18,7 @@ export class CadWorkspace {
     this.inspector = inspector;
     this.tabs = new WebUiTabs(tablist);
     this.activeId = app.selection.anchorId || app.selection.list()[0] || null;
+    this.collapsed = new Set();
     entityList.addEventListener("keydown", (event) => this.onListKeyDown(event));
   }
 
@@ -44,9 +47,11 @@ export class CadWorkspace {
     select.append(
       CadDom.el("span", `cad-swatch cad-swatch--${layer.colorId}`),
       CadDom.el("span", "cad-layer__name", name),
-      CadDom.el("span", "badge badge--muted numeric", this.app.units.integer(
-        this.app.drawing.entityCount(layer.id)
-      ))
+      CadDom.el(
+        "span",
+        "badge badge--muted numeric",
+        this.app.units.integer(this.app.drawing.entityCount(layer.id))
+      )
     );
     select.addEventListener("click", () => {
       this.app.setActiveLayer(active ? null : layer.id);
@@ -78,23 +83,120 @@ export class CadWorkspace {
   }
 
   // ---- entity listbox -----------------------------------------------------
+  // The ids a keyboard user can reach: selectable entities of expanded groups.
   selectableIds() {
-    return this.app.drawing.selectableEntities().map((entity) => entity.id);
+    return this.app.drawing.entities
+      .filter((entity) => !this.collapsed.has(entity.layerId))
+      .filter((entity) => this.app.drawing.isSelectable(entity))
+      .map((entity) => entity.id);
+  }
+
+  groupEntities() {
+    const groups = [];
+    this.app.drawing.layers.forEach((layer) => {
+      const entities = this.app.drawing.entities.filter(
+        (entity) => entity.layerId === layer.id
+      );
+      if (entities.length) groups.push({ layer, entities });
+    });
+    return groups;
   }
 
   renderEntities() {
-    const entities = this.app.drawing.entities;
-    if (!entities.length) {
+    const groups = this.groupEntities();
+    if (!groups.length) {
       this.entityList.replaceChildren(
         CadDom.el("li", "muted", this.app.t("cad.list.empty"))
       );
       return;
     }
-    this.entityList.replaceChildren(...entities.map((entity) => this.entityRow(entity)));
+    this.entityList.replaceChildren(...groups.map((group) => this.groupNode(group)));
     if (!this.selectableIds().includes(this.activeId)) {
       this.activeId = this.selectableIds()[0] || null;
     }
     this.syncSelection();
+  }
+
+  groupNode({ layer, entities }) {
+    const name = this.app.t(layer.nameKey);
+    const expanded = !this.collapsed.has(layer.id);
+    const count = this.app.units.integer(entities.length);
+    const item = CadDom.el("li", "cad-entity-group");
+    item.setAttribute("role", "group");
+    const headId = `entity-group-label-${layer.id}`;
+    item.setAttribute("aria-labelledby", headId);
+
+    const head = CadDom.el("button", "cad-entity-group__head");
+    head.type = "button";
+    head.id = headId;
+    head.tabIndex = -1;
+    head.dataset.group = layer.id;
+    head.setAttribute("aria-expanded", String(expanded));
+    head.setAttribute("aria-controls", `entity-group-${layer.id}`);
+    const chevron = CadDom.el("span", "cad-entity-group__chevron", expanded ? "▾" : "▸");
+    chevron.setAttribute("aria-hidden", "true");
+    head.append(
+      CadDom.el("span", `cad-swatch cad-swatch--${layer.colorId}`),
+      CadDom.el("span", "cad-entity-group__name", name),
+      CadDom.el("span", "badge badge--muted numeric", count),
+      chevron
+    );
+    head.addEventListener("click", () => this.toggleGroup(layer.id));
+    head.addEventListener("keydown", (event) => this.onGroupKeyDown(event, layer.id));
+    item.append(head);
+
+    // Presentation on the inner list keeps the options owned by the group.
+    const options = CadDom.el("ul", "cad-entity-group__options");
+    options.id = `entity-group-${layer.id}`;
+    options.setAttribute("role", "presentation");
+    options.hidden = !expanded;
+    entities.forEach((entity) => options.append(this.entityRow(entity)));
+    item.append(options);
+    return item;
+  }
+
+  toggleGroup(layerId) {
+    const collapsing = !this.collapsed.has(layerId);
+    if (collapsing) this.collapsed.add(layerId);
+    else this.collapsed.delete(layerId);
+    this.renderEntities();
+    if (collapsing) {
+      // Collapsed options are unreachable: the header takes the focus.
+      const head = this.entityList.querySelector(`[data-group="${layerId}"]`);
+      if (head) head.focus();
+    } else {
+      this.focusFirstOption(layerId);
+    }
+    this.app.announce(
+      collapsing ? "cad.announce.groupCollapsed" : "cad.announce.groupExpanded",
+      { name: this.app.t(this.app.drawing.layer(layerId).nameKey) }
+    );
+  }
+
+  focusFirstOption(layerId) {
+    const row = this.entityList.querySelector(
+      `#entity-group-${layerId} [role="option"]:not([aria-disabled="true"])`
+    );
+    if (!row) return;
+    this.activeId = row.dataset.entityId;
+    this.syncSelection();
+    row.focus();
+  }
+
+  // The group header stays reachable after a collapse: Right or Enter opens,
+  // Left closes, Down enters the options.
+  onGroupKeyDown(event, layerId) {
+    if (event.key === "ArrowRight" || event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      if (this.collapsed.has(layerId)) this.toggleGroup(layerId);
+      else this.focusFirstOption(layerId);
+    } else if (event.key === "ArrowLeft") {
+      event.preventDefault();
+      if (!this.collapsed.has(layerId)) this.toggleGroup(layerId);
+    } else if (event.key === "ArrowDown") {
+      event.preventDefault();
+      this.focusFirstOption(layerId);
+    }
   }
 
   entityRow(entity) {
@@ -103,6 +205,7 @@ export class CadWorkspace {
     row.setAttribute("role", "option");
     row.id = `entity-option-${entity.id}`;
     row.dataset.entityId = entity.id;
+    row.dataset.layerId = entity.layerId;
     row.tabIndex = -1;
     if (!view.selectable) row.setAttribute("aria-disabled", "true");
 
@@ -135,6 +238,21 @@ export class CadWorkspace {
     return row;
   }
 
+  // A selection change (canvas click, chat link) reopens the groups it lands
+  // in; routine re-renders never fight a group the user collapsed.
+  selectionChanged() {
+    this.syncSelection();
+    let expanded = false;
+    this.app.selection.list().forEach((id) => {
+      const entity = this.app.drawing.entity(id);
+      if (entity && this.collapsed.has(entity.layerId)) {
+        this.collapsed.delete(entity.layerId);
+        expanded = true;
+      }
+    });
+    if (expanded) this.renderEntities();
+  }
+
   syncSelection() {
     this.entityList.querySelectorAll('[role="option"]').forEach((row) => {
       row.setAttribute(
@@ -155,6 +273,11 @@ export class CadWorkspace {
     if (event.key === "ArrowDown" || event.key === "ArrowUp") {
       event.preventDefault();
       this.moveActive(event.key === "ArrowDown" ? 1 : -1, event);
+    } else if (event.key === "ArrowLeft") {
+      const entity = this.activeId ? this.app.drawing.entity(this.activeId) : null;
+      if (!entity) return;
+      event.preventDefault();
+      this.toggleGroup(entity.layerId);
     } else if (event.key === "Home" || event.key === "End") {
       event.preventDefault();
       const target = event.key === "Home" ? ids[0] : ids[ids.length - 1];

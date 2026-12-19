@@ -127,6 +127,7 @@ export class CadChat {
       id: this.app.drawing.document.id,
       version: this.app.drawing.version,
       units: this.t("cad.unit.mm"),
+      entities: this.app.i18n.number(this.app.drawing.entities.length),
     });
     this.assistant("cad.chat.hint");
   }
@@ -272,17 +273,24 @@ export class CadChat {
   }
 
   // ---- proposal -----------------------------------------------------------
+  patchValue(value) {
+    if (typeof value === "number") return this.app.units.length(value);
+    if (value && typeof value === "object") return JSON.stringify(value);
+    return String(value);
+  }
+
   diffEntries(proposal) {
     const entries = [];
     proposal.operations.forEach((operation) => {
       if (operation.op === "add") {
-        const view = this.app.entityView(operation.entity.id);
+        const entity = operation.entity;
+        const layer = this.app.drawing.layer(entity.layerId);
         entries.push({
           tone: "add",
           text: this.t("cad.chat.proposal.add", {
-            id: operation.entity.id,
-            kind: view ? view.kindLabel : operation.entity.kind,
-            layer: view ? view.layerName : operation.entity.layerId,
+            id: entity.id,
+            kind: this.t(`cad.entity.${entity.kind}`),
+            layer: layer ? this.t(layer.nameKey) : entity.layerId,
           }),
         });
       } else if (operation.op === "update") {
@@ -294,8 +302,8 @@ export class CadChat {
             text: this.t("cad.chat.proposal.update", {
               id: operation.id,
               field: this.t(`cad.inspector.${field}`),
-              before: this.app.units.length(current[field]),
-              after: this.app.units.length(value),
+              before: this.patchValue(current[field]),
+              after: this.patchValue(value),
             }),
           });
         });

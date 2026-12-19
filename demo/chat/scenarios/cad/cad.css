@@ -5,10 +5,12 @@
    drawing itself never mirrors under RTL, only the surrounding panels do. */
 
 .cad-scenario {
-  --cad-layer-1: var(--accent);
-  --cad-layer-2: var(--ok);
+  --cad-layer-1: var(--text);
+  --cad-layer-2: var(--muted);
   --cad-layer-3: var(--warn);
   --cad-layer-4: var(--muted);
+  --cad-layer-5: var(--accent);
+  --cad-layer-6: var(--text);
   --cad-grid: color-mix(in srgb, var(--border) 55%, transparent);
   --cad-grid-major: color-mix(in srgb, var(--border) 90%, transparent);
   --cad-axis: color-mix(in srgb, var(--muted) 45%, transparent);
@@ -118,6 +120,8 @@
 .cad-swatch--layer-2 { background: var(--cad-layer-2); }
 .cad-swatch--layer-3 { background: var(--cad-layer-3); }
 .cad-swatch--layer-4 { background: var(--cad-layer-4); }
+.cad-swatch--layer-5 { background: var(--cad-layer-5); }
+.cad-swatch--layer-6 { background: var(--cad-layer-6); }
 
 .cad-layer__toggle {
   inline-size: 1.75rem;
@@ -198,6 +202,65 @@
   color: var(--muted);
   font-family: var(--font-mono);
   font-size: 0.72rem;
+}
+
+/* Entity groups: one collapsible section per layer keeps a full plan
+   navigable without virtualizing the listbox. */
+.cad-entity-group {
+  margin: 0 0 var(--space-1);
+  padding: 0;
+  list-style: none;
+}
+
+.cad-entity-group__head {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  inline-size: 100%;
+  padding: var(--space-1) var(--space-2);
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: var(--text);
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-align: start;
+  cursor: pointer;
+}
+
+.cad-entity-group__head:hover {
+  background: var(--bg);
+}
+
+.cad-entity-group__head:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+.cad-entity-group__name {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cad-entity-group__chevron {
+  color: var(--muted);
+  font-size: 0.7rem;
+}
+
+.cad-entity-group__options {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cad-entity-group__options .cad-entity {
+  margin-inline-start: var(--space-2);
 }
 
 /* Inspector */
@@ -315,6 +378,33 @@
   stroke-linejoin: round;
 }
 
+/* Layer-specific weights: walls dominate, furniture and glazing recede. */
+.cad-entity[data-layer="walls"] .cad-shape {
+  stroke-width: 2.4;
+}
+
+.cad-entity[data-layer="doors"] .cad-shape,
+.cad-entity[data-layer="windows"] .cad-shape {
+  stroke-width: 1.1;
+}
+
+.cad-entity[data-layer="dimensions"] .cad-shape {
+  stroke-width: 1;
+}
+
+.cad-entity[data-layer="furniture"] .cad-shape {
+  stroke-width: 1;
+  stroke-dasharray: 4 3;
+  opacity: 0.75;
+}
+
+.cad-label {
+  fill: var(--cad-entity-color, var(--text));
+  stroke: none;
+  font-family: var(--font-sans);
+  pointer-events: none;
+}
+
 .cad-entity[data-selected="true"] .cad-shape {
   stroke-width: 2.4;
 }
@@ -327,10 +417,21 @@
   cursor: pointer;
 }
 
+.cad-hit--text {
+  fill: transparent;
+  stroke: none;
+  pointer-events: all;
+}
+
 .cad-entity--ghost .cad-shape {
   stroke: var(--cad-ghost);
   stroke-dasharray: 6 4;
   opacity: 0.95;
+}
+
+/* A proposal preview is not interactive: clicks reach the plan below it. */
+.cad-ghost {
+  pointer-events: none;
 }
 
 .cad-selection-shape {
@@ -340,6 +441,12 @@
   stroke-linecap: round;
   stroke-linejoin: round;
   opacity: 0.25;
+}
+
+/* The selection overlay only paints: it must never swallow a click meant for
+   the entity underneath (handles sit exactly on the geometry). */
+.cad-selection {
+  pointer-events: none;
 }
 
 .cad-handle {

@@ -1,8 +1,9 @@
 // demo/chat/scenarios/slides/chat.js
-// The scripted conversation of the slides Copilot: a local timeline with no
-// backend. Proposals never edit the deck by themselves; the Apply/Reject and
-// Allow/Deny buttons call back into the app, which owns the model and the
-// filmstrip animation. Text is a catalogue key, deck text is data.
+// The scripted conversation of the slides Copilot. Proposals never edit the
+// deck by themselves; the Apply/Reject and Allow/Deny buttons call back into
+// the app, which owns the model and the filmstrip animation. A proposal is
+// requested from the scenario service and falls back to the local fixture.
+// Text is a catalogue key, deck text is data.
 
 export class ChatTimeline {
   constructor({ i18n, list, model, restructure, deleteTargetId, actions }) {
@@ -24,6 +25,12 @@ export class ChatTimeline {
       { id: "m5", role: "assistant", kind: "confirm", state: "pending" },
     ];
     this.render();
+  }
+
+  loadProposals() {
+    this.messages
+      .filter((message) => message.kind === "proposal")
+      .forEach((message) => void this.loadProposal(message));
   }
 
   get t() {
@@ -67,27 +74,54 @@ export class ChatTimeline {
   }
 
   proposalElement(message) {
-    if (!message.lines) message.lines = this.buildLines();
+    if (!message.lines) message.lines = this.buildLines(this.spec(message));
     const card = this.create("div", "proposal");
     card.dataset.state = message.state;
     card.dataset.kind = "restructure";
     card.append(
       this.proposalHead(message, "chat.proposal.name", "chat.proposal.kind", "badge--info")
     );
-    card.append(
-      this.create(
-        "p",
-        "proposal__summary",
-        this.t("chat.proposal.summary", {
-          moves: this.i18n.number(this.restructure.moves.length),
-          retitles: this.i18n.number(this.restructure.retitles.length),
-        })
-      )
-    );
+    card.append(this.create("p", "proposal__summary", this.summaryText(this.spec(message))));
     card.append(this.diffList(message));
     if (message.state === "pending") card.append(this.proposalActions(message, "chat.proposal"));
     card.append(this.statusElement(message));
     return card;
+  }
+
+  spec(message) {
+    return message.proposal || this.restructure;
+  }
+
+  summaryText(spec) {
+    return this.t("chat.proposal.summary", {
+      moves: this.i18n.number((spec.moves || []).length),
+      retitles: this.i18n.number((spec.retitles || []).length),
+    });
+  }
+
+  // The service proposal replaces the fixture once it answers; on failure the
+  // fixture already rendered and stays in place.
+  async loadProposal(message) {
+    if (!this.actions.propose) return;
+    let proposal = null;
+    try {
+      proposal = await this.actions.propose();
+    } catch {
+      proposal = null;
+    }
+    if (!proposal || message.state !== "pending") return;
+    message.proposal = proposal;
+    message.lines = this.buildLines(proposal);
+    this.refreshProposal(message);
+  }
+
+  refreshProposal(message) {
+    const node = this.nodes.get(message.id);
+    if (!node) return;
+    const summary = node.querySelector(".proposal__summary");
+    if (summary) summary.textContent = this.summaryText(this.spec(message));
+    const diff = node.querySelector(".proposal__diff");
+    if (diff) diff.replaceWith(this.diffList(message));
   }
 
   confirmElement(message) {
@@ -161,7 +195,8 @@ export class ChatTimeline {
         text.append(document.createTextNode(" "));
         text.append(this.create("del", null, line.from));
         text.append(document.createTextNode(" "));
-        text.append(this.create("ins", null, this.t(line.toKey)));
+        const after = line.toTitle !== undefined ? line.toTitle : this.t(line.toKey);
+        text.append(this.create("ins", null, after));
       }
       item.append(text);
       list.append(item);
@@ -169,19 +204,25 @@ export class ChatTimeline {
     return list;
   }
 
-  buildLines() {
+  buildLines(spec = this.restructure) {
     const lines = [];
-    this.restructure.moves.forEach(({ id, toIndex }) => {
+    (spec.moves || []).forEach(({ id, toIndex }) => {
       const from = this.model.indexOf(id);
       const slide = this.model.slide(id);
       if (from < 0 || !slide) return;
       lines.push({ kind: "move", from: from + 1, to: toIndex + 1, title: slide.title });
     });
-    this.restructure.retitles.forEach(({ id, key }) => {
+    (spec.retitles || []).forEach(({ id, key, title }) => {
       const index = this.model.indexOf(id);
       const slide = this.model.slide(id);
       if (index < 0 || !slide) return;
-      lines.push({ kind: "retitle", index: index + 1, from: slide.title, toKey: key });
+      lines.push({
+        kind: "retitle",
+        index: index + 1,
+        from: slide.title,
+        toKey: key,
+        toTitle: title,
+      });
     });
     return lines;
   }
@@ -227,7 +268,13 @@ export class ChatTimeline {
   // ---- actions ------------------------------------------------------------
   async applyProposal(message) {
     if (message.state !== "pending" || this.locked) return;
-    const result = await this.actions.applyRestructure(this.restructure);
+    let result = null;
+    try {
+      result = await this.actions.applyProposal(message.proposal || null);
+    } catch {
+      result = null;
+    }
+    if (!result) return;
     this.resolve(message, "applied", "chat.proposal.receipt", {
       changed: this.i18n.number(result.changed),
       version: this.i18n.number(result.version),
@@ -237,7 +284,7 @@ export class ChatTimeline {
 
   rejectProposal(message) {
     if (message.state !== "pending" || this.locked) return;
-    this.actions.rejectRestructure();
+    this.actions.rejectProposal(message.proposal || null);
     this.resolve(message, "rejected", "chat.proposal.receiptRejected");
     this.actions.announce("live.rejected");
   }

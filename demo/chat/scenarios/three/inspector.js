@@ -7,10 +7,11 @@
 import { SceneStore } from "./scene-store.js";
 
 export class Inspector {
-  constructor({ root, store, i18n }) {
+  constructor({ root, store, i18n, onEffect = null }) {
     this.root = root;
     this.store = store;
     this.i18n = i18n;
+    this.onEffect = onEffect;
     this.effectSignature = null;
     this.selectionName = root.querySelector("#selection-name");
     this.selectionKind = root.querySelector("#selection-kind");
@@ -49,7 +50,8 @@ export class Inspector {
     this.effectStack.addEventListener("click", (event) => this.onEffectClick(event));
     this.effectForm.addEventListener("submit", (event) => {
       event.preventDefault();
-      this.store.addEffect(this.effectKind.value);
+      const effect = this.store.addEffect(this.effectKind.value);
+      if (effect && this.onEffect) this.onEffect(effect);
     });
   }
 

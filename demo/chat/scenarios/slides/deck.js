@@ -144,6 +144,33 @@ export class DeckModel {
     this.notify("saved");
   }
 
+  // A loaded document replaces the fixture without entering the undo history.
+  reset(deck) {
+    this.deck = deck;
+    this.past = [];
+    this.future = [];
+    this.dirty = false;
+    this.notify("load");
+  }
+
+  // A document produced elsewhere (the demo service) is a normal undoable step.
+  adopt(deck) {
+    this.record(null);
+    const selected = this.deck.selectedId;
+    Object.assign(this.deck, {
+      title: deck.title,
+      subtitle: deck.subtitle,
+      version: deck.version,
+      locale: deck.locale,
+      dir: deck.dir,
+      theme: deck.theme,
+      slides: deck.slides,
+    });
+    this.deck.selectedId = this.slide(selected) ? selected : deck.selectedId;
+    this.dirty = false;
+    this.notify("applied");
+  }
+
   // ---- selection ----------------------------------------------------------
   select(id) {
     if (id === this.deck.selectedId) return;
@@ -260,7 +287,7 @@ export class DeckModel {
     return index;
   }
 
-  applyRestructure({ moves, retitles }, resolveTitle) {
+  applyRestructure({ moves = [], retitles = [] }, resolveTitle) {
     const affected = new Set();
     this.commit("patch", () => {
       moves.forEach(({ id, toIndex }) => {
@@ -270,10 +297,11 @@ export class DeckModel {
         this.deck.slides.splice(toIndex, 0, slide);
         affected.add(id);
       });
-      retitles.forEach(({ id, key }) => {
+      retitles.forEach(({ id, key, title }) => {
         const slide = this.slide(id);
         if (!slide) return;
-        slide.title = resolveTitle(key);
+        // The service sends resolved text; the local fixture sends a key.
+        slide.title = title !== undefined ? title : resolveTitle(key);
         affected.add(id);
       });
     });
@@ -289,6 +317,7 @@ export class DeckView {
     this.el = elements;
     this.actions = actions;
     this.saveState = "saved";
+    this.savedAt = null;
     this.locked = false;
     this.focusId = null;
     this.fieldHandler = (event) => this.onFieldKeyDown(event);
@@ -362,10 +391,15 @@ export class DeckView {
       saved: ["badge--ok", "deck.saved"],
       saving: ["badge--info", "deck.saving"],
       unsaved: ["badge--warn", "deck.unsaved"],
+      local: ["badge--warn", "deck.local"],
     };
     const [variant, key] = states[this.saveState] || states.saved;
     this.el.save.className = `badge ${variant}`;
-    const label = this.t(key);
+    const saved = this.savedAt && !Number.isNaN(Date.parse(this.savedAt));
+    const label =
+      this.saveState === "saved" && saved
+        ? this.t("deck.savedAt", { time: this.i18n.time(this.savedAt) })
+        : this.t(key);
     if (this.el.save.textContent !== label) this.el.save.textContent = label;
     this.el.undo.disabled = !this.model.canUndo;
     this.el.redo.disabled = !this.model.canRedo;
@@ -982,8 +1016,9 @@ export class DeckView {
     this.renderChrome();
   }
 
-  setSaveState(state) {
+  setSaveState(state, savedAt = null) {
     this.saveState = state;
+    this.savedAt = savedAt;
     this.renderChrome();
   }
 }

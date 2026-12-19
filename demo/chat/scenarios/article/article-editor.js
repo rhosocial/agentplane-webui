@@ -1,30 +1,52 @@
 // demo/chat/scenarios/article/article-editor.js
-// The document work surface: editable article blocks, the outline, word and
-// version indicators, metadata, and the selection-aware action toolbar. The
-// editing engine here is a contenteditable facade; a production CMS would swap
-// ProseMirror or Tiptap in behind the same methods without touching the shell.
+// The block work surface of the article copilot: a Gutenberg-style block list
+// with an inserter between blocks, a toolbar per block, a list view, drag and
+// button reorder, and an inspector. It is a facade over a contenteditable
+// reference adapter; a production CMS would swap ProseMirror or Tiptap in
+// behind the same methods without touching the shell.
 
 import { ARTICLE_DATA } from "./article-data.js";
+import { BlockModel, BlockRenderer } from "./article-blocks.js";
+import { BlockInserter } from "./article-inserter.js";
+import { BlockInspector } from "./article-inspector.js";
 
 export class ArticleEditor {
-  constructor({ elements, i18n, live, onAction }) {
+  constructor({ elements, i18n, live, alert, onAction, onInspect, api, seed }) {
     this.elements = elements;
     this.i18n = i18n;
     this.live = live;
+    this.alertLive = alert;
     this.onAction = onAction;
+    this.onInspect = onInspect;
+    this.api = api;
+    this.title = seed.title || "";
+    this.blocks = (seed.blocks || []).map((block) => BlockModel.clone(block));
+    this.version = Number(seed.version) || 1;
+    this.revision = Number(seed.revision) || 0;
+    this.remote = Boolean(seed.remote);
+    this.variants = seed.variants || {};
+    this.translations = seed.translations || {};
+    this.updatedAt = new Date(seed.updatedAt || Date.now());
+    this.contentLanguage = seed.locale || "en";
+    this.tags = Array.isArray(seed.tags) ? seed.tags : ARTICLE_DATA.tags;
+    this.history = ARTICLE_DATA.history.map((entry) => ({ ...entry }));
+    this.saveState = "saved";
+    this.saveTimer = null;
+    this.saveQueued = false;
+    this.wordTimer = null;
+    this.sequence = 0;
+    this.dragId = null;
+    this.selectedId = this.blocks.length ? this.blocks[0].id : null;
+
     this.doc = elements.doc;
     this.canvas = elements.canvas;
+    this.container = elements.blocks;
     this.outline = elements.outline;
-    this.version = ARTICLE_DATA.version;
-    this.history = ARTICLE_DATA.history.map((entry) => ({ ...entry }));
-    this.contentLanguage = ARTICLE_DATA.locale;
-    this.blocks = Array.from(this.doc.querySelectorAll(".doc-block"));
-    this.sections = Array.from(this.doc.querySelectorAll("[data-section-id]"));
-    this.activeSection = this.sections.length ? this.sections[0].id : null;
-    this.saveTimer = null;
-    this.wordTimer = null;
-    this.saveState = "saved";
-    this.updatedAt = new Date(ARTICLE_DATA.updatedAt);
+
+    this.renderer = new BlockRenderer({
+      i18n,
+      onAnnounce: (message) => this.announce(message),
+    });
     this.menu = new SelectionMenu({
       element: elements.menu,
       doc: this.doc,
@@ -32,180 +54,459 @@ export class ArticleEditor {
         if (this.onAction) this.onAction(action, selection);
       },
     });
+    this.inserter = new BlockInserter({
+      i18n,
+      onInsert: (type, afterId) => this.insertBlock(type, afterId),
+    });
+    this.inspector = new BlockInspector({
+      i18n,
+      panel: elements.inspector,
+      onChange: (blockId, patch) => this.updateBlock(blockId, patch),
+      onAction: (blockId, action) => this.tableAction(blockId, action),
+    });
+
     this.bindTitle();
-    this.bindBlocks();
-    this.bindOutline();
+    this.bindContainer();
     this.bindMetadata();
-    this.observeSections();
+    this.bindSaveReload();
+    this.renderAll();
     this.renderMeta();
     this.renderHistory();
-    this.labelBlocks();
     this.countWords();
-    this.setActiveSection(this.activeSection);
+    this.select(this.selectedId);
+    this.renderSaveStatus();
   }
 
+  // ---- small helpers -------------------------------------------------------
   t(key, params = {}) {
     return this.i18n.t(key, params);
   }
 
-  node(tag, className = null, text = null) {
+  el(tag, className = null, text = null) {
     const element = document.createElement(tag);
     if (className) element.className = className;
     if (text !== null) element.textContent = text;
     return element;
   }
 
-  // ---- lookups -------------------------------------------------------------
-  section(sectionId) {
-    return this.doc.querySelector(`[data-section-id="${sectionId}"]`);
-  }
-
-  sectionTitle(sectionId) {
-    const section = this.section(sectionId);
-    const heading = section ? section.querySelector(".doc-heading") : null;
-    return heading ? heading.textContent.trim() : "";
-  }
-
   block(blockId) {
-    return this.doc.querySelector(`[data-block-id="${blockId}"]`);
+    return this.blocks.find((block) => block.id === blockId) || null;
   }
 
-  // ---- editable blocks -----------------------------------------------------
+  indexOf(blockId) {
+    return this.blocks.findIndex((block) => block.id === blockId);
+  }
+
+  nextId() {
+    this.sequence += 1;
+    return `block-${Date.now().toString(36)}-${this.sequence}`;
+  }
+
+  get reducedMotion() {
+    return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  }
+
+  // ---- rendering -----------------------------------------------------------
+  renderAll() {
+    const fragment = document.createDocumentFragment();
+    this.blocks.forEach((block, index) => {
+      fragment.append(this.gap(index === 0 ? null : this.blocks[index - 1].id));
+      fragment.append(this.blockElement(block));
+    });
+    const last = this.blocks.length ? this.blocks[this.blocks.length - 1].id : null;
+    fragment.append(this.gap(last, true));
+    this.container.replaceChildren(fragment);
+    this.renderOutline();
+  }
+
+  gap(afterId, atEnd = false) {
+    const gap = this.el("div", `block-gap${atEnd ? " block-gap--end" : ""}`);
+    const button = this.el("button", "block-gap__button", "+");
+    button.type = "button";
+    button.setAttribute("aria-label", this.t("block.action.insert"));
+    button.setAttribute("aria-haspopup", "dialog");
+    button.setAttribute("aria-expanded", "false");
+    button.dataset.insertAfter = afterId === null ? "" : afterId;
+    gap.append(button);
+    return gap;
+  }
+
+  blockElement(block) {
+    const wrapper = this.el("article", "block");
+    wrapper.dataset.blockId = block.id;
+    wrapper.dataset.blockType = block.type;
+    wrapper.tabIndex = -1;
+    if (block.id === this.selectedId) wrapper.classList.add("is-selected");
+    const label = this.t("article.doc.blockLabel", {
+      type: this.renderer.typeLabel(block.type),
+      index: this.i18n.number(this.indexOf(block.id) + 1),
+    });
+    wrapper.setAttribute("aria-label", label);
+    const gutter = this.el("div", "block__gutter");
+    const handle = this.el("button", "block__handle", "⠿");
+    handle.type = "button";
+    handle.draggable = true;
+    handle.dataset.dragBlock = block.id;
+    handle.setAttribute("aria-label", this.t("block.action.drag"));
+    handle.title = this.t("block.action.drag");
+    gutter.append(handle);
+    const main = this.el("div", "block__main");
+    const body = this.el("div", "block__body");
+    body.append(this.renderer.render(block));
+    main.append(body, this.toolbar(block));
+    wrapper.append(gutter, main);
+    return wrapper;
+  }
+
+  toolbar(block) {
+    const toolbar = this.el("div", "block__toolbar");
+    toolbar.setAttribute("role", "toolbar");
+    toolbar.setAttribute("aria-label", this.t("block.toolbar.label"));
+    toolbar.append(this.el("span", "badge block__type", this.renderer.typeLabel(block.type)));
+    const actions = [
+      ["inspect", "⚙", "block.action.inspect"],
+      ["up", "↑", "block.action.up"],
+      ["down", "↓", "block.action.down"],
+      ["duplicate", "⧉", "block.action.duplicate"],
+      ["remove", "✕", "block.action.remove"],
+    ];
+    actions.forEach(([action, glyph, key]) => {
+      const button = this.el("button", "icon-button block__action");
+      button.type = "button";
+      button.dataset.blockAction = action;
+      button.setAttribute("aria-label", this.t(key));
+      button.title = this.t(key);
+      const mark = this.el("span", null, glyph);
+      mark.setAttribute("aria-hidden", "true");
+      button.append(mark);
+      toolbar.append(button);
+    });
+    return toolbar;
+  }
+
+  renderBlock(blockId) {
+    const current = this.container.querySelector(`[data-block-id="${blockId}"]`);
+    const block = this.block(blockId);
+    if (!current || !block) return;
+    const replacement = this.blockElement(block);
+    current.replaceWith(replacement);
+  }
+
+  renderOutline() {
+    const items = this.blocks.map((block) => {
+      const item = this.el("li");
+      const button = this.el("button", "outline-item outline-item--block");
+      button.type = "button";
+      button.dataset.target = block.id;
+      if (block.type === "heading") {
+        button.classList.add(`outline-item--h${Math.min(4, block.level || 2)}`);
+      }
+      if (block.id === this.selectedId) button.setAttribute("aria-current", "location");
+      const type = this.el("span", "outline-item__type", BlockModel.ICONS[block.type] || "+");
+      type.setAttribute("aria-hidden", "true");
+      const text = this.el(
+        "span",
+        "outline-item__text",
+        BlockModel.summary(block) || this.renderer.typeLabel(block.type)
+      );
+      button.append(type, text);
+      button.addEventListener("click", () => this.focusBlock(block.id));
+      item.append(button);
+      return item;
+    });
+    this.outline.replaceChildren(...items);
+  }
+
+  // ---- selection -----------------------------------------------------------
+  select(blockId, { announce = false } = {}) {
+    this.selectedId = blockId;
+    this.container.querySelectorAll(".block").forEach((element) => {
+      element.classList.toggle("is-selected", element.dataset.blockId === blockId);
+    });
+    this.outline.querySelectorAll("[data-target]").forEach((button) => {
+      if (button.dataset.target === blockId) button.setAttribute("aria-current", "location");
+      else button.removeAttribute("aria-current");
+    });
+    const block = this.block(blockId);
+    this.inspector.render(block ? BlockModel.clone(block) : null);
+    this.updateStatusSection(blockId);
+    if (announce && block) {
+      this.announce(
+        this.t("article.announce.blockSelected", {
+          type: this.renderer.typeLabel(block.type),
+        })
+      );
+    }
+  }
+
+  updateStatusSection(blockId) {
+    if (!this.elements.statusSection) return;
+    this.elements.statusSection.textContent = this.sectionTitle(blockId);
+  }
+
+  sectionTitle(blockId) {
+    const index = this.indexOf(blockId);
+    for (let cursor = index; cursor >= 0; cursor -= 1) {
+      if (this.blocks[cursor].type === "heading") return this.blocks[cursor].text || this.title;
+    }
+    return this.title;
+  }
+
+  focusBlock(blockId) {
+    const wrapper = this.container.querySelector(`[data-block-id="${blockId}"]`);
+    if (!wrapper) return;
+    wrapper.scrollIntoView({
+      block: "nearest",
+      behavior: this.reducedMotion ? "auto" : "smooth",
+    });
+    this.select(blockId);
+    const target =
+      wrapper.querySelector(
+        ".block__body [data-field], .block__body button, .block__body a, " +
+          ".block__body video, .block__body audio, .block__body iframe"
+      ) || wrapper;
+    target.focus({ preventScroll: true });
+  }
+
+  // ---- block operations ----------------------------------------------------
+  insertBlock(type, afterId) {
+    const block = BlockModel.create(type, this.nextId());
+    const anchor = afterId ? this.indexOf(afterId) : -1;
+    const index = anchor >= 0 ? anchor + 1 : afterId ? this.blocks.length : 0;
+    this.blocks.splice(index, 0, block);
+    this.renderAll();
+    this.focusBlock(block.id);
+    this.markDirty();
+    this.announce(
+      this.t("article.announce.inserted", { type: this.renderer.typeLabel(type) })
+    );
+  }
+
+  moveBlock(blockId, delta) {
+    const from = this.indexOf(blockId);
+    if (from < 0) return;
+    const to = Math.min(this.blocks.length - 1, Math.max(0, from + delta));
+    if (to === from) return;
+    const [block] = this.blocks.splice(from, 1);
+    this.blocks.splice(to, 0, block);
+    this.renderAll();
+    this.focusBlock(block.id);
+    this.markDirty();
+    this.announce(
+      this.t("article.announce.moved", { index: this.i18n.number(to + 1) })
+    );
+  }
+
+  duplicateBlock(blockId) {
+    const index = this.indexOf(blockId);
+    if (index < 0) return;
+    const copy = BlockModel.clone(this.blocks[index]);
+    copy.id = this.nextId();
+    this.blocks.splice(index + 1, 0, copy);
+    this.renderAll();
+    this.focusBlock(copy.id);
+    this.markDirty();
+    this.announce(
+      this.t("article.announce.duplicated", {
+        type: this.renderer.typeLabel(copy.type),
+      })
+    );
+  }
+
+  removeBlock(blockId) {
+    const index = this.indexOf(blockId);
+    if (index < 0) return;
+    const [removed] = this.blocks.splice(index, 1);
+    const next = this.blocks[Math.min(index, this.blocks.length - 1)];
+    this.renderAll();
+    if (next) this.focusBlock(next.id);
+    else this.container.querySelector(".block-gap__button")?.focus();
+    this.markDirty();
+    this.announce(
+      this.t("article.announce.removed", { type: this.renderer.typeLabel(removed.type) })
+    );
+  }
+
+  updateBlock(blockId, patch, { refreshInspector = false } = {}) {
+    const block = this.block(blockId);
+    if (!block) return;
+    Object.assign(block, patch);
+    this.renderBlock(blockId);
+    this.renderOutline();
+    this.markDirty();
+    this.scheduleWordCount();
+    if (refreshInspector) this.inspector.render(BlockModel.clone(block));
+  }
+
+  tableAction(blockId, action) {
+    const block = this.block(blockId);
+    if (!block || block.type !== "table") return;
+    if (action === "addRow") {
+      block.rows = block.rows || [];
+      block.rows.push((block.head || []).map(() => ""));
+    } else if (action === "addColumn") {
+      block.head = block.head || [];
+      block.head.push("");
+      (block.rows || []).forEach((row) => row.push(""));
+    } else {
+      return;
+    }
+    this.renderBlock(blockId);
+    this.renderOutline();
+    this.inspector.render(BlockModel.clone(block));
+    this.markDirty();
+    this.scheduleWordCount();
+  }
+
+  // ---- title and metadata --------------------------------------------------
   bindTitle() {
-    this.elements.docTitle.addEventListener("input", () => {
-      this.elements.metaTitle.value = this.elements.docTitle.textContent.trim();
+    const title = this.elements.docTitle;
+    if (!title) return;
+    title.addEventListener("input", () => {
+      this.title = title.textContent.trim();
+      if (this.elements.metaTitle) this.elements.metaTitle.value = this.title;
       this.markDirty();
     });
-    this.elements.docTitle.addEventListener("keydown", (event) => {
+    title.addEventListener("keydown", (event) => {
       if (event.key === "Enter") event.preventDefault();
     });
-    this.elements.docTitle.addEventListener("paste", (event) => {
+    title.addEventListener("paste", (event) => {
       event.preventDefault();
       const text = event.clipboardData ? event.clipboardData.getData("text/plain") : "";
       ArticleEditor.insertPlainText(text.replace(/\s+/g, " "));
     });
   }
 
-  static insertPlainText(text) {
-    const selection = window.getSelection();
-    if (!selection || selection.rangeCount === 0) return;
-    const range = selection.getRangeAt(0);
-    range.deleteContents();
-    const inserted = document.createTextNode(text);
-    range.insertNode(inserted);
-    range.setStart(inserted, inserted.length);
-    range.collapse(true);
-    selection.removeAllRanges();
-    selection.addRange(range);
-  }
-
-  bindBlocks() {
-    this.blocks.forEach((block) => {
-      block.addEventListener("input", () => {
-        this.markDirty();
-        this.scheduleWordCount();
-      });
-      block.addEventListener("focus", () => {
-        const section = block.closest("[data-section-id]");
-        if (section) this.setActiveSection(section.id);
-      });
-      // The document is data, not markup: pasting keeps plain text only.
-      block.addEventListener("paste", (event) => {
-        event.preventDefault();
-        const text = event.clipboardData ? event.clipboardData.getData("text/plain") : "";
-        ArticleEditor.insertPlainText(text);
-      });
-    });
-    this.doc.addEventListener("keydown", (event) => {
-      if (event.altKey && event.key === "F10" && this.menu.focus()) event.preventDefault();
-    });
-  }
-
-  labelBlocks() {
-    this.blocks.forEach((block) => {
-      const section = block.closest("[data-section-id]");
-      const siblings = section ? Array.from(section.querySelectorAll(".doc-block")) : [];
-      block.setAttribute(
-        "aria-label",
-        this.t("article.doc.blockLabel", {
-          section: this.sectionTitle(section ? section.dataset.sectionId : ""),
-          index: this.i18n.number(siblings.indexOf(block) + 1),
-        })
-      );
-    });
-  }
-
-  // ---- outline -------------------------------------------------------------
-  bindOutline() {
-    this.outlineButtons = Array.from(this.outline.querySelectorAll("[data-outline]"));
-    this.outlineButtons.forEach((button) => {
-      button.addEventListener("click", () => this.goToSection(button.dataset.outline));
-    });
-  }
-
-  goToSection(sectionId) {
-    const section = this.section(sectionId);
-    if (!section) return;
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    section.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
-    this.setActiveSection(sectionId);
-  }
-
-  observeSections() {
-    this.observer = new IntersectionObserver(() => this.syncActiveSection(), {
-      root: this.canvas,
-      rootMargin: "0px 0px -55% 0px",
-      threshold: 0,
-    });
-    this.sections.forEach((section) => this.observer.observe(section));
-  }
-
-  syncActiveSection() {
-    const edge = this.canvas.getBoundingClientRect().top + 72;
-    let active = this.sections.length ? this.sections[0].id : null;
-    this.sections.forEach((section) => {
-      if (section.getBoundingClientRect().top <= edge) active = section.id;
-    });
-    if (active) this.setActiveSection(active);
-  }
-
-  setActiveSection(sectionId) {
-    this.activeSection = sectionId;
-    this.outlineButtons.forEach((button) => {
-      if (button.dataset.outline === sectionId) button.setAttribute("aria-current", "location");
-      else button.removeAttribute("aria-current");
-    });
-    if (this.elements.statusSection) {
-      this.elements.statusSection.textContent = this.sectionTitle(sectionId);
-    }
-  }
-
-  // ---- metadata ------------------------------------------------------------
   bindMetadata() {
-    if (this.elements.metadataForm) {
-      this.elements.metadataForm.addEventListener("submit", (event) => event.preventDefault());
+    const { metadataForm, metaLanguage, metaTitle, metaSummary } = this.elements;
+    if (metadataForm) metadataForm.addEventListener("submit", (event) => event.preventDefault());
+    if (metaLanguage) {
+      metaLanguage.value = this.contentLanguage;
+      metaLanguage.addEventListener("change", () =>
+        this.setContentLanguage(metaLanguage.value)
+      );
     }
-    this.elements.metaLanguage.value = this.contentLanguage;
-    this.elements.metaLanguage.addEventListener("change", () => {
-      this.setContentLanguage(this.elements.metaLanguage.value);
-    });
-    this.elements.metaTitle.addEventListener("input", () => {
-      this.elements.docTitle.textContent = this.elements.metaTitle.value;
-      this.markDirty();
-    });
-    this.elements.metaSummary.addEventListener("input", () => this.markDirty());
-    this.elements.metaTags.replaceChildren(
-      ...ARTICLE_DATA.tags.map((tag) => this.node("span", "chip", tag))
-    );
+    if (metaTitle) {
+      metaTitle.addEventListener("input", () => {
+        this.title = metaTitle.value;
+        if (this.elements.docTitle) this.elements.docTitle.textContent = metaTitle.value;
+        this.markDirty();
+      });
+    }
+    if (metaSummary) metaSummary.addEventListener("input", () => this.markDirty());
+    if (this.elements.metaTags) {
+      this.elements.metaTags.replaceChildren(
+        ...this.tags.map((tag) => this.el("span", "chip", tag))
+      );
+    }
+    if (this.elements.metaSummary) this.elements.metaSummary.value = ARTICLE_DATA.summary;
+    if (this.elements.metaSlug) this.elements.metaSlug.value = ARTICLE_DATA.slug;
   }
 
   setContentLanguage(language) {
     this.contentLanguage = language;
     this.doc.setAttribute("lang", language);
-    this.elements.docLocale.textContent = language;
-    this.elements.metaLanguage.value = language;
+    if (this.elements.docLocale) this.elements.docLocale.textContent = language;
+    if (this.elements.metaLanguage) this.elements.metaLanguage.value = language;
     this.countWords();
     this.announce(this.t("article.announce.language", { language }));
+  }
+
+  // ---- saving --------------------------------------------------------------
+  bindSaveReload() {
+    if (this.elements.saveReload) {
+      this.elements.saveReload.addEventListener("click", () => void this.reload());
+    }
+  }
+
+  markDirty() {
+    this.saveState = "dirty";
+    this.renderSaveStatus();
+    window.clearTimeout(this.saveTimer);
+    this.saveTimer = window.setTimeout(() => void this.save(), 900);
+  }
+
+  renderSaveStatus() {
+    if (!this.elements.statusSave) return;
+    const keys = {
+      saved: "article.saved",
+      dirty: "article.unsaved",
+      saving: "article.saving",
+      conflict: "article.conflict",
+      error: "article.save.error",
+    };
+    this.elements.statusSave.textContent = this.t(keys[this.saveState] || "article.saved");
+    if (this.elements.saveReload) {
+      this.elements.saveReload.hidden = this.saveState !== "conflict";
+    }
+  }
+
+  async save({ announce = false } = {}) {
+    window.clearTimeout(this.saveTimer);
+    this.saveTimer = null;
+    if (this.saveState === "saving") {
+      this.saveQueued = true;
+      return;
+    }
+    this.saveState = "saving";
+    this.renderSaveStatus();
+    const result = await this.api.save({
+      revision: this.revision,
+      version: this.version,
+      title: this.title,
+      blocks: this.blocks,
+    });
+    if (result.ok) {
+      this.revision = Number(result.data.revision) || this.revision;
+      this.saveState = "saved";
+      this.updatedAt = new Date();
+      this.renderUpdated();
+      this.renderSaveStatus();
+      if (announce) {
+        this.announce(this.t("article.announce.saved", { version: this.version }));
+      }
+    } else if (result.status === 409) {
+      this.saveState = "conflict";
+      this.renderSaveStatus();
+      this.announce(this.t("article.announce.conflict"));
+    } else if (result.status === 0 || result.status === 404) {
+      // No scenario backend in this server process: the demo stays local.
+      this.saveState = "saved";
+      this.updatedAt = new Date();
+      this.renderUpdated();
+      this.renderSaveStatus();
+    } else {
+      this.saveState = "error";
+      this.renderSaveStatus();
+      this.raise(this.t("article.save.error"));
+    }
+    if (this.saveQueued) {
+      this.saveQueued = false;
+      window.setTimeout(() => void this.save(), 0);
+    }
+  }
+
+  async reload() {
+    const snapshot = await this.api.document();
+    if (!snapshot) {
+      this.raise(this.t("article.save.reloadFailed"));
+      return;
+    }
+    this.blocks = snapshot.blocks.map((block) => BlockModel.clone(block));
+    this.version = Number(snapshot.version) || this.version;
+    this.revision = Number(snapshot.revision) || this.revision;
+    this.title = snapshot.title || this.title;
+    if (this.elements.docTitle) this.elements.docTitle.textContent = this.title;
+    if (this.elements.metaTitle) this.elements.metaTitle.value = this.title;
+    this.selectedId = this.blocks.length ? this.blocks[0].id : null;
+    this.saveState = "saved";
+    this.renderAll();
+    this.renderMeta();
+    this.renderHistory();
+    this.renderSaveStatus();
+    this.countWords();
+    this.select(this.selectedId);
+    this.announce(this.t("article.announce.reloaded", { version: this.version }));
   }
 
   // ---- word count ----------------------------------------------------------
@@ -225,27 +526,26 @@ export class ArticleEditor {
   }
 
   countWords() {
-    const text = this.blocks.map((block) => block.textContent).join(" ");
+    const text = this.blocks
+      .flatMap((block) => BlockModel.texts(block))
+      .join(" ");
     this.wordCount = ArticleEditor.countWords(text, this.contentLanguage);
     const label = this.t("article.words", { count: this.wordCount });
     if (this.elements.docWords) this.elements.docWords.textContent = label;
     if (this.elements.statusWords) this.elements.statusWords.textContent = label;
   }
 
-  // ---- save state ----------------------------------------------------------
-  markDirty() {
-    this.saveState = "dirty";
-    if (this.elements.statusSave) this.elements.statusSave.textContent = this.t("article.unsaved");
-    window.clearTimeout(this.saveTimer);
-    this.saveTimer = window.setTimeout(() => this.markSaved(), 900);
-  }
-
-  markSaved() {
-    window.clearTimeout(this.saveTimer);
-    this.saveTimer = null;
-    this.saveState = "saved";
-    this.updatedAt = new Date();
-    if (this.elements.statusSave) this.elements.statusSave.textContent = this.t("article.saved");
+  // ---- versions ------------------------------------------------------------
+  renderMeta() {
+    if (this.elements.docTitle) this.elements.docTitle.textContent = this.title;
+    if (this.elements.metaTitle) this.elements.metaTitle.value = this.title;
+    const badge = this.t("article.versionBadge", { version: this.version });
+    if (this.elements.docVersion) this.elements.docVersion.textContent = badge;
+    if (this.elements.statusVersion) this.elements.statusVersion.textContent = badge;
+    if (this.elements.docLocale) this.elements.docLocale.textContent = this.contentLanguage;
+    if (this.elements.docStatus) {
+      this.elements.docStatus.textContent = this.t(`article.status.${ARTICLE_DATA.status}`);
+    }
     this.renderUpdated();
   }
 
@@ -254,15 +554,6 @@ export class ArticleEditor {
     this.elements.docUpdated.textContent = this.t("article.meta.updated", {
       time: this.i18n.date(this.updatedAt, { dateStyle: "medium", timeStyle: "short" }),
     });
-  }
-
-  // ---- versions ------------------------------------------------------------
-  renderMeta() {
-    const badge = this.t("article.versionBadge", { version: this.version });
-    if (this.elements.docVersion) this.elements.docVersion.textContent = badge;
-    if (this.elements.statusVersion) this.elements.statusVersion.textContent = badge;
-    if (this.elements.docLocale) this.elements.docLocale.textContent = this.contentLanguage;
-    this.renderUpdated();
   }
 
   bumpVersion({ action, section }) {
@@ -291,7 +582,12 @@ export class ArticleEditor {
 
   static relative(value, i18n) {
     const seconds = Math.round((new Date(value).getTime() - Date.now()) / 1000);
-    const units = [["day", 86400], ["hour", 3600], ["minute", 60], ["second", 1]];
+    const units = [
+      ["day", 86400],
+      ["hour", 3600],
+      ["minute", 60],
+      ["second", 1],
+    ];
     const [unit, size] = units.find(([, size]) => Math.abs(seconds) >= size) || ["second", 1];
     return i18n.relative(Math.round(seconds / size), unit);
   }
@@ -301,16 +597,16 @@ export class ArticleEditor {
     if (!list) return;
     list.replaceChildren(
       ...this.history.map((entry) => {
-        const item = this.node("li", "history-item");
+        const item = this.el("li", "history-item");
         if (entry.version === this.version) item.setAttribute("aria-current", "true");
-        const badge = this.node("span", "badge numeric", `v${entry.version}`);
-        const body = this.node("div", "history-item__body");
-        body.append(this.node("p", "history-item__summary", this.historySummary(entry)));
+        const badge = this.el("span", "badge numeric", `v${entry.version}`);
+        const body = this.el("div", "history-item__body");
+        body.append(this.el("p", "history-item__summary", this.historySummary(entry)));
         body.append(
-          this.node("p", "history-item__time", ArticleEditor.relative(entry.at, this.i18n))
+          this.el("p", "history-item__time", ArticleEditor.relative(entry.at, this.i18n))
         );
         if (entry.version === this.version) {
-          body.append(this.node("span", "badge badge--ok", this.t("article.history.current")));
+          body.append(this.el("span", "badge badge--ok", this.t("article.history.current")));
         }
         item.append(badge, body);
         return item;
@@ -318,7 +614,20 @@ export class ArticleEditor {
     );
   }
 
-  // ---- selection and suggestions ------------------------------------------
+  // ---- fields and suggestions ---------------------------------------------
+  fieldElement(blockId, field) {
+    const wrapper = this.container.querySelector(`[data-block-id="${blockId}"]`);
+    if (!wrapper) return null;
+    return Array.from(wrapper.querySelectorAll("[data-field]")).find(
+      (element) => element.dataset.field === field
+    ) || null;
+  }
+
+  fieldText(blockId, field) {
+    const block = this.block(blockId);
+    return block ? BlockModel.fieldValue(block, field) : "";
+  }
+
   static rangeAt(root, start, end) {
     const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
     const range = document.createRange();
@@ -340,58 +649,250 @@ export class ArticleEditor {
     return null;
   }
 
-  apply(suggestion) {
-    const block = this.block(suggestion.blockId);
-    if (!block) return { ok: false, reason: "stale" };
-    const text = block.textContent;
-    if (text.slice(suggestion.start, suggestion.end) !== suggestion.before) {
-      return { ok: false, reason: "conflict" };
+  focusField(blockId, field, start, end) {
+    const element = this.fieldElement(blockId, field);
+    if (!element) return;
+    element.focus();
+    if (element.tagName === "TEXTAREA" || element.tagName === "INPUT") {
+      element.setSelectionRange(start, end);
+      return;
     }
-    const range = ArticleEditor.rangeAt(block, suggestion.start, suggestion.end);
-    if (!range) return { ok: false, reason: "stale" };
-    range.deleteContents();
-    const inserted = document.createTextNode(suggestion.after);
-    range.insertNode(inserted);
-    block.focus();
-    const caret = document.createRange();
-    caret.setStart(inserted, inserted.length);
-    caret.collapse(true);
-    const selection = window.getSelection();
-    selection.removeAllRanges();
-    selection.addRange(caret);
-    const version = this.bumpVersion({
-      action: suggestion.action,
-      section: suggestion.sectionTitle,
-    });
-    this.markSaved();
-    this.countWords();
-    return { ok: true, version };
-  }
-
-  returnToAnchor(suggestion) {
-    const block = this.block(suggestion.blockId);
-    if (!block) return;
-    block.focus();
-    const end = Math.min(suggestion.end, block.textContent.length);
-    const range = ArticleEditor.rangeAt(block, Math.min(suggestion.start, end), end);
+    const range = ArticleEditor.rangeAt(element, start, end);
     if (!range) return;
     const selection = window.getSelection();
     selection.removeAllRanges();
     selection.addRange(range);
   }
 
-  // ---- role, refresh, announcements ---------------------------------------
+  apply(suggestion) {
+    const block = this.block(suggestion.blockId);
+    if (!block) return { ok: false, reason: "stale" };
+    const field = suggestion.field || "text";
+    const current = BlockModel.fieldValue(block, field);
+    if (current.slice(suggestion.start, suggestion.end) !== suggestion.before) {
+      return { ok: false, reason: "conflict" };
+    }
+    const value = current.slice(0, suggestion.start) + suggestion.after +
+      current.slice(suggestion.end);
+    BlockModel.setFieldValue(block, field, value);
+    this.renderBlock(block.id);
+    this.focusField(block.id, field, suggestion.start, suggestion.start + suggestion.after.length);
+    const version = this.bumpVersion({
+      action: suggestion.action,
+      section: this.sectionTitle(block.id),
+    });
+    this.markDirty();
+    this.countWords();
+    return { ok: true, version };
+  }
+
+  returnToAnchor(suggestion) {
+    this.focusField(
+      suggestion.blockId,
+      suggestion.field || "text",
+      suggestion.start,
+      suggestion.end
+    );
+  }
+
+  async suggestRemote(payload) {
+    if (!this.remote) return null;
+    return this.api.suggest(payload);
+  }
+
+  suggestionData() {
+    return {
+      variants: this.variants,
+      translations: this.translations,
+      translationLocale: ARTICLE_DATA.translationLocale,
+    };
+  }
+
+  // ---- events --------------------------------------------------------------
+  bindContainer() {
+    this.container.addEventListener("input", (event) => this.onInput(event));
+    this.container.addEventListener("paste", (event) => this.onPaste(event));
+    this.container.addEventListener("focusin", (event) => this.onFocusIn(event));
+    this.container.addEventListener("click", (event) => this.onClick(event));
+    this.container.addEventListener("keydown", (event) => this.onKeyDown(event));
+    this.container.addEventListener("dragstart", (event) => this.onDragStart(event));
+    this.container.addEventListener("dragover", (event) => this.onDragOver(event));
+    this.container.addEventListener("dragleave", (event) => this.onDragLeave(event));
+    this.container.addEventListener("drop", (event) => this.onDrop(event));
+    this.container.addEventListener("dragend", () => this.clearDropMarks());
+  }
+
+  onInput(event) {
+    const field = event.target.closest("[data-field]");
+    if (!field) return;
+    const wrapper = field.closest("[data-block-id]");
+    const block = wrapper ? this.block(wrapper.dataset.blockId) : null;
+    if (!block) return;
+    const value =
+      field.tagName === "TEXTAREA" ? field.value : field.textContent;
+    BlockModel.setFieldValue(block, field.dataset.field, value);
+    this.markDirty();
+    this.scheduleWordCount();
+  }
+
+  onPaste(event) {
+    const field = event.target.closest("[contenteditable]");
+    if (!field || field.tagName === "TEXTAREA") return;
+    event.preventDefault();
+    const text = event.clipboardData ? event.clipboardData.getData("text/plain") : "";
+    ArticleEditor.insertPlainText(text);
+  }
+
+  static insertPlainText(text) {
+    const selection = window.getSelection();
+    if (!selection || selection.rangeCount === 0) return;
+    const range = selection.getRangeAt(0);
+    range.deleteContents();
+    const inserted = document.createTextNode(text);
+    range.insertNode(inserted);
+    range.setStart(inserted, inserted.length);
+    range.collapse(true);
+    selection.removeAllRanges();
+    selection.addRange(range);
+  }
+
+  onFocusIn(event) {
+    const wrapper = event.target.closest("[data-block-id]");
+    if (!wrapper) return;
+    if (wrapper.dataset.blockId !== this.selectedId) this.select(wrapper.dataset.blockId);
+  }
+
+  onClick(event) {
+    const action = event.target.closest("[data-block-action]");
+    if (action) {
+      const wrapper = action.closest("[data-block-id]");
+      if (!wrapper) return;
+      this.handleAction(wrapper.dataset.blockId, action.dataset.blockAction);
+      return;
+    }
+    const insert = event.target.closest(".block-gap__button");
+    if (insert) {
+      this.inserter.open(insert, { afterId: insert.dataset.insertAfter || null });
+      return;
+    }
+    const wrapper = event.target.closest("[data-block-id]");
+    if (wrapper && wrapper.dataset.blockId !== this.selectedId) {
+      this.select(wrapper.dataset.blockId);
+    }
+  }
+
+  handleAction(blockId, action) {
+    switch (action) {
+      case "up":
+        this.moveBlock(blockId, -1);
+        break;
+      case "down":
+        this.moveBlock(blockId, 1);
+        break;
+      case "duplicate":
+        this.duplicateBlock(blockId);
+        break;
+      case "remove":
+        this.removeBlock(blockId);
+        break;
+      case "inspect":
+        this.select(blockId);
+        if (this.onInspect) this.onInspect(blockId);
+        break;
+      default:
+        break;
+    }
+  }
+
+  onKeyDown(event) {
+    if (event.defaultPrevented) return;
+    const wrapper = event.target.closest("[data-block-id]");
+    if (!wrapper) return;
+    if (event.altKey && event.key === "F10") {
+      const first = wrapper.querySelector(".block__toolbar button");
+      if (first) {
+        event.preventDefault();
+        first.focus();
+      }
+      return;
+    }
+    if (event.altKey && (event.key === "ArrowUp" || event.key === "ArrowDown")) {
+      event.preventDefault();
+      this.moveBlock(wrapper.dataset.blockId, event.key === "ArrowUp" ? -1 : 1);
+      return;
+    }
+    if (event.key === "Enter" && !event.shiftKey && event.target.matches(".doc-heading")) {
+      event.preventDefault();
+      this.insertBlock("paragraph", wrapper.dataset.blockId);
+    }
+  }
+
+  // ---- drag and drop -------------------------------------------------------
+  onDragStart(event) {
+    const handle = event.target.closest("[data-drag-block]");
+    if (!handle) return;
+    this.dragId = handle.dataset.dragBlock;
+    event.dataTransfer.effectAllowed = "move";
+    event.dataTransfer.setData("text/plain", this.dragId);
+  }
+
+  onDragOver(event) {
+    if (!this.dragId) return;
+    const wrapper = event.target.closest("[data-block-id]");
+    if (!wrapper || wrapper.dataset.blockId === this.dragId) return;
+    event.preventDefault();
+    event.dataTransfer.dropEffect = "move";
+    this.clearDropMarks();
+    const rect = wrapper.getBoundingClientRect();
+    const after = event.clientY > rect.top + rect.height / 2;
+    wrapper.classList.add(after ? "block--drop-after" : "block--drop-before");
+  }
+
+  onDragLeave(event) {
+    const wrapper = event.target.closest("[data-block-id]");
+    if (wrapper) wrapper.classList.remove("block--drop-before", "block--drop-after");
+  }
+
+  onDrop(event) {
+    if (!this.dragId) return;
+    const wrapper = event.target.closest("[data-block-id]");
+    if (!wrapper) return;
+    event.preventDefault();
+    const after = wrapper.classList.contains("block--drop-after");
+    this.dropOn(this.dragId, wrapper.dataset.blockId, after);
+    this.dragId = null;
+    this.clearDropMarks();
+  }
+
+  clearDropMarks() {
+    this.container.querySelectorAll(".block").forEach((element) => {
+      element.classList.remove("block--drop-before", "block--drop-after");
+    });
+  }
+
+  dropOn(dragId, targetId, after) {
+    const from = this.indexOf(dragId);
+    const target = this.indexOf(targetId);
+    if (from < 0 || target < 0 || from === target) return;
+    let to = target + (after ? 1 : 0);
+    const [block] = this.blocks.splice(from, 1);
+    if (from < to) to -= 1;
+    this.blocks.splice(to, 0, block);
+    this.renderAll();
+    this.focusBlock(block.id);
+    this.markDirty();
+    this.announce(this.t("article.announce.moved", { index: this.i18n.number(to + 1) }));
+  }
+
+  // ---- refresh and announcements -----------------------------------------
   refresh() {
-    this.labelBlocks();
+    this.renderAll();
     this.renderMeta();
     this.renderHistory();
     this.countWords();
-    this.setActiveSection(this.activeSection);
-    if (this.elements.statusSave) {
-      this.elements.statusSave.textContent = this.t(
-        this.saveState === "dirty" ? "article.unsaved" : "article.saved"
-      );
-    }
+    this.renderSaveStatus();
+    this.select(this.selectedId);
+    if (this.elements.docTitle) this.elements.docTitle.textContent = this.title;
   }
 
   announce(message) {
@@ -399,6 +900,14 @@ export class ArticleEditor {
     this.live.textContent = "";
     window.setTimeout(() => {
       this.live.textContent = message;
+    }, 30);
+  }
+
+  raise(message) {
+    if (!this.alertLive) return;
+    this.alertLive.textContent = "";
+    window.setTimeout(() => {
+      this.alertLive.textContent = message;
     }, 30);
   }
 }
@@ -411,6 +920,7 @@ export class SelectionMenu {
     this.buttons = Array.from(element.querySelectorAll("button[data-action]"));
     this.selection = null;
     this.range = null;
+    this.textarea = null;
     this.suppressed = false;
     element.hidden = true;
     element.addEventListener("pointerdown", (event) => event.preventDefault());
@@ -419,6 +929,9 @@ export class SelectionMenu {
     });
     element.addEventListener("keydown", (event) => this.onKeyDown(event));
     document.addEventListener("selectionchange", () => this.onSelectionChange());
+    doc.addEventListener("select", (event) => this.onControlChange(event), true);
+    doc.addEventListener("keyup", (event) => this.onControlChange(event));
+    doc.addEventListener("pointerup", (event) => this.onControlChange(event));
     window.addEventListener(
       "scroll",
       () => {
@@ -435,32 +948,57 @@ export class SelectionMenu {
     });
   }
 
-  blockOf(node) {
+  fieldOf(node) {
     const element = node && node.nodeType === Node.ELEMENT_NODE ? node : node.parentElement;
-    return element ? element.closest(".doc-block") : null;
+    return element ? element.closest("[data-field]") : null;
   }
 
   capture() {
+    const active = document.activeElement;
+    if (active && active.matches("textarea[data-field]")) return this.captureTextarea(active);
     const selection = window.getSelection();
     if (!selection || selection.rangeCount === 0 || selection.isCollapsed) return null;
     const range = selection.getRangeAt(0);
-    const block = this.blockOf(range.startContainer);
-    if (!block || block !== this.blockOf(range.endContainer)) return null;
-    if (!this.doc.contains(block)) return null;
+    const field = this.fieldOf(range.startContainer);
+    if (!field || field !== this.fieldOf(range.endContainer)) return null;
+    if (!this.doc.contains(field)) return null;
     const quote = range.toString();
     if (!quote.trim()) return null;
     const prefix = range.cloneRange();
-    prefix.selectNodeContents(block);
+    prefix.selectNodeContents(field);
     prefix.setEnd(range.startContainer, range.startOffset);
     const start = prefix.toString().length;
-    const section = block.closest("[data-section-id]");
+    const wrapper = field.closest("[data-block-id]");
+    if (!wrapper) return null;
     return {
-      blockId: block.dataset.blockId,
-      sectionId: section ? section.dataset.sectionId : null,
+      blockId: wrapper.dataset.blockId,
+      field: field.dataset.field,
       start,
       end: start + quote.length,
       quote,
     };
+  }
+
+  captureTextarea(textarea) {
+    const start = textarea.selectionStart;
+    const end = textarea.selectionEnd;
+    if (start === end) return null;
+    const quote = textarea.value.slice(start, end);
+    if (!quote.trim()) return null;
+    const wrapper = textarea.closest("[data-block-id]");
+    if (!wrapper) return null;
+    return {
+      blockId: wrapper.dataset.blockId,
+      field: textarea.dataset.field,
+      start,
+      end,
+      quote,
+    };
+  }
+
+  onControlChange(event) {
+    if (!event.target.matches("textarea[data-field]")) return;
+    this.onSelectionChange();
   }
 
   onSelectionChange() {
@@ -471,7 +1009,14 @@ export class SelectionMenu {
       return;
     }
     this.selection = selection;
-    this.range = window.getSelection().getRangeAt(0).cloneRange();
+    const active = document.activeElement;
+    if (active && active.matches("textarea[data-field]")) {
+      this.textarea = active;
+      this.range = null;
+    } else {
+      this.textarea = null;
+      this.range = window.getSelection().getRangeAt(0).cloneRange();
+    }
     this.show();
   }
 
@@ -482,8 +1027,9 @@ export class SelectionMenu {
   }
 
   position() {
-    if (!this.range) return;
-    const anchor = this.range.getBoundingClientRect();
+    let anchor = null;
+    if (this.textarea) anchor = this.textarea.getBoundingClientRect();
+    else if (this.range) anchor = this.range.getBoundingClientRect();
     if (!anchor || (anchor.width === 0 && anchor.height === 0)) {
       this.hide();
       return;
@@ -503,6 +1049,7 @@ export class SelectionMenu {
     this.element.hidden = true;
     this.selection = null;
     this.range = null;
+    this.textarea = null;
   }
 
   focus() {
@@ -522,15 +1069,22 @@ export class SelectionMenu {
   }
 
   returnToSelection() {
+    const selection = this.selection;
     const range = this.range;
-    const block = range ? this.blockOf(range.startContainer) : null;
+    const textarea = this.textarea;
     this.hide();
-    if (block) block.focus();
+    if (textarea && selection) {
+      textarea.focus();
+      textarea.setSelectionRange(selection.start, selection.end);
+      return;
+    }
     if (!range) return;
+    const field = this.fieldOf(range.startContainer);
+    if (field) field.focus();
     this.suppressed = true;
-    const selection = window.getSelection();
-    selection.removeAllRanges();
-    selection.addRange(range);
+    const active = window.getSelection();
+    active.removeAllRanges();
+    active.addRange(range);
     window.setTimeout(() => {
       this.suppressed = false;
     }, 0);

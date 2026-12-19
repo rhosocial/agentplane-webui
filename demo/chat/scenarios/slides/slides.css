@@ -956,6 +956,30 @@
   border-color: var(--danger);
 }
 
+/* ---- toasts -------------------------------------------------------------- */
+.toasts {
+  position: fixed;
+  inset-block-end: var(--space-4);
+  inset-inline: 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  align-items: center;
+  pointer-events: none;
+}
+
+.toast {
+  max-inline-size: min(90vw, 32rem);
+  padding: var(--space-2) var(--space-3);
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow-md);
+  font-size: 0.85rem;
+}
+
 /* ---- responsive ---------------------------------------------------------- */
 @media (max-width: 90rem) {
   .deck-shell {

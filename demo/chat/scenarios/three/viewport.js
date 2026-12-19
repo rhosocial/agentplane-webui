@@ -62,6 +62,11 @@ export class Viewport {
     this.frame = null;
     this.width = 0;
     this.height = 0;
+    this.orbitOffset = 0;
+    this.zoom = 1;
+    this.turntableAngle = 0;
+    this.turntableFrame = null;
+    this.reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     this.store.subscribe(() => this.render());
     if (typeof ResizeObserver !== "undefined") {
       this.observer = new ResizeObserver(() => this.resize());
@@ -97,6 +102,39 @@ export class Viewport {
     });
   }
 
+  // ---- shared interaction surface -----------------------------------------
+  //: The WebGL viewport implements the same methods, so the page's keyboard
+  //: and turntable controls do not care which renderer is active.
+  setTurntable(enabled) {
+    if (this.turntableFrame !== null) {
+      window.cancelAnimationFrame(this.turntableFrame);
+      this.turntableFrame = null;
+    }
+    if (!enabled || this.reducedMotion.matches) return;
+    const spin = () => {
+      this.turntableAngle = (this.turntableAngle + 0.5) % 360;
+      this.render();
+      this.turntableFrame = window.requestAnimationFrame(spin);
+    };
+    this.turntableFrame = window.requestAnimationFrame(spin);
+  }
+
+  orbit(delta) {
+    this.orbitOffset += delta;
+    this.render();
+  }
+
+  zoom(factor) {
+    this.zoom = Math.max(0.4, Math.min(3, this.zoom * factor));
+    this.render();
+  }
+
+  resetView() {
+    this.orbitOffset = 0;
+    this.zoom = 1;
+    this.render();
+  }
+
   draw() {
     if (!this.width || !this.height) return;
     const view = this.getView();
@@ -121,9 +159,9 @@ export class Viewport {
 
   // ---- painting -----------------------------------------------------------
   paint(ctx, width, height, tokens, view, { highlight = true } = {}) {
-    const scale = Math.min(width, height) * 0.155;
+    const scale = Math.min(width, height) * 0.155 * this.zoom;
     const centre = { x: width / 2, y: height * 0.65 };
-    const orbit = view.orbit || 0;
+    const orbit = (view.orbit || 0) + this.orbitOffset + this.turntableAngle;
     const project = (point) => {
       const [x, y, z] = Viewport.rotate(point, orbit);
       return { x: centre.x + x * scale, y: centre.y - y * scale + z * scale * 0.45, depth: z };

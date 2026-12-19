@@ -1,16 +1,19 @@
 // demo/chat/scenarios/three/three.js
 // Entry point of the 3D Copilot scenario: language catalogues, the four
 // presentation axes, the editor shell (scene tree, viewport, inspector,
-// timeline) and the scripted chat side panel. There is no backend: the chat
-// timeline and every tool result are local.
+// timeline) and the scripted chat side panel.
 //
-// No three.js build exists on this machine, so the viewport is the Canvas 2D
-// implementation in viewport.js; this file never loads an external library.
+// The viewport prefers the real three.js renderer in webgl-viewport.js. That
+// module is imported dynamically because three.js comes from the CDN pinned in
+// the page's import map (see CDN.md): when the import fails the Canvas 2D
+// preview in viewport.js takes over and the renderer line says so. Everything
+// else on the page stays local.
 
 import { LANGUAGES } from "../../../languages.js";
 import { WebUiComposer } from "../../../../src/rhosocial/webui/static/js/composer.js";
 import { WebUiI18n } from "../../../../src/rhosocial/webui/static/js/i18n.js";
 import { WebUiMenu } from "../../../../src/rhosocial/webui/static/js/menu.js";
+import { ScenarioApi } from "./api.js";
 import { ChatDemo } from "./chat-demo.js";
 import { Inspector } from "./inspector.js";
 import { SceneStore } from "./scene-store.js";
@@ -18,7 +21,7 @@ import { SceneTree } from "./scene-tree.js";
 import { Timeline } from "./timeline.js";
 import { Viewport } from "./viewport.js";
 
-(() => {
+void (async () => {
   "use strict";
 
   // ---- i18n and presentation axes -----------------------------------------
@@ -132,10 +135,9 @@ import { Viewport } from "./viewport.js";
 
   // ---- editor state -------------------------------------------------------
   const store = new SceneStore();
+  const api = new ScenarioApi();
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   let viewport = null;
-  let turntableAngle = 0;
-  let turntableFrame = null;
 
   const timeline = new Timeline({
     root: document.getElementById("timeline"),
@@ -147,15 +149,80 @@ import { Viewport } from "./viewport.js";
     },
   });
 
-  viewport = new Viewport({
-    canvas: document.getElementById("viewport-canvas"),
-    store,
-    getView: () => {
-      const values = timeline.values();
-      return { ...values, orbit: values.orbit + turntableAngle };
-    },
+  // ---- viewport: three.js when reachable, Canvas 2D otherwise --------------
+  const canvas = document.getElementById("viewport-canvas");
+  const rendererLine = document.getElementById("viewport-renderer");
+
+  const setRendererLine = (key, params = {}) => {
+    rendererLine.setAttribute("data-i18n", key);
+    if (Object.keys(params).length) {
+      rendererLine.setAttribute("data-i18n-params", JSON.stringify(params));
+    } else {
+      rendererLine.removeAttribute("data-i18n-params");
+    }
+    rendererLine.textContent = i18n.t(key, params);
+  };
+
+  const importWithTimeout = (url, milliseconds) => {
+    let timer = null;
+    const timeout = new Promise((resolve, reject) => {
+      timer = window.setTimeout(() => reject(new Error("timeout")), milliseconds);
+    });
+    return Promise.race([import(url), timeout]).finally(() => window.clearTimeout(timer));
+  };
+
+  const getView = () => timeline.values();
+
+  try {
+    const { WebGLViewport } = await importWithTimeout("./webgl-viewport.js", 6000);
+    viewport = new WebGLViewport({
+      canvas,
+      store,
+      getView,
+      onStatus: (status) => {
+        if (status === "lost") setRendererLine("threejs.viewport.rendererLost");
+      },
+    });
+    setRendererLine("threejs.viewport.rendererWebgl", { version: `r${WebGLViewport.revision}` });
+  } catch {
+    try {
+      viewport = new Viewport({ canvas, store, getView });
+      setRendererLine("threejs.viewport.rendererFallback");
+    } catch {
+      viewport = {
+        render() {},
+        setTurntable() {},
+        orbit() {},
+        zoom() {},
+        resetView() {},
+        focusSelection() {},
+        snapshot() {
+          return null;
+        },
+      };
+      setRendererLine("threejs.viewport.rendererUnsupported");
+    }
+  }
+
+  // ---- mock service (best effort) -----------------------------------------
+  void api.scene().then((data) => {
+    if (data && data.scene) store.hydrate(data.scene, data.sceneVersion);
   });
 
+  const requestEffect = (effect) => {
+    const targetId = store.selection.id;
+    void api
+      .effect({ kind: effect.kind, targetId, params: effect.params })
+      .then((data) => {
+        const preset = data && data.effect ? data.effect : null;
+        if (!preset || !preset.params) return;
+        Object.entries(preset.params).forEach(([key, value]) => {
+          if (typeof value === "number") store.setEffectParam(effect.id, key, value);
+        });
+      });
+  };
+
+  // ---- editor panes -------------------------------------------------------
   new SceneTree({
     root: document.getElementById("scene-tree"),
     store,
@@ -165,6 +232,7 @@ import { Viewport } from "./viewport.js";
     root: document.getElementById("inspector"),
     store,
     i18n,
+    onEffect: requestEffect,
   });
   const chat = new ChatDemo({
     root: document.getElementById("chat-panel"),
@@ -197,7 +265,15 @@ import { Viewport } from "./viewport.js";
   commitButton.addEventListener("click", () => {
     if (!store.dirty) return;
     const version = store.commit();
-    announce(i18n.t("threejs.announce.commit", { version }));
+    void api.commit(version).then((data) => {
+      if (data && Number.isInteger(data.stored) && data.stored !== version) {
+        announce(i18n.t("threejs.announce.stale", { version: data.stored }));
+      } else if (data && Number.isInteger(data.stored)) {
+        announce(i18n.t("threejs.announce.stored", { version: data.stored }));
+      } else {
+        announce(i18n.t("threejs.announce.commit", { version }));
+      }
+    });
   });
 
   // ---- text equivalents of the viewport -----------------------------------
@@ -253,6 +329,7 @@ import { Viewport } from "./viewport.js";
       `[role="treeitem"][data-node="${store.selection.id}"]`
     );
     if (item) item.focus();
+    if (viewport.focusSelection) viewport.focusSelection();
   });
 
   const snapshotButton = document.getElementById("snapshot-button");
@@ -273,23 +350,53 @@ import { Viewport } from "./viewport.js";
     announce(i18n.t("threejs.announce.snapshot"));
   });
 
-  const turntable = document.getElementById("turntable-toggle");
-  const spin = () => {
-    turntableAngle = (turntableAngle + 0.5) % 360;
-    viewport.render();
-    turntableFrame = window.requestAnimationFrame(spin);
-  };
-  turntable.addEventListener("change", () => {
-    if (turntable.checked && !reducedMotion.matches) {
-      spin();
-    } else if (turntableFrame !== null) {
-      window.cancelAnimationFrame(turntableFrame);
-      turntableFrame = null;
+  // ---- camera keys and turntable ------------------------------------------
+  const stage = document.querySelector(".viewport__stage");
+  stage.addEventListener("keydown", (event) => {
+    if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) return;
+    const step = event.shiftKey ? 30 : 10;
+    let handled = true;
+    switch (event.key) {
+      case "ArrowLeft":
+        viewport.orbit(-step, 0);
+        break;
+      case "ArrowRight":
+        viewport.orbit(step, 0);
+        break;
+      case "ArrowUp":
+        viewport.orbit(0, -step);
+        break;
+      case "ArrowDown":
+        viewport.orbit(0, step);
+        break;
+      case "+":
+      case "=":
+        viewport.zoom(1.15);
+        break;
+      case "-":
+        viewport.zoom(1 / 1.15);
+        break;
+      case "0":
+      case "Home":
+        viewport.resetView();
+        break;
+      default:
+        handled = false;
     }
+    if (handled) event.preventDefault();
   });
-  if (reducedMotion.matches) {
-    turntable.disabled = true;
-  }
+
+  const turntable = document.getElementById("turntable-toggle");
+  turntable.addEventListener("change", () => viewport.setTurntable(turntable.checked));
+  const syncTurntable = () => {
+    turntable.disabled = reducedMotion.matches;
+    if (reducedMotion.matches) {
+      turntable.checked = false;
+      viewport.setTurntable(false);
+    }
+  };
+  reducedMotion.addEventListener("change", syncTurntable);
+  syncTurntable();
 
   // ---- editor shortcuts ---------------------------------------------------
   document.addEventListener("keydown", (event) => {

@@ -172,6 +172,29 @@ export class SceneStore {
     this.listeners.forEach((listener) => listener(this, reason));
   }
 
+  // ---- hydration ----------------------------------------------------------
+  //: Replaces the document with one served by the mock backend. It is
+  //: deliberately conservative: a malformed document, or one that arrives
+  //: after local edits, is ignored and the local document stays.
+  hydrate(document, version = null) {
+    if (this.dirty) return false;
+    if (!document || !Array.isArray(document.nodes) || !Array.isArray(document.materials)) {
+      return false;
+    }
+    const validNodes = document.nodes.every(
+      (node) => node && typeof node.id === "string" && node.transform
+    );
+    if (!validNodes) return false;
+    this.nodes = SceneStore.clone(document.nodes);
+    this.materials = SceneStore.clone(document.materials);
+    this.effects = Array.isArray(document.effects) ? SceneStore.clone(document.effects) : [];
+    this.effectCounter = Math.max(this.effectCounter, this.effects.length);
+    if (Number.isInteger(version) && version > 0) this.version = version;
+    if (!this.node(this.selection.id)) this.selection = SceneStore.defaultSelection();
+    this.notify("hydrate");
+    return true;
+  }
+
   // ---- reads --------------------------------------------------------------
   node(id) {
     return this.nodes.find((item) => item.id === id) || null;
@@ -295,6 +318,16 @@ export class SceneStore {
   }
 
   // ---- effect stack -------------------------------------------------------
+  //: Each effect kind owns its parameters; the mock backend in backend.py
+  //: validates against the same table.
+  static EFFECT_DEFAULTS = {
+    bloom: { strength: 0.6 },
+    outline: { width: 1.5 },
+    noise: { strength: 0.3 },
+    glow: { strength: 0.85 },
+    drift: { amplitude: 0.4 },
+  };
+
   addEffect(kind, params = {}) {
     if (this.effects.some((item) => item.kind === kind)) return null;
     this.effectCounter += 1;
@@ -302,7 +335,7 @@ export class SceneStore {
       id: `fx-${this.effectCounter}`,
       kind,
       enabled: true,
-      params: { strength: 0.7, ...params },
+      params: { ...(SceneStore.EFFECT_DEFAULTS[kind] || { strength: 0.7 }), ...params },
     };
     this.effects.push(effect);
     this.dirty = true;

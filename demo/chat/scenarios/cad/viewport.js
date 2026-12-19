@@ -25,8 +25,9 @@ export class CadViewport {
     this.height = 0;
     this.ghost = null;
     this.manual = false;
-    this.minScale = 0.4;
+    this.minScale = 0.01;
     this.maxScale = 40;
+    this.fitScale = CadViewport.BASE_SCALE;
     this.observer = new ResizeObserver(() => this.resize());
   }
 
@@ -69,6 +70,7 @@ export class CadViewport {
     const scaleX = (this.width - margin * 2) / Math.max(bounds.width, 1);
     const scaleY = (this.height - margin * 2) / Math.max(bounds.height, 1);
     this.scale = Math.min(Math.max(Math.min(scaleX, scaleY), this.minScale), this.maxScale);
+    this.fitScale = this.scale;
     const centerX = (bounds.minX + bounds.maxX) / 2;
     const centerY = (bounds.minY + bounds.maxY) / 2;
     this.translateX = this.width / 2 - centerX * this.scale;
@@ -102,7 +104,7 @@ export class CadViewport {
   }
 
   get zoomRatio() {
-    return this.scale / CadViewport.BASE_SCALE;
+    return this.scale / (this.fitScale || CadViewport.BASE_SCALE);
   }
 
   // ---- ghost of a proposal ------------------------------------------------
@@ -147,17 +149,20 @@ export class CadViewport {
     return rect;
   }
 
+  // The grid keeps a readable screen spacing at any zoom: the smallest
+  // round millimetre step whose minor lines are at least 6 px apart.
+  gridStep() {
+    const steps = [10, 50, 100, 500, 1000, 5000, 10000];
+    return steps.find((step) => step * this.scale >= 6) || steps[steps.length - 1];
+  }
+
   renderGrid() {
     const group = this.svgElement("g", {}, "cad-grid");
     const minor = this.svgElement("g", {}, "cad-grid__minor");
     const major = this.svgElement("g", {}, "cad-grid__major");
-    const step = CAD_GRID_STEP * this.scale;
-    if (step >= 5) {
-      this.gridLines(step, minor);
-      this.gridLines(step * 5, major);
-    } else if (step * 5 >= 5) {
-      this.gridLines(step * 5, major);
-    }
+    const step = this.gridStep() * this.scale;
+    this.gridLines(step, minor);
+    this.gridLines(step * 5, major);
     group.append(minor, major);
     return group;
   }
@@ -212,6 +217,8 @@ export class CadViewport {
       {},
       ghost ? "cad-entity cad-entity--ghost" : "cad-entity"
     );
+    group.dataset.layer = entity.layerId;
+    group.dataset.kind = entity.kind;
     group.style.setProperty(
       "--cad-entity-color",
       `var(--cad-${layer ? layer.colorId : "layer-4"})`
@@ -223,7 +230,8 @@ export class CadViewport {
     const shape = this.shape(entity);
     if (shape) group.append(shape);
     if (!ghost && this.app.drawing.isSelectable(entity)) {
-      group.append(this.hitShape(entity));
+      const hit = this.hitShape(entity);
+      if (hit) group.append(hit);
       group.addEventListener("click", (event) => this.onEntityClick(event, entity));
     }
     return group;
@@ -269,8 +277,32 @@ export class CadViewport {
         "cad-shape"
       );
     }
+    if (entity.kind === "text") return this.textShape(entity);
     if (entity.kind === "dimension") return this.dimensionShape(entity);
     return null;
+  }
+
+  // Labels keep a screen-readable size: they scale with the drawing but stay
+  // between 9 and 18 px, so the plan reads at fit zoom and at detail zoom.
+  fontSize(entity) {
+    return Math.min(Math.max(entity.height * this.scale, 9), 18);
+  }
+
+  textShape(entity) {
+    const position = this.project(entity.position);
+    const node = this.svgElement(
+      "text",
+      {
+        x: position.x,
+        y: position.y,
+        "text-anchor": "middle",
+        "dominant-baseline": "central",
+      },
+      "cad-label"
+    );
+    node.style.fontSize = `${this.fontSize(entity)}px`;
+    node.textContent = this.app.t(entity.textKey);
+    return node;
   }
 
   arcPath(center, radius, startAngle, endAngle) {
@@ -401,6 +433,21 @@ export class CadViewport {
         "cad-hit"
       );
     }
+    if (entity.kind === "text") {
+      const position = this.project(entity.position);
+      const size = this.fontSize(entity);
+      const width = Math.max(this.app.t(entity.textKey).length * size * 0.7, size);
+      return this.svgElement(
+        "rect",
+        {
+          x: position.x - width / 2,
+          y: position.y - size,
+          width,
+          height: size * 2,
+        },
+        "cad-hit cad-hit--text"
+      );
+    }
     if (entity.kind === "dimension") {
       const geometry = CadDrawing.dimensionGeometry(entity, this.app.drawing);
       if (!geometry) return null;
@@ -442,7 +489,7 @@ export class CadViewport {
     this.app.selection.list().forEach((id) => {
       const entity = this.app.drawing.entity(id);
       if (!entity) return;
-      if (entity.kind !== "dimension") {
+      if (entity.kind !== "dimension" && entity.kind !== "text") {
         const halo = this.shape(entity);
         if (halo) {
           halo.setAttribute("class", "cad-selection-shape");

@@ -1,69 +1,10 @@
 // demo/chat/scenarios/cad/drawing.js
 // The CAD drawing model of the Copilot scenario: layers, the typed entity
 // union, the undoable version history and the selection set. Geometry stays
-// in drawing units (millimetres) until a formatter turns it into text.
+// in drawing units (millimetres) until a formatter turns it into text; the
+// plan itself is data (plan.json), shared with the scenario's mock backend.
 
 export const CAD_GRID_STEP = 10;
-
-// The fixture drawing: a small floor plan with one entity of each supported
-// kind. Entities are plain discriminated objects; behaviour lives in the
-// classes below.
-export const CAD_DOCUMENT = {
-  id: "plan-a",
-  version: 1,
-  units: "mm",
-  layers: [
-    { id: "walls", nameKey: "cad.layer.walls", colorId: "layer-1", visible: true, locked: false },
-    {
-      id: "outline",
-      nameKey: "cad.layer.outline",
-      colorId: "layer-2",
-      visible: true,
-      locked: false,
-    },
-    { id: "doors", nameKey: "cad.layer.doors", colorId: "layer-3", visible: true, locked: false },
-    {
-      id: "dimensions",
-      nameKey: "cad.layer.dimensions",
-      colorId: "layer-4",
-      visible: true,
-      locked: false,
-    },
-  ],
-  entities: [
-    { kind: "line", id: "wall-a", layerId: "walls", a: { x: 0, y: 0 }, b: { x: 120, y: 0 } },
-    { kind: "line", id: "wall-b", layerId: "walls", a: { x: 120, y: 0 }, b: { x: 120, y: 40 } },
-    {
-      kind: "polyline",
-      id: "outline-1",
-      layerId: "outline",
-      points: [
-        { x: 20, y: 20 },
-        { x: 100, y: 20 },
-        { x: 100, y: 80 },
-        { x: 20, y: 80 },
-      ],
-      closed: true,
-    },
-    {
-      kind: "arc",
-      id: "door-1",
-      layerId: "doors",
-      center: { x: 60, y: 20 },
-      radius: 30,
-      startAngle: 0,
-      endAngle: Math.PI / 2,
-    },
-    {
-      kind: "dimension",
-      id: "dim-1",
-      layerId: "dimensions",
-      dimKind: "linear",
-      refs: ["wall-a"],
-      offset: -20,
-    },
-  ],
-};
 
 export class CadGeometry {
   static distance(a, b) {
@@ -87,6 +28,15 @@ export class CadGeometry {
       total += CadGeometry.distance(points[points.length - 1], points[0]);
     }
     return total;
+  }
+
+  static pointsSize(points) {
+    const xs = points.map((point) => point.x);
+    const ys = points.map((point) => point.y);
+    return {
+      width: Math.max(...xs) - Math.min(...xs),
+      height: Math.max(...ys) - Math.min(...ys),
+    };
   }
 
   // Counter-clockwise sweep of an arc, always in (0, 2π].
@@ -212,6 +162,11 @@ export class CadDrawing {
     this.gestureOpen = false;
   }
 
+  // The document shown when the plan cannot be loaded: the shell stays usable.
+  static empty() {
+    return { id: "plan-a", version: 1, units: "mm", layers: [], entities: [] };
+  }
+
   get version() {
     return this.document.version;
   }
@@ -279,6 +234,8 @@ export class CadDrawing {
         return [entity.a, entity.b];
       case "polyline":
         return entity.points;
+      case "text":
+        return [entity.position];
       case "arc":
       case "circle": {
         const radius = entity.radius;
@@ -296,13 +253,18 @@ export class CadDrawing {
     }
   }
 
-  // A linear dimension references a line: its extension lines start at the
-  // referenced endpoints and are offset perpendicular by the entity offset.
+  // A linear dimension measures two points. They come either from the entity
+  // itself (a and b, as the apartment plan stores them) or from the endpoints
+  // of a referenced line; the offset puts the dimension line to one side.
   static dimensionGeometry(entity, drawing) {
-    const reference = drawing.entity(entity.refs[0]);
-    if (!reference || reference.kind !== "line") return null;
-    const a = reference.a;
-    const b = reference.b;
+    let a = entity.a || null;
+    let b = entity.b || null;
+    if (!a || !b) {
+      const reference = drawing.entity(entity.refs[0]);
+      if (!reference || reference.kind !== "line") return null;
+      a = reference.a;
+      b = reference.b;
+    }
     const length = CadGeometry.distance(a, b);
     if (length === 0) return null;
     const direction = { x: (b.x - a.x) / length, y: (b.y - a.y) / length };
@@ -387,6 +349,8 @@ export class CadDrawing {
       entity.points = entity.points.map((point) => CadGeometry.move(point, dx, dy));
     } else if (entity.kind === "arc" || entity.kind === "circle") {
       entity.center = CadGeometry.move(entity.center, dx, dy);
+    } else if (entity.kind === "text") {
+      entity.position = CadGeometry.move(entity.position, dx, dy);
     }
   }
 
@@ -408,28 +372,34 @@ export class CadProposal {
     return this.state === "pending";
   }
 
-  // The scripted edit: complete the left wall and resize the door swing. The
-  // radius toggles so the demo stays useful after an apply and an undo.
+  // The scripted edit on the apartment plan: add a dining sideboard and move
+  // the living-room width dimension out by 200 mm. The offset toggles so the
+  // demo stays useful after an apply and an undo.
   static demo(drawing) {
     const operations = [];
-    if (!drawing.entity("wall-c")) {
+    if (!drawing.entity("furn-sideboard")) {
       operations.push({
         op: "add",
         entity: {
-          kind: "line",
-          id: "wall-c",
-          layerId: "walls",
-          a: { x: 0, y: 0 },
-          b: { x: 0, y: 60 },
+          kind: "polyline",
+          id: "furn-sideboard",
+          layerId: "furniture",
+          points: [
+            { x: 3720, y: 8900 },
+            { x: 4320, y: 8900 },
+            { x: 4320, y: 9480 },
+            { x: 3720, y: 9480 },
+          ],
+          closed: true,
         },
       });
     }
-    const door = drawing.entity("door-1");
-    if (door) {
+    const dimension = drawing.entity("dim-living-width");
+    if (dimension) {
       operations.push({
         op: "update",
-        id: door.id,
-        patch: { radius: door.radius === 30 ? 40 : 30 },
+        id: dimension.id,
+        patch: { offset: dimension.offset === 300 ? 500 : 300 },
       });
     }
     return operations;
@@ -464,6 +434,10 @@ export class CadEntityView {
     return this.t(`cad.entity.${this.entity.kind}`);
   }
 
+  get label() {
+    return this.entity.kind === "text" ? this.t(this.entity.textKey) : "";
+  }
+
   get selectable() {
     return this.drawing.isSelectable(this.entity);
   }
@@ -496,11 +470,17 @@ export class CadEntityView {
     switch (entity.kind) {
       case "line":
         return `${this.units.point(entity.a)} → ${this.units.point(entity.b)}`;
-      case "polyline":
+      case "polyline": {
+        const size = CadGeometry.pointsSize(entity.points);
         return this.t("cad.summary.polyline", {
           points: this.units.integer(entity.points.length),
           state: this.t(entity.closed ? "cad.summary.closed" : "cad.summary.open"),
+          width: this.units.length(size.width),
+          height: this.units.length(size.height),
         });
+      }
+      case "text":
+        return this.label;
       case "arc":
         return `R ${this.units.number(entity.radius)} · ${this.units.angle(
           CadGeometry.sweep(entity.startAngle, entity.endAngle)
@@ -526,6 +506,7 @@ export class CadEntityView {
         { labelKey: "cad.inspector.length", value: this.units.length(this.length), numeric: true }
       );
     } else if (entity.kind === "polyline") {
+      const size = CadGeometry.pointsSize(entity.points);
       fields.push(
         {
           labelKey: "cad.inspector.points",
@@ -536,7 +517,22 @@ export class CadEntityView {
           labelKey: "cad.inspector.closed",
           value: this.t(entity.closed ? "cad.yes" : "cad.no"),
         },
+        {
+          labelKey: "cad.inspector.size",
+          value: `${this.units.length(size.width)} × ${this.units.length(size.height)}`,
+          numeric: true,
+        },
         { labelKey: "cad.inspector.length", value: this.units.length(this.length), numeric: true }
+      );
+    } else if (entity.kind === "text") {
+      fields.push(
+        { labelKey: "cad.inspector.text", value: this.label },
+        {
+          labelKey: "cad.inspector.position",
+          value: this.units.point(entity.position),
+          numeric: true,
+        },
+        { labelKey: "cad.inspector.height", value: this.units.length(entity.height), numeric: true }
       );
     } else if (entity.kind === "arc") {
       fields.push(
@@ -560,13 +556,19 @@ export class CadEntityView {
     } else if (entity.kind === "dimension") {
       fields.push(
         { labelKey: "cad.inspector.value", value: this.units.length(this.length), numeric: true },
-        { labelKey: "cad.inspector.refs", value: entity.refs.join(", "), numeric: true },
         {
           labelKey: "cad.inspector.offset",
           value: this.units.length(entity.offset || 0),
           numeric: true,
         }
       );
+      if (entity.refs.length) {
+        fields.push({
+          labelKey: "cad.inspector.refs",
+          value: entity.refs.join(", "),
+          numeric: true,
+        });
+      }
     }
     return fields;
   }
@@ -617,6 +619,12 @@ export class CadEntityView {
         },
       };
     }
+    if (entity.kind === "text") {
+      return {
+        key: "cad.chat.explain.text",
+        params: { id: entity.id, layer: this.layerName, text: this.label },
+      };
+    }
     if (entity.kind === "arc") {
       return {
         key: "cad.chat.explain.arc",
@@ -646,6 +654,7 @@ export class CadEntityView {
     const entity = this.entity;
     if (entity.kind === "line") return [entity.a, entity.b];
     if (entity.kind === "polyline") return entity.points;
+    if (entity.kind === "text") return [entity.position];
     if (entity.kind === "arc") {
       return [
         entity.center,

@@ -107,12 +107,7 @@
   <aside class="editor-outline" aria-labelledby="outline-title">
     <h2 class="editor-outline__title" id="outline-title" data-i18n="article.outline.label"></h2>
     <nav aria-labelledby="outline-title">
-      <ol class="outline-list" id="outline-list">
-        <li><button class="outline-item" type="button" data-outline="section-1">Start with the reader</button></li>
-        <li><button class="outline-item" type="button" data-outline="section-2">Tokens before components</button></li>
-        <li><button class="outline-item" type="button" data-outline="section-3">Mirror, don’t repaint</button></li>
-        <li><button class="outline-item" type="button" data-outline="section-4">Test what you cannot see</button></li>
-      </ol>
+      <ol class="outline-list" id="outline-list"></ol>
     </nav>
     <p class="editor-outline__hint small muted" data-i18n="article.outline.hint"></p>
   </aside>
@@ -121,39 +116,16 @@
     <article class="doc" id="doc" lang="en" dir="auto" aria-labelledby="doc-title">
       <header class="doc-head">
         <p class="doc-eyebrow small muted" data-i18n="article.doc.eyebrow"></p>
-        <h1 class="doc-title" id="doc-title" contenteditable="true" spellcheck="true" aria-multiline="false" data-i18n-aria-label="article.doc.titleLabel">The Quiet Web</h1>
+        <h1 class="doc-title" id="doc-title" contenteditable="true" spellcheck="true" aria-multiline="false" data-i18n-aria-label="article.doc.titleLabel"></h1>
         <div class="doc-meta">
-          <span class="badge" id="doc-status" data-i18n="article.status.draft"></span>
-          <span class="badge badge--muted" id="doc-locale">en</span>
-          <span class="badge badge--info" id="doc-version">v3</span>
+          <span class="badge" id="doc-status"></span>
+          <span class="badge badge--muted numeric" id="doc-locale"></span>
+          <span class="badge badge--info numeric" id="doc-version" tabindex="0" data-tooltip data-tooltip-key="article.version.tooltip"></span>
           <span class="small muted" id="doc-updated"></span>
           <span class="small muted" id="doc-words"></span>
         </div>
       </header>
-
-      <section class="doc-section" id="section-1" data-section-id="s1" aria-labelledby="section-1-heading">
-        <h2 class="doc-heading" id="section-1-heading">Start with the reader</h2>
-        <p class="doc-block" data-block-id="b-1-1" contenteditable="true" spellcheck="true" aria-multiline="true" dir="auto">Most interface copy fails quietly. A button keeps its label, a form keeps its fields, and yet the page stops making sense the moment it is read in another language or at another zoom level. The fix is rarely a better sentence; it is a layout that expects the sentence to change.</p>
-        <p class="doc-block" data-block-id="b-1-2" contenteditable="true" spellcheck="true" aria-multiline="true" dir="auto">Design tokens are the first place this shows. A spacing scale that assumes Latin word lengths collapses under German compounds; a fixed button width that fits 'Save' clips 'Enregistrer'. Tokens that describe relationships, not measurements, survive the swap.</p>
-      </section>
-
-      <section class="doc-section" id="section-2" data-section-id="s2" aria-labelledby="section-2-heading">
-        <h2 class="doc-heading" id="section-2-heading">Tokens before components</h2>
-        <p class="doc-block" data-block-id="b-2-1" contenteditable="true" spellcheck="true" aria-multiline="true" dir="auto">Every color, radius and gap should come from one named value. When a theme changes, components should not notice: they consume semantics (--surface, --danger), never raw hex. This is what makes a design system portable across products and directions.</p>
-        <p class="doc-block" data-block-id="b-2-2" contenteditable="true" spellcheck="true" aria-multiline="true" dir="auto">Logical properties are part of the same discipline. margin-inline-start mirrors under right-to-left without a single override, while margin-left would need every rule repeated. The cost of the discipline is small; the cost of skipping it is a second stylesheet.</p>
-      </section>
-
-      <section class="doc-section" id="section-3" data-section-id="s3" aria-labelledby="section-3-heading">
-        <h2 class="doc-heading" id="section-3-heading">Mirror, don’t repaint</h2>
-        <p class="doc-block" data-block-id="b-3-1" contenteditable="true" spellcheck="true" aria-multiline="true" dir="auto">Arabic and Hebrew do not ask for a different design, only a mirrored one. Navigation moves to the other edge, chevrons point the other way, and numbers stay left-to-right inside the sentence. A page that respects direction is a page that can ship in Cairo and in São Paulo from one template.</p>
-        <p class="doc-block" data-block-id="b-3-2" contenteditable="true" spellcheck="true" aria-multiline="true" dir="auto">Content is messier than chrome. A paragraph may quote 中文, cite <bdi lang="ar">العربية</bdi>, or embed a URL like https://example.com/path. Mark the document language, set dir="auto" on user content, and wrap the fragments in &lt;bdi&gt; so a stray comma cannot reorder the line.</p>
-      </section>
-
-      <section class="doc-section" id="section-4" data-section-id="s4" aria-labelledby="section-4-heading">
-        <h2 class="doc-heading" id="section-4-heading">Test what you cannot see</h2>
-        <p class="doc-block" data-block-id="b-4-1" contenteditable="true" spellcheck="true" aria-multiline="true" dir="auto">Screenshots catch overflow; they do not catch a missing accessible name. Pair every visual check with a structural one: the button has a name, the dialog returns focus, the live region announces once. Accessibility is not a layer painted on at the end; it is the same discipline as direction, applied to a different reader.</p>
-        <p class="doc-block" data-block-id="b-4-2" contenteditable="true" spellcheck="true" aria-multiline="true" dir="auto">None of this is glamorous. It is the quiet work that lets a page be read by someone you will never meet, on a device you will never hold, in a language you do not speak. That is the whole point of a shared web.</p>
-      </section>
+      <div class="doc-blocks" id="doc-blocks"></div>
     </article>
   </main>
 
@@ -163,6 +135,7 @@
     <h2 class="sr-only" id="rail-title" data-i18n="article.rail.label"></h2>
     <div class="tabs" role="tablist" data-tabs aria-label="Rail" data-i18n-aria-label="article.rail.label">
       <button role="tab" id="tab-chat" type="button" aria-controls="panel-chat" aria-selected="true" data-i18n="article.tab.chat"></button>
+      <button role="tab" id="tab-inspector" type="button" aria-controls="panel-inspector" aria-selected="false" tabindex="-1" data-i18n="article.tab.inspector"></button>
       <button role="tab" id="tab-meta" type="button" aria-controls="panel-meta" aria-selected="false" tabindex="-1" data-i18n="article.tab.meta"></button>
       <button role="tab" id="tab-history" type="button" aria-controls="panel-history" aria-selected="false" tabindex="-1" data-i18n="article.tab.history"></button>
     </div>
@@ -194,19 +167,23 @@
       </form>
     </section>
 
+    <section class="tabpanel rail-panel rail-panel--inspector" id="panel-inspector" role="tabpanel" aria-labelledby="tab-inspector" tabindex="0" hidden>
+      <div id="inspector-body"></div>
+    </section>
+
     <section class="tabpanel rail-panel rail-panel--meta" id="panel-meta" role="tabpanel" aria-labelledby="tab-meta" hidden>
       <form class="form" id="metadata-form">
         <div class="field">
           <label for="meta-title" data-i18n="article.meta.title"></label>
-          <input class="input" id="meta-title" type="text" value="The Quiet Web">
+          <input class="input" id="meta-title" type="text">
         </div>
         <div class="field">
           <label for="meta-slug" data-i18n="article.meta.slug"></label>
-          <input class="input mono" id="meta-slug" type="text" value="the-quiet-web" readonly>
+          <input class="input mono" id="meta-slug" type="text" readonly>
         </div>
         <div class="field">
           <label for="meta-summary" data-i18n="article.meta.summary"></label>
-          <textarea class="textarea" id="meta-summary" rows="3">Why a multilingual design system starts with tokens, not pages.</textarea>
+          <textarea class="textarea" id="meta-summary" rows="3"></textarea>
         </div>
         <div class="field">
           <label for="meta-language" data-i18n="article.meta.language"></label>
@@ -234,7 +211,8 @@
     <span id="status-section"></span>
     <span id="status-words" class="numeric"></span>
     <span id="status-version" class="numeric"></span>
-    <span id="status-save"></span>
+    <span id="status-save" role="status" aria-live="polite"></span>
+    <button class="button button--ghost button--sm" type="button" id="save-reload" hidden data-i18n="article.save.reload"></button>
   </footer>
 </div>
 

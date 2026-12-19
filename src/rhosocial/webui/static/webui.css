@@ -1017,6 +1017,34 @@ kbd {
   }
 }
 
+/* ---- css/30-primitives/project-picker.css ---- */
+/* src/rhosocial/webui/static/css/30-primitives/project-picker.css
+   A labelled project selector: the native select is the control, the label
+   and the metadata line are text. Switching projects is always the select's
+   change event, never a custom gesture. */
+
+.project-picker {
+  display: inline-flex;
+  gap: var(--space-2);
+  align-items: center;
+}
+
+.project-picker__label {
+  color: var(--muted);
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+
+.project-picker select {
+  max-inline-size: 14rem;
+}
+
+.project-picker__meta {
+  color: var(--muted);
+  font-size: 0.75rem;
+  white-space: nowrap;
+}
+
 /* ---- css/30-primitives/segmented.css ---- */
 /* src/rhosocial/webui/static/css/30-primitives/segmented.css
    A segmented control: mutually exclusive views of the same data. It is a

@@ -23,6 +23,7 @@ export class ArticleChat {
     this.cards = [];
     this.sequence = 0;
     this.role = "author";
+    this.pending = false;
     this.follow = true;
     this.messages.addEventListener("scroll", () => {
       const distance =
@@ -52,7 +53,7 @@ export class ArticleChat {
   }
 
   get busy() {
-    return this.runner.running;
+    return this.runner.running || this.pending;
   }
 
   setRole(role) {
@@ -62,8 +63,8 @@ export class ArticleChat {
 
   // ---- references ----------------------------------------------------------
   reference(selection, version) {
-    const id = `${selection.blockId}:${selection.start}-${selection.end}`;
-    const title = `${this.editor.sectionTitle(selection.sectionId)} · ${this.t(
+    const id = `${selection.blockId}:${selection.field}:${selection.start}-${selection.end}`;
+    const title = `${this.editor.sectionTitle(selection.blockId)} · ${this.t(
       "article.chip.range",
       { start: selection.start, end: selection.end }
     )}`;
@@ -97,7 +98,7 @@ export class ArticleChat {
     this.composer.textarea.focus();
     this.announce(
       this.t("article.announce.selection", {
-        section: this.editor.sectionTitle(selection.sectionId),
+        section: this.editor.sectionTitle(selection.blockId),
       })
     );
   }
@@ -105,7 +106,7 @@ export class ArticleChat {
   // ---- sending -------------------------------------------------------------
   act(action, selection) {
     if (this.busy) return;
-    this.runAction(action, selection, this.reference(selection, this.editor.version));
+    void this.runAction(action, selection, this.reference(selection, this.editor.version));
   }
 
   send(text, references) {
@@ -115,7 +116,7 @@ export class ArticleChat {
       .find((item) => item.selection);
     const action = ArticleChat.actionOf(text);
     if (action && chosen) {
-      this.runAction(action, chosen.selection, chosen.reference);
+      void this.runAction(action, chosen.selection, chosen.reference);
       return;
     }
     this.runFreeText(text, chosen ? chosen.reference : null);
@@ -129,17 +130,30 @@ export class ArticleChat {
   }
 
   // ---- scripted runs -------------------------------------------------------
-  runAction(action, selection, reference) {
-    const block = this.editor.block(selection.blockId);
-    const blockText = block ? block.textContent : selection.quote;
-    const proposal = SuggestionEngine.propose(action, {
+  async runAction(action, selection, reference) {
+    this.pending = true;
+    this.pushUser(this.t(`article.chat.user.${action}`), reference, selection.quote);
+    const blockText = this.editor.fieldText(selection.blockId, selection.field);
+    const remote = await this.editor.suggestRemote({
       blockId: selection.blockId,
-      blockText,
-      quote: selection.quote,
+      field: selection.field,
       start: selection.start,
       end: selection.end,
+      action,
     });
-    this.pushUser(this.t(`article.chat.user.${action}`), reference, selection.quote);
+    const proposal =
+      remote ||
+      SuggestionEngine.propose(
+        action,
+        {
+          blockId: selection.blockId,
+          blockText,
+          quote: selection.quote,
+          start: selection.start,
+          end: selection.end,
+        },
+        this.editor.suggestionData()
+      );
     const reply = this.pushAssistant();
     const steps = [
       { type: "thinking", text: this.t(`article.chat.${action}.thinking`) },
@@ -154,8 +168,8 @@ export class ArticleChat {
         suggestion: {
           id: `suggestion-${(this.sequence += 1)}`,
           blockId: selection.blockId,
-          sectionId: selection.sectionId,
-          sectionTitle: this.editor.sectionTitle(selection.sectionId),
+          field: selection.field,
+          sectionTitle: this.editor.sectionTitle(selection.blockId),
           baseVersion: this.editor.version,
           ...proposal,
         },
@@ -177,6 +191,7 @@ export class ArticleChat {
   }
 
   run(steps, message) {
+    this.pending = false;
     this.setBusy(true);
     this.runner.run(steps, {
       partStarted: (part) => this.startPart(message, part),

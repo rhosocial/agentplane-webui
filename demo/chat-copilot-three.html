@@ -5,6 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title data-i18n="chatdemo.title"></title>
   <link rel="icon" href="data:,">
+  <!-- three.js is the only external resource on this page, pinned to r169.
+       The import map points at npmmirror (reachable from China); to switch to
+       jsDelivr or unpkg replace both URLs, keeping the "three" and
+       "three/addons/" keys, and see chat/scenarios/three/CDN.md. -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://registry.npmmirror.com/three/0.169.0/files/build/three.module.js",
+        "three/addons/": "https://registry.npmmirror.com/three/0.169.0/files/examples/jsm/"
+      }
+    }
+  </script>
   <link rel="stylesheet" href="../src/rhosocial/webui/static/webui.css">
   <link rel="stylesheet" href="../src/rhosocial/webui/static/themes/default.css" id="theme-default">
   <link rel="stylesheet" href="../src/rhosocial/webui/static/themes/terminal.css" id="theme-terminal" disabled>
@@ -134,11 +146,12 @@
         </label>
       </div>
     </header>
-    <div class="viewport__stage" dir="ltr">
+    <div class="viewport__stage" dir="ltr" tabindex="0" role="region"
+         aria-describedby="viewport-hint" data-i18n-aria-label="threejs.viewport.canvasRegion">
       <canvas class="viewport__canvas" id="viewport-canvas" aria-hidden="true"></canvas>
     </div>
     <p class="small muted viewport__hint" id="viewport-hint" data-i18n="threejs.viewport.hint"></p>
-    <p class="small muted viewport__renderer" data-i18n="threejs.viewport.renderer"></p>
+    <p class="small muted viewport__renderer" id="viewport-renderer" data-i18n="threejs.viewport.rendererChecking"></p>
     <footer class="viewport__footer">
       <p class="small" id="scene-description"></p>
       <details class="disclosure">

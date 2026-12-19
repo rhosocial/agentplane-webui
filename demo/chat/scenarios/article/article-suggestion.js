@@ -4,7 +4,6 @@
 // deterministic copy-edits); the card shows a word diff with accept / reject,
 // and only an accept asks the editor for a new document version.
 
-import { ARTICLE_DATA } from "./article-data.js";
 import { WordDiff } from "./article-diff.js";
 
 export class SuggestionEngine {
@@ -26,14 +25,16 @@ export class SuggestionEngine {
     [/\s+-\s+/g, " — "],
   ];
 
-  static propose(action, context) {
+  static propose(action, context, data = {}) {
     const { blockId, blockText, quote, start, end } = context;
+    const variants = data.variants || {};
+    const translations = data.translations || {};
     if (action === "translate") {
-      const after = ARTICLE_DATA.translations[blockId];
+      const after = translations[blockId];
       if (!after) return null;
       return {
         action,
-        locale: ARTICLE_DATA.translationLocale,
+        locale: data.translationLocale || "zh-CN",
         start: 0,
         end: blockText.length,
         before: blockText,
@@ -41,7 +42,7 @@ export class SuggestionEngine {
         expanded: quote.trim() !== blockText.trim(),
       };
     }
-    const prepared = (ARTICLE_DATA.variants[blockId] || {})[action];
+    const prepared = (variants[blockId] || {})[action];
     if (prepared && quote.trim() === blockText.trim()) {
       return { action, start, end, before: quote, after: prepared, expanded: false };
     }

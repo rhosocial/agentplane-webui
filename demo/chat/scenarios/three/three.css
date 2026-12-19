@@ -204,12 +204,18 @@ body {
   background: var(--surface);
 }
 
+.viewport__stage:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
 .viewport__canvas {
   position: absolute;
   inset: 0;
   display: block;
   inline-size: 100%;
   block-size: 100%;
+  touch-action: none;
 }
 
 .viewport__hint {
