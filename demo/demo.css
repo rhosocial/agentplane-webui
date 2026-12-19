@@ -27,6 +27,7 @@
 
 /* ---- control labels as icons --------------------------------------------- */
 .picker { display: inline-flex; align-items: center; gap: var(--space-1); }
+.picker select { padding-block: 0.15rem; font-size: 0.85rem; }
 .picker__icon { font-size: 1rem; line-height: 1; }
 [dir="rtl"] .directional { transform: scaleX(-1); }
 
