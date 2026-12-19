@@ -1,13 +1,14 @@
 // demo/chat/scenarios/cad/cad.js
-// Entry point of the CAD Copilot demo: loads the scenario catalogues and the
-// apartment plan, wires the presentation controls and composes the drawing
-// model with the SVG viewport, the drawing rail and the conversation
+// Entry point of the CAD Copilot demo: loads the scenario catalogues and a
+// project of floor plans, wires the presentation controls and composes the
+// drawing model with the SVG viewport, the drawing rail and the conversation
 // timeline. The drawing is the work surface; the conversation is the side
 // timeline.
 
 import { LANGUAGES } from "../../../languages.js";
 import { WebUiI18n } from "../../../../src/rhosocial/webui/static/js/i18n.js";
 import { WebUiMenu } from "../../../../src/rhosocial/webui/static/js/menu.js";
+import { WebUiProjectPicker } from "../../../../src/rhosocial/webui/static/js/project-picker.js";
 import {
   CadDrawing,
   CadEntityView,
@@ -52,14 +53,21 @@ class CadCatalog {
   }
 }
 
-class CadPlanSource {
-  // plan.json is the single source of the apartment: the page draws it and
-  // the scenario backend serves it from the same file.
-  static URL = "chat/scenarios/cad/plan.json";
+class CadProjects {
+  // The demo projects, each one drawing (a project may hold several floors).
+  static LIST = [
+    { id: "three-bedroom", url: "chat/scenarios/cad/plans/three-bedroom.json" },
+    { id: "three-storey", url: "chat/scenarios/cad/plans/three-storey.json" },
+    { id: "oval", url: "chat/scenarios/cad/plans/oval.json" },
+  ];
 
-  static async load() {
+  static find(id) {
+    return CadProjects.LIST.find((item) => item.id === id) || CadProjects.LIST[0];
+  }
+
+  static async load(id) {
     try {
-      const response = await fetch(CadPlanSource.URL, { cache: "no-store" });
+      const response = await fetch(CadProjects.find(id).url, { cache: "no-store" });
       return response.ok ? await response.json() : null;
     } catch {
       return null;
@@ -77,7 +85,10 @@ class CadApp {
     this.units = new CadUnits("zh-CN");
     this.drawing = new CadDrawing(CadDrawing.empty());
     this.selection = new CadSelection();
-    this.activeLayer = "walls";
+    this.project = null;
+    this.floor = null;
+    this.firstLoad = true;
+    this.activeLayer = null;
     this.selectionDismissed = false;
     this.role = "drafter";
     this.proposalSequence = 0;
@@ -97,9 +108,8 @@ class CadApp {
     this.bindPresentation();
     await this.applyLanguage(this.langSelect.value);
     this.captureElements();
-    const plan = await CadPlanSource.load();
-    if (plan) this.drawing = new CadDrawing(plan);
     this.createComponents();
+    this.createProjectPicker();
     this.bindRole();
     this.bindUndo();
     WebUiMenu.enhanceAll();
@@ -107,14 +117,7 @@ class CadApp {
     this.viewport.mount();
     this.workspace.render();
     this.contextBar.render();
-    if (plan) {
-      this.chat.welcome();
-      this.select(["door-entry-swing"], "replace");
-    } else {
-      this.chat.assistant("cad.chat.planUnavailable");
-    }
-    this.updateVersion();
-    this.updateStatus();
+    await this.loadProject(CadProjects.LIST[0].id);
     this.componentsReady = true;
   }
 
@@ -130,6 +133,10 @@ class CadApp {
 
   captureElements() {
     this.roleSelect = document.getElementById("role-select");
+    this.projectSelect = document.getElementById("project-select");
+    this.projectMeta = document.getElementById("project-meta");
+    this.floorSelector = document.getElementById("floor-selector");
+    this.title = document.getElementById("cad-title");
     this.live = document.getElementById("cad-live");
     this.versionBadge = document.getElementById("version-badge");
     this.chatVersion = document.getElementById("chat-version");
@@ -167,6 +174,94 @@ class CadApp {
     });
   }
 
+  // ---- projects and floors ------------------------------------------------
+  createProjectPicker() {
+    this.picker = new WebUiProjectPicker(this.projectSelect, {
+      projects: this.projectList(),
+      badge: this.projectMeta,
+      onChange: (project) => {
+        if (project) void this.loadProject(project.id);
+      },
+    });
+  }
+
+  projectList() {
+    return CadProjects.LIST.map((item) => ({
+      id: item.id,
+      label: this.t(`cad.project.${item.id}`),
+      meta:
+        this.project && this.project.id === item.id
+          ? this.t("cad.project.floors", { count: this.project.floors.length })
+          : "",
+    }));
+  }
+
+  async loadProject(id) {
+    const project = await CadProjects.load(id);
+    if (!project) {
+      this.chat.assistant("cad.chat.planUnavailable");
+      return;
+    }
+    this.project = project;
+    this.projectSelect.value = project.id;
+    this.picker.setProjects(this.projectList());
+    this.loadFloor(project.floors[0].id, { announce: !this.firstLoad });
+  }
+
+  loadFloor(floorId, { announce = true } = {}) {
+    if (!this.project) return;
+    const floor =
+      this.project.floors.find((item) => item.id === floorId) || this.project.floors[0];
+    this.floor = floor;
+    // A switch resets the drawing, the undo history, the layers and the
+    // pending proposals; the conversation itself continues.
+    this.drawing = new CadDrawing(floor.document);
+    this.proposals = [];
+    this.proposal = null;
+    this.proposalSequence = 0;
+    this.selectionDismissed = false;
+    this.activeLayer = this.drawing.layers[0] ? this.drawing.layers[0].id : null;
+    this.selection.clear();
+    this.workspace.reset();
+    this.renderFloorSelector();
+    this.updateTitle();
+    this.refreshDrawing();
+    this.viewport.fit();
+    if (announce) {
+      this.chat.assistant("cad.chat.projectLoaded", {
+        project: this.t(this.project.nameKey),
+        floor: this.t(floor.nameKey),
+      });
+    } else {
+      this.chat.welcome();
+      this.chat.assistant("cad.chat.hint");
+    }
+    this.firstLoad = false;
+  }
+
+  renderFloorSelector() {
+    const floors = this.project ? this.project.floors : [];
+    this.floorSelector.hidden = floors.length <= 1;
+    this.floorSelector.replaceChildren(
+      ...floors.map((floor) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.dataset.floor = floor.id;
+        button.textContent = this.t(floor.nameKey);
+        button.setAttribute(
+          "aria-pressed",
+          String(Boolean(this.floor && floor.id === this.floor.id))
+        );
+        button.addEventListener("click", () => this.loadFloor(floor.id));
+        return button;
+      })
+    );
+  }
+
+  updateTitle() {
+    if (this.title && this.project) this.title.textContent = this.t(this.project.nameKey);
+  }
+
   // ---- language and presentation ------------------------------------------
   async applyLanguage(language) {
     const fallback = await this.catalog.ensure(this.i18n.defaultLanguage);
@@ -184,6 +279,9 @@ class CadApp {
     this.workspace.render();
     this.contextBar.render();
     this.chat.render();
+    this.picker.setProjects(this.projectList());
+    this.renderFloorSelector();
+    this.updateTitle();
     this.updateVersion();
     this.updateStatus();
   }
@@ -361,7 +459,7 @@ class CadApp {
   }
 
   propose() {
-    const operations = CadProposal.demo(this.drawing);
+    const operations = CadProposal.demo(this.drawing, this.selection.list());
     if (!operations.length) return null;
     this.proposalSequence += 1;
     const proposal = new CadProposal({

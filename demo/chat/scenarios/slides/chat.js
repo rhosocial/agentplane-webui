@@ -33,6 +33,29 @@ export class ChatTimeline {
       .forEach((message) => void this.loadProposal(message));
   }
 
+  // A project switch starts a fresh conversation for the new deck.
+  resetForDeck(deck) {
+    this.deleteTargetId = deck.slides.length ? deck.slides[deck.slides.length - 1].id : null;
+    this.counter = 0;
+    this.replies = 0;
+    this.messages = [
+      {
+        id: "m1",
+        role: "assistant",
+        textKey: "chat.welcome",
+        params: {
+          title: deck.title,
+          count: this.i18n.number(deck.slides.length),
+          version: this.i18n.number(deck.version),
+        },
+      },
+      { id: "m2", role: "user", textKey: "chat.prompt" },
+      { id: "m3", role: "assistant", kind: "proposal", state: "pending" },
+    ];
+    this.render();
+    this.loadProposals();
+  }
+
   get t() {
     return (key, params = {}) => this.i18n.t(key, params);
   }

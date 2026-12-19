@@ -11,32 +11,50 @@ import { BlockInserter } from "./article-inserter.js";
 import { BlockInspector } from "./article-inspector.js";
 
 export class ArticleEditor {
-  constructor({ elements, i18n, live, alert, onAction, onInspect, api, seed }) {
+  constructor({
+    elements,
+    i18n,
+    live,
+    alert,
+    onAction,
+    onInspect,
+    onContentLanguage = null,
+    api,
+    seed,
+  }) {
     this.elements = elements;
     this.i18n = i18n;
     this.live = live;
     this.alertLive = alert;
     this.onAction = onAction;
     this.onInspect = onInspect;
+    this.onContentLanguage = onContentLanguage;
     this.api = api;
-    this.title = seed.title || "";
-    this.blocks = (seed.blocks || []).map((block) => BlockModel.clone(block));
-    this.version = Number(seed.version) || 1;
-    this.revision = Number(seed.revision) || 0;
-    this.remote = Boolean(seed.remote);
-    this.variants = seed.variants || {};
-    this.translations = seed.translations || {};
-    this.updatedAt = new Date(seed.updatedAt || Date.now());
-    this.contentLanguage = seed.locale || "en";
-    this.tags = Array.isArray(seed.tags) ? seed.tags : ARTICLE_DATA.tags;
-    this.history = ARTICLE_DATA.history.map((entry) => ({ ...entry }));
+    this.project = seed.project || "quiet-web";
+    this.documentLocale = seed.locale || "en";
+    this.contentLanguage = this.documentLocale;
+    this.translationLocale = seed.translationLocale || ARTICLE_DATA.translationLocale;
+    this.title = "";
+    this.blocks = [];
+    this.version = 1;
+    this.revision = 0;
+    this.remote = false;
+    this.variants = {};
+    this.translations = {};
+    this.updatedAt = new Date();
+    this.status = "draft";
+    this.slug = "";
+    this.summary = "";
+    this.tags = [];
+    this.history = [];
     this.saveState = "saved";
+    this.saveToken = 0;
     this.saveTimer = null;
     this.saveQueued = false;
     this.wordTimer = null;
     this.sequence = 0;
     this.dragId = null;
-    this.selectedId = this.blocks.length ? this.blocks[0].id : null;
+    this.selectedId = null;
 
     this.doc = elements.doc;
     this.canvas = elements.canvas;
@@ -69,8 +87,44 @@ export class ArticleEditor {
     this.bindContainer();
     this.bindMetadata();
     this.bindSaveReload();
+    this.load(seed);
+  }
+
+  // ---- document loading ----------------------------------------------------
+  // Replaces the whole document state. A project switch or a content-language
+  // switch both go through here, so selection, version history and the
+  // optimistic lock always start from the loaded document.
+  load(seed) {
+    window.clearTimeout(this.saveTimer);
+    this.saveTimer = null;
+    this.saveQueued = false;
+    this.saveToken += 1;
+    this.project = seed.project || this.project || "quiet-web";
+    this.documentLocale = seed.locale || "en";
+    this.contentLanguage = this.documentLocale;
+    this.translationLocale = seed.translationLocale || ARTICLE_DATA.translationLocale;
+    this.title = seed.title || "";
+    this.blocks = (seed.blocks || []).map((block) => BlockModel.clone(block));
+    this.version = Number(seed.version) || 1;
+    this.revision = Number(seed.revision) || 0;
+    this.remote = Boolean(seed.remote);
+    this.variants = seed.variants || {};
+    this.translations = seed.translations || {};
+    this.updatedAt = new Date(seed.updatedAt || Date.now());
+    this.status = seed.status || "draft";
+    this.slug = seed.slug || ARTICLE_DATA.slug;
+    this.summary = seed.summary || ARTICLE_DATA.summary;
+    this.tags = Array.isArray(seed.tags) && seed.tags.length ? seed.tags : ARTICLE_DATA.tags;
+    const history =
+      Array.isArray(seed.history) && seed.history.length ? seed.history : ARTICLE_DATA.history;
+    this.history = history.map((entry) => ({ ...entry }));
+    this.saveState = "saved";
+    this.sequence = 0;
+    this.selectedId = this.blocks.length ? this.blocks[0].id : null;
+    this.doc.setAttribute("lang", this.contentLanguage);
     this.renderAll();
     this.renderMeta();
+    this.renderMetadata();
     this.renderHistory();
     this.countWords();
     this.select(this.selectedId);
@@ -381,10 +435,7 @@ export class ArticleEditor {
     const { metadataForm, metaLanguage, metaTitle, metaSummary } = this.elements;
     if (metadataForm) metadataForm.addEventListener("submit", (event) => event.preventDefault());
     if (metaLanguage) {
-      metaLanguage.value = this.contentLanguage;
-      metaLanguage.addEventListener("change", () =>
-        this.setContentLanguage(metaLanguage.value)
-      );
+      metaLanguage.addEventListener("change", () => this.setContentLanguage(metaLanguage.value));
     }
     if (metaTitle) {
       metaTitle.addEventListener("input", () => {
@@ -394,13 +445,19 @@ export class ArticleEditor {
       });
     }
     if (metaSummary) metaSummary.addEventListener("input", () => this.markDirty());
-    if (this.elements.metaTags) {
-      this.elements.metaTags.replaceChildren(
+  }
+
+  renderMetadata() {
+    const elements = this.elements;
+    if (elements.metaTitle) elements.metaTitle.value = this.title;
+    if (elements.metaSummary) elements.metaSummary.value = this.summary;
+    if (elements.metaSlug) elements.metaSlug.value = this.slug;
+    if (elements.metaLanguage) elements.metaLanguage.value = this.contentLanguage;
+    if (elements.metaTags) {
+      elements.metaTags.replaceChildren(
         ...this.tags.map((tag) => this.el("span", "chip", tag))
       );
     }
-    if (this.elements.metaSummary) this.elements.metaSummary.value = ARTICLE_DATA.summary;
-    if (this.elements.metaSlug) this.elements.metaSlug.value = ARTICLE_DATA.slug;
   }
 
   setContentLanguage(language) {
@@ -410,6 +467,7 @@ export class ArticleEditor {
     if (this.elements.metaLanguage) this.elements.metaLanguage.value = language;
     this.countWords();
     this.announce(this.t("article.announce.language", { language }));
+    if (this.onContentLanguage) this.onContentLanguage(language);
   }
 
   // ---- saving --------------------------------------------------------------
@@ -450,12 +508,16 @@ export class ArticleEditor {
     }
     this.saveState = "saving";
     this.renderSaveStatus();
+    const token = this.saveToken;
     const result = await this.api.save({
+      project: this.project,
+      locale: this.documentLocale,
       revision: this.revision,
       version: this.version,
       title: this.title,
       blocks: this.blocks,
     });
+    if (token !== this.saveToken) return;
     if (result.ok) {
       this.revision = Number(result.data.revision) || this.revision;
       this.saveState = "saved";
@@ -487,25 +549,12 @@ export class ArticleEditor {
   }
 
   async reload() {
-    const snapshot = await this.api.document();
+    const snapshot = await this.api.document(this.project, this.documentLocale);
     if (!snapshot) {
       this.raise(this.t("article.save.reloadFailed"));
       return;
     }
-    this.blocks = snapshot.blocks.map((block) => BlockModel.clone(block));
-    this.version = Number(snapshot.version) || this.version;
-    this.revision = Number(snapshot.revision) || this.revision;
-    this.title = snapshot.title || this.title;
-    if (this.elements.docTitle) this.elements.docTitle.textContent = this.title;
-    if (this.elements.metaTitle) this.elements.metaTitle.value = this.title;
-    this.selectedId = this.blocks.length ? this.blocks[0].id : null;
-    this.saveState = "saved";
-    this.renderAll();
-    this.renderMeta();
-    this.renderHistory();
-    this.renderSaveStatus();
-    this.countWords();
-    this.select(this.selectedId);
+    this.load({ ...snapshot, project: this.project, remote: true });
     this.announce(this.t("article.announce.reloaded", { version: this.version }));
   }
 
@@ -544,7 +593,7 @@ export class ArticleEditor {
     if (this.elements.statusVersion) this.elements.statusVersion.textContent = badge;
     if (this.elements.docLocale) this.elements.docLocale.textContent = this.contentLanguage;
     if (this.elements.docStatus) {
-      this.elements.docStatus.textContent = this.t(`article.status.${ARTICLE_DATA.status}`);
+      this.elements.docStatus.textContent = this.t(`article.status.${this.status}`);
     }
     this.renderUpdated();
   }
@@ -697,14 +746,18 @@ export class ArticleEditor {
 
   async suggestRemote(payload) {
     if (!this.remote) return null;
-    return this.api.suggest(payload);
+    return this.api.suggest({
+      ...payload,
+      project: this.project,
+      locale: this.documentLocale,
+    });
   }
 
   suggestionData() {
     return {
       variants: this.variants,
       translations: this.translations,
-      translationLocale: ARTICLE_DATA.translationLocale,
+      translationLocale: this.translationLocale,
     };
   }
 

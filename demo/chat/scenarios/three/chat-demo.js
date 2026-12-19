@@ -20,12 +20,24 @@ export class ChatDemo {
     this.messages = [];
     this.cardCounter = 0;
     this.pendingFocus = null;
-    store.subscribe(() => this.renderContext());
+    store.subscribe((current, reason) => {
+      this.renderContext();
+      if (reason === "project") this.reset();
+    });
     i18n.subscribe(() => {
       this.renderContext();
       this.render();
     });
     this.renderContext();
+    this.start();
+  }
+
+  //: Each project has its own conversation; switching replays the opener so
+  //: the proposal always targets a node of the room that is on screen.
+  reset() {
+    this.messages = [];
+    this.cardCounter = 0;
+    this.pendingFocus = null;
     this.start();
   }
 
@@ -70,10 +82,12 @@ export class ChatDemo {
     if (/glow|bloom|effect|发光|效果/.test(value)) {
       return { key: "threejs.chat.reply.effect", card: true };
     }
-    if (/light|灯光|光/.test(value)) return { key: "threejs.chat.reply.light", select: "key-light" };
+    if (/light|灯光|光/.test(value)) {
+      return { key: "threejs.chat.reply.light", select: "ceiling-light" };
+    }
     if (/camera|相机/.test(value)) return { key: "threejs.chat.reply.camera", select: "camera" };
     if (/particle|粒子/.test(value)) {
-      return { key: "threejs.chat.reply.particles", select: "particles" };
+      return { key: "threejs.chat.reply.particles", select: "dust" };
     }
     return { key: "threejs.chat.reply.default" };
   }

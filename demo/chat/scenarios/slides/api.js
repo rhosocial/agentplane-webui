@@ -1,7 +1,8 @@
 // demo/chat/scenarios/slides/api.js
-// The slides scenario's HTTP client: deck load and save, proposal and apply.
-// Every call resolves to null when the demo service is unavailable, so the
-// page falls back to its local fixture instead of blocking the editor.
+// The slides scenario's HTTP client: deck load and save, proposal and apply,
+// one project at a time. Every call resolves to null when the demo service is
+// unavailable, so the page falls back to its local fixture instead of
+// blocking the editor.
 
 const BASE = "/scenarios/api/slides";
 const TIMEOUT = 4000;
@@ -28,34 +29,31 @@ export class SlidesApi {
     }
   }
 
-  async loadDeck(language) {
-    const data = await this.request(`/deck?lang=${encodeURIComponent(language)}`);
+  post(path, payload) {
+    return this.request(path, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    });
+  }
+
+  async loadDeck(language, project) {
+    const query = `lang=${encodeURIComponent(language)}&project=${encodeURIComponent(project)}`;
+    const data = await this.request(`/deck?${query}`);
     return data && data.deck && Array.isArray(data.deck.slides) ? data : null;
   }
 
-  async saveDeck(deck) {
-    return this.request("/save", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ deck }),
-    });
+  saveDeck(deck, project) {
+    return this.post("/save", { project, deck });
   }
 
-  async propose({ slideIds, intent }) {
-    const data = await this.request("/propose", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ slideIds, intent }),
-    });
+  async propose({ project, slideIds, intent }) {
+    const data = await this.post("/propose", { project, slideIds, intent });
     return data && data.proposal ? data.proposal : null;
   }
 
-  async apply(id) {
-    const data = await this.request("/apply", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ id }),
-    });
+  async apply(project, id) {
+    const data = await this.post("/apply", { project, id });
     return data && data.deck ? data : null;
   }
 }

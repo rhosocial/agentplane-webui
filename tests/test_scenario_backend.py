@@ -84,6 +84,18 @@ def test_an_unknown_scenario_answers_404(tmp_path: Path) -> None:
     assert registry.ids() == ()
 
 
+def test_one_broken_backend_does_not_stop_the_others(tmp_path: Path) -> None:
+    good = tmp_path / "echo"
+    good.mkdir()
+    (good / "backend.py").write_text(BACKEND_SOURCE, encoding="utf-8")
+    broken = tmp_path / "broken"
+    broken.mkdir()
+    (broken / "backend.py").write_text("raise RuntimeError('half written')\n", encoding="utf-8")
+    registry = ScenarioRegistry(tmp_path)
+    assert registry.ids() == ("echo",)
+    assert "broken" in registry.errors
+
+
 def test_the_route_splitter() -> None:
     from server import DemoHandler
 

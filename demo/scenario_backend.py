@@ -73,19 +73,30 @@ class ScenarioRegistry:
 
     def __init__(self, directory: Path) -> None:
         self.directory = directory
+        self.errors: dict[str, str] = {}
         self._backends: dict[str, ScenarioBackend] = {}
         if directory.is_dir():
             for path in sorted(directory.glob(f"*/{self.FILENAME}")):
                 self.register(path)
+            for scenario, error in self.errors.items():
+                print(f"scenario backend {scenario} failed to load: {error}")
 
     def register(self, path: Path) -> None:
-        """Import one backend module and keep the subclass it defines."""
+        """Import one backend module and keep the subclass it defines.
+
+        One broken (or half-written) scenario must not stop the demo server:
+        the failure is recorded and the other scenarios still load.
+        """
         module_name = f"scenario_{path.parent.name}"
         spec = importlib.util.spec_from_file_location(module_name, path)
         if spec is None or spec.loader is None:
             return
         module = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(module)
+        try:
+            spec.loader.exec_module(module)
+        except Exception as error:  # noqa: BLE001 - isolate one scenario
+            self.errors[path.parent.name] = str(error)
+            return
         for value in vars(module).values():
             if (
                 isinstance(value, type)

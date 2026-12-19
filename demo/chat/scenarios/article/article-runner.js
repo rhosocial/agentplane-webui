@@ -12,6 +12,7 @@ export class ScriptedRunner {
     this.reducedMotion = reducedMotion;
     this.cancelled = false;
     this.running = false;
+    this.generation = 0;
     this.timer = null;
     this.resolveSleep = null;
   }
@@ -35,6 +36,7 @@ export class ScriptedRunner {
 
   cancel() {
     this.cancelled = true;
+    this.generation += 1;
     if (this.timer === null) return;
     window.clearTimeout(this.timer);
     this.timer = null;
@@ -44,12 +46,13 @@ export class ScriptedRunner {
   }
 
   async run(steps, listener = {}) {
+    const generation = (this.generation += 1);
     this.cancelled = false;
     this.running = true;
     for (const step of steps) {
-      if (this.cancelled) break;
+      if (generation !== this.generation) return;
       if (step.type === "thinking" || step.type === "text") {
-        await this.stream(step, listener);
+        await this.stream(step, listener, generation);
       } else if (step.type === "suggestion") {
         const part = { type: "suggestion", suggestion: step.suggestion, state: "proposed" };
         if (listener.partStarted) listener.partStarted(part, step);
@@ -58,11 +61,12 @@ export class ScriptedRunner {
         await this.sleep(this.motionReduced ? 0 : step.delay || 200);
       }
     }
+    if (generation !== this.generation) return;
     this.running = false;
     if (listener.runFinished) listener.runFinished({ cancelled: this.cancelled });
   }
 
-  async stream(step, listener) {
+  async stream(step, listener, generation = this.generation) {
     const part = { type: step.type, text: "", state: "streaming" };
     const startedAt = Date.now();
     if (listener.partStarted) listener.partStarted(part, step);
@@ -71,7 +75,7 @@ export class ScriptedRunner {
       ? Math.max(characters.length, 1)
       : step.chunk || ScriptedRunner.CHUNK[step.type] || 6;
     for (let index = 0; index < characters.length; index += chunk) {
-      if (this.cancelled) break;
+      if (generation !== this.generation) return;
       const delta = characters.slice(index, index + chunk).join("");
       part.text += delta;
       if (listener.partDelta) listener.partDelta(part, delta);
@@ -80,6 +84,7 @@ export class ScriptedRunner {
         : step.delay || ScriptedRunner.DELAY[step.type] || 18;
       await this.sleep(delay);
     }
+    if (generation !== this.generation) return;
     part.state = this.cancelled ? "stopped" : "done";
     part.durationMs = Date.now() - startedAt;
     if (listener.partFinished) listener.partFinished(part);

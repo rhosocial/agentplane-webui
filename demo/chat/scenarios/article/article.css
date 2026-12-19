@@ -13,6 +13,17 @@ body.article-page {
   overflow: hidden;
 }
 
+/* The project picker sits beside the mode switcher; its metadata line is
+   supplementary and folds away on narrow screens. */
+.project-picker {
+  margin-inline-start: var(--space-2);
+}
+
+.project-picker select {
+  padding-block: 0.15rem;
+  font-size: 0.85rem;
+}
+
 .article-shell {
   --rail-width: var(--artifact-width, 24rem);
   display: grid;
@@ -1030,6 +1041,10 @@ textarea:focus-visible {
   body.article-page {
     block-size: auto;
     overflow: visible;
+  }
+
+  .project-picker__meta {
+    display: none;
   }
 
   .article-shell {

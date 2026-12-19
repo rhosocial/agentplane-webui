@@ -25,15 +25,19 @@ export class ScenarioApi {
     }
   }
 
-  scene() {
-    return this.request("/scene");
+  scene(projectId = null) {
+    const query = projectId ? `?project=${encodeURIComponent(projectId)}` : "";
+    return this.request(`/scene${query}`);
   }
 
-  commit(version) {
-    return this.request("/commit", { method: "POST", body: { version } });
+  commit(projectId, version) {
+    return this.request("/commit", { method: "POST", body: { project: projectId, version } });
   }
 
-  effect({ kind, targetId, params }) {
-    return this.request("/effect", { method: "POST", body: { kind, targetId, params } });
+  effect(projectId, { kind, targetId, params }) {
+    return this.request("/effect", {
+      method: "POST",
+      body: { project: projectId, kind, targetId, params },
+    });
   }
 }

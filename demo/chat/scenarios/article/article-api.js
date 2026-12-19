@@ -2,7 +2,8 @@
 // The article scenario's mock service client. The demo server routes
 // /scenarios/api/article/* to the ScenarioBackend subclass in backend.py; the
 // page keeps working when that route is absent (static document.json fallback),
-// so every method returns a plain result instead of throwing.
+// so every method returns a plain result instead of throwing. Each request
+// names its project, so saves and suggestions never cross between articles.
 
 export class ArticleApi {
   static BASE = "/scenarios/api/article";
@@ -26,8 +27,12 @@ export class ArticleApi {
     }
   }
 
-  async document() {
-    const result = await this.request("/document");
+  async document(project = null, locale = null) {
+    const params = new URLSearchParams();
+    if (project) params.set("project", project);
+    if (locale) params.set("locale", locale);
+    const query = params.toString();
+    const result = await this.request(`/document${query ? `?${query}` : ""}`);
     return result.ok && Array.isArray(result.data.blocks) ? result.data : null;
   }
 

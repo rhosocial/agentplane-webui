@@ -10,6 +10,7 @@ import { WebUiComposer } from "../../../../src/rhosocial/webui/static/js/compose
 import { WebUiDialog } from "../../../../src/rhosocial/webui/static/js/dialog.js";
 import { WebUiI18n } from "../../../../src/rhosocial/webui/static/js/i18n.js";
 import { WebUiMenu } from "../../../../src/rhosocial/webui/static/js/menu.js";
+import { WebUiProjectPicker } from "../../../../src/rhosocial/webui/static/js/project-picker.js";
 import { WebUiSplit } from "../../../../src/rhosocial/webui/static/js/split.js";
 import { WebUiTabs } from "../../../../src/rhosocial/webui/static/js/tabs.js";
 import { WebUiTooltip } from "../../../../src/rhosocial/webui/static/js/tooltip.js";
@@ -28,6 +29,8 @@ class SlidesApp {
     this.saveToken = 0;
     this.saveChain = Promise.resolve();
     this.pendingDeleteId = null;
+    this.project = "components";
+    this.projectRequest = 0;
     this.model = new DeckModel({ deck: this.buildDeck() });
     this.restructure = {
       moves: [{ id: "s4", toIndex: 1 }],
@@ -141,6 +144,7 @@ class SlidesApp {
         inspTitle: byId("insp-title"),
         inspSubtitle: byId("insp-subtitle"),
         inspBody: byId("insp-body"),
+        inspImage: byId("insp-image"),
         titleLabel: byId("insp-title-label"),
         subtitleLabel: byId("insp-subtitle-label"),
         contentFields: Array.from(document.querySelectorAll("#panel-content .field")),
@@ -377,6 +381,7 @@ class SlidesApp {
       }
     });
 
+    this.buildProjects();
     WebUiMenu.enhanceAll();
     document.querySelectorAll("[data-tooltip-key]").forEach((target) => {
       new WebUiTooltip(target, { i18n: this.i18n });
@@ -399,6 +404,90 @@ class SlidesApp {
     button.setAttribute("aria-pressed", String(active));
     button.textContent = this.t(active ? "deck.exitPresent" : "deck.present");
     if (active) this.focusStage();
+  }
+
+  // ---- projects -----------------------------------------------------------
+  buildProjects() {
+    this.projectSelect = document.getElementById("project-select");
+    this.projectPicker = new WebUiProjectPicker(this.projectSelect, {
+      projects: this.projectList(),
+      badge: document.getElementById("project-meta"),
+      onChange: (project) => {
+        if (project) void this.switchProject(project.id);
+      },
+    });
+    const stored = window.localStorage.getItem("slidesdemo-project");
+    const known = this.projectList().some((project) => project.id === stored);
+    if (stored && known) {
+      this.projectSelect.value = stored;
+      this.projectPicker.renderBadge();
+    }
+    this.project = this.projectSelect.value || "components";
+  }
+
+  projectList() {
+    return [
+      {
+        id: "components",
+        label: this.t("project.components"),
+        meta: this.t("project.components.meta"),
+      },
+      { id: "oval-floor", label: this.t("project.oval"), meta: this.t("project.oval.meta") },
+      {
+        id: "three-storey",
+        label: this.t("project.threeStorey"),
+        meta: this.t("project.threeStorey.meta"),
+      },
+      {
+        id: "three-bedroom",
+        label: this.t("project.threeBedroom"),
+        meta: this.t("project.threeBedroom.meta"),
+      },
+    ];
+  }
+
+  async switchProject(id) {
+    if (!id || id === this.project) return;
+    const request = ++this.projectRequest;
+    const data = await this.api.loadDeck(this.i18n.current, id);
+    if (request !== this.projectRequest) return;
+    if (!data) {
+      this.note("deck.loadFailed");
+      this.projectSelect.value = this.project;
+      this.projectPicker.renderBadge();
+      return;
+    }
+    this.project = id;
+    window.localStorage.setItem("slidesdemo-project", id);
+    // A pending save belongs to the previous project: drop it.
+    this.saveToken += 1;
+    window.clearTimeout(this.saveTimer);
+    this.backend = true;
+    this.savedAt = typeof data.savedAt === "string" ? data.savedAt : null;
+    this.model.reset(data.deck);
+    this.updateRestructure(data.deck);
+    this.view.setSaveState("saved", this.savedAt);
+    this.chat.resetForDeck(data.deck);
+  }
+
+  // The proposal fixture follows the deck: the component demo keeps its
+  // hand-written diff, other projects retitle the first selected slides.
+  updateRestructure(deck) {
+    const ids = deck.slides.map((slide) => slide.id);
+    if (deck.id === "deck-q4" && ["s2", "s3", "s4"].every((id) => ids.includes(id))) {
+      this.restructure.moves = [{ id: "s4", toIndex: 1 }];
+      this.restructure.retitles = [
+        { id: "s2", key: "slide.s2.title.new" },
+        { id: "s3", key: "slide.s3.title.new" },
+      ];
+      return;
+    }
+    const suffix = this.t("chat.proposal.retitleSuffix");
+    this.restructure.moves = ids.length > 3 ? [{ id: ids[3], toIndex: 1 }] : [];
+    this.restructure.retitles = ids.slice(1, 3).map((id) => {
+      const slide = this.model.slide(id);
+      return { id, title: `${slide ? slide.title : id}${suffix}` };
+    });
   }
 
   note(key) {
@@ -424,7 +513,9 @@ class SlidesApp {
 
   editField(field, value) {
     const slide = this.model.selected;
-    if (slide) this.model.setField(slide.id, field, value);
+    if (!slide) return;
+    if (field === "image" && value && !DeckView.safeImageSource(value)) return;
+    this.model.setField(slide.id, field, value);
   }
 
   editNotes(value) {
@@ -486,8 +577,9 @@ class SlidesApp {
         ...this.restructure.moves.map((move) => move.id),
         ...this.restructure.retitles.map((item) => item.id),
       ]),
-    ];
-    return this.api.propose({ slideIds: ids, intent: "restructure" });
+    ].filter((id) => this.model.slide(id));
+    if (!ids.length) return Promise.resolve(null);
+    return this.api.propose({ project: this.project, slideIds: ids, intent: "restructure" });
   }
 
   async applyProposal(proposal) {
@@ -495,7 +587,7 @@ class SlidesApp {
     if (proposal && proposal.id && this.backend) {
       const saved = await this.flushPendingSave();
       if (saved) {
-        const result = await this.api.apply(proposal.id);
+        const result = await this.api.apply(this.project, proposal.id);
         if (result) {
           this.model.adopt(result.deck);
           this.savedAt = typeof result.savedAt === "string" ? result.savedAt : this.savedAt;
@@ -555,9 +647,11 @@ class SlidesApp {
     const target =
       field === "body"
         ? document.getElementById("insp-body")
-        : field === "subtitle"
-          ? document.getElementById("insp-subtitle")
-          : document.getElementById("insp-title");
+        : field === "image"
+          ? document.getElementById("insp-image")
+          : field === "subtitle"
+            ? document.getElementById("insp-subtitle")
+            : document.getElementById("insp-title");
     target.focus();
   }
 
@@ -598,6 +692,7 @@ class SlidesApp {
   }
 
   async flushSave(token) {
+    const project = this.project;
     this.view.setSaveState("saving");
     if (!this.backend) {
       window.setTimeout(() => {
@@ -607,8 +702,9 @@ class SlidesApp {
       }, 250);
       return false;
     }
-    const result = await this.api.saveDeck(JSON.parse(JSON.stringify(this.model.deck)));
-    if (token !== this.saveToken) return false;
+    const snapshot = JSON.parse(JSON.stringify(this.model.deck));
+    const result = await this.api.saveDeck(snapshot, project);
+    if (token !== this.saveToken || project !== this.project) return false;
     if (!result) {
       this.backend = false;
       this.model.markSaved();
@@ -624,17 +720,30 @@ class SlidesApp {
   }
 
   async loadDeck() {
-    const data = await this.api.loadDeck(this.i18n.current);
+    const request = ++this.projectRequest;
+    const project = this.project;
+    const data = await this.api.loadDeck(this.i18n.current, project);
+    if (request !== this.projectRequest) return;
     if (!data) {
       this.backend = false;
+      this.project = "components";
+      if (this.projectSelect) {
+        this.projectSelect.value = this.project;
+        this.projectPicker.renderBadge();
+      }
       this.view.setSaveState("local");
       this.note("deck.loadFailed");
     } else {
       this.model.reset(data.deck);
+      this.updateRestructure(data.deck);
       this.savedAt = typeof data.savedAt === "string" ? data.savedAt : null;
       this.view.setSaveState("saved", this.savedAt);
     }
-    this.chat.loadProposals();
+    if (this.project === "components") {
+      this.chat.loadProposals();
+    } else {
+      this.chat.resetForDeck(this.model.deck);
+    }
   }
 
   // ---- reactions ----------------------------------------------------------
@@ -652,6 +761,7 @@ class SlidesApp {
     this.view.renderAll();
     this.chat.render();
     this.buildCommands();
+    if (this.projectPicker) this.projectPicker.setProjects(this.projectList());
     this.syncReferences();
   }
 

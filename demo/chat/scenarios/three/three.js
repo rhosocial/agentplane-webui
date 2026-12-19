@@ -13,9 +13,11 @@ import { LANGUAGES } from "../../../languages.js";
 import { WebUiComposer } from "../../../../src/rhosocial/webui/static/js/composer.js";
 import { WebUiI18n } from "../../../../src/rhosocial/webui/static/js/i18n.js";
 import { WebUiMenu } from "../../../../src/rhosocial/webui/static/js/menu.js";
+import { WebUiProjectPicker } from "../../../../src/rhosocial/webui/static/js/project-picker.js";
 import { ScenarioApi } from "./api.js";
 import { ChatDemo } from "./chat-demo.js";
 import { Inspector } from "./inspector.js";
+import { ProjectCatalog } from "./projects.js";
 import { SceneStore } from "./scene-store.js";
 import { SceneTree } from "./scene-tree.js";
 import { Timeline } from "./timeline.js";
@@ -139,6 +141,19 @@ void (async () => {
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   let viewport = null;
 
+  // ---- projects -----------------------------------------------------------
+  //: Each room is a full scene document with its own version chain. The
+  //: loader prefers the mock service and falls back to the static JSON.
+  const catalog = new ProjectCatalog({ api });
+  const projects = await catalog.load();
+  projects.forEach((project) => {
+    store.registerProject(project.id, project.document, project.version);
+  });
+  const requestedProject = new URLSearchParams(window.location.search).get("project");
+  const initialProject =
+    projects.find((project) => project.id === requestedProject) || projects[0] || null;
+  if (initialProject) store.openProject(initialProject.id);
+
   const timeline = new Timeline({
     root: document.getElementById("timeline"),
     store,
@@ -204,15 +219,58 @@ void (async () => {
     }
   }
 
-  // ---- mock service (best effort) -----------------------------------------
-  void api.scene().then((data) => {
-    if (data && data.scene) store.hydrate(data.scene, data.sceneVersion);
-  });
+  if (store.room) viewport.frameRoom(store.room);
 
+  // ---- project picker -----------------------------------------------------
+  const projectSelect = document.getElementById("project-select");
+  const projectMeta = document.getElementById("project-meta");
+  const projectDescription = document.getElementById("project-description");
+  let projectPicker = null;
+
+  const currentProject = () =>
+    projects.find((project) => project.id === store.projectId) || null;
+
+  const renderProjects = () => {
+    if (!projectPicker) return;
+    projectPicker.setProjects(
+      projects.map((project) => ({
+        id: project.id,
+        label: i18n.t(project.nameKey),
+        meta: ProjectCatalog.meta(project, i18n),
+      }))
+    );
+    if (store.projectId) projectSelect.value = store.projectId;
+    projectPicker.renderBadge();
+    const project = currentProject();
+    projectDescription.textContent = project ? i18n.t(project.descriptionKey) : "";
+  };
+
+  const openProject = (id) => {
+    if (!store.openProject(id)) return;
+    if (store.room) viewport.frameRoom(store.room);
+    projectSelect.value = id;
+    renderProjects();
+    const project = currentProject();
+    if (project) {
+      announce(i18n.t("threejs.announce.project", { name: i18n.t(project.nameKey) }));
+    }
+  };
+
+  projectPicker = new WebUiProjectPicker(projectSelect, {
+    projects: [],
+    badge: projectMeta,
+    onChange: (project) => {
+      if (project) openProject(project.id);
+    },
+  });
+  i18n.subscribe(renderProjects);
+  renderProjects();
+
+  // ---- mock service (best effort) -----------------------------------------
   const requestEffect = (effect) => {
     const targetId = store.selection.id;
     void api
-      .effect({ kind: effect.kind, targetId, params: effect.params })
+      .effect(store.projectId, { kind: effect.kind, targetId, params: effect.params })
       .then((data) => {
         const preset = data && data.effect ? data.effect : null;
         if (!preset || !preset.params) return;
@@ -265,7 +323,7 @@ void (async () => {
   commitButton.addEventListener("click", () => {
     if (!store.dirty) return;
     const version = store.commit();
-    void api.commit(version).then((data) => {
+    void api.commit(store.projectId, version).then((data) => {
       if (data && Number.isInteger(data.stored) && data.stored !== version) {
         announce(i18n.t("threejs.announce.stale", { version: data.stored }));
       } else if (data && Number.isInteger(data.stored)) {

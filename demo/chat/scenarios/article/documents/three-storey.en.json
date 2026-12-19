@@ -1,0 +1,111 @@
+{
+  "id": "art-storey-en",
+  "title": "A Three-storey House: guests below, family between, the main suite on top",
+  "locale": "en",
+  "translationLocale": "zh-CN",
+  "status": "draft",
+  "version": 1,
+  "revision": 1,
+  "updatedAt": "2026-12-19T10:15:00Z",
+  "slug": "three-storey-house",
+  "summary": "Floor by floor through a three-storey plan: 20 spaces, about 380.7 m².",
+  "tags": ["floor plan", "house", "reading a plan"],
+  "history": [
+    { "version": 1, "key": "article.history.initial", "at": "2026-12-19T10:15:00Z" }
+  ],
+  "blocks": [
+    {
+      "id": "s1",
+      "type": "heading",
+      "level": 2,
+      "text": "Three floors, three lives"
+    },
+    {
+      "id": "s2",
+      "type": "paragraph",
+      "text": "One house, drawn three times: guests on the ground floor, family rooms above, the whole top floor for the main suite. The plan has 20 spaces with an area, about 380.7 m² in total; the first-floor void on 2F adds no area, and stair halls link each floor."
+    },
+    {
+      "id": "s3",
+      "type": "image",
+      "src": "assets/three-storey.jpg",
+      "alt": "Three floor plans side by side: the ground floor with kitchen, dining room, living room and two bedrooms; the first floor with a multi-purpose room and four bedrooms; the top floor with a living room, a multi-purpose room and the main bedroom.",
+      "caption": "The three-storey house: one plan each for 1F, 2F and 3F, about 380.7 m²."
+    },
+    {
+      "id": "s4",
+      "type": "heading",
+      "level": 2,
+      "text": "Area by floor"
+    },
+    {
+      "id": "s5",
+      "type": "table",
+      "caption": "Spaces and subtotals per floor (as labelled on the plan)",
+      "head": ["Floor", "Spaces (area m²)", "Subtotal"],
+      "rows": [
+        ["1F", "Kitchen 22.3, dining room 19.2, living room A 31.1, foyer 10.8, bedroom A 16.6, bedroom B 13.4, bathroom A 4.2, stair hall A 16.6", "134.2"],
+        ["2F", "Multi-purpose room A 25.2, bedroom C 25.7, bedroom D 11.4, bedroom E 14.2, bedroom F 12.9, bathroom B 6.2, stair hall B 12.1", "107.7"],
+        ["3F", "Living room B 55.8, multi-purpose room B 39.9, bedroom G 23.5, bathroom C 13.7, walk-in closet 5.9", "138.8"],
+        ["Total", "20 spaces with an area; the void on 2F adds none", "380.7"]
+      ]
+    },
+    {
+      "id": "s6",
+      "type": "quote",
+      "text": "Two staircases link three floors: guests on the ground, the family above, and the whole top floor for the main suite.",
+      "cite": "Plan notes"
+    },
+    {
+      "id": "s7",
+      "type": "heading",
+      "level": 2,
+      "text": "Vertical circulation"
+    },
+    {
+      "id": "s8",
+      "type": "markdown",
+      "caption": "Markdown block",
+      "text": "The ground floor is the public one: `kitchen 22.3 m²`, `dining room 19.2 m²` and `living room A 31.1 m²` form one line, with two bedrooms on the other side.\n\n```text\n1F foyer 10.8 → living room A 31.1 → dining 19.2 → kitchen 22.3\n2F stair hall B 12.1 → multi-purpose A 25.2 → bedroom C 25.7\n3F living room B 55.8 → multi-purpose B 39.9 → bedroom G 23.5\n```\n\nThe void on 2F adds no area, but it brings the ground floor's daylight up."
+    },
+    {
+      "id": "s9",
+      "type": "latex",
+      "caption": "Total across floors and the mean",
+      "text": "A_{1F} + A_{2F} + A_{3F} = 134.2 + 107.7 + 138.8 \\approx 380.7\\;\\text{m}^2 \\qquad \\text{avg} = \\frac{380.7}{20} \\approx 19.0\\;\\text{m}^2"
+    },
+    {
+      "id": "s10",
+      "type": "mermaid",
+      "caption": "Two staircases, three floors",
+      "description": "The ground floor reaches 2F through stair hall A, and 2F reaches 3F through stair hall B; the void on 2F shares the ground floor's daylight.",
+      "text": "ground[1F: foyer → living room A] --> stairA[Stair hall A 16.6 m²]\nstairA --> second[2F: multi-purpose A + bedrooms]\nsecond --> stairB[Stair hall B 12.1 m²]\nstairB --> third[3F: living room B + main bedroom G]\nsecond --> void[Void: daylight shared with 1F]"
+    },
+    {
+      "id": "s11",
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "Ground floor 134.2 m²: the public rooms cluster around stair hall A.",
+        "First floor 107.7 m²: multi-purpose room A 25.2 m² is the largest room on that floor.",
+        "Top floor 138.8 m²: living room B 55.8 m², multi-purpose room B 39.9 m², main bedroom G 23.5 m².",
+        "The void adds no area, yet it decides the daylight on 2F.",
+        "Across the house, 20 spaces with an area average about 19.0 m²."
+      ]
+    },
+    {
+      "id": "s12",
+      "type": "paragraph",
+      "text": "The section turns privacy into a vertical stack: visitors stay on the ground floor, the family on the first, the owners take the top. The price is the stairs: the two stair halls add up to 28.7 m², about 7.5% of the house."
+    }
+  ],
+  "variants": {
+    "s2": {
+      "rewrite": "One house drawn three times: guests on the ground floor, family rooms above, the main suite on the whole top floor. The plan has 20 spaces with an area, about 380.7 m², a void on 2F that adds none, and stair halls linking every floor.",
+      "shorten": "A three-storey house: guests below, family between, the main suite on top; 20 spaces, about 380.7 m²."
+    }
+  },
+  "translations": {
+    "s2": "同一栋房子画了三层：一层待客，二层起居，三层是整层主卧。图上共 20 个计面积空间，合计约 380.7 m²；二层另有一处挑空，不计面积。每一层都由楼梯间串联。"
+  }
+}

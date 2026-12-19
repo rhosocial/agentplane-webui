@@ -372,34 +372,32 @@ export class CadProposal {
     return this.state === "pending";
   }
 
-  // The scripted edit on the apartment plan: add a dining sideboard and move
-  // the living-room width dimension out by 200 mm. The offset toggles so the
-  // demo stays useful after an apply and an undo.
-  static demo(drawing) {
+  // The scripted edit works on any of the demo plans: it adjusts the radius
+  // of a door swing and moves a dimension line, preferring selected entities.
+  // The values toggle so the demo stays useful after an apply and an undo.
+  static demo(drawing, selectionIds = []) {
     const operations = [];
-    if (!drawing.entity("furn-sideboard")) {
+    const selected = selectionIds
+      .map((id) => drawing.entity(id))
+      .filter((entity) => entity !== null);
+    const arc =
+      selected.find((entity) => entity.kind === "arc") ||
+      drawing.entities.find((entity) => entity.kind === "arc");
+    if (arc) {
       operations.push({
-        op: "add",
-        entity: {
-          kind: "polyline",
-          id: "furn-sideboard",
-          layerId: "furniture",
-          points: [
-            { x: 3720, y: 8900 },
-            { x: 4320, y: 8900 },
-            { x: 4320, y: 9480 },
-            { x: 3720, y: 9480 },
-          ],
-          closed: true,
-        },
+        op: "update",
+        id: arc.id,
+        patch: { radius: Math.round(arc.radius) === 900 ? 1000 : 900 },
       });
     }
-    const dimension = drawing.entity("dim-living-width");
+    const dimension =
+      selected.find((entity) => entity.kind === "dimension") ||
+      drawing.entities.find((entity) => entity.kind === "dimension");
     if (dimension) {
       operations.push({
         op: "update",
         id: dimension.id,
-        patch: { offset: dimension.offset === 300 ? 500 : 300 },
+        patch: { offset: dimension.offset === 800 ? 1000 : 800 },
       });
     }
     return operations;
@@ -435,7 +433,14 @@ export class CadEntityView {
   }
 
   get label() {
-    return this.entity.kind === "text" ? this.t(this.entity.textKey) : "";
+    if (this.entity.kind !== "text") return "";
+    const name = this.t(this.entity.textKey);
+    if (this.entity.area === null || this.entity.area === undefined) return name;
+    return `${name} ${this.areaText(this.entity.area)}`;
+  }
+
+  areaText(area) {
+    return `${this.units.number(area)} ${this.t("cad.unit.sqm")}`;
   }
 
   get selectable() {
@@ -526,7 +531,7 @@ export class CadEntityView {
       );
     } else if (entity.kind === "text") {
       fields.push(
-        { labelKey: "cad.inspector.text", value: this.label },
+        { labelKey: "cad.inspector.text", value: this.t(entity.textKey) },
         {
           labelKey: "cad.inspector.position",
           value: this.units.point(entity.position),
@@ -534,6 +539,13 @@ export class CadEntityView {
         },
         { labelKey: "cad.inspector.height", value: this.units.length(entity.height), numeric: true }
       );
+      if (entity.area !== null && entity.area !== undefined) {
+        fields.push({
+          labelKey: "cad.inspector.area",
+          value: this.areaText(entity.area),
+          numeric: true,
+        });
+      }
     } else if (entity.kind === "arc") {
       fields.push(
         { labelKey: "cad.inspector.center", value: this.units.point(entity.center), numeric: true },

@@ -1,0 +1,117 @@
+{
+  "id": "art-bedroom-en",
+  "title": "A Three-bedroom Flat: 80 m² with a very short corridor",
+  "locale": "en",
+  "translationLocale": "zh-CN",
+  "status": "draft",
+  "version": 1,
+  "revision": 1,
+  "updatedAt": "2026-12-19T10:25:00Z",
+  "slug": "three-bedroom-flat",
+  "summary": "Nine spaces that add up to exactly 80.0 m², joined by a 2.4 m² corridor.",
+  "tags": ["floor plan", "three bedrooms", "reading a plan"],
+  "history": [
+    { "version": 1, "key": "article.history.initial", "at": "2026-12-19T10:25:00Z" }
+  ],
+  "blocks": [
+    {
+      "id": "t1",
+      "type": "heading",
+      "level": 2,
+      "text": "Eighty square metres, three bedrooms"
+    },
+    {
+      "id": "t2",
+      "type": "paragraph",
+      "text": "Nothing here is wasted: the living room sits at the centre, the dining room by the entry, the kitchen to the north, and the three bedrooms spread east, north-east and west. Nine spaces add up to exactly 80.0 m²."
+    },
+    {
+      "id": "t3",
+      "type": "image",
+      "src": "assets/three-bedroom.jpg",
+      "alt": "Three-bedroom floor plan: kitchen and bedroom B to the north, dining room and living room in the middle, balcony to the south, bathroom, corridor and bedroom A to the east, bedroom C to the west.",
+      "caption": "The three-bedroom flat: 9 spaces, 80.0 m²."
+    },
+    {
+      "id": "t4",
+      "type": "heading",
+      "level": 2,
+      "text": "Nine spaces"
+    },
+    {
+      "id": "t5",
+      "type": "table",
+      "caption": "Every space and its area (as labelled on the plan)",
+      "head": ["Space", "Area m²", "Notes"],
+      "rows": [
+        ["Living room", "15.3", "Centre"],
+        ["Dining room", "13.9", "Near the entry"],
+        ["Kitchen", "6.1", "North"],
+        ["Bedroom A", "12.7", "East"],
+        ["Bedroom B", "10.7", "North-east corner"],
+        ["Bedroom C", "9.6", "West"],
+        ["Bathroom", "4.3", "Off the corridor"],
+        ["Corridor", "2.4", "Joins the three bedrooms"],
+        ["Balcony", "5.0", "South"],
+        ["Total", "80.0", "9 spaces"]
+      ]
+    },
+    {
+      "id": "t6",
+      "type": "quote",
+      "text": "The corridor is only 2.4 m², yet it joins the dining room, the bathroom and all three bedrooms.",
+      "cite": "Plan notes"
+    },
+    {
+      "id": "t7",
+      "type": "heading",
+      "level": 2,
+      "text": "One corridor for three bedrooms"
+    },
+    {
+      "id": "t8",
+      "type": "markdown",
+      "caption": "Markdown block",
+      "text": "Nothing is wasted: `living room 15.3 m²` sits at the centre, `dining room 13.9 m²` by the entry, `kitchen 6.1 m²` to the north, and the three bedrooms spread east, north-east and west.\n\n```text\nEntry → dining 13.9 → living 15.3 → balcony 5.0\nDining → corridor 2.4 → bathroom 4.3 / bedrooms A·B·C\n```\n\nThe compass points up: the balcony faces south, the kitchen and bedroom B face north."
+    },
+    {
+      "id": "t9",
+      "type": "latex",
+      "caption": "Total area and the living room's share",
+      "text": "A = \\sum_{i=1}^{9} a_i = 80.0\\;\\text{m}^2 \\qquad \\frac{15.3}{80.0} \\approx 0.19"
+    },
+    {
+      "id": "t10",
+      "type": "mermaid",
+      "caption": "The split after the entry",
+      "description": "The entry leads to the dining room, then the living room and balcony; the corridor branches off the dining room to the bathroom and three bedrooms.",
+      "text": "entry[Entry] --> dining[Dining room 13.9 m²]\ndining --> living[Living room 15.3 m²]\nliving --> balcony[Balcony 5.0 m²]\ndining --> corridor[Corridor 2.4 m²]\ncorridor --> bath[Bathroom 4.3 m²]\ncorridor --> beds[Bedrooms A / B / C]"
+    },
+    {
+      "id": "t11",
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "The dining room is the first space after the entry, and the flat's fork.",
+        "The living room 15.3 m² sits at the centre and opens onto the only south-facing balcony.",
+        "The corridor 2.4 m² joins the bathroom and all three bedrooms.",
+        "The kitchen 6.1 m² is next to the dining room, to the north.",
+        "Nine spaces total 80.0 m²; there is no separate entrance hall."
+      ]
+    },
+    {
+      "id": "t12",
+      "type": "paragraph",
+      "text": "Compact is not cramped: 80 m² holds three bedrooms, one bathroom and a 2.4 m² corridor. What decides the experience is not the area but whether that one corridor can serve all three bedrooms."
+    }
+  ],
+  "variants": {
+    "t2": {
+      "rewrite": "Nothing here is wasted: the living room at the centre, dining by the entry, kitchen to the north, three bedrooms east, north-east and west. Nine spaces, exactly 80.0 m².",
+      "shorten": "A compact three-bedroom flat: living room in the middle, dining by the entry, bedrooms on three sides, nine spaces, exactly 80.0 m²."
+    }
+  },
+  "translations": {
+    "t2": "这张图没有一寸多余：客厅在正中，餐厅靠近入户，厨房在北侧，三间卧室分居东、东北与西侧。九个空间合计正好 80.0 m²。"
+  }
+}

@@ -45,6 +45,12 @@
     </div>
   </nav>
   <div class="chat-controls">
+    <div class="project-picker" data-nlq-scope>
+      <label class="project-picker__label" for="project-select" data-nlq-text="nlq.project.label"></label>
+      <select id="project-select" aria-describedby="project-meta"></select>
+      <span class="project-picker__meta" id="project-meta"></span>
+      <span class="sr-only" id="nlq-project-status" role="status" aria-live="polite"></span>
+    </div>
     <label class="picker">
       <span class="picker__icon" aria-hidden="true">🎨</span>
       <span class="sr-only" data-i18n="demo.controls.theme"></span>
@@ -122,7 +128,7 @@
       <section class="card">
         <h2 data-i18n="chatdemo.copilot.connection"></h2>
         <p class="cluster" style="margin: 0">
-          <span class="badge badge--ok">analytics-prod</span>
+          <span class="badge badge--ok" id="rail-connection">analytics-prod</span>
           <span class="badge" data-i18n="chatdemo.copilot.readOnly"></span>
         </p>
         <p class="small muted" style="margin-block: var(--space-2) 0" data-i18n="chatdemo.copilot.connectionHint"></p>
@@ -137,9 +143,14 @@
       </section>
       <section class="card">
         <h2 data-i18n="chatdemo.copilot.saved"></h2>
-        <ul class="conversation-list">
-          <li><button type="button" class="conversation-item" data-context="query:quarterly-failures"><span class="conversation-item__title">quarterly-failures</span><span class="conversation-item__meta" data-i18n="chatdemo.copilot.savedMeta"></span></button></li>
-          <li><button type="button" class="conversation-item" data-context="query:provider-health"><span class="conversation-item__title">provider-health</span><span class="conversation-item__meta" data-i18n="chatdemo.copilot.savedMeta"></span></button></li>
+        <ul class="conversation-list" id="saved-query-list">
+          <li data-project="analytics-prod"><button type="button" class="conversation-item" data-context="query:quarterly-failures"><span class="conversation-item__title">quarterly-failures</span><span class="conversation-item__meta" data-i18n="chatdemo.copilot.savedMeta"></span></button></li>
+          <li data-project="analytics-prod"><button type="button" class="conversation-item" data-context="query:provider-health"><span class="conversation-item__title">provider-health</span><span class="conversation-item__meta" data-i18n="chatdemo.copilot.savedMeta"></span></button></li>
+          <li data-project="billing-prod" hidden><button type="button" class="conversation-item" data-context="query:monthly-revenue"><span class="conversation-item__title">monthly-revenue</span><span class="conversation-item__meta" data-i18n="chatdemo.copilot.savedMeta"></span></button></li>
+          <li data-project="billing-prod" hidden><button type="button" class="conversation-item" data-context="query:refund-backlog"><span class="conversation-item__title">refund-backlog</span><span class="conversation-item__meta" data-i18n="chatdemo.copilot.savedMeta"></span></button></li>
+          <li data-project="support-prod" hidden><button type="button" class="conversation-item" data-context="query:ticket-volume"><span class="conversation-item__title">ticket-volume</span><span class="conversation-item__meta" data-i18n="chatdemo.copilot.savedMeta"></span></button></li>
+          <li data-project="support-prod" hidden><button type="button" class="conversation-item" data-context="query:sla-breaches"><span class="conversation-item__title">sla-breaches</span><span class="conversation-item__meta" data-i18n="chatdemo.copilot.savedMeta"></span></button></li>
+          <li data-project="support-prod" hidden><button type="button" class="conversation-item" data-context="query:csat-summary"><span class="conversation-item__title">csat-summary</span><span class="conversation-item__meta" data-i18n="chatdemo.copilot.savedMeta"></span></button></li>
         </ul>
       </section>
       <p class="small muted" data-i18n="chatdemo.copilot.hint"></p>
@@ -149,7 +160,7 @@
   <section class="workspace" id="workspace" aria-labelledby="workspace-title">
     <header class="workspace__head">
       <h1 id="workspace-title" data-i18n="chatdemo.workspace.title"></h1>
-      <span class="badge badge--ok">analytics-prod</span>
+      <span class="badge badge--ok" id="workspace-connection">analytics-prod</span>
       <span class="badge" data-i18n="chatdemo.copilot.readOnly"></span>
     </header>
 

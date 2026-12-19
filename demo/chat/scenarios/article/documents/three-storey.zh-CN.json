@@ -1,0 +1,111 @@
+{
+  "id": "art-storey-zh",
+  "title": "三层住宅：一层待客，二层起居，三层主卧",
+  "locale": "zh-CN",
+  "translationLocale": "en",
+  "status": "draft",
+  "version": 1,
+  "revision": 1,
+  "updatedAt": "2026-12-19T10:10:00Z",
+  "slug": "three-storey-house",
+  "summary": "逐层读一张三层住宅平面：20 个计面积空间，合计约 380.7 m²。",
+  "tags": ["户型", "别墅", "读图"],
+  "history": [
+    { "version": 1, "key": "article.history.initial", "at": "2026-12-19T10:10:00Z" }
+  ],
+  "blocks": [
+    {
+      "id": "s1",
+      "type": "heading",
+      "level": 2,
+      "text": "三层，三种生活"
+    },
+    {
+      "id": "s2",
+      "type": "paragraph",
+      "text": "同一栋房子画了三层：一层待客，二层起居，三层是整层主卧。图上共 20 个计面积空间，合计约 380.7 m²；二层另有一处挑空，不计面积。每一层都由楼梯间串联。"
+    },
+    {
+      "id": "s3",
+      "type": "image",
+      "src": "assets/three-storey.jpg",
+      "alt": "三层住宅的户型图并排展示：一层有厨房、餐厅、客厅与两间卧室；二层有多功能间与四间卧室；三层有客厅、多功能间与主卧。",
+      "caption": "三层住宅：1F、2F、3F 各一张平面，合计约 380.7 m²。"
+    },
+    {
+      "id": "s4",
+      "type": "heading",
+      "level": 2,
+      "text": "逐层面积"
+    },
+    {
+      "id": "s5",
+      "type": "table",
+      "caption": "各层空间与小计（按图上标注）",
+      "head": ["楼层", "空间（面积 m²）", "小计"],
+      "rows": [
+        ["1F", "厨房 22.3、餐厅 19.2、客厅 A 31.1、门厅 10.8、卧室 A 16.6、卧室 B 13.4、卫生间 A 4.2、楼梯间 A 16.6", "134.2"],
+        ["2F", "多功能间 A 25.2、卧室 C 25.7、卧室 D 11.4、卧室 E 14.2、卧室 F 12.9、卫生间 B 6.2、楼梯间 B 12.1", "107.7"],
+        ["3F", "客厅 B 55.8、多功能间 B 39.9、卧室 G 23.5、卫生间 C 13.7、衣帽间 5.9", "138.8"],
+        ["合计", "20 个计面积空间；二层另有挑空，不计面积", "380.7"]
+      ]
+    },
+    {
+      "id": "s6",
+      "type": "quote",
+      "text": "三层之间只靠两段楼梯：一层待客，二层起居，三层整层留给主卧。",
+      "cite": "读图笔记"
+    },
+    {
+      "id": "s7",
+      "type": "heading",
+      "level": 2,
+      "text": "垂直动线"
+    },
+    {
+      "id": "s8",
+      "type": "markdown",
+      "caption": "Markdown 区块",
+      "text": "一层是公共层：`厨房 22.3 m²`、`餐厅 19.2 m²` 与 `客厅 A 31.1 m²` 连成一条线，两间卧室在另一侧。\n\n```text\n1F 门厅 10.8 → 客厅 A 31.1 → 餐厅 19.2 → 厨房 22.3\n2F 楼梯间 B 12.1 → 多功能间 A 25.2 → 卧室 C 25.7\n3F 客厅 B 55.8 → 多功能间 B 39.9 → 卧室 G 23.5\n```\n\n二层的挑空不计面积，却把一层的顶光带到二层。"
+    },
+    {
+      "id": "s9",
+      "type": "latex",
+      "caption": "三层合计与平均值",
+      "text": "A_{1F} + A_{2F} + A_{3F} = 134.2 + 107.7 + 138.8 \\approx 380.7\\;\\text{m}^2 \\qquad \\text{avg} = \\frac{380.7}{20} \\approx 19.0\\;\\text{m}^2"
+    },
+    {
+      "id": "s10",
+      "type": "mermaid",
+      "caption": "两段楼梯串起三层",
+      "description": "一层经楼梯间 A 上到二层，二层经楼梯间 B 上到三层；二层的挑空与一层共享采光。",
+      "text": "ground[1F：门厅 → 客厅 A] --> stairA[楼梯间 A 16.6 m²]\nstairA --> second[2F：多功能间 A + 卧室群]\nsecond --> stairB[楼梯间 B 12.1 m²]\nstairB --> third[3F：客厅 B + 主卧 G]\nsecond --> void[挑空：与一层共享采光]"
+    },
+    {
+      "id": "s11",
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "一层 134.2 m²：公共空间集中在楼梯间 A 一侧。",
+        "二层 107.7 m²：多功能间 A 25.2 m² 是整层最大的房间。",
+        "三层 138.8 m²：客厅 B 55.8 m²、多功能间 B 39.9 m²，主卧 G 23.5 m²。",
+        "挑空不计面积，却决定二层的采光。",
+        "全屋 20 个计面积空间，平均约 19.0 m²。"
+      ]
+    },
+    {
+      "id": "s12",
+      "type": "paragraph",
+      "text": "三层布局把私密性做成了垂直分区：客人停在一层，家人在二层，主人独占三层。代价是楼梯：两段楼梯间合计 28.7 m²，约占全屋的 7.5%。"
+    }
+  ],
+  "variants": {
+    "s2": {
+      "rewrite": "同一栋房子画了三层：一层待客，二层起居，三层整层主卧。图上有 20 个计面积空间，合计约 380.7 m²，二层另有一处不计面积的挑空，每层由楼梯间串联。",
+      "shorten": "三层住宅：一层待客、二层起居、三层主卧，20 个空间合计约 380.7 m²。"
+    }
+  },
+  "translations": {
+    "s2": "One house, drawn three times: guests on the ground floor, family rooms above, the whole top floor for the main suite. The plan has 20 spaces with an area, about 380.7 m² in total; the first-floor void on 2F adds no area, and stair halls link each floor."
+  }
+}

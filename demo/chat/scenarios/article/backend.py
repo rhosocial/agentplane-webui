@@ -2,14 +2,18 @@
 
 """The article-editing scenario's mock service.
 
-One ``ScenarioBackend`` subclass answers ``/scenarios/api/article/*``:
+One ``ScenarioBackend`` subclass answers ``/scenarios/api/article/*``. Every
+project (one article) and every content variant keeps its own state, so a save
+in one article never leaks into another:
 
-* ``GET  /document``  the current blocks, version and revision;
+* ``GET  /document?project=<id>&locale=<tag>``  blocks, version and revision;
 * ``POST /save``      validate blocks and bump the revision (optimistic lock);
 * ``POST /suggest``   a rewrite, shorten or translate proposal for a range.
 
-State lives on the instance, which the demo server keeps for its lifetime, so
-a save is visible to the next request. Validation happens before any state is
+``document.json`` stays the canonical seed of the component-demo article;
+``documents/<project>.<locale>.json`` holds the floor-plan articles. State
+lives on the instance, which the demo server keeps for its lifetime, so a save
+is visible to the next request. Validation happens before any state is
 touched; every response goes through ``JsonResponse``.
 """
 
@@ -24,12 +28,64 @@ from typing import Any
 from scenario_backend import JsonResponse, ScenarioBackend
 
 
+class ArticleDocument:
+    """One article variant: identity, blocks and the optimistic lock."""
+
+    def __init__(self, project: str, locale: str, seed: dict[str, Any]) -> None:
+        self.project = project
+        self.locale = locale
+        self.document_id = str(seed.get("id", f"{project}-{locale}"))
+        self.title = str(seed.get("title", ""))
+        self.slug = str(seed.get("slug", ""))
+        self.summary = str(seed.get("summary", ""))
+        self.tags = [tag for tag in seed.get("tags", []) if isinstance(tag, str)]
+        self.status = str(seed.get("status", "draft"))
+        self.translation_locale = str(seed.get("translationLocale", ""))
+        self.version = int(seed.get("version", 1))
+        self.revision = int(seed.get("revision", 1))
+        self.updated_at = str(seed.get("updatedAt", ""))
+        self.history = [entry for entry in seed.get("history", []) if isinstance(entry, dict)]
+        self.blocks: list[dict[str, Any]] = [
+            dict(block) for block in seed.get("blocks", []) if isinstance(block, dict)
+        ]
+        variants = seed.get("variants", {})
+        translations = seed.get("translations", {})
+        self.variants: dict[str, Any] = variants if isinstance(variants, dict) else {}
+        self.translations: dict[str, Any] = (
+            translations if isinstance(translations, dict) else {}
+        )
+
+    def snapshot(self) -> dict[str, Any]:
+        return {
+            "id": self.document_id,
+            "project": self.project,
+            "title": self.title,
+            "slug": self.slug,
+            "summary": self.summary,
+            "tags": self.tags,
+            "status": self.status,
+            "locale": self.locale,
+            "translationLocale": self.translation_locale,
+            "version": self.version,
+            "revision": self.revision,
+            "updatedAt": self.updated_at,
+            "history": self.history,
+            "blocks": self.blocks,
+            "variants": self.variants,
+            "translations": self.translations,
+        }
+
+
 class ArticleBackend(ScenarioBackend):
     """The article scenario's state machine and router."""
 
     scenario = "article"
 
     SEED = Path(__file__).with_name("document.json")
+    DOCUMENTS = Path(__file__).with_name("documents")
+    DEFAULT_PROJECT = "quiet-web"
+    SOURCE_LOCALE = "zh-CN"
+    FALLBACK_LOCALE = "en"
     BLOCK_TYPES = frozenset(
         {
             "paragraph",
@@ -84,56 +140,90 @@ class ArticleBackend(ScenarioBackend):
     ID_PATTERN = re.compile(r"[\w-]{1,80}")
 
     def __init__(self) -> None:
-        seed = json.loads(self.SEED.read_text(encoding="utf-8"))
-        self.document_id = str(seed.get("id", "article"))
-        self.title = str(seed.get("title", ""))
-        self.locale = str(seed.get("locale", "en"))
-        self.version = int(seed.get("version", 1))
-        self.revision = int(seed.get("revision", 1))
-        self.blocks: list[dict[str, Any]] = [
-            dict(block) for block in seed.get("blocks", []) if isinstance(block, dict)
-        ]
-        self.variants: dict[str, Any] = seed.get("variants", {})
-        self.translations: dict[str, Any] = seed.get("translations", {})
-        self.updated_at = str(seed.get("updatedAt", ""))
+        self.documents: dict[tuple[str, str], ArticleDocument] = {}
+        self.register(self.DEFAULT_PROJECT, self.SEED)
+        if self.DOCUMENTS.is_dir():
+            for path in sorted(self.DOCUMENTS.glob("*.json")):
+                project, _, locale = path.stem.partition(".")
+                if project and locale:
+                    self.register(project, path)
+
+    def register(self, project: str, path: Path) -> None:
+        """Read one seed file and keep it under its project and locale."""
+        seed = json.loads(path.read_text(encoding="utf-8"))
+        locale = str(seed.get("locale", self.FALLBACK_LOCALE))
+        self.documents[(project, locale)] = ArticleDocument(project, locale, seed)
+
+    # ---- resolution ----------------------------------------------------------
+    def locales(self, project: str) -> list[str]:
+        return sorted(locale for name, locale in self.documents if name == project)
+
+    def default_locale(self, project: str) -> str | None:
+        """The variant opened first: the source language, then English."""
+        available = self.locales(project)
+        if not available:
+            return None
+        for preferred in (self.SOURCE_LOCALE, self.FALLBACK_LOCALE):
+            if preferred in available:
+                return preferred
+        return available[0]
+
+    def resolve(self, project: Any, locale: Any) -> ArticleDocument | None:
+        name = project if isinstance(project, str) and project else self.DEFAULT_PROJECT
+        target = locale if isinstance(locale, str) and locale else self.default_locale(name)
+        if not target:
+            return None
+        return self.documents.get((name, target))
+
+    @staticmethod
+    def parameter(query: dict[str, list[str]], name: str) -> str | None:
+        values = query.get(name) or []
+        return values[0] if values and values[0] else None
 
     # ---- routing -------------------------------------------------------------
     def handle_get(self, handler: Any, path: str, query: dict[str, list[str]]) -> bool:
         if path == "/document":
-            JsonResponse.send(handler, 200, self.snapshot())
+            project = self.parameter(query, "project")
+            document = self.resolve(project, self.parameter(query, "locale"))
+            if document is None:
+                JsonResponse.send(handler, 404, self.missing(project))
+                return True
+            JsonResponse.send(handler, 200, document.snapshot())
             return True
         JsonResponse.send(handler, 404, {"error": "not_found"})
         return True
 
     def handle_post(self, handler: Any, path: str, payload: dict[str, Any]) -> bool:
+        project = payload.get("project")
+        document = self.resolve(project, payload.get("locale"))
+        if document is None:
+            JsonResponse.send(handler, 404, self.missing(project))
+            return True
         if path == "/save":
-            return self.save(handler, payload)
+            return self.save(handler, document, payload)
         if path == "/suggest":
-            return self.suggest(handler, payload)
+            return self.suggest(handler, document, payload)
         JsonResponse.send(handler, 404, {"error": "not_found"})
         return True
 
-    def snapshot(self) -> dict[str, Any]:
-        return {
-            "id": self.document_id,
-            "title": self.title,
-            "locale": self.locale,
-            "version": self.version,
-            "revision": self.revision,
-            "updatedAt": self.updated_at,
-            "blocks": self.blocks,
-        }
+    def missing(self, project: Any) -> dict[str, Any]:
+        name = project if isinstance(project, str) and project else self.DEFAULT_PROJECT
+        if not self.locales(name):
+            return {"error": "unknown_project", "project": name}
+        return {"error": "unknown_locale", "project": name}
 
     # ---- save ----------------------------------------------------------------
-    def save(self, handler: Any, payload: dict[str, Any]) -> bool:
+    def save(self, handler: Any, document: ArticleDocument, payload: dict[str, Any]) -> bool:
         revision = payload.get("revision")
         blocks = payload.get("blocks")
         version = payload.get("version")
         if not self.is_int(revision) or not isinstance(blocks, list):
             JsonResponse.send(handler, 422, {"error": "invalid_payload"})
             return True
-        if revision != self.revision:
-            JsonResponse.send(handler, 409, {"error": "conflict", "revision": self.revision})
+        if revision != document.revision:
+            JsonResponse.send(
+                handler, 409, {"error": "conflict", "revision": document.revision}
+            )
             return True
         if not 0 < len(blocks) <= self.MAX_BLOCKS:
             JsonResponse.send(handler, 422, {"error": "invalid_blocks"})
@@ -150,19 +240,19 @@ class ArticleBackend(ScenarioBackend):
             return True
         title = payload.get("title")
         if isinstance(title, str) and title.strip():
-            self.title = title.strip()[:200]
-        self.blocks = normalized
+            document.title = title.strip()[:200]
+        document.blocks = normalized
         if self.is_int(version) and version > 0:
-            self.version = version
-        self.revision += 1
-        self.updated_at = datetime.now(timezone.utc).isoformat()
+            document.version = version
+        document.revision += 1
+        document.updated_at = datetime.now(timezone.utc).isoformat()
         JsonResponse.send(
             handler,
             200,
             {
-                "revision": self.revision,
-                "version": self.version,
-                "savedAt": self.updated_at,
+                "revision": document.revision,
+                "version": document.version,
+                "savedAt": document.updated_at,
             },
         )
         return True
@@ -232,7 +322,9 @@ class ArticleBackend(ScenarioBackend):
         )
 
     # ---- suggest -------------------------------------------------------------
-    def suggest(self, handler: Any, payload: dict[str, Any]) -> bool:
+    def suggest(
+        self, handler: Any, document: ArticleDocument, payload: dict[str, Any]
+    ) -> bool:
         block_id = payload.get("blockId")
         field = payload.get("field", "text")
         start = payload.get("start")
@@ -248,7 +340,7 @@ class ArticleBackend(ScenarioBackend):
         ):
             JsonResponse.send(handler, 422, {"error": "invalid_payload"})
             return True
-        block = next((item for item in self.blocks if item.get("id") == block_id), None)
+        block = next((item for item in document.blocks if item.get("id") == block_id), None)
         if block is None:
             JsonResponse.send(handler, 404, {"error": "unknown_block"})
             return True
@@ -256,7 +348,9 @@ class ArticleBackend(ScenarioBackend):
         if not 0 <= start < end <= len(text):
             JsonResponse.send(handler, 422, {"error": "invalid_range"})
             return True
-        suggestion = self.proposal(action, block, field, text, text[start:end], start, end)
+        suggestion = self.proposal(
+            document, action, block, field, text, text[start:end], start, end
+        )
         JsonResponse.send(handler, 200, {"suggestion": suggestion})
         return True
 
@@ -289,6 +383,7 @@ class ArticleBackend(ScenarioBackend):
 
     def proposal(
         self,
+        document: ArticleDocument,
         action: str,
         block: dict[str, Any],
         field: str,
@@ -299,11 +394,11 @@ class ArticleBackend(ScenarioBackend):
     ) -> dict[str, Any] | None:
         block_id = str(block.get("id"))
         if action == "translate":
-            after = self.translations.get(block_id)
+            after = document.translations.get(block_id)
             if not isinstance(after, str) or not after:
                 return None
             return self.diff(action, block_id, field, 0, len(text), text, after)
-        variants = self.variants.get(block_id)
+        variants = document.variants.get(block_id)
         prepared = variants.get(action) if isinstance(variants, dict) else None
         if isinstance(prepared, str) and prepared and quote.strip() == text.strip():
             return self.diff(action, block_id, field, start, end, quote, prepared)

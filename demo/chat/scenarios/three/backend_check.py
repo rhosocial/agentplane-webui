@@ -50,7 +50,7 @@ class FakeHandler:
 
 
 class BackendCheck:
-    """The assertions: scene, commit, effect and routing."""
+    """The assertions: per-project scenes, commits, effects and routing."""
 
     def __init__(self) -> None:
         registry = ScenarioRegistry(HERE.parent)
@@ -60,16 +60,16 @@ class BackendCheck:
         self.checks = 0
 
     def run(self) -> None:
-        self.check_scene()
-        self.check_commit()
-        self.check_effect()
+        self.check_scenes()
+        self.check_commits()
+        self.check_effects()
         self.check_routing()
         print(f"ok: {self.checks} checks passed")
 
     # ---- helpers ------------------------------------------------------------
-    def get(self, path: str) -> FakeHandler:
+    def get(self, path: str, query: dict[str, list[str]] | None = None) -> FakeHandler:
         handler = FakeHandler()
-        assert self.backend.handle_get(handler, path, {}) is True
+        assert self.backend.handle_get(handler, path, query or {}) is True
         return handler
 
     def post(self, path: str, payload: dict[str, Any]) -> FakeHandler:
@@ -82,58 +82,79 @@ class BackendCheck:
         self.checks += 1
 
     # ---- checks -------------------------------------------------------------
-    def check_scene(self) -> None:
-        handler = self.get("/scene")
-        self.expect(handler.status, 200)
-        body = handler.payload()
+    def check_scenes(self) -> None:
+        default = self.get("/scene")
+        self.expect(default.status, 200)
+        body = default.payload()
+        self.expect(body["project"], "living-room")
         self.expect(body["sceneVersion"], 12)
         node_ids = {node["id"] for node in body["scene"]["nodes"]}
-        expected_ids = {"studio", "cube", "sphere", "particles", "key-light", "rim-light", "camera"}
-        self.expect(node_ids, expected_ids)
-        self.expect(len(body["scene"]["materials"]), 3)
-        self.expect([effect["kind"] for effect in body["scene"]["effects"]], ["bloom", "outline"])
+        self.expect("sofa" in node_ids, True)
+        self.expect(body["scene"]["room"]["width"], 3.65)
 
-    def check_commit(self) -> None:
-        self.expect(self.post("/commit", {"version": 13}).payload(), {"stored": 13})
-        stale = self.post("/commit", {"version": 12})
-        self.expect(stale.status, 409)
-        self.expect(stale.payload(), {"error": "stale_version", "stored": 13})
-        self.expect(self.post("/commit", {"version": "13"}).status, 400)
-        self.expect(self.post("/commit", {"version": 0}).status, 400)
-        self.expect(self.post("/commit", {"version": True}).status, 400)
-        self.expect(self.post("/commit", {}).status, 400)
-        self.expect(self.post("/commit", {"version": 20}).payload(), {"stored": 20})
+        kitchen = self.get("/scene", {"project": ["kitchen"]}).payload()
+        self.expect(kitchen["project"], "kitchen")
+        kitchen_ids = {node["id"] for node in kitchen["scene"]["nodes"]}
+        self.expect("island" in kitchen_ids, True)
+        self.expect("sofa" in kitchen_ids, False)
 
-    def check_effect(self) -> None:
-        handler = self.post("/effect", {"kind": "bloom", "targetId": "cube"})
-        self.expect(handler.status, 200)
+        self.expect(self.get("/scene", {"project": ["garage"]}).status, 404)
+        self.expect(self.get("/scene", {"project": [""]}).status, 404)
+
+        for project in ("living-room", "bedroom", "bathroom", "kitchen"):
+            handler = self.get("/scene", {"project": [project]})
+            self.expect(handler.status, 200)
+
+    def check_commits(self) -> None:
         self.expect(
-            handler.payload(),
-            {"effect": {"kind": "bloom", "targetId": "cube", "params": {"strength": 0.6}}},
+            self.post("/commit", {"project": "living-room", "version": 13}).payload(),
+            {"project": "living-room", "stored": 13},
         )
+        self.expect(
+            self.post("/commit", {"project": "bedroom", "version": 20}).payload(),
+            {"project": "bedroom", "stored": 20},
+        )
+        stale = self.post("/commit", {"project": "living-room", "version": 12})
+        self.expect(stale.status, 409)
+        self.expect(stale.payload()["stored"], 13)
+        self.expect(self.post("/commit", {"project": "garage", "version": 2}).status, 404)
+        self.expect(self.post("/commit", {"project": "kitchen", "version": "13"}).status, 400)
+        self.expect(self.post("/commit", {"project": "kitchen", "version": 0}).status, 400)
+        self.expect(self.post("/commit", {"project": "kitchen", "version": True}).status, 400)
+        self.expect(self.post("/commit", {"version": 14}).status, 200)  # default project
+
+    def check_effects(self) -> None:
+        handler = self.post(
+            "/effect", {"project": "living-room", "kind": "bloom", "targetId": "sofa"}
+        )
+        self.expect(handler.status, 200)
+        self.expect(handler.payload()["effect"]["params"], {"strength": 0.6})
+        self.expect(handler.payload()["project"], "living-room")
+
+        wrong_room = self.post(
+            "/effect", {"project": "kitchen", "kind": "bloom", "targetId": "sofa"}
+        )
+        self.expect(wrong_room.status, 400)
+        self.expect(wrong_room.payload()["error"], "invalid_target")
+
         tuned = self.post(
             "/effect",
-            {"kind": "glow", "targetId": "sphere", "params": {"strength": 1.1}},
+            {"project": "bedroom", "kind": "glow", "targetId": "bed", "params": {"strength": 1.1}},
         )
         self.expect(tuned.payload()["effect"]["params"], {"strength": 1.1})
-        self.expect(self.post("/effect", {"kind": "sparkle", "targetId": "cube"}).status, 400)
-        self.expect(self.post("/effect", {"kind": "bloom", "targetId": "ghost"}).status, 400)
-        wrong_param = self.post(
-            "/effect", {"kind": "bloom", "targetId": "cube", "params": {"width": 1}}
-        )
-        self.expect(wrong_param.status, 400)
+        self.expect(self.post("/effect", {"project": "garage", "kind": "bloom"}).status, 404)
         self.expect(
             self.post(
-                "/effect", {"kind": "bloom", "targetId": "cube", "params": {"strength": 9}}
+                "/effect", {"project": "bedroom", "kind": "sparkle", "targetId": "bed"}
             ).status,
             400,
         )
-        self.expect(
-            self.post(
-                "/effect", {"kind": "bloom", "targetId": "cube", "params": {"strength": "high"}}
-            ).status,
-            400,
+        bad_param = self.post(
+            "/effect",
+            {"project": "bedroom", "kind": "bloom", "targetId": "bed", "params": {"strength": 9}},
         )
+        self.expect(bad_param.status, 400)
+        self.expect(bad_param.payload()["error"], "param_out_of_range")
 
     def check_routing(self) -> None:
         self.expect(self.get("/missing").status, 404)

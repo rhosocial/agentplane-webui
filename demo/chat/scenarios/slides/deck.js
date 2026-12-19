@@ -20,6 +20,8 @@ const FIELD_LABELS = {
   title: ["inspector.field.title", "inspector.field.subtitle"],
   bullets: ["inspector.field.title", "inspector.field.subtitle"],
   split: ["inspector.field.title", "inspector.field.subtitle"],
+  table: ["inspector.field.title", "inspector.field.subtitle"],
+  image: ["inspector.field.title", "inspector.field.subtitle"],
   quote: ["inspector.field.quote", "inspector.field.attribution"],
   closing: ["inspector.field.title", "inspector.field.subtitle"],
 };
@@ -29,6 +31,8 @@ const READING_ORDER = {
   title: ["title", "subtitle", "footer"],
   bullets: ["title", "body", "footer"],
   split: ["title", "body", "chart", "footer"],
+  table: ["title", "table", "footer"],
+  image: ["title", "image", "footer"],
   quote: ["quote", "attribution", "footer"],
   closing: ["title", "subtitle", "footer"],
 };
@@ -525,6 +529,10 @@ export class DeckView {
       content.append(this.titleElement(slide, "h3"), this.bulletsElement(slide, dir));
     } else if (slide.layout === "split") {
       content.append(this.titleElement(slide, "h3"), this.splitElement(slide, dir));
+    } else if (slide.layout === "table") {
+      content.append(this.titleElement(slide, "h3"), this.tableElement(slide, dir));
+    } else if (slide.layout === "image") {
+      content.append(this.titleElement(slide, "h3"), this.imageElement(slide, dir));
     } else if (slide.layout === "quote") {
       content.append(this.quoteElement(slide, dir));
     }
@@ -585,6 +593,63 @@ export class DeckView {
     const columns = this.create("div", "slide__columns");
     columns.append(this.bulletsElement(slide, dir), this.chartElement(slide, dir));
     return columns;
+  }
+
+  tableElement(slide, dir) {
+    const rows = this.lines(slide).map((line) => {
+      const [label, value = ""] = line.split("|").map((part) => part.trim());
+      return { label, value };
+    });
+    const table = this.create("table", "slide__table");
+    table.setAttribute("dir", dir);
+    table.append(this.create("caption", "sr-only", this.t("slide.table.caption")));
+    const head = this.create("thead");
+    const headRow = this.create("tr");
+    [this.t("slide.table.room"), this.t("slide.table.area")].forEach((text) => {
+      const th = this.create("th", null, text);
+      th.scope = "col";
+      headRow.append(th);
+    });
+    head.append(headRow);
+    const body = this.create("tbody");
+    rows.forEach(({ label, value }) => {
+      const row = this.create("tr");
+      const name = this.create("th", null, label);
+      name.scope = "row";
+      row.append(name, this.create("td", "numeric", value));
+      body.append(row);
+    });
+    table.append(head, body);
+    const summary = rows.map((row) => row.label).join("; ");
+    return this.field(table, "body", "slide.element.table", summary);
+  }
+
+  imageElement(slide, dir) {
+    const figure = this.create("figure", "slide__figure");
+    figure.setAttribute("dir", dir);
+    const source = DeckView.safeImageSource(slide.image);
+    if (source) {
+      const image = document.createElement("img");
+      image.className = "slide__image";
+      image.src = source;
+      image.alt = this.t("slide.element.image", { text: slide.title });
+      image.loading = "lazy";
+      figure.append(image);
+    } else {
+      figure.append(this.create("p", "slide__figure-empty", this.t("slide.element.imageMissing")));
+    }
+    if (slide.subtitle) {
+      figure.append(this.create("figcaption", "slide__caption", slide.subtitle));
+    }
+    return this.field(figure, "image", "slide.element.image", slide.title);
+  }
+
+  // Only same-origin relative paths: no scheme, no host, no traversal.
+  static safeImageSource(value) {
+    const source = String(value || "").trim();
+    if (!source || !/^[A-Za-z0-9][A-Za-z0-9_./-]*$/.test(source)) return "";
+    if (source.includes("..") || source.startsWith("/")) return "";
+    return source;
   }
 
   quoteElement(slide, dir) {
@@ -706,12 +771,16 @@ export class DeckView {
     this.setValue(this.el.inspTitle, slide.title || "");
     this.setValue(this.el.inspSubtitle, slide.subtitle || "");
     this.setValue(this.el.inspBody, slide.body || "");
+    this.setValue(this.el.inspImage, slide.image || "");
     const [titleKey, subtitleKey] = FIELD_LABELS[slide.layout] || FIELD_LABELS.bullets;
     this.el.titleLabel.textContent = this.t(titleKey);
     this.el.subtitleLabel.textContent = this.t(subtitleKey);
     this.fieldBox("title").hidden = false;
-    this.fieldBox("subtitle").hidden = !["title", "quote", "closing"].includes(slide.layout);
-    this.fieldBox("body").hidden = !["bullets", "split"].includes(slide.layout);
+    this.fieldBox("subtitle").hidden = !["title", "quote", "closing", "image"].includes(
+      slide.layout
+    );
+    this.fieldBox("body").hidden = !["bullets", "split", "table"].includes(slide.layout);
+    this.fieldBox("image").hidden = slide.layout !== "image";
     this.el.layoutRadios.forEach((radio) => {
       radio.checked = radio.value === slide.layout;
     });
@@ -850,6 +919,9 @@ export class DeckView {
     );
     this.el.inspBody.addEventListener("input", () =>
       this.actions.editField("body", this.el.inspBody.value)
+    );
+    this.el.inspImage.addEventListener("input", () =>
+      this.actions.editField("image", this.el.inspImage.value)
     );
     this.el.layoutRadios.forEach((radio) => {
       radio.addEventListener("change", () => {

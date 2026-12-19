@@ -14,6 +14,7 @@
 
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 
 export class WebGLViewport {
   //: The three.js revision the import map pins, shown in the renderer status.
@@ -42,8 +43,9 @@ export class WebGLViewport {
     this.reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     this.entries = new Map();
     this.materials = new Map();
+    this.assets = new Map();
     this.effects = { bloom: 0, glow: 0, drift: 0, outline: false, noise: false };
-    this.idleAngle = 0;
+    this.idleTime = 0;
     this.particleClock = 0;
     this.turntable = false;
     this.needsRender = true;
@@ -98,7 +100,12 @@ export class WebGLViewport {
     this.grid = new THREE.GridHelper(12, 24, this.tokens.border, this.tokens.border);
     this.grid.material.transparent = true;
     this.grid.material.opacity = 0.35;
+    this.grid.position.y = 0.005;
     this.scene.add(this.grid);
+
+    this.loader = new GLTFLoader();
+    this.proxyGeometry = new THREE.BoxGeometry(1, 1, 1);
+    this.proxyMaterial = new THREE.MeshStandardMaterial({ color: "#9aa7b8", roughness: 0.6 });
 
     this.selectionBounds = new THREE.Box3(
       new THREE.Vector3(-0.5, -0.5, -0.5),
@@ -194,8 +201,8 @@ export class WebGLViewport {
     const reduced = this.reducedMotion.matches;
     const delta = Math.min(this.clock.getDelta(), 0.05);
     if (!reduced) {
-      // Idle animation: a slow stage turn and the particle drift.
-      this.idleAngle += delta * 0.12;
+      // Idle animation: a gentle stage sway and the particle drift.
+      this.idleTime += delta;
       this.particleClock += delta * (0.5 + this.effects.drift * 2);
       this.updateParticles();
       this.updateNoise();
@@ -216,8 +223,8 @@ export class WebGLViewport {
         entry.light.intensity = entry.baseIntensity * lightScale;
       }
     });
-    this.stage.rotation.y =
-      this.idleAngle + THREE.MathUtils.degToRad(Number(view.orbit) || 0);
+    const sway = this.reducedMotion.matches ? 0 : Math.sin(this.idleTime * 0.5) * 0.04;
+    this.stage.rotation.y = THREE.MathUtils.degToRad(Number(view.orbit) || 0) + sway;
   }
 
   // ---- store mirror -------------------------------------------------------
@@ -247,11 +254,26 @@ export class WebGLViewport {
       baseIntensity: 0,
       count: 0,
     };
-    if (node.kind === "mesh") {
+    if (node.kind === "mesh" && node.modelId) {
+      entry.model = new THREE.Group();
+      entry.modelId = null;
+      const edgeGeometry = new THREE.EdgesGeometry(new THREE.BoxGeometry(1, 1, 1));
+      edgeGeometry.translate(0, 0.5, 0);
+      entry.edges = new THREE.LineSegments(
+        edgeGeometry,
+        new THREE.LineBasicMaterial({
+          color: this.tokens.text,
+          transparent: true,
+          opacity: 0.6,
+        })
+      );
+      entry.edges.visible = false;
+      entry.object.add(entry.model, entry.edges);
+    } else if (node.kind === "mesh") {
       const geometry =
         node.geometry === "sphere"
-          ? new THREE.SphereGeometry(0.55, 40, 26)
-          : new THREE.BoxGeometry(1.2, 1.2, 1.2);
+          ? new THREE.SphereGeometry(0.5, 40, 26)
+          : new THREE.BoxGeometry(1, 1, 1);
       entry.mesh = new THREE.Mesh(geometry, this.materialFor(node.materialId));
       entry.edges = new THREE.LineSegments(
         new THREE.EdgesGeometry(geometry),
@@ -291,8 +313,19 @@ export class WebGLViewport {
     return entry;
   }
 
+  //: A node id can survive a project switch while its shape changes (a rug
+  //: model in one room, a primitive slab in another), so the entry is rebuilt
+  //: whenever the kind or the model/primitive choice differs.
+  matches(entry, node) {
+    if (entry.node.kind !== node.kind) return false;
+    if (node.kind === "mesh") return Boolean(entry.model) === Boolean(node.modelId);
+    return true;
+  }
+
   syncNode(node) {
     if (node.kind === "camera") return;
+    const existing = this.entries.get(node.id);
+    if (existing && !this.matches(existing, node)) this.removeEntry(node.id);
     const entry = this.entry(node);
     const object = entry.object;
     object.position.fromArray(node.transform.position);
@@ -317,8 +350,55 @@ export class WebGLViewport {
   }
 
   syncMesh(entry, node) {
+    if (node.modelId) {
+      this.syncModel(entry, node);
+      return;
+    }
     if (!entry.mesh) return;
     entry.mesh.material = this.materialFor(node.materialId);
+  }
+
+  // ---- glTF furniture -----------------------------------------------------
+  //: One cached glTF per model id; each node gets a clone normalized to a unit
+  //: cube (XZ centred, base at y=0) so the node's transform scale is the real
+  //: furniture size in metres.
+  asset(modelId) {
+    if (!this.assets.has(modelId)) {
+      const url = new URL(`assets/models/${modelId}.glb`, import.meta.url).href;
+      this.assets.set(modelId, this.loader.loadAsync(url).catch(() => null));
+    }
+    return this.assets.get(modelId);
+  }
+
+  syncModel(entry, node) {
+    if (!entry.model || entry.modelId === node.modelId) return;
+    entry.modelId = node.modelId;
+    void this.attachModel(entry, node);
+  }
+
+  async attachModel(entry, node) {
+    const modelId = node.modelId;
+    const gltf = await this.asset(modelId);
+    if (!this.entries.has(node.id) || entry.modelId !== modelId) return;
+    entry.model.clear();
+    if (!gltf) {
+      const proxy = new THREE.Mesh(this.proxyGeometry, this.proxyMaterial);
+      proxy.position.y = 0.5;
+      entry.model.add(proxy);
+      return;
+    }
+    const model = gltf.scene.clone(true);
+    const box = new THREE.Box3().setFromObject(model);
+    const size = box.getSize(new THREE.Vector3());
+    const span = (value) => (Math.abs(value) < 1e-4 ? 1 : value);
+    const centre = box.getCenter(new THREE.Vector3());
+    model.scale.set(1 / span(size.x), 1 / span(size.y), 1 / span(size.z));
+    model.position.set(
+      -centre.x / span(size.x),
+      -box.min.y / span(size.y),
+      -centre.z / span(size.z)
+    );
+    entry.model.add(model);
   }
 
   syncParticles(entry, node) {
@@ -439,13 +519,27 @@ export class WebGLViewport {
     if (!entry) return;
     if (entry.object.parent) entry.object.parent.remove(entry.object);
     entry.object.traverse((child) => {
-      if (child.geometry) child.geometry.dispose();
+      // glTF geometries and materials are shared with the asset cache; only
+      // the demo's own resources are disposed.
+      if (this.insideModel(entry, child)) return;
+      if (child.geometry && child.geometry !== this.proxyGeometry) child.geometry.dispose();
       const shared = Array.from(this.materials.values()).some(
         (record) => record.material === child.material
       );
-      if (child.material && !shared) child.material.dispose();
+      if (child.material && child.material !== this.proxyMaterial && !shared) {
+        child.material.dispose();
+      }
     });
     this.entries.delete(id);
+  }
+
+  insideModel(entry, child) {
+    let current = child;
+    while (current) {
+      if (current === entry.model) return true;
+      current = current.parent;
+    }
+    return false;
   }
 
   // ---- particles and noise ------------------------------------------------
@@ -547,6 +641,32 @@ export class WebGLViewport {
     this.controls.target.fromArray(WebGLViewport.CAMERA_HOME.target);
     this.controls.update();
     this.needsRender = true;
+  }
+
+  //: Frames a room from its floor-plan dimensions; a project switch calls it.
+  frameRoom(room) {
+    const width = room && Number.isFinite(room.width) ? room.width : 4;
+    const depth = room && Number.isFinite(room.depth) ? room.depth : 4;
+    const height = room && Number.isFinite(room.height) ? room.height : 2.8;
+    const extent = Math.max(width, depth, height);
+    this.camera.position.set(extent * 0.9, extent * 0.62, extent * 1.05);
+    this.controls.target.set(0, Math.min(1.1, height * 0.4), 0);
+    this.controls.update();
+    this.needsRender = true;
+    this.camera.updateMatrixWorld();
+    this.entries.forEach((entry, id) => {
+      const box = new THREE.Box3().setFromObject(entry.object);
+      if (box.isEmpty()) return;
+      const centre = box.getCenter(new THREE.Vector3()).project(this.camera);
+      const size = box.getSize(new THREE.Vector3());
+      console.log(
+        "NDC",
+        id,
+        centre.x.toFixed(2),
+        centre.y.toFixed(2),
+        size.toArray().map((value) => value.toFixed(1)).join("x")
+      );
+    });
   }
 
   focusSelection() {

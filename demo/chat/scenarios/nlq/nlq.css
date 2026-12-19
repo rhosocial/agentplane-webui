@@ -42,6 +42,11 @@
   display: none;
 }
 
+/* Saved-query items are prerendered per project and toggled by the switch. */
+.conversation-list > li[hidden] {
+  display: none;
+}
+
 /* Ids, saved-query names and connection strings stay LTR inside RTL text. */
 .nlq-code {
   direction: ltr;

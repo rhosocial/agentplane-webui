@@ -28,7 +28,10 @@ export class Inspector {
     this.effectForm = root.querySelector("#effect-add");
     this.effectKind = root.querySelector("#effect-kind");
     this.bind();
-    store.subscribe(() => this.render());
+    store.subscribe((current, reason) => {
+      if (reason === "project") this.effectSignature = null;
+      this.render();
+    });
     i18n.subscribe(() => {
       this.effectSignature = null;
       this.render();

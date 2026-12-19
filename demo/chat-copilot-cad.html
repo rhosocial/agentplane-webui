@@ -46,6 +46,11 @@
       <a role="menuitem" href="chat-copilot-slides.html"><span data-i18n="chatdemo.scenario.slides"></span></a>
     </div>
   </nav>
+  <label class="project-picker">
+    <span class="project-picker__label" data-i18n="cad.project.label"></span>
+    <select id="project-select" class="select select--sm"></select>
+    <span class="project-picker__meta" id="project-meta"></span>
+  </label>
   <div class="chat-controls">
     <label class="picker">
       <span class="picker__icon" aria-hidden="true">🎨</span>
@@ -132,6 +137,7 @@
         <span class="badge" id="version-badge">v1</span>
         <span class="badge badge--muted" data-i18n="cad.unit.mm"></span>
         <span class="badge badge--muted" data-i18n="cad.plan.type"></span>
+        <div class="segmented" id="floor-selector" role="group" data-i18n-aria-label="cad.floor.label" hidden></div>
       </div>
       <div class="cad-stage__tools">
         <div class="segmented" id="cad-view-tools" role="toolbar" data-i18n-aria-label="cad.toolbar.label">

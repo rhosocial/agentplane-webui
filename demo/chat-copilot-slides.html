@@ -112,6 +112,13 @@
         <span class="badge badge--ok" id="deck-save" role="status"></span>
       </div>
       <div class="deck-topbar__actions">
+        <div class="project-picker">
+          <label class="project-picker__label" for="project-select"
+                 data-i18n="project.label"></label>
+          <select class="select select--sm" id="project-select"></select>
+          <span class="project-picker__meta" id="project-meta"></span>
+        </div>
+        <span class="deck-topbar__divider" aria-hidden="true"></span>
         <button class="icon-button" type="button" id="deck-undo" data-tooltip-key="deck.undo"
                 data-i18n-aria-label="deck.undo">↶</button>
         <button class="icon-button" type="button" id="deck-redo" data-tooltip-key="deck.redo"
@@ -200,15 +207,43 @@
               <textarea class="textarea" id="insp-body" rows="5"></textarea>
               <p class="field__hint" data-i18n="inspector.field.bodyHint"></p>
             </div>
+            <div class="field" data-field="image">
+              <label for="insp-image" data-i18n="inspector.field.image"></label>
+              <input class="input" id="insp-image" type="text" dir="ltr">
+              <p class="field__hint" data-i18n="inspector.field.imageHint"></p>
+            </div>
           </div>
           <div class="tabpanel" role="tabpanel" id="panel-layout" aria-labelledby="tab-layout" tabindex="0" hidden>
             <fieldset class="deck-layouts">
               <legend data-i18n="inspector.layout.legend"></legend>
-              <label class="deck-layouts__option"><input type="radio" name="slide-layout" value="title"><span data-i18n="slide.layout.title"></span></label>
-              <label class="deck-layouts__option"><input type="radio" name="slide-layout" value="bullets"><span data-i18n="slide.layout.bullets"></span></label>
-              <label class="deck-layouts__option"><input type="radio" name="slide-layout" value="split"><span data-i18n="slide.layout.split"></span></label>
-              <label class="deck-layouts__option"><input type="radio" name="slide-layout" value="quote"><span data-i18n="slide.layout.quote"></span></label>
-              <label class="deck-layouts__option"><input type="radio" name="slide-layout" value="closing"><span data-i18n="slide.layout.closing"></span></label>
+              <label class="deck-layouts__option">
+                <input type="radio" name="slide-layout" value="title">
+                <span data-i18n="slide.layout.title"></span>
+              </label>
+              <label class="deck-layouts__option">
+                <input type="radio" name="slide-layout" value="bullets">
+                <span data-i18n="slide.layout.bullets"></span>
+              </label>
+              <label class="deck-layouts__option">
+                <input type="radio" name="slide-layout" value="split">
+                <span data-i18n="slide.layout.split"></span>
+              </label>
+              <label class="deck-layouts__option">
+                <input type="radio" name="slide-layout" value="table">
+                <span data-i18n="slide.layout.table"></span>
+              </label>
+              <label class="deck-layouts__option">
+                <input type="radio" name="slide-layout" value="image">
+                <span data-i18n="slide.layout.image"></span>
+              </label>
+              <label class="deck-layouts__option">
+                <input type="radio" name="slide-layout" value="quote">
+                <span data-i18n="slide.layout.quote"></span>
+              </label>
+              <label class="deck-layouts__option">
+                <input type="radio" name="slide-layout" value="closing">
+                <span data-i18n="slide.layout.closing"></span>
+              </label>
             </fieldset>
             <div class="field">
               <span class="field__label" id="insp-dir-label" data-i18n="inspector.dir.label"></span>

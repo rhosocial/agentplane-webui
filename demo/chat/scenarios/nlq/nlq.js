@@ -1,13 +1,86 @@
 // demo/chat/scenarios/nlq/nlq.js
-// Enhances the NLQ Copilot work surface on demo/chat-copilot.html: the saved
-// query picker, execution filtering, the receipt dialog and the CSV export.
-// The shared chat modules stay untouched; this file only reads their DOM.
+// Enhances the NLQ Copilot work surface on demo/chat-copilot.html: the project
+// picker, saved query picker, execution filtering, the receipt dialog and the
+// CSV export. The shared chat modules stay untouched; this file only reads
+// their DOM.
 
 import { WebUiDialog } from "../../../../src/rhosocial/webui/static/js/dialog.js";
 import { WebUiI18n } from "../../../../src/rhosocial/webui/static/js/i18n.js";
+import { WebUiProjectPicker } from "../../../../src/rhosocial/webui/static/js/project-picker.js";
 
 const SHIPPED_LANGUAGES = ["zh-CN", "en"];
 const SOURCE_LANGUAGE = "zh-CN";
+
+// One entry per preset project. The mock backend (backend.py) serves the same
+// data; labels are catalogue keys, values are domain data.
+const PROJECTS = [
+  {
+    id: "analytics-prod",
+    connection: "analytics-prod",
+    labelKey: "nlq.project.analytics.label",
+    executions: [
+      { id: "1042", status: "succeeded", rows: 3, latencyMs: 412,
+        query: "quarterly-failures", started: "2026-12-19T09:41:00+08:00" },
+      { id: "1041", status: "rate_limited", rows: 0, latencyMs: 88,
+        query: "provider-health", started: "2026-12-19T09:38:00+08:00" },
+      { id: "1040", status: "failed", rows: 0, latencyMs: 1200,
+        query: "quarterly-failures", started: "2026-12-19T09:35:00+08:00" },
+    ],
+    result: {
+      captionKey: "nlq.project.analytics.caption",
+      columnKeys: ["nlq.column.subject", "nlq.column.status", "nlq.column.count"],
+      rows: [
+        ["service-billing", "failed", 18],
+        ["user-2", "failed", 6],
+        ["user-1", "rate_limited", 4],
+      ],
+    },
+  },
+  {
+    id: "billing-prod",
+    connection: "billing-prod",
+    labelKey: "nlq.project.billing.label",
+    executions: [
+      { id: "2031", status: "succeeded", rows: 12, latencyMs: 640,
+        query: "monthly-revenue", started: "2026-12-19T10:12:00+08:00" },
+      { id: "2030", status: "failed", rows: 0, latencyMs: 980,
+        query: "refund-backlog", started: "2026-12-19T10:08:00+08:00" },
+      { id: "2029", status: "succeeded", rows: 5, latencyMs: 305,
+        query: "monthly-revenue", started: "2026-12-19T10:02:00+08:00" },
+    ],
+    result: {
+      captionKey: "nlq.project.billing.caption",
+      columnKeys: ["nlq.column.month", "nlq.column.gross", "nlq.column.refunds"],
+      rows: [
+        ["2026-10", 128400, 2300],
+        ["2026-11", 141900, 1870],
+        ["2026-12", 153200, 960],
+      ],
+    },
+  },
+  {
+    id: "support-prod",
+    connection: "support-prod",
+    labelKey: "nlq.project.support.label",
+    executions: [
+      { id: "3050", status: "succeeded", rows: 8, latencyMs: 290,
+        query: "ticket-volume", started: "2026-12-19T11:05:00+08:00" },
+      { id: "3049", status: "rate_limited", rows: 0, latencyMs: 75,
+        query: "csat-summary", started: "2026-12-19T11:01:00+08:00" },
+      { id: "3048", status: "succeeded", rows: 4, latencyMs: 340,
+        query: "sla-breaches", started: "2026-12-19T10:57:00+08:00" },
+    ],
+    result: {
+      captionKey: "nlq.project.support.caption",
+      columnKeys: ["nlq.column.queue", "nlq.column.open", "nlq.column.breached"],
+      rows: [
+        ["tier-1", 42, 3],
+        ["tier-2", 18, 1],
+        ["billing", 7, 0],
+      ],
+    },
+  },
+];
 
 // The scenario's own catalogue. It never localizes the whole document: the
 // shared chat bootstrap owns its keys, this one only owns [data-nlq-scope].
@@ -104,6 +177,9 @@ class NlqCatalog {
 class NlqSurface {
   constructor({ catalog }) {
     this.catalog = catalog;
+    this.projectId = PROJECTS[0].id;
+    this.projectState = new Map();
+    this.started = false;
     this.input = document.getElementById("workspace-input");
     this.result = document.getElementById("workspace-result");
     this.named = document.getElementById("nlq-named-query");
@@ -115,10 +191,16 @@ class NlqSurface {
     this.status = document.getElementById("nlq-execution-status");
     this.executions = document.getElementById("nlq-executions-body");
     this.executionCount = document.getElementById("nlq-execution-count");
+    this.projectSelect = document.getElementById("project-select");
+    this.projectMeta = document.getElementById("project-meta");
+    this.projectStatus = document.getElementById("nlq-project-status");
+    this.workspaceConnection = document.getElementById("workspace-connection");
+    this.railConnection = document.getElementById("rail-connection");
     this.receipt = document.getElementById("nlq-receipt");
     this.receiptTitle = document.getElementById("nlq-receipt-title");
     this.receiptFields = document.getElementById("nlq-receipt-fields");
     this.receiptData = null;
+    this.picker = null;
     this.dialog = this.receipt ? new WebUiDialog(this.receipt) : null;
     if (this.input) this.bind();
   }
@@ -128,8 +210,21 @@ class NlqSurface {
     return Array.from(this.executions.querySelectorAll("tr[data-execution]"));
   }
 
+  project(id = this.projectId) {
+    return PROJECTS.find((item) => item.id === id) || PROJECTS[0];
+  }
+
   // ---- wiring ------------------------------------------------------------
   bind() {
+    if (this.projectSelect) {
+      this.picker = new WebUiProjectPicker(this.projectSelect, {
+        projects: [],
+        badge: this.projectMeta,
+        onChange: (project) => {
+          if (project) this.activateProject(project.id);
+        },
+      });
+    }
     if (this.named) {
       this.named.addEventListener("change", () => this.pickNamedQuery());
     }
@@ -147,13 +242,6 @@ class NlqSurface {
     if (this.exportButton) {
       this.exportButton.addEventListener("click", () => this.exportCsv());
     }
-    const rail = document.querySelector(".chat-rail__copilot");
-    if (rail) {
-      new MutationObserver(() => this.syncNamedQueries()).observe(rail, {
-        childList: true,
-        subtree: true,
-      });
-    }
     if (this.result && this.exportButton) {
       new MutationObserver(() => this.syncExport()).observe(this.result, {
         childList: true,
@@ -164,11 +252,98 @@ class NlqSurface {
 
   // ---- language ----------------------------------------------------------
   refresh() {
+    if (this.projectStatus) this.projectStatus.textContent = "";
+    this.renderProjectPicker();
+    const project = this.project();
+    this.renderConnection(project);
+    this.toggleSavedQueries(project);
+    this.renderExecutions(project);
+    const fixture = this.result ? this.result.querySelector(".nlq-fixture") : null;
+    if (!this.started || fixture) this.renderFixture(project);
+    this.started = true;
     this.syncNamedQueries();
     this.syncStatusOptions();
     this.filterExecutions();
     this.syncExport();
     if (this.receiptData) this.renderReceipt();
+  }
+
+  renderProjectPicker() {
+    if (!this.picker) return;
+    this.picker.setProjects(
+      PROJECTS.map((project) => ({
+        id: project.id,
+        label: this.catalog.t(project.labelKey),
+        meta: this.catalog.t("nlq.project.meta", {
+          count: this.savedQueries(project).length,
+        }),
+      }))
+    );
+    this.projectSelect.value = this.projectId;
+    this.picker.renderBadge();
+  }
+
+  // ---- project switch ----------------------------------------------------
+  activateProject(id, { announce = true } = {}) {
+    const project = PROJECTS.find((item) => item.id === id);
+    if (!project || project.id === this.projectId) return;
+    this.saveProjectState();
+    this.projectId = project.id;
+    this.renderConnection(project);
+    this.toggleSavedQueries(project);
+    this.renderExecutions(project);
+    this.renderFixture(project);
+    this.syncNamedQueries();
+    this.syncStatusOptions();
+    this.restoreProjectState();
+    this.filterExecutions();
+    this.syncExport();
+    if (this.picker) this.picker.renderBadge();
+    if (announce && this.projectStatus) {
+      this.projectStatus.textContent = this.catalog.t("nlq.project.switched", {
+        name: this.catalog.t(project.labelKey),
+      });
+    }
+  }
+
+  saveProjectState() {
+    this.projectState.set(this.projectId, {
+      query: this.input ? this.input.value : "",
+      search: this.search ? this.search.value : "",
+      status: this.status ? this.status.value : "",
+    });
+  }
+
+  restoreProjectState() {
+    const state = this.projectState.get(this.projectId) || {
+      query: "",
+      search: "",
+      status: "",
+    };
+    if (this.input) this.input.value = state.query;
+    if (this.search) this.search.value = state.search;
+    if (this.status) this.status.value = state.status;
+  }
+
+  renderConnection(project) {
+    [this.workspaceConnection, this.railConnection].forEach((badge) => {
+      if (badge) badge.textContent = project.connection;
+    });
+  }
+
+  // Saved query items are prerendered; a switch only shows its project's.
+  toggleSavedQueries(project) {
+    document.querySelectorAll("#saved-query-list > li[data-project]").forEach((item) => {
+      item.hidden = item.dataset.project !== project.id;
+    });
+  }
+
+  savedQueries(project) {
+    return Array.from(
+      document.querySelectorAll(
+        `#saved-query-list > li[data-project="${project.id}"] [data-context^="query:"]`
+      )
+    ).map((button) => button.dataset.context.split(":")[1]);
   }
 
   // ---- saved queries and context chips -----------------------------------
@@ -177,7 +352,10 @@ class NlqSurface {
     const current = this.named.value;
     const saved = Array.from(
       document.querySelectorAll('.chat-rail__copilot [data-context^="query:"]')
-    );
+    ).filter((button) => {
+      const item = button.closest("li");
+      return !item || !item.hidden;
+    });
     if (this.namedField) this.namedField.hidden = saved.length === 0;
     const placeholder = document.createElement("option");
     placeholder.value = "";
@@ -219,6 +397,61 @@ class NlqSurface {
   }
 
   // ---- execution list ----------------------------------------------------
+  renderExecutions(project) {
+    if (!this.executions) return;
+    const rows = project.executions.map((execution) => this.executionRow(execution, project));
+    const empty = document.createElement("tr");
+    empty.className = "nlq-no-match";
+    empty.hidden = true;
+    const cell = document.createElement("td");
+    cell.colSpan = 5;
+    cell.textContent = this.catalog.t("nlq.executions.empty");
+    empty.append(cell);
+    this.executions.replaceChildren(...rows, empty);
+  }
+
+  executionRow(execution, project) {
+    const row = document.createElement("tr");
+    row.dataset.execution = execution.id;
+    row.dataset.status = execution.status;
+    row.dataset.rows = String(execution.rows);
+    row.dataset.latencyMs = String(execution.latencyMs);
+    row.dataset.query = execution.query;
+    row.dataset.connection = project.connection;
+    row.dataset.readOnly = "true";
+    row.dataset.started = execution.started;
+    const id = document.createElement("th");
+    id.scope = "row";
+    id.className = "numeric";
+    id.textContent = `#${execution.id}`;
+    const status = document.createElement("td");
+    const badge = document.createElement("span");
+    badge.className = `badge ${this.statusClass(execution.status)}`.trim();
+    badge.textContent = execution.status;
+    status.append(badge);
+    const rows = document.createElement("td");
+    rows.className = "numeric";
+    rows.textContent = this.catalog.number(execution.rows);
+    const latency = document.createElement("td");
+    latency.className = "numeric";
+    latency.textContent = this.catalog.t("nlq.receipt.ms", {
+      value: this.catalog.number(execution.latencyMs),
+    });
+    const actions = document.createElement("td");
+    const details = document.createElement("button");
+    details.type = "button";
+    details.className = "button button--ghost button--sm";
+    details.dataset.receipt = `#${execution.id}`;
+    details.textContent = this.catalog.t("nlq.executions.details");
+    details.setAttribute(
+      "aria-label",
+      this.catalog.t("nlq.executions.detailsFor", { id: `#${execution.id}` })
+    );
+    actions.append(details);
+    row.append(id, status, rows, latency, actions);
+    return row;
+  }
+
   syncStatusOptions() {
     if (!this.status) return;
     const current = this.status.value;
@@ -264,6 +497,55 @@ class NlqSurface {
         total: this.catalog.number(rows.length),
       });
     }
+  }
+
+  // ---- result fixture ----------------------------------------------------
+  renderFixture(project) {
+    if (!this.result) return;
+    const fixture = project.result;
+    const wrapper = document.createElement("div");
+    wrapper.className = "table-scroll nlq-fixture";
+    wrapper.tabIndex = 0;
+    wrapper.setAttribute("role", "region");
+    wrapper.setAttribute("aria-label", this.catalog.t(fixture.captionKey));
+    const table = document.createElement("table");
+    table.className = "table";
+    const caption = document.createElement("caption");
+    caption.className = "sr-only";
+    caption.textContent = this.catalog.t(fixture.captionKey);
+    table.append(caption);
+    const head = document.createElement("thead");
+    const headRow = document.createElement("tr");
+    fixture.columnKeys.forEach((key) => {
+      const cell = document.createElement("th");
+      cell.scope = "col";
+      cell.textContent = this.catalog.t(key);
+      headRow.append(cell);
+    });
+    head.append(headRow);
+    const body = document.createElement("tbody");
+    fixture.rows.forEach((values) => {
+      const row = document.createElement("tr");
+      values.forEach((value) => {
+        const cell = document.createElement("td");
+        if (typeof value === "number") {
+          cell.className = "numeric";
+          cell.textContent = this.catalog.number(value);
+        } else {
+          cell.textContent = String(value);
+        }
+        row.append(cell);
+      });
+      body.append(row);
+    });
+    table.append(head, body);
+    wrapper.append(table);
+    this.result
+      .querySelectorAll(":scope > :not(#workspace-empty)")
+      .forEach((node) => node.remove());
+    const empty = this.result.querySelector("#workspace-empty");
+    if (empty) empty.hidden = true;
+    this.result.append(wrapper);
   }
 
   // ---- receipt dialog ----------------------------------------------------

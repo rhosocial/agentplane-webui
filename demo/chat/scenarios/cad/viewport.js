@@ -301,7 +301,18 @@ export class CadViewport {
       "cad-label"
     );
     node.style.fontSize = `${this.fontSize(entity)}px`;
-    node.textContent = this.app.t(entity.textKey);
+    const name = this.svgElement("tspan", { x: position.x }, "cad-label__name");
+    name.textContent = this.app.t(entity.textKey);
+    node.append(name);
+    if (entity.area !== null && entity.area !== undefined) {
+      const area = this.svgElement(
+        "tspan",
+        { x: position.x, dy: "1.15em" },
+        "cad-label__area"
+      );
+      area.textContent = this.app.entityView(entity.id).areaText(entity.area);
+      node.append(area);
+    }
     return node;
   }
 

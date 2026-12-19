@@ -1,0 +1,120 @@
+{
+  "id": "art-oval-en",
+  "title": "The Oval Flat: a ring of circulation across 27 spaces",
+  "locale": "en",
+  "translationLocale": "zh-CN",
+  "status": "draft",
+  "version": 1,
+  "revision": 1,
+  "updatedAt": "2026-12-19T10:05:00Z",
+  "slug": "oval-flat",
+  "summary": "Room by room through an oval flat: 27 spaces, about 358.8 m².",
+  "tags": ["floor plan", "flat", "reading a plan"],
+  "history": [
+    { "version": 1, "key": "article.history.initial", "at": "2026-12-19T10:05:00Z" }
+  ],
+  "blocks": [
+    {
+      "id": "o1",
+      "type": "heading",
+      "level": 2,
+      "text": "Start with the outline"
+    },
+    {
+      "id": "o2",
+      "type": "paragraph",
+      "text": "This flat has an almost oval outline: the walls turn along arcs, so room depths differ. The plan labels 27 spaces for about 358.8 m²: an elevator hall at the centre, living and dining rooms to the west, bedrooms to the east."
+    },
+    {
+      "id": "o3",
+      "type": "image",
+      "src": "assets/oval-full-floor.png",
+      "alt": "Floor plan with an oval outline: an elevator hall at the centre, living and dining rooms to the west, bedrooms to the east, each room labelled with its area.",
+      "caption": "The oval flat: 27 spaces, about 358.8 m²."
+    },
+    {
+      "id": "o4",
+      "type": "heading",
+      "level": 2,
+      "text": "Spaces and areas"
+    },
+    {
+      "id": "o5",
+      "type": "table",
+      "caption": "Main spaces and the total (as labelled on the plan)",
+      "head": ["Space", "Area m²", "Notes"],
+      "rows": [
+        ["Living room B", "57.8", "West wing main hall"],
+        ["Living room A", "34.8", "Family room"],
+        ["Dining room", "22.5", "Next to the kitchen"],
+        ["Kitchen", "8.5", "Off the dining room"],
+        ["Elevator hall", "57.1", "Central circulation core"],
+        ["Bedroom A", "14.4", "Beside walk-in closet A"],
+        ["Bedroom B", "17.9", "Beside bathrooms C and D"],
+        ["Bedroom C", "15.8", "Bedroom wing"],
+        ["Bedroom D", "19.0", "Beside walk-in closet B and bathroom E"],
+        ["Bedroom E", "10.7", "By the balcony"],
+        ["Balcony", "14.6", "Outdoor space"],
+        ["Remaining 16 spaces", "85.7", "8 bathrooms, 3 walk-in closets, 2 storage rooms, 2 corridors, foyer"],
+        ["Total", "358.8", "27 spaces"]
+      ]
+    },
+    {
+      "id": "o6",
+      "type": "quote",
+      "text": "The outline is an oval, the rooms are rectangles: curved walls take custom furniture, straight walls keep standard cabinets.",
+      "cite": "Plan notes"
+    },
+    {
+      "id": "o7",
+      "type": "heading",
+      "level": 2,
+      "text": "How to read the plan"
+    },
+    {
+      "id": "o8",
+      "type": "markdown",
+      "caption": "Markdown block",
+      "text": "Start with the **outline**, then the elevator hall at the centre: the west wing is `living room B 57.8 m²` beside `dining room 22.5 m²`, the east wing is bedrooms A–E, each with a walk-in closet or a bathroom.\n\n```text\nWest   living room B 57.8 → dining 22.5 → kitchen 8.5\nCentre elevator hall 57.1\nEast   bedrooms A–E + closets + bathrooms\n```\n\nThe dimension chains on the original are in millimetres; the room labels are in square metres."
+    },
+    {
+      "id": "o9",
+      "type": "latex",
+      "caption": "Total area and the mean",
+      "text": "A = \\sum_{i=1}^{27} a_i \\approx 358.8\\;\\text{m}^2 \\qquad \\text{avg} = \\frac{358.8}{27} \\approx 13.3\\;\\text{m}^2"
+    },
+    {
+      "id": "o10",
+      "type": "mermaid",
+      "caption": "From the foyer to both wings",
+      "description": "The foyer leads into the elevator hall, which splits into two wings: west to the living room, dining room and balcony, east to the bedrooms, closets and bathrooms.",
+      "text": "foyer[Foyer 5.7 m²] --> hall[Elevator hall 57.1 m²]\nhall --> west[West wing: living room B 57.8 + dining 22.5]\nhall --> east[East wing: bedrooms A–E]\neast --> bath[Bathrooms ×8]\nwest --> balcony[Balcony 14.6 m²]"
+    },
+    {
+      "id": "o11",
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "The foyer 5.7 m² opens into the elevator hall 57.1 m².",
+        "West wing: living room B 57.8 m² joins the dining room 22.5 m², which sits next to the kitchen 8.5 m².",
+        "East wing: bedrooms A–E run from 10.7 m² to 19.0 m², with 3 walk-in closets and 8 bathrooms.",
+        "The balcony 14.6 m² is next to living room B and is the only outdoor space on the plan.",
+        "The densest bathroom cluster is along the bedroom wing: C 4.5 m², D 3.8 m², E 9.9 m²."
+      ]
+    },
+    {
+      "id": "o12",
+      "type": "paragraph",
+      "text": "Look back at the total: 27 spaces average 13.3 m², and the largest, living room B, is 57.8 m², more than four times the mean. The oval outline gives up some square corners in exchange for a ring of circulation that almost never dead-ends."
+    }
+  ],
+  "variants": {
+    "o2": {
+      "rewrite": "This flat has an almost oval outline: walls turn along arcs and room depths vary. The plan labels 27 spaces for about 358.8 m², with the elevator hall at the centre, living and dining to the west and bedrooms to the east.",
+      "shorten": "An oval flat: 27 spaces, about 358.8 m², an elevator hall at the centre, living and dining west, bedrooms east."
+    }
+  },
+  "translations": {
+    "o2": "这套平层的外轮廓接近椭圆：墙体沿弧线转折，房间的进深因此各不相同。图上共标注 27 个空间，合计约 358.8 m²；电梯厅在正中心，西翼是客厅与餐厅，东翼是卧室群。"
+  }
+}

@@ -135,6 +135,12 @@ export class Viewport {
     this.render();
   }
 
+  frameRoom(room) {
+    const extent = room ? Math.max(room.width || 4, room.depth || 4) : 4;
+    this.zoom = Math.max(0.5, Math.min(1.8, 4 / extent));
+    this.render();
+  }
+
   draw() {
     if (!this.width || !this.height) return;
     const view = this.getView();

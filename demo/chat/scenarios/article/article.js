@@ -1,16 +1,19 @@
 // demo/chat/scenarios/article/article.js
 // Entry of the article-editing Copilot demo: loads the shared, chat-shell and
-// scenario locale catalogues, wires the presentation axes and the role, loads
-// the document from the mock backend (with the static seed as fallback), and
-// composes the block editor with the conversation timeline.
+// scenario locale catalogues, wires the presentation axes, the role and the
+// project picker, loads one article per project from the mock backend (with
+// the static seed as fallback), and composes the block editor with the
+// conversation timeline.
 
 import { LANGUAGES } from "../../../languages.js";
 import { WebUiI18n } from "../../../../src/rhosocial/webui/static/js/i18n.js";
 import { WebUiMenu } from "../../../../src/rhosocial/webui/static/js/menu.js";
+import { WebUiProjectPicker } from "../../../../src/rhosocial/webui/static/js/project-picker.js";
 import { WebUiShortcut } from "../../../../src/rhosocial/webui/static/js/shortcut.js";
 import { WebUiSplit } from "../../../../src/rhosocial/webui/static/js/split.js";
 import { WebUiTabs } from "../../../../src/rhosocial/webui/static/js/tabs.js";
 import { WebUiTooltip } from "../../../../src/rhosocial/webui/static/js/tooltip.js";
+import { ProjectCatalog } from "./article-data.js";
 import { ArticleApi } from "./article-api.js";
 import { ArticleChat } from "./article-chat.js";
 import { ArticleEditor } from "./article-editor.js";
@@ -21,8 +24,6 @@ class ArticleDemo {
     chat: (tag) => `/demo/chat/locales/${tag}.json`,
     article: (tag) => `/demo/chat/scenarios/article/locales/${tag}.json`,
   };
-
-  static DOCUMENT = "chat/scenarios/article/document.json";
 
   constructor() {
     this.i18n = new WebUiI18n({
@@ -37,6 +38,9 @@ class ArticleDemo {
     this.tabs = null;
     this.editor = null;
     this.chat = null;
+    this.picker = null;
+    this.projectId = "quiet-web";
+    this.projectLocale = "en";
   }
 
   async start() {
@@ -44,8 +48,9 @@ class ArticleDemo {
     const stored = window.localStorage.getItem("chatdemo-lang");
     if (stored) this.language = stored;
     await this.setLanguage(this.language, { persist: false });
-    const seed = await this.loadSeed();
+    const seed = await this.resolveSeed(this.projectId, this.projectLocale);
     this.createSurfaces(seed);
+    this.createProjectPicker();
     this.bindAxes();
     this.bindRole();
     this.enhance();
@@ -53,29 +58,127 @@ class ArticleDemo {
     if (!seed) this.editor.raise(this.i18n.t("article.load.error"));
   }
 
-  // ---- document ------------------------------------------------------------
-  async loadSeed() {
-    const remote = await this.api.document();
-    if (remote) return { ...remote, remote: true };
-    try {
-      const response = await fetch(ArticleDemo.DOCUMENT, { cache: "no-store" });
-      if (response.ok) return await response.json();
-    } catch {
-      // The empty seed below keeps the shell usable without a server.
+  // ---- projects and documents ---------------------------------------------
+  // The backend answers first; the checked-in seeds keep the page usable when
+  // the demo server is not running.
+  async resolveSeed(projectId, locale) {
+    const project = ProjectCatalog.find(projectId) || ProjectCatalog.first();
+    const target = locale || project.locale;
+    const remote = await this.api.document(project.id, target);
+    // A backend from an older process may ignore the project parameter; only
+    // trust a response that names the project actually asked for.
+    if (remote && remote.project === project.id) {
+      return { ...remote, remote: true, project: project.id };
+    }
+    return this.staticSeed(project, target);
+  }
+
+  async staticSeed(project, locale) {
+    const read = async (url) => {
+      try {
+        const response = await fetch(url, { cache: "no-store" });
+        return response.ok ? await response.json() : null;
+      } catch {
+        return null;
+      }
+    };
+    if (project.document) {
+      const document = await read(project.document);
+      return document ? { ...document, project: project.id } : null;
+    }
+    const order = [locale, project.locale, ...project.locales];
+    const tried = new Set();
+    for (const tag of order) {
+      if (!tag || tried.has(tag) || !ProjectCatalog.supports(project, tag)) continue;
+      tried.add(tag);
+      const document = await read(ProjectCatalog.staticDocument(project, tag));
+      if (document) return { ...document, project: project.id };
     }
     return null;
   }
 
-  emptySeed() {
+  emptySeed(projectId = this.projectId, locale = this.projectLocale) {
     return {
+      project: projectId,
       title: "",
-      locale: "en",
+      locale,
       version: 0,
       revision: 0,
       blocks: [],
       variants: {},
       translations: {},
     };
+  }
+
+  projectOptions() {
+    return ProjectCatalog.ALL.map((project) => ({
+      id: project.id,
+      label: this.i18n.t(project.labelKey),
+      meta: this.i18n.t(project.metaKey),
+    }));
+  }
+
+  createProjectPicker() {
+    const select = document.getElementById("project-select");
+    const badge = document.getElementById("project-meta");
+    if (!select) return;
+    this.picker = new WebUiProjectPicker(select, {
+      projects: this.projectOptions(),
+      badge,
+      onChange: (project) => {
+        if (project) void this.switchProject(project.id);
+      },
+    });
+    select.value = this.projectId;
+    this.picker.renderBadge();
+  }
+
+  async switchProject(projectId) {
+    const project = ProjectCatalog.find(projectId);
+    if (!project) return;
+    await this.loadProject(project.id, { locale: project.locale });
+  }
+
+  async loadProject(projectId, { locale = null, announce = true, fallback = true } = {}) {
+    const project = ProjectCatalog.find(projectId) || ProjectCatalog.first();
+    const target = locale || project.locale;
+    // Flush a pending autosave before the document state is replaced, so a
+    // project or language switch never silently drops the last edits.
+    if (this.editor.saveState === "dirty") {
+      window.clearTimeout(this.editor.saveTimer);
+      this.editor.saveTimer = null;
+      await this.editor.save();
+    }
+    const seed = await this.resolveSeed(project.id, target);
+    if (!seed && !fallback) return false;
+    this.projectId = project.id;
+    this.projectLocale = target;
+    if (this.picker) {
+      this.picker.select.value = project.id;
+      this.picker.renderBadge();
+    }
+    if (seed) {
+      this.editor.load(seed);
+    } else {
+      this.editor.load(this.emptySeed(project.id, target));
+      this.editor.raise(this.i18n.t("article.project.failed"));
+    }
+    this.chat.reset();
+    if (announce) {
+      this.announce(
+        this.i18n.t("article.project.loaded", {
+          project: this.i18n.t(project.labelKey),
+        })
+      );
+    }
+    return Boolean(seed);
+  }
+
+  async switchContentLanguage(language) {
+    const project = ProjectCatalog.find(this.projectId);
+    if (!project || !ProjectCatalog.supports(project, language)) return;
+    if (language === this.editor.documentLocale) return;
+    await this.loadProject(project.id, { locale: language, announce: false, fallback: false });
   }
 
   // ---- language ------------------------------------------------------------
@@ -119,6 +222,7 @@ class ArticleDemo {
     const select = document.getElementById("lang-select");
     if (select) select.value = language;
     if (persist) window.localStorage.setItem("chatdemo-lang", language);
+    if (this.picker) this.picker.setProjects(this.projectOptions());
     if (this.editor) this.editor.refresh();
     if (this.chat) this.chat.refresh();
   }
@@ -200,6 +304,7 @@ class ArticleDemo {
       alert: byId("alert-live"),
       api: this.api,
       seed: seed || this.emptySeed(),
+      onContentLanguage: (language) => void this.switchContentLanguage(language),
       onAction: (action, selection) => {
         if (action === "discuss") this.chat.discuss(selection);
         else this.chat.act(action, selection);

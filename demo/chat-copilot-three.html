@@ -57,6 +57,11 @@
     </div>
   </nav>
   <div class="chat-controls">
+    <label class="project-picker" for="project-select">
+      <span class="project-picker__label" data-i18n="threejs.project.label"></span>
+      <select id="project-select"></select>
+      <span class="project-picker__meta" id="project-meta"></span>
+    </label>
     <label class="picker">
       <span class="picker__icon" aria-hidden="true">🎨</span>
       <span class="sr-only" data-i18n="demo.controls.theme"></span>
@@ -146,6 +151,7 @@
         </label>
       </div>
     </header>
+    <p class="small muted viewport__project" id="project-description"></p>
     <div class="viewport__stage" dir="ltr" tabindex="0" role="region"
          aria-describedby="viewport-hint" data-i18n-aria-label="threejs.viewport.canvasRegion">
       <canvas class="viewport__canvas" id="viewport-canvas" aria-hidden="true"></canvas>

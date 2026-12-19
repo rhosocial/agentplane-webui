@@ -24,6 +24,7 @@ export class ArticleChat {
     this.sequence = 0;
     this.role = "author";
     this.pending = false;
+    this.runToken = 0;
     this.follow = true;
     this.messages.addEventListener("scroll", () => {
       const distance =
@@ -193,12 +194,38 @@ export class ArticleChat {
   run(steps, message) {
     this.pending = false;
     this.setBusy(true);
+    const token = this.runToken;
     this.runner.run(steps, {
-      partStarted: (part) => this.startPart(message, part),
-      partDelta: (part) => this.updatePart(part),
-      partFinished: (part) => this.finishPart(part),
-      runFinished: ({ cancelled }) => this.finishRun(message, { cancelled }),
+      partStarted: (part) => {
+        if (token === this.runToken) this.startPart(message, part);
+      },
+      partDelta: (part) => {
+        if (token === this.runToken) this.updatePart(part);
+      },
+      partFinished: (part) => {
+        if (token === this.runToken) this.finishPart(part);
+      },
+      runFinished: ({ cancelled }) => {
+        if (token === this.runToken) this.finishRun(message, { cancelled });
+      },
     });
+  }
+
+  // Drop the timeline, the references and any run in flight; a project switch
+  // calls this so nothing from the previous article survives.
+  reset() {
+    this.runToken += 1;
+    this.runner.cancel();
+    this.runner.running = false;
+    this.pending = false;
+    this.cards = [];
+    this.selections.clear();
+    this.sequence = 0;
+    this.messages.replaceChildren();
+    this.empty.hidden = false;
+    this.status.textContent = "";
+    this.composer.clear();
+    this.composer.setBusy(false);
   }
 
   setBusy(busy) {

@@ -21,16 +21,32 @@ export class SceneTree {
     this.store = store;
     this.i18n = i18n;
     this.announce = announce;
-    this.expanded = new Set(["studio"]);
+    this.expanded = new Set();
     this.activeId = store.selection.id;
     this.typeBuffer = "";
     this.typeTimer = null;
     root.addEventListener("keydown", (event) => this.onKeyDown(event));
     root.addEventListener("focusin", (event) => this.onFocusIn(event));
     root.addEventListener("click", (event) => this.onClick(event));
-    store.subscribe(() => this.render());
+    store.subscribe((current, reason) => {
+      if (reason === "project") this.resetExpanded();
+      this.render();
+    });
     i18n.subscribe(() => this.render());
+    this.resetExpanded();
     this.render();
+  }
+
+  //: A new project brings a new graph: expand its root groups and follow its
+  //: selection, keeping the tree a single tab stop.
+  resetExpanded() {
+    this.expanded = new Set(
+      this.store
+        .roots()
+        .filter((node) => node.children && node.children.length)
+        .map((node) => node.id)
+    );
+    this.activeId = this.store.selection.id;
   }
 
   // ---- data ---------------------------------------------------------------

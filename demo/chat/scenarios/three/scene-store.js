@@ -160,6 +160,82 @@ export class SceneStore {
     this.dirty = false;
     this.listeners = new Set();
     this.effectCounter = this.effects.length;
+    this.projectId = null;
+    this.room = null;
+    this.states = new Map();
+  }
+
+  // ---- projects -----------------------------------------------------------
+  //: One project holds its own document, version chain and selection; the
+  //: active one is mirrored on the store so every consumer keeps reading
+  //: nodes/materials/effects/version without knowing about projects.
+  static firstSelectable(document) {
+    const nodes = document && Array.isArray(document.nodes) ? document.nodes : [];
+    const node = nodes.find((item) => item.kind !== "group") || nodes[0];
+    return node ? { kind: "node", id: node.id } : SceneStore.defaultSelection();
+  }
+
+  registerProject(id, document, version = 12) {
+    if (typeof id !== "string" || !id) return false;
+    if (!document || !Array.isArray(document.nodes) || !Array.isArray(document.materials)) {
+      return false;
+    }
+    const validNodes = document.nodes.every(
+      (node) => node && typeof node.id === "string" && node.transform
+    );
+    if (!validNodes) return false;
+    this.states.set(id, {
+      nodes: SceneStore.clone(document.nodes),
+      materials: SceneStore.clone(document.materials),
+      effects: Array.isArray(document.effects) ? SceneStore.clone(document.effects) : [],
+      selection: SceneStore.firstSelectable(document),
+      version: Number.isInteger(version) && version > 0 ? version : 12,
+      dirty: false,
+      effectCounter: Array.isArray(document.effects) ? document.effects.length : 0,
+      room: document.room || null,
+    });
+    return true;
+  }
+
+  openProject(id) {
+    if (!this.states.has(id) || id === this.projectId) return false;
+    this.persist();
+    const state = this.states.get(id);
+    this.projectId = id;
+    this.nodes = state.nodes;
+    this.materials = state.materials;
+    this.effects = state.effects;
+    this.selection = state.selection;
+    this.version = state.version;
+    this.dirty = state.dirty;
+    this.effectCounter = state.effectCounter;
+    this.room = state.room;
+    this.notify("project");
+    return true;
+  }
+
+  //: Writes the active view back into its project before another one opens.
+  persist() {
+    if (!this.projectId) return;
+    const state = this.states.get(this.projectId);
+    if (!state) return;
+    state.nodes = this.nodes;
+    state.materials = this.materials;
+    state.effects = this.effects;
+    state.selection = this.selection;
+    state.version = this.version;
+    state.dirty = this.dirty;
+    state.effectCounter = this.effectCounter;
+    state.room = this.room;
+  }
+
+  projectIds() {
+    return [...this.states.keys()];
+  }
+
+  roomOf(id = this.projectId) {
+    const state = this.states.get(id);
+    return state ? state.room : null;
   }
 
   // ---- subscription -------------------------------------------------------

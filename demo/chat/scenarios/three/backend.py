@@ -5,30 +5,47 @@
 ``ScenarioRegistry`` imports this module at startup and routes
 ``/scenarios/api/three/...`` to the single ``ThreeBackend`` subclass:
 
-    GET  /scenarios/api/three/scene    the initial scene document
-    POST /scenarios/api/three/commit  store a committed scene version
-    POST /scenarios/api/three/effect  validate an effect and return its preset
+    GET  /scenarios/api/three/scene?project=<id>  a project's scene document
+    POST /scenarios/api/three/commit              store a committed version
+    POST /scenarios/api/three/effect              validate an effect preset
 
-The document mirrors the demo's SceneStore, so the page can hydrate from the
-service when it runs and keep its local copy when it does not. The committed
-version is the only state shared between requests, and it is guarded by a lock.
+The scene documents are the same JSON files the page loads from ``scenes/``,
+so the service and the static fallback never disagree. Each project keeps its
+own version chain; the only state shared between requests is guarded by a lock.
+Unknown project ids answer 404.
 """
 
 from __future__ import annotations
 
+import json
 import math
 import threading
+from pathlib import Path
 from typing import Any
 
 from scenario_backend import JsonResponse, ScenarioBackend
 
 
+class ProjectState:
+    """One room's document and its committed version chain."""
+
+    def __init__(self, document: dict[str, Any]) -> None:
+        self.document = document
+        version = document.get("version", 12)
+        self.version = version if isinstance(version, int) and version > 0 else 12
+        self.commits: list[int] = []
+
+    def node_ids(self) -> set[str]:
+        return {str(node["id"]) for node in self.document.get("nodes", [])}
+
+
 class ThreeBackend(ScenarioBackend):
-    """The 3D scenario's mock scene, version chain and effect presets."""
+    """The 3D scenario's mock scenes, version chains and effect presets."""
 
     scenario = "three"
 
-    INITIAL_VERSION = 12
+    SCENES = Path(__file__).resolve().parent / "scenes"
+    DEFAULT_PROJECT = "living-room"
     MAX_VERSION = 1_000_000
     MAX_ID_LENGTH = 64
     EFFECT_DEFAULTS: dict[str, dict[str, float]] = {
@@ -46,15 +63,45 @@ class ThreeBackend(ScenarioBackend):
 
     def __init__(self) -> None:
         self._lock = threading.Lock()
-        self._version = self.INITIAL_VERSION
-        self._commits: list[int] = []
-        self._scene = self._initial_scene()
+        self._projects = self._read_scenes()
+
+    # ---- scenes -------------------------------------------------------------
+    def _read_scenes(self) -> dict[str, ProjectState]:
+        projects: dict[str, ProjectState] = {}
+        for path in sorted(self.SCENES.glob("*.json")):
+            try:
+                document = json.loads(path.read_text(encoding="utf-8"))
+            except (OSError, ValueError):
+                continue
+            project_id = document.get("id") if isinstance(document, dict) else None
+            if isinstance(project_id, str) and project_id:
+                projects[project_id] = ProjectState(document)
+        return projects
+
+    def _default_project(self) -> str | None:
+        if self.DEFAULT_PROJECT in self._projects:
+            return self.DEFAULT_PROJECT
+        return next(iter(sorted(self._projects)), None)
+
+    def _project_id(self, value: Any) -> str | None:
+        if value is None:
+            return self._default_project()
+        if isinstance(value, str) and value in self._projects:
+            return value
+        return None
 
     # ---- requests -----------------------------------------------------------
     def handle_get(self, handler: Any, path: str, query: dict[str, list[str]]) -> bool:
         if self._route(path) == "/scene":
+            requested = query.get("project", [None])[0] if query else None
+            project_id = self._project_id(requested)
+            if project_id is None:
+                JsonResponse.send(handler, 404, {"error": "unknown_project"})
+                return True
+            state = self._projects[project_id]
             with self._lock:
-                payload = {"sceneVersion": self._version, "scene": self._scene}
+                version = state.version
+            payload = {"project": project_id, "sceneVersion": version, "scene": state.document}
             JsonResponse.send(handler, 200, payload)
             return True
         return super().handle_get(handler, path, query)
@@ -73,6 +120,10 @@ class ThreeBackend(ScenarioBackend):
 
     # ---- commit -------------------------------------------------------------
     def _commit(self, handler: Any, payload: dict[str, Any]) -> bool:
+        project_id = self._project_id(payload.get("project"))
+        if project_id is None:
+            JsonResponse.send(handler, 404, {"error": "unknown_project"})
+            return True
         version = payload.get("version")
         if (
             isinstance(version, bool)
@@ -81,30 +132,38 @@ class ThreeBackend(ScenarioBackend):
         ):
             JsonResponse.send(handler, 400, {"error": "invalid_version"})
             return True
+        state = self._projects[project_id]
         with self._lock:
-            stale = version < self._version
+            stale = version < state.version
             if not stale:
-                self._version = version
-                self._commits.append(version)
-            stored = self._version
+                state.version = version
+                state.commits.append(version)
+            stored = state.version
         if stale:
-            JsonResponse.send(handler, 409, {"error": "stale_version", "stored": stored})
+            JsonResponse.send(
+                handler, 409, {"error": "stale_version", "project": project_id, "stored": stored}
+            )
         else:
-            JsonResponse.send(handler, 200, {"stored": stored})
+            JsonResponse.send(handler, 200, {"project": project_id, "stored": stored})
         return True
 
     # ---- effect presets -----------------------------------------------------
     def _effect(self, handler: Any, payload: dict[str, Any]) -> bool:
+        project_id = self._project_id(payload.get("project"))
+        if project_id is None:
+            JsonResponse.send(handler, 404, {"error": "unknown_project"})
+            return True
         kind = payload.get("kind")
         if not isinstance(kind, str) or kind not in self.EFFECT_DEFAULTS:
             JsonResponse.send(handler, 400, {"error": "invalid_kind"})
             return True
         target = payload.get("targetId")
+        node_ids = self._projects[project_id].node_ids()
         if (
             not isinstance(target, str)
             or not target
             or len(target) > self.MAX_ID_LENGTH
-            or target not in self._node_ids()
+            or target not in node_ids
         ):
             JsonResponse.send(handler, 400, {"error": "invalid_target"})
             return True
@@ -120,7 +179,7 @@ class ThreeBackend(ScenarioBackend):
                 return True
             merged[key] = float(value)
         preset = {"kind": kind, "targetId": target, "params": merged}
-        JsonResponse.send(handler, 200, {"effect": preset})
+        JsonResponse.send(handler, 200, {"project": project_id, "effect": preset})
         return True
 
     def _param_error(self, kind: str, key: Any, value: Any) -> str | None:
@@ -134,135 +193,3 @@ class ThreeBackend(ScenarioBackend):
         if not low <= float(value) <= high:
             return "param_out_of_range"
         return None
-
-    def _node_ids(self) -> set[str]:
-        return {str(node["id"]) for node in self._scene["nodes"]}
-
-    # ---- the demo document --------------------------------------------------
-    @staticmethod
-    def _identity(position: list[float], rotation: list[float] | None = None) -> dict:
-        return {
-            "position": position,
-            "rotation": rotation or [0.0, 0.0, 0.0],
-            "scale": [1.0, 1.0, 1.0],
-        }
-
-    @classmethod
-    def _node(
-        cls,
-        node_id: str,
-        kind: str,
-        name_key: str,
-        parent_id: str | None,
-        position: list[float],
-        *,
-        rotation: list[float] | None = None,
-        **extra: Any,
-    ) -> dict[str, Any]:
-        return {
-            "id": node_id,
-            "kind": kind,
-            "nameKey": name_key,
-            "parentId": parent_id,
-            "visible": True,
-            "locked": False,
-            "transform": cls._identity(position, rotation),
-            **extra,
-        }
-
-    @staticmethod
-    def _material(
-        material_id: str, name_key: str, color: str, roughness: float, metalness: float
-    ) -> dict[str, Any]:
-        return {
-            "id": material_id,
-            "nameKey": name_key,
-            "color": color,
-            "roughness": roughness,
-            "metalness": metalness,
-        }
-
-    @classmethod
-    def _initial_scene(cls) -> dict[str, Any]:
-        return {
-            "id": "studio-scene",
-            "name": "Studio",
-            "nodes": [
-                cls._node(
-                    "studio",
-                    "group",
-                    "threejs.node.studio",
-                    None,
-                    [0.0, 0.0, 0.0],
-                    children=["cube", "sphere", "particles"],
-                ),
-                cls._node(
-                    "cube",
-                    "mesh",
-                    "threejs.node.cube",
-                    "studio",
-                    [-1.1, 0.6, 0.0],
-                    rotation=[0.0, 18.0, 0.0],
-                    geometry="box",
-                    materialId="mat-frost",
-                ),
-                cls._node(
-                    "sphere",
-                    "mesh",
-                    "threejs.node.sphere",
-                    "studio",
-                    [1.05, 0.55, -0.35],
-                    geometry="sphere",
-                    materialId="mat-coral",
-                ),
-                cls._node(
-                    "particles",
-                    "particles",
-                    "threejs.node.particles",
-                    "studio",
-                    [0.1, 0.15, 1.15],
-                    count=26,
-                    materialId="mat-glow",
-                ),
-                cls._node(
-                    "key-light",
-                    "light",
-                    "threejs.node.keyLight",
-                    None,
-                    [-2.4, 3.2, 2.1],
-                    rotation=[-40.0, -20.0, 0.0],
-                    light={"type": "directional", "color": "#ffe9c4", "intensity": 1.2},
-                ),
-                cls._node(
-                    "rim-light",
-                    "light",
-                    "threejs.node.rimLight",
-                    None,
-                    [2.6, 1.8, -2.2],
-                    light={"type": "point", "color": "#9db8ff", "intensity": 0.7},
-                ),
-                cls._node(
-                    "camera",
-                    "camera",
-                    "threejs.node.camera",
-                    None,
-                    [4.2, 2.3, 4.2],
-                    rotation=[18.0, 45.0, 0.0],
-                    camera={"fov": 45},
-                ),
-            ],
-            "materials": [
-                cls._material("mat-frost", "threejs.material.frost", "#7aa2ff", 0.35, 0.1),
-                cls._material("mat-coral", "threejs.material.coral", "#ff8a80", 0.55, 0.05),
-                cls._material("mat-glow", "threejs.material.emissive", "#ffd166", 0.3, 0.0),
-            ],
-            "effects": [
-                {"id": "fx-bloom", "kind": "bloom", "enabled": True, "params": {"strength": 0.6}},
-                {
-                    "id": "fx-outline",
-                    "kind": "outline",
-                    "enabled": False,
-                    "params": {"width": 1.5},
-                },
-            ],
-        }

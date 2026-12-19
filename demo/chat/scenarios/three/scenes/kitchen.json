@@ -1,0 +1,347 @@
+{
+  "id": "kitchen",
+  "nameKey": "threejs.project.kitchen",
+  "descriptionKey": "threejs.project.kitchen.desc",
+  "version": 12,
+  "room": {
+    "width": 2.9,
+    "depth": 2.1,
+    "height": 2.8,
+    "area": 6.1
+  },
+  "materials": [
+    {
+      "id": "mat-floor",
+      "nameKey": "threejs.material.stoneFloor",
+      "color": "#c9b28a",
+      "roughness": 0.5,
+      "metalness": 0.05
+    },
+    {
+      "id": "mat-wall",
+      "nameKey": "threejs.material.creamWall",
+      "color": "#e6dfd2",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "id": "mat-window",
+      "nameKey": "threejs.material.windowGlass",
+      "color": "#bcd9ea",
+      "roughness": 0.2,
+      "metalness": 0.1
+    },
+    {
+      "id": "mat-dust",
+      "nameKey": "threejs.material.dust",
+      "color": "#ffe9c4",
+      "roughness": 0.4,
+      "metalness": 0.0
+    }
+  ],
+  "nodes": [
+    {
+      "id": "room",
+      "kind": "group",
+      "nameKey": "threejs.node.room",
+      "parentId": null,
+      "visible": true,
+      "locked": false,
+      "transform": {
+        "position": [0, 0, 0],
+        "rotation": [0, 0, 0],
+        "scale": [1, 1, 1]
+      },
+      "children": [
+        "floor",
+        "wall-back",
+        "wall-side",
+        "camera",
+        "window",
+        "cabinet-1",
+        "stove",
+        "sink",
+        "fridge",
+        "upper-1",
+        "hood",
+        "island",
+        "table",
+        "chair",
+        "pendant-light",
+        "counter-light",
+        "dust"
+      ]
+    },
+    {
+      "id": "floor",
+      "kind": "mesh",
+      "nameKey": "threejs.object.floor",
+      "parentId": "room",
+      "visible": true,
+      "locked": false,
+      "transform": {
+        "position": [0, -0.03, 0],
+        "rotation": [0, 0, 0],
+        "scale": [2.9, 0.06, 2.1]
+      },
+      "geometry": "box",
+      "materialId": "mat-floor"
+    },
+    {
+      "id": "wall-back",
+      "kind": "mesh",
+      "nameKey": "threejs.object.wall",
+      "parentId": "room",
+      "visible": true,
+      "locked": false,
+      "transform": {
+        "position": [0, 1.4, -1.01],
+        "rotation": [0, 0, 0],
+        "scale": [2.9, 2.8, 0.08]
+      },
+      "geometry": "box",
+      "materialId": "mat-wall"
+    },
+    {
+      "id": "wall-side",
+      "kind": "mesh",
+      "nameKey": "threejs.object.wall",
+      "parentId": "room",
+      "visible": true,
+      "locked": false,
+      "transform": {
+        "position": [-1.41, 1.4, 0],
+        "rotation": [0, 0, 0],
+        "scale": [0.08, 2.8, 2.1]
+      },
+      "geometry": "box",
+      "materialId": "mat-wall"
+    },
+    {
+      "id": "camera",
+      "kind": "camera",
+      "nameKey": "threejs.node.camera",
+      "parentId": "room",
+      "visible": true,
+      "locked": false,
+      "transform": {
+        "position": [1.45, 1.6, 1.05],
+        "rotation": [0, 0, 0],
+        "scale": [1, 1, 1]
+      },
+      "camera": {
+        "fov": 50
+      }
+    },
+    {
+      "id": "window",
+      "kind": "mesh",
+      "nameKey": "threejs.object.window",
+      "parentId": "room",
+      "visible": true,
+      "locked": false,
+      "transform": {
+        "position": [-0.9, 1.7, -1.005],
+        "rotation": [0, 0, 0],
+        "scale": [0.8, 0.7, 0.03]
+      },
+      "geometry": "box",
+      "materialId": "mat-window"
+    },
+    {
+      "id": "cabinet-1",
+      "kind": "mesh",
+      "nameKey": "threejs.object.counter",
+      "parentId": "room",
+      "visible": true,
+      "locked": false,
+      "transform": {
+        "position": [-0.8, 0, -0.72],
+        "rotation": [0, 0, 0],
+        "scale": [0.6, 0.9, 0.55]
+      },
+      "modelId": "kitchenCabinet"
+    },
+    {
+      "id": "stove",
+      "kind": "mesh",
+      "nameKey": "threejs.object.stove",
+      "parentId": "room",
+      "visible": true,
+      "locked": false,
+      "transform": {
+        "position": [-0.2, 0, -0.72],
+        "rotation": [0, 0, 0],
+        "scale": [0.6, 0.9, 0.6]
+      },
+      "modelId": "kitchenStove"
+    },
+    {
+      "id": "sink",
+      "kind": "mesh",
+      "nameKey": "threejs.object.kitchenSink",
+      "parentId": "room",
+      "visible": true,
+      "locked": false,
+      "transform": {
+        "position": [0.45, 0, -0.72],
+        "rotation": [0, 0, 0],
+        "scale": [0.7, 0.9, 0.55]
+      },
+      "modelId": "kitchenSink"
+    },
+    {
+      "id": "fridge",
+      "kind": "mesh",
+      "nameKey": "threejs.object.fridge",
+      "parentId": "room",
+      "visible": true,
+      "locked": false,
+      "transform": {
+        "position": [1.15, 0, -0.66],
+        "rotation": [0, 0, 0],
+        "scale": [0.65, 1.8, 0.6]
+      },
+      "modelId": "kitchenFridge"
+    },
+    {
+      "id": "upper-1",
+      "kind": "mesh",
+      "nameKey": "threejs.object.upperCabinet",
+      "parentId": "room",
+      "visible": true,
+      "locked": false,
+      "transform": {
+        "position": [-0.5, 1.55, -0.9],
+        "rotation": [0, 0, 0],
+        "scale": [0.6, 0.7, 0.3]
+      },
+      "modelId": "kitchenCabinetUpper"
+    },
+    {
+      "id": "hood",
+      "kind": "mesh",
+      "nameKey": "threejs.object.hood",
+      "parentId": "room",
+      "visible": true,
+      "locked": false,
+      "transform": {
+        "position": [-0.2, 1.55, -0.88],
+        "rotation": [0, 0, 0],
+        "scale": [0.55, 0.35, 0.4]
+      },
+      "modelId": "hoodModern"
+    },
+    {
+      "id": "island",
+      "kind": "mesh",
+      "nameKey": "threejs.object.island",
+      "parentId": "room",
+      "visible": true,
+      "locked": false,
+      "transform": {
+        "position": [0, 0, 0.15],
+        "rotation": [0, 0, 0],
+        "scale": [1.4, 0.9, 0.5]
+      },
+      "modelId": "kitchenBar"
+    },
+    {
+      "id": "table",
+      "kind": "mesh",
+      "nameKey": "threejs.object.diningTable",
+      "parentId": "room",
+      "visible": true,
+      "locked": false,
+      "transform": {
+        "position": [-0.95, 0, 0.6],
+        "rotation": [0, 0, 0],
+        "scale": [0.8, 0.75, 0.8]
+      },
+      "modelId": "table"
+    },
+    {
+      "id": "chair",
+      "kind": "mesh",
+      "nameKey": "threejs.object.chair",
+      "parentId": "room",
+      "visible": true,
+      "locked": false,
+      "transform": {
+        "position": [-0.95, 0, 1.0],
+        "rotation": [0, 180, 0],
+        "scale": [0.45, 0.9, 0.45]
+      },
+      "modelId": "chair"
+    },
+    {
+      "id": "pendant-light",
+      "kind": "light",
+      "nameKey": "threejs.object.pendantLight",
+      "parentId": "room",
+      "visible": true,
+      "locked": false,
+      "transform": {
+        "position": [0, 2.1, 0.15],
+        "rotation": [0, 0, 0],
+        "scale": [1, 1, 1]
+      },
+      "light": {
+        "type": "point",
+        "color": "#ffe2b0",
+        "intensity": 0.9
+      }
+    },
+    {
+      "id": "counter-light",
+      "kind": "light",
+      "nameKey": "threejs.object.counterLight",
+      "parentId": "room",
+      "visible": true,
+      "locked": false,
+      "transform": {
+        "position": [0, 1.4, -0.7],
+        "rotation": [0, 0, 0],
+        "scale": [1, 1, 1]
+      },
+      "light": {
+        "type": "point",
+        "color": "#e8f0ff",
+        "intensity": 0.5
+      }
+    },
+    {
+      "id": "dust",
+      "kind": "particles",
+      "nameKey": "threejs.object.dust",
+      "parentId": "room",
+      "visible": true,
+      "locked": false,
+      "transform": {
+        "position": [0, 1.3, 0],
+        "rotation": [0, 0, 0],
+        "scale": [1, 1, 1]
+      },
+      "count": 22,
+      "materialId": "mat-dust"
+    }
+  ],
+  "effects": [
+    {
+      "id": "fx-bloom",
+      "kind": "bloom",
+      "enabled": true,
+      "params": {
+        "strength": 0.4
+      }
+    },
+    {
+      "id": "fx-outline",
+      "kind": "outline",
+      "enabled": false,
+      "params": {
+        "width": 1.5
+      }
+    }
+  ]
+}

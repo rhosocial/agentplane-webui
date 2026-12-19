@@ -1,0 +1,117 @@
+{
+  "id": "art-bedroom-zh",
+  "title": "三居室：80 m² 的紧凑动线",
+  "locale": "zh-CN",
+  "translationLocale": "en",
+  "status": "draft",
+  "version": 1,
+  "revision": 1,
+  "updatedAt": "2026-12-19T10:20:00Z",
+  "slug": "three-bedroom-flat",
+  "summary": "九个空间，合计正好 80.0 m²：一条 2.4 m² 的过道串起三间卧室。",
+  "tags": ["户型", "三居室", "读图"],
+  "history": [
+    { "version": 1, "key": "article.history.initial", "at": "2026-12-19T10:20:00Z" }
+  ],
+  "blocks": [
+    {
+      "id": "t1",
+      "type": "heading",
+      "level": 2,
+      "text": "八十平方米，三间卧室"
+    },
+    {
+      "id": "t2",
+      "type": "paragraph",
+      "text": "这张图没有一寸多余：客厅在正中，餐厅靠近入户，厨房在北侧，三间卧室分居东、东北与西侧。九个空间合计正好 80.0 m²。"
+    },
+    {
+      "id": "t3",
+      "type": "image",
+      "src": "assets/three-bedroom.jpg",
+      "alt": "三居室户型图：北侧是厨房与卧室 B，中部是餐厅与客厅，南侧是阳台，东侧是卫生间、过道与卧室 A，西侧是卧室 C。",
+      "caption": "三居室：9 个空间，合计 80.0 m²。"
+    },
+    {
+      "id": "t4",
+      "type": "heading",
+      "level": 2,
+      "text": "九个空间"
+    },
+    {
+      "id": "t5",
+      "type": "table",
+      "caption": "全部空间与面积（按图上标注）",
+      "head": ["空间", "面积 m²", "说明"],
+      "rows": [
+        ["客厅", "15.3", "中部"],
+        ["餐厅", "13.9", "靠近入户"],
+        ["厨房", "6.1", "北侧"],
+        ["卧室 A", "12.7", "东侧"],
+        ["卧室 B", "10.7", "东北角"],
+        ["卧室 C", "9.6", "西侧"],
+        ["卫生间", "4.3", "过道一侧"],
+        ["过道", "2.4", "连接三间卧室"],
+        ["阳台", "5.0", "南侧"],
+        ["合计", "80.0", "9 个空间"]
+      ]
+    },
+    {
+      "id": "t6",
+      "type": "quote",
+      "text": "过道只有 2.4 m²，却把餐厅、卫生间与三间卧室连成一条线。",
+      "cite": "读图笔记"
+    },
+    {
+      "id": "t7",
+      "type": "heading",
+      "level": 2,
+      "text": "一条过道服务三间卧室"
+    },
+    {
+      "id": "t8",
+      "type": "markdown",
+      "caption": "Markdown 区块",
+      "text": "这张图没有一寸多余：`客厅 15.3 m²` 在正中，`餐厅 13.9 m²` 靠近入户，`厨房 6.1 m²` 在北侧，三间卧室分居东、东北与西侧。\n\n```text\n入户 → 餐厅 13.9 → 客厅 15.3 → 阳台 5.0\n餐厅 → 过道 2.4 → 卫生间 4.3 / 卧室 A·B·C\n```\n\n指北针朝上：阳台在南侧，厨房与卧室 B 在北侧。"
+    },
+    {
+      "id": "t9",
+      "type": "latex",
+      "caption": "面积合计与客厅占比",
+      "text": "A = \\sum_{i=1}^{9} a_i = 80.0\\;\\text{m}^2 \\qquad \\frac{15.3}{80.0} \\approx 0.19"
+    },
+    {
+      "id": "t10",
+      "type": "mermaid",
+      "caption": "入户后的分岔",
+      "description": "入户先到餐厅，再进客厅与阳台；过道从餐厅分出，连接卫生间与三间卧室。",
+      "text": "entry[入户] --> dining[餐厅 13.9 m²]\ndining --> living[客厅 15.3 m²]\nliving --> balcony[阳台 5.0 m²]\ndining --> corridor[过道 2.4 m²]\ncorridor --> bath[卫生间 4.3 m²]\ncorridor --> beds[卧室 A / B / C]"
+    },
+    {
+      "id": "t11",
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "餐厅是入户后的第一个空间，也是全屋的分岔点。",
+        "客厅 15.3 m² 在正中，通向唯一朝南的阳台。",
+        "过道 2.4 m²，连接卫生间与三间卧室。",
+        "厨房 6.1 m² 紧邻餐厅，在北侧。",
+        "九个空间合计 80.0 m²，没有独立的玄关。"
+      ]
+    },
+    {
+      "id": "t12",
+      "type": "paragraph",
+      "text": "紧凑不等于拥挤：80 m² 里放了三间卧室、一个卫生间和一条 2.4 m² 的过道。真正决定体验的不是面积，而是这条过道能不能同时服务三间卧室。"
+    }
+  ],
+  "variants": {
+    "t2": {
+      "rewrite": "这张图没有一寸多余：客厅在正中，餐厅靠近入户，厨房在北侧，三间卧室分居东、东北与西侧。九个空间合计正好 80.0 m²。",
+      "shorten": "紧凑三居：客厅居中，餐厅近入户，三间卧室分居三侧，九个空间正好 80.0 m²。"
+    }
+  },
+  "translations": {
+    "t2": "Nothing here is wasted: the living room sits at the centre, the dining room by the entry, the kitchen to the north, and the three bedrooms spread east, north-east and west. Nine spaces add up to exactly 80.0 m²."
+  }
+}

@@ -545,6 +545,74 @@
   font-size: clamp(0.5rem, 1.3cqw, 0.85rem);
 }
 
+/* Table: a real table with a caption and scope, scrollable when narrow. */
+.slide--table .slide__content {
+  min-block-size: 0;
+}
+
+.slide__table {
+  inline-size: 100%;
+  border-collapse: collapse;
+  font-size: clamp(0.55rem, 1.9cqw, 1.1rem);
+}
+
+.slide__table th,
+.slide__table td {
+  padding: 0.55cqw 1.2cqw;
+  border-block-end: 0.2cqw solid var(--slide-border);
+  text-align: start;
+}
+
+.slide__table thead th {
+  color: var(--slide-muted);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.slide__table tbody th {
+  font-weight: 500;
+}
+
+.slide__table tbody tr:last-child th,
+.slide__table tbody tr:last-child td {
+  border-block-end: 0;
+  font-weight: 700;
+}
+
+/* Image: the plan fitted into the stage, never cropped. */
+.slide__figure {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 1.2cqw;
+  align-items: center;
+  justify-content: center;
+  min-block-size: 0;
+  margin: 0;
+}
+
+.slide__image {
+  max-inline-size: 100%;
+  max-block-size: 100%;
+  object-fit: contain;
+  border-radius: 0.8cqw;
+  background: var(--slide-panel);
+}
+
+.slide__caption {
+  color: var(--slide-muted);
+  font-size: clamp(0.5rem, 1.5cqw, 0.95rem);
+}
+
+.slide__figure-empty {
+  margin: 0;
+  padding: 4cqw;
+  border: 0.3cqw dashed var(--slide-border);
+  border-radius: 1cqw;
+  color: var(--slide-muted);
+}
+
 /* Quote */
 .slide--quote .slide__content {
   justify-content: center;
@@ -988,6 +1056,10 @@
 }
 
 @media (max-width: 75rem) {
+  .deck-topbar .project-picker__meta {
+    display: none;
+  }
+
   .deck-shell,
   .deck-shell[data-present="true"] {
     grid-template-columns: minmax(0, 1fr);
