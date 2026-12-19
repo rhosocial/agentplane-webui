@@ -33,6 +33,7 @@
   --radius-code: var(--radius);
   --radius-badge: var(--radius-pill);
   --radius-tab: var(--radius-control);
+  --radius-menu: var(--radius-sm);
   --badge-transform: none;
   --border-width: 1px;
 

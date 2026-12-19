@@ -69,7 +69,7 @@
   overflow-y: auto;
   padding: var(--space-1);
   border: var(--border-width) solid var(--border);
-  border-radius: var(--radius-control);
+  border-radius: var(--radius-menu);
   background: var(--surface);
   box-shadow: var(--shadow-md);
 }
