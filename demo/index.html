@@ -514,6 +514,46 @@
       </section>
 
       <section class="card">
+        <div class="card__head"><h2>Workspace shell</h2><span class="badge">T4 + JS</span></div>
+        <p class="small muted">rail | main | resizer | artifact；窄屏堆叠为单列。</p>
+        <div class="workspace-shell" data-workspace-shell style="--workspace-shell-block: 22rem; --workspace-rail-width: 11rem; --artifact-width: 15rem">
+          <aside class="workspace-shell__rail" aria-label="Rail">
+            <div class="stack">
+              <input class="input" type="search" data-i18n-placeholder="components.formControls.searchPlaceholder" data-i18n-aria-label="components.formControls.search">
+              <ul class="conversation-list">
+                <li><button class="conversation-item is-active" type="button" aria-current="true">
+                  <span class="conversation-item__title" data-i18n="tab.chat"></span>
+                  <span class="conversation-item__meta" data-i18n="components.layout.sidebar"></span>
+                </button></li>
+              </ul>
+            </div>
+          </aside>
+          <section class="workspace-shell__main" aria-label="Main">
+            <div class="workspace-panel">
+              <header class="workspace-panel__head">
+                <h3 data-i18n="tab.chat"></h3>
+                <span class="badge badge--ok">T4</span>
+              </header>
+              <div class="workspace-panel__body">
+                <article class="message message--user">
+                  <div class="message__meta" data-i18n="chat.you"></div>
+                  <div class="message__body" data-i18n="chat.userMessage"></div>
+                </article>
+              </div>
+            </div>
+          </section>
+          <div class="workspace-shell__resizer" data-workspace-resizer role="separator" aria-orientation="vertical" aria-label="Resize artifact panel" tabindex="0"></div>
+          <aside class="workspace-shell__artifact" data-workspace-artifact aria-label="Artifact">
+            <header class="artifact__head">
+              <h3 class="artifact__title" data-i18n="chat.artifact.label"></h3>
+              <button class="icon-button" type="button" data-i18n-aria-label="chat.artifact.close">✕</button>
+            </header>
+            <pre class="artifact__body" tabindex="0" data-i18n="chat.artifact.notesBody"></pre>
+          </aside>
+        </div>
+      </section>
+
+      <section class="card">
         <div class="card__head"><h2 data-i18n="components.buttons.title"></h2><span class="badge">T2</span></div>
         <div class="cluster">
           <button class="button button--primary" type="button" data-i18n="components.buttons.primary"></button>
@@ -698,5 +738,9 @@ resolved = preferences.resolve(font=cookie_font)</code></pre>
 <script type="module" src="chat/presentation.js"></script>
 <script type="module" src="chat/scheme-toggle.js"></script>
 <script type="module" src="demo.js"></script>
+<script type="module">
+  import { WebUiWorkspaceShell } from "../src/rhosocial/webui/static/js/workspace-shell.js";
+  WebUiWorkspaceShell.enhanceAll(document, { storageKey: "webui-demo-artifact-width" });
+</script>
 </body>
 </html>

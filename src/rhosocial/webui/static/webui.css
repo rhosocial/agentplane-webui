@@ -3024,6 +3024,173 @@ kbd {
   }
 }
 
+/* ---- css/50-patterns/workspace-shell.css ---- */
+/* src/rhosocial/webui/static/css/50-patterns/workspace-shell.css
+   The workspace shell: a rail, the main column, a resizer handle and the
+   artifact panel in one grid. It arranges regions only; the rail content, the
+   conversation and the artifact chrome are separate components. The artifact
+   column reads --artifact-width, the property WebUiSplit writes when the
+   consumer wires the resizer. */
+
+.workspace-shell {
+  --workspace-rail-width: 16rem;
+  --workspace-resizer-width: 0.35rem;
+  --artifact-width: 24rem;
+  --workspace-shell-block: calc(100svh - var(--workspace-shell-offset, 0rem));
+  display: grid;
+  grid-template-columns:
+    var(--workspace-rail-width)
+    minmax(0, 1fr)
+    var(--workspace-resizer-width)
+    var(--artifact-width);
+  block-size: var(--workspace-shell-block);
+  min-block-size: 0;
+}
+
+.workspace-shell[data-artifact="closed"] {
+  grid-template-columns: var(--workspace-rail-width) minmax(0, 1fr);
+}
+
+.workspace-shell[data-artifact="closed"] .workspace-shell__resizer,
+.workspace-shell[data-artifact="closed"] .workspace-shell__artifact {
+  display: none;
+}
+
+.workspace-shell__rail {
+  min-block-size: 0;
+  padding: var(--space-3);
+  overflow-y: auto;
+  border-inline-end: var(--border-width) solid var(--border);
+  background: var(--surface);
+}
+
+.workspace-shell__main {
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+  min-block-size: 0;
+}
+
+.workspace-shell__resizer {
+  align-self: stretch;
+  background: transparent;
+  cursor: col-resize;
+  touch-action: none;
+}
+
+.workspace-shell__resizer:hover,
+.workspace-shell__resizer:focus-visible {
+  background: var(--accent);
+  outline: none;
+}
+
+.workspace-shell__artifact {
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+  min-block-size: 0;
+  overflow: hidden;
+  border-inline-start: var(--border-width) solid var(--border);
+  background: var(--surface);
+}
+
+.workspace-shell__artifact[hidden] {
+  display: none;
+}
+
+/* A column inside the main region: head, scrolling body, optional foot. */
+.workspace-panel {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-inline-size: 0;
+  min-block-size: 0;
+}
+
+.workspace-panel__head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-3);
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-2) var(--space-4);
+  border-block-end: var(--border-width) solid var(--border);
+}
+
+.workspace-panel__head h1,
+.workspace-panel__head h2,
+.workspace-panel__head h3 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.workspace-panel__body {
+  flex: 1;
+  min-block-size: 0;
+  padding: var(--workspace-panel-pad, var(--space-4));
+  overflow-y: auto;
+  overscroll-behavior-block: contain;
+}
+
+/* A work surface in the main region: the answer and its tools, with the
+   conversation left as a timeline. */
+.workspace-stage {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-inline-size: 0;
+  min-block-size: 0;
+  padding: var(--space-4);
+  overflow-y: auto;
+}
+
+.workspace-stage__head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  align-items: center;
+}
+
+.workspace-stage__head h1,
+.workspace-stage__head h2,
+.workspace-stage__head h3 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+/* Narrow screens: one column. The rail caps its height, the resizer is
+   useless without columns, and the artifact stacks under the main region
+   instead of disappearing (a consumer that treats it as an enhancement
+   still closes it with data-artifact="closed"). */
+@media (max-width: 60rem) {
+  .workspace-shell,
+  .workspace-shell[data-artifact="closed"] {
+    grid-template-columns: minmax(0, 1fr);
+    block-size: auto;
+  }
+
+  .workspace-shell__rail {
+    max-block-size: var(--workspace-rail-max, 40vh);
+    border-inline-end: 0;
+    border-block-end: var(--border-width) solid var(--border);
+  }
+
+  .workspace-shell__resizer {
+    display: none;
+  }
+
+  .workspace-shell__artifact {
+    max-block-size: var(--workspace-artifact-max, 60svh);
+    border-inline-start: 0;
+    border-block-start: var(--border-width) solid var(--border);
+  }
+
+  .workspace-shell__main {
+    min-block-size: var(--workspace-main-min, 70svh);
+  }
+}
+
 }
 @layer marketing {
 
