@@ -1,0 +1,91 @@
+# tests/test_assets.py
+
+"""The shared assets exist, stay framework-free and define the expected vocabulary."""
+
+from __future__ import annotations
+
+from pathlib import Path
+
+import pytest
+
+from rhosocial.webui import WebUiAssets
+
+PACKAGE_ROOT = Path(__file__).resolve().parents[1] / "src" / "rhosocial" / "webui"
+
+
+def test_stylesheets_exist_in_load_order() -> None:
+    names = WebUiAssets.stylesheet_names()
+    assert names == ("tokens.css", "base.css")
+    for path in WebUiAssets.stylesheets():
+        assert path.is_file()
+        assert path.stat().st_size > 0
+
+
+def test_tokens_define_the_shared_vocabulary() -> None:
+    text = (WebUiAssets.static_directory() / "tokens.css").read_text(encoding="utf-8")
+    assert ":root" in text
+    assert "prefers-color-scheme: dark" in text
+    for token in (
+        "--bg",
+        "--surface",
+        "--border",
+        "--text",
+        "--muted",
+        "--accent",
+        "--danger",
+        "--radius",
+    ):
+        assert f"{token}:" in text
+    assert "margin-left" not in text
+
+
+def test_base_uses_tokens_and_logical_properties() -> None:
+    text = (WebUiAssets.static_directory() / "base.css").read_text(encoding="utf-8")
+    assert "var(--text)" in text
+    assert "var(--border)" in text
+    assert "select" in text
+    assert ".sr-only" in text
+    for physical in (
+        "margin-left",
+        "margin-right",
+        "padding-left",
+        "padding-right",
+        "text-align: left",
+        "text-align: right",
+    ):
+        assert physical not in text
+    # Every colour comes from a token, never a literal.
+    assert "#" not in text
+
+
+def test_package_imports_no_web_framework() -> None:
+    for path in PACKAGE_ROOT.rglob("*.py"):
+        text = path.read_text(encoding="utf-8")
+        for forbidden in (
+            "import fastapi",
+            "import flask",
+            "import jinja2",
+            "from fastapi",
+            "from flask",
+            "from jinja2",
+        ):
+            assert forbidden not in text, f"{path} imports {forbidden}"
+
+
+def test_assets_are_inside_the_package() -> None:
+    root = WebUiAssets.root()
+    assert WebUiAssets.static_directory() == root / "static"
+    for path in WebUiAssets.stylesheets():
+        assert path.parent == WebUiAssets.static_directory()
+
+
+def test_static_directory_has_no_unexpected_files() -> None:
+    names = {path.name for path in WebUiAssets.static_directory().iterdir() if path.is_file()}
+    assert names == set(WebUiAssets.stylesheet_names())
+
+
+@pytest.mark.parametrize("name", ["tokens.css", "base.css"])
+def test_stylesheets_end_with_lf(name: str) -> None:
+    data = (WebUiAssets.static_directory() / name).read_bytes()
+    assert b"\r\n" not in data
+    assert data.endswith(b"\n")

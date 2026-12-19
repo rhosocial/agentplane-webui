@@ -1,0 +1,41 @@
+# src/rhosocial/webui/assets.py
+
+"""Where the shared stylesheets live inside the installed package.
+
+Pure path arithmetic: no web framework, no template engine, no application
+import. An application serves these files with whatever static mechanism it
+already has.
+"""
+
+from __future__ import annotations
+
+from pathlib import Path
+
+
+class WebUiAssets:
+    """Asset locations of the shared design system."""
+
+    PACKAGE = "rhosocial.webui"
+
+    @classmethod
+    def root(cls) -> Path:
+        """The package directory on disk."""
+        return Path(__file__).resolve().parent
+
+    @classmethod
+    def static_directory(cls) -> Path:
+        """The directory holding the stylesheets."""
+        return cls.root() / "static"
+
+    @classmethod
+    def stylesheets(cls) -> tuple[Path, ...]:
+        """The stylesheets in load order: tokens first, then base elements."""
+        return (
+            cls.static_directory() / "tokens.css",
+            cls.static_directory() / "base.css",
+        )
+
+    @classmethod
+    def stylesheet_names(cls) -> tuple[str, ...]:
+        """The stylesheet file names, for a static mount."""
+        return tuple(path.name for path in cls.stylesheets())
