@@ -23,6 +23,7 @@ from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 
 from chat_backend import ChatBackend
+from scenario_backend import JsonResponse, ScenarioRegistry
 
 ROOT = Path(__file__).resolve().parents[1]
 HOST = "127.0.0.1"
@@ -82,6 +83,15 @@ class DemoHandler(BaseHTTPRequestHandler):
     def do_GET(self) -> None:  # noqa: N802 - http.server's method name
         parsed = urlparse(self.path)
         path = parsed.path
+        route = self.scenario_route(path)
+        if route is not None:
+            scenario, rest = route
+            backend = self.scenario_registry().find(scenario)
+            if backend is None:
+                self.send_error(404)
+                return
+            backend.handle_get(self, rest, parse_qs(parsed.query))
+            return
         if path.startswith("/chat/api/"):
             if self.chat_backend().handle_get(self, path):
                 return
@@ -98,6 +108,19 @@ class DemoHandler(BaseHTTPRequestHandler):
 
     def do_POST(self) -> None:  # noqa: N802 - http.server's method name
         path = urlparse(self.path).path
+        route = self.scenario_route(path)
+        if route is not None:
+            scenario, rest = route
+            backend = self.scenario_registry().find(scenario)
+            if backend is None:
+                self.send_error(404)
+                return
+            payload = JsonResponse.read(self)
+            if payload is None:
+                JsonResponse.send(self, 400, {"error": "invalid_body"})
+                return
+            backend.handle_post(self, rest, payload)
+            return
         if not path.startswith("/chat/api/"):
             self.send_error(404)
             return
@@ -106,6 +129,18 @@ class DemoHandler(BaseHTTPRequestHandler):
             ChatBackend.send_json(self, 400, {"error": "invalid_body"})
             return
         self.chat_backend().handle_post(self, path, payload)
+
+    @staticmethod
+    def scenario_route(path: str) -> tuple[str, str] | None:
+        """Split ``/scenarios/api/<id>/<rest>`` into its id and the rest."""
+        parts = [part for part in path.split("/") if part]
+        if len(parts) < 3 or parts[:2] != ["scenarios", "api"]:
+            return None
+        return parts[2], "/" + "/".join(parts[3:])
+
+    def scenario_registry(self) -> ScenarioRegistry:
+        """The per-scenario mock services owned by this server."""
+        return self.server.scenarios  # type: ignore[attr-defined]
 
     def chat_backend(self) -> ChatBackend:
         """The chat backend owned by this server instance."""
@@ -168,6 +203,7 @@ class DemoServer(ThreadingHTTPServer):
     def __init__(self, address: tuple[str, int], handler: type[BaseHTTPRequestHandler]) -> None:
         super().__init__(address, handler)
         self.chat = ChatBackend()
+        self.scenarios = ScenarioRegistry(ROOT / "demo" / "chat" / "scenarios")
 
     @classmethod
     def create(cls, host: str = HOST, port: int = PORT) -> DemoServer:

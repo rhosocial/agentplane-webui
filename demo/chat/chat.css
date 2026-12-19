@@ -84,6 +84,19 @@
   color: var(--on-accent);
 }
 
+/* A dropdown needs a visible affordance: the chevron is decoration, the
+   button's text is still the name. */
+.mode-switcher [data-menu]::after {
+  content: "▾";
+  margin-inline-start: 0.35rem;
+  font-size: 0.7em;
+  line-height: 1;
+}
+
+.mode-switcher [data-menu][aria-expanded="true"]::after {
+  transform: rotate(180deg);
+}
+
 /* ---- shell --------------------------------------------------------------- */
 .chat-shell {
   --artifact-width: 24rem;
