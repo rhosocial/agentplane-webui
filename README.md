@@ -48,6 +48,40 @@ app.mount(
 No web framework is imported by this package; serving the files is the
 application's business.
 
+## Distribution
+
+The same assets ship through two channels, so a consumer picks what fits:
+
+| Channel | Package | Who uses it |
+|---|---|---|
+| Python | `rhosocial-webui` wheel (`rhosocial.webui`) | Python apps that serve the files themselves |
+| npm | `rhosocial-webui` | Static sites and CDN consumers |
+
+The npm package is the CDN path: no user has to prepare a CDN of their own.
+Pin an exact version and load the same files from a public mirror:
+
+```
+# China (npmmirror, mirrors the npm registry)
+https://registry.npmmirror.com/rhosocial-webui/<version>/files/src/rhosocial/webui/static/tokens.css
+https://registry.npmmirror.com/rhosocial-webui/<version>/files/src/rhosocial/webui/static/base.css
+
+# Global
+https://cdn.jsdelivr.net/npm/rhosocial-webui@<version>/src/rhosocial/webui/static/tokens.css
+https://unpkg.com/rhosocial-webui@<version>/src/rhosocial/webui/static/tokens.css
+```
+
+Rules for CDN use:
+
+- **Offline first.** Applications still ship the assets locally by default (the UI
+  contract requires a page to render on an isolated network). A CDN is an
+  opt-in deployment choice, never a requirement.
+- **Pin the version.** The version is the cache key; a moving tag breaks
+  reproducibility and makes a rollback impossible.
+- **Add integrity.** Use a `integrity` hash (SRI) on the link and allowlist the
+  chosen CDN origin in the page CSP.
+- Publishing is a release step (tag -> CI publishes the wheel and the npm
+  package); the repository stays the source of truth.
+
 ## Development
 
 ```powershell

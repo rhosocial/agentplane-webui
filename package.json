@@ -1,0 +1,32 @@
+{
+  "name": "rhosocial-webui",
+  "version": "1.0.0-dev1",
+  "description": "Shared design system for the RhoSocial web surfaces: design tokens and base element styles",
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/rhosocial/agentplane-webui",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/rhosocial/agentplane-webui.git"
+  },
+  "keywords": [
+    "design-system",
+    "css",
+    "design-tokens",
+    "rhosocial"
+  ],
+  "files": [
+    "src/rhosocial/webui/static",
+    "src/rhosocial/webui/templates",
+    "README.md",
+    "LICENSE"
+  ],
+  "exports": {
+    "./tokens.css": "./src/rhosocial/webui/static/tokens.css",
+    "./base.css": "./src/rhosocial/webui/static/base.css",
+    "./templates/*": "./src/rhosocial/webui/templates/*",
+    "./package.json": "./package.json"
+  },
+  "sideEffects": [
+    "*.css"
+  ]
+}
