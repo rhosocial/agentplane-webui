@@ -165,5 +165,8 @@
   "chatdemo.workspace.run": "运行",
   "chatdemo.workspace.result": "结果",
   "chatdemo.workspace.empty": "运行一次查询后，结果会出现在这里。",
-  "chatdemo.workspace.executions": "执行记录"
+  "chatdemo.workspace.executions": "执行记录",
+  "chatdemo.placeholder.title": "占位页",
+  "chatdemo.placeholder.body": "此场景的设计已完成，实现正在由子代理进行。",
+  "chatdemo.placeholder.next": "工作面、对话时间线与领域部件将在此页落地。"
 }

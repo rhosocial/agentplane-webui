@@ -165,5 +165,8 @@
   "chatdemo.workspace.run": "Run",
   "chatdemo.workspace.result": "Result",
   "chatdemo.workspace.empty": "Results appear here after a query runs.",
-  "chatdemo.workspace.executions": "Executions"
+  "chatdemo.workspace.executions": "Executions",
+  "chatdemo.placeholder.title": "Placeholder",
+  "chatdemo.placeholder.body": "The design is complete; a subagent is implementing this scenario.",
+  "chatdemo.placeholder.next": "The work surface, conversation timeline and domain parts will land here."
 }

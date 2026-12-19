@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="default" data-scheme="auto" data-font="sans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="chatdemo.title"></title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../src/rhosocial/webui/static/webui.css">
+  <link rel="stylesheet" href="../src/rhosocial/webui/static/themes/default.css" id="theme-default">
+  <link rel="stylesheet" href="../src/rhosocial/webui/static/themes/terminal.css" id="theme-terminal" disabled>
+  <link rel="stylesheet" href="../src/rhosocial/webui/static/themes/synthwave.css" id="theme-synthwave" disabled>
+  <link rel="stylesheet" href="../src/rhosocial/webui/static/themes/paper.css" id="theme-paper" disabled>
+  <link rel="stylesheet" href="../src/rhosocial/webui/static/themes/nord.css" id="theme-nord" disabled>
+  <link rel="stylesheet" href="../src/rhosocial/webui/static/themes/solarized.css" id="theme-solarized" disabled>
+  <link rel="stylesheet" href="../src/rhosocial/webui/static/themes/dracula.css" id="theme-dracula" disabled>
+  <link rel="stylesheet" href="../src/rhosocial/webui/static/themes/gruvbox.css" id="theme-gruvbox" disabled>
+  <link rel="stylesheet" href="../src/rhosocial/webui/static/themes/rose-pine.css" id="theme-rose-pine" disabled>
+  <link rel="stylesheet" href="../src/rhosocial/webui/static/themes/catppuccin.css" id="theme-catppuccin" disabled>
+  <link rel="stylesheet" href="../src/rhosocial/webui/static/themes/github.css" id="theme-github" disabled>
+  <link rel="stylesheet" href="../src/rhosocial/webui/static/themes/high-contrast.css" id="theme-high-contrast" disabled>
+  <link rel="stylesheet" href="../src/rhosocial/webui/static/fonts/serif.css" id="font-serif" disabled>
+  <link rel="stylesheet" href="../src/rhosocial/webui/static/fonts/mono.css" id="font-mono" disabled>
+  <link rel="stylesheet" href="../src/rhosocial/webui/static/fonts/display.css" id="font-display" disabled>
+  <link rel="stylesheet" href="../src/rhosocial/webui/static/fonts/bricolage.css" id="font-bricolage" disabled>
+  <link rel="stylesheet" href="../src/rhosocial/webui/static/fonts/pixel.css" id="font-pixel" disabled>
+  <link rel="stylesheet" href="../src/rhosocial/webui/static/fonts/slab.css" id="font-slab" disabled>
+  <link rel="stylesheet" href="../src/rhosocial/webui/static/fonts/condensed.css" id="font-condensed" disabled>
+  <link rel="stylesheet" href="chat/chat.css">
+</head>
+<body data-mode="copilot">
+<header class="chat-topbar">
+  <span class="chat-brand">Tessera</span>
+  <nav class="segmented mode-switcher" data-i18n-aria-label="chatdemo.mode.label">
+    <a href="chat-console.html" data-i18n="chatdemo.mode.console"></a>
+    <button type="button" data-menu aria-controls="copilot-menu" aria-expanded="false" aria-current="page" data-i18n="chatdemo.mode.copilot"></button>
+    <div class="menu" id="copilot-menu" role="menu" hidden>
+      <a role="menuitem" href="chat-copilot.html" data-i18n="chatdemo.scenario.nlq"></a>
+      <a role="menuitem" href="chat-copilot-article.html"><span data-i18n="chatdemo.scenario.article"></span><span class="badge" data-i18n="chatdemo.scenario.planned"></span></a>
+      <a role="menuitem" href="chat-copilot-cad.html"><span data-i18n="chatdemo.scenario.cad"></span><span class="badge" data-i18n="chatdemo.scenario.planned"></span></a>
+      <a role="menuitem" href="chat-copilot-three.html"><span data-i18n="chatdemo.scenario.three"></span><span class="badge" data-i18n="chatdemo.scenario.planned"></span></a>
+      <a role="menuitem" href="chat-copilot-slides.html"><span data-i18n="chatdemo.scenario.slides"></span><span class="badge" data-i18n="chatdemo.scenario.planned"></span></a>
+    </div>
+  </nav>
+  <div class="chat-controls">
+    <label class="picker">
+      <span class="picker__icon" aria-hidden="true">🎨</span>
+      <span class="sr-only" data-i18n="demo.controls.theme"></span>
+      <select id="theme-select">
+        <option value="default" data-schemes="light dark" data-i18n="theme.default"></option>
+        <option value="terminal" data-schemes="dark" data-i18n="theme.terminal"></option>
+        <option value="synthwave" data-schemes="dark" data-i18n="theme.synthwave"></option>
+        <option value="paper" data-schemes="light" data-i18n="theme.paper"></option>
+        <option value="nord" data-schemes="dark" data-i18n="theme.nord"></option>
+        <option value="solarized" data-schemes="light dark" data-i18n="theme.solarized"></option>
+        <option value="dracula" data-schemes="dark" data-i18n="theme.dracula"></option>
+        <option value="gruvbox" data-schemes="light dark" data-i18n="theme.gruvbox"></option>
+        <option value="rose-pine" data-schemes="light dark" data-i18n="theme.rose-pine"></option>
+        <option value="catppuccin" data-schemes="light dark" data-i18n="theme.catppuccin"></option>
+        <option value="github" data-schemes="light dark" data-i18n="theme.github"></option>
+        <option value="high-contrast" data-schemes="light dark" data-i18n="theme.high-contrast"></option>
+      </select>
+    </label>
+    <label class="picker">
+      <span class="picker__icon" aria-hidden="true">◐</span>
+      <span class="sr-only" data-i18n="demo.controls.scheme"></span>
+      <select id="scheme-select">
+        <option value="auto" data-i18n="scheme.auto"></option>
+        <option value="light" data-i18n="scheme.light"></option>
+        <option value="dark" data-i18n="scheme.dark"></option>
+      </select>
+    </label>
+    <label class="picker">
+      <span class="picker__icon" aria-hidden="true">Aa</span>
+      <span class="sr-only" data-i18n="demo.controls.font"></span>
+      <select id="font-select">
+        <option value="sans" data-i18n="font.sans"></option>
+        <option value="serif" data-i18n="font.serif"></option>
+        <option value="mono" data-i18n="font.mono"></option>
+        <option value="display" data-i18n="font.display"></option>
+        <option value="bricolage" data-i18n="font.bricolage"></option>
+        <option value="pixel" data-i18n="font.pixel"></option>
+        <option value="slab" data-i18n="font.slab"></option>
+        <option value="condensed" data-i18n="font.condensed"></option>
+      </select>
+    </label>
+    <label class="picker">
+      <span class="picker__icon" aria-hidden="true">🌐</span>
+      <span class="sr-only" data-i18n="demo.controls.language"></span>
+      <select id="lang-select"></select>
+    </label>
+    <label class="picker" id="role-picker">
+      <span class="picker__icon" aria-hidden="true">👤</span>
+      <span class="sr-only" data-i18n="chatdemo.role"></span>
+      <select id="role-select">
+        <option value="viewer" data-i18n="chatdemo.role.viewer"></option>
+        <option value="analyst" selected data-i18n="chatdemo.role.analyst"></option>
+        <option value="admin" data-i18n="chatdemo.role.admin"></option>
+      </select>
+    </label>
+  </div>
+</header>
+
+<main class="chat-shell" id="chat-main" data-mode="copilot" data-scenario="slides">
+  <section class="workspace" style="grid-column: 1 / -1">
+    <header class="workspace__head">
+      <h1 data-i18n="chatdemo.scenario.slides"></h1>
+      <span class="badge" data-i18n="chatdemo.scenario.planned"></span>
+    </header>
+    <section class="card">
+      <h2 data-i18n="chatdemo.placeholder.title"></h2>
+      <p class="muted" data-i18n="chatdemo.placeholder.body"></p>
+      <p class="small muted" data-i18n="chatdemo.placeholder.next"></p>
+    </section>
+  </section>
+</main>
+
+<script type="module" src="chat/placeholder.js"></script>
+</body>
+</html>
