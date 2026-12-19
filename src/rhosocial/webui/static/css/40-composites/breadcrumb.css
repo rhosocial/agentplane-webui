@@ -1,0 +1,33 @@
+/* src/rhosocial/webui/static/css/40-composites/breadcrumb.css
+   A hierarchical trail. The separator is decorative (aria-hidden on the
+   list item pseudo element is impossible, so the markup uses aria-current
+   on the last crumb and the ol carries the label). */
+
+.breadcrumb {
+  margin-block: 0 var(--space-3);
+  padding: 0;
+  list-style: none;
+}
+
+.breadcrumb,
+.breadcrumb li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  align-items: center;
+}
+
+.breadcrumb li + li::before {
+  content: "›";
+  color: var(--muted);
+  font-size: 0.9em;
+}
+
+.breadcrumb a {
+  color: var(--muted);
+}
+
+.breadcrumb [aria-current="page"] {
+  color: var(--text);
+  font-weight: 600;
+}

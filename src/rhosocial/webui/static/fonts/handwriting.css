@@ -1,0 +1,7 @@
+/* src/rhosocial/webui/static/fonts/handwriting.css
+   Optional typography pack: it only changes the font variables.
+   The stacks fall back through Noto for CJK, Arabic and Indic scripts. */
+
+:root[data-font="handwriting"] {
+  --font-sans: "Segoe Print", "Bradley Hand", "Comic Sans MS", cursive;
+}

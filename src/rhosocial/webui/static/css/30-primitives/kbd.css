@@ -1,0 +1,17 @@
+/* src/rhosocial/webui/static/css/30-primitives/kbd.css
+   A key cap. The markup keeps the key name as text; the cap is decoration. */
+
+.kbd,
+kbd {
+  display: inline-block;
+  padding: 0.05rem 0.35rem;
+  border: 1px solid var(--border);
+  border-block-end-width: 2px;
+  border-radius: 4px;
+  background: var(--surface);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  line-height: 1.4;
+  white-space: nowrap;
+}

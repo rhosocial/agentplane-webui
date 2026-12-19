@@ -1,0 +1,30 @@
+/* src/rhosocial/webui/static/css/30-primitives/spinner.css
+   An indeterminate progress indicator. Always pair it with a status text or
+   an aria-label; a spinning ring alone tells assistive technology nothing. */
+
+.spinner {
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+  border: 3px solid var(--border);
+  border-block-start-color: var(--accent);
+  border-radius: var(--radius-pill);
+  animation: webui-spin 900ms linear infinite;
+}
+
+.spinner--sm {
+  inline-size: 1rem;
+  block-size: 1rem;
+  border-width: 2px;
+}
+
+.spinner--lg {
+  inline-size: 2.5rem;
+  block-size: 2.5rem;
+  border-width: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation: none;
+  }
+}

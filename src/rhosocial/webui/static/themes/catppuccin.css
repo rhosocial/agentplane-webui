@@ -1,0 +1,57 @@
+/* src/rhosocial/webui/static/themes/catppuccin.css
+   catppuccin: light, dark theme. Only tokens are set here;
+   components consume them unchanged. */
+
+:root[data-theme="catppuccin"] {
+  color-scheme: light;
+  --bg: #eff1f5;
+  --surface: #ffffff;
+  --border: #dce0e8;
+  --text: #4c4f69;
+  --muted: #6c6f85;
+  --accent: #1e66f5;
+  --danger: #d20f39;
+  --ok: #40a02b;
+  --warn: #df8e1d;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root[data-theme="catppuccin"] {
+    color-scheme: dark;
+    --bg: #1e1e2e;
+    --surface: #313244;
+    --border: #45475a;
+    --text: #cdd6f4;
+    --muted: #9399b2;
+    --accent: #89b4fa;
+    --danger: #f38ba8;
+    --ok: #a6e3a1;
+    --warn: #f9e2af;
+  }
+}
+
+:root[data-theme="catppuccin"][data-scheme="light"] {
+  color-scheme: light;
+  --bg: #eff1f5;
+  --surface: #ffffff;
+  --border: #dce0e8;
+  --text: #4c4f69;
+  --muted: #6c6f85;
+  --accent: #1e66f5;
+  --danger: #d20f39;
+  --ok: #40a02b;
+  --warn: #df8e1d;
+}
+
+:root[data-theme="catppuccin"][data-scheme="dark"] {
+  color-scheme: dark;
+  --bg: #1e1e2e;
+  --surface: #313244;
+  --border: #45475a;
+  --text: #cdd6f4;
+  --muted: #9399b2;
+  --accent: #89b4fa;
+  --danger: #f38ba8;
+  --ok: #a6e3a1;
+  --warn: #f9e2af;
+}

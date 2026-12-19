@@ -1,0 +1,57 @@
+/* src/rhosocial/webui/static/themes/solarized.css
+   solarized: light, dark theme. Only tokens are set here;
+   components consume them unchanged. */
+
+:root[data-theme="solarized"] {
+  color-scheme: light;
+  --bg: #fdf6e3;
+  --surface: #eee8d5;
+  --border: #d8d0bd;
+  --text: #586e75;
+  --muted: #93a1a1;
+  --accent: #268bd2;
+  --danger: #dc322f;
+  --ok: #859900;
+  --warn: #b58900;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root[data-theme="solarized"] {
+    color-scheme: dark;
+    --bg: #002b36;
+    --surface: #073642;
+    --border: #18505c;
+    --text: #eee8d5;
+    --muted: #839496;
+    --accent: #268bd2;
+    --danger: #dc322f;
+    --ok: #859900;
+    --warn: #b58900;
+  }
+}
+
+:root[data-theme="solarized"][data-scheme="light"] {
+  color-scheme: light;
+  --bg: #fdf6e3;
+  --surface: #eee8d5;
+  --border: #d8d0bd;
+  --text: #586e75;
+  --muted: #93a1a1;
+  --accent: #268bd2;
+  --danger: #dc322f;
+  --ok: #859900;
+  --warn: #b58900;
+}
+
+:root[data-theme="solarized"][data-scheme="dark"] {
+  color-scheme: dark;
+  --bg: #002b36;
+  --surface: #073642;
+  --border: #18505c;
+  --text: #eee8d5;
+  --muted: #839496;
+  --accent: #268bd2;
+  --danger: #dc322f;
+  --ok: #859900;
+  --warn: #b58900;
+}

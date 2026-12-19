@@ -3,35 +3,53 @@
 Shared design system for the RhoSocial web surfaces. Distribution
 `rhosocial-webui`, import package `rhosocial.webui`.
 
-## Scope (deliberate)
+## Scope
 
-This package ships **design tokens and element-level styles** only:
+This package is the shared design system of the RhoSocial web surfaces:
 
-- `tokens.css` -- colour, shape, spacing and type custom properties, with a
-  `prefers-color-scheme: dark` override;
+- `tokens.css` -- colour, shape, spacing, type and elevation custom properties,
+  with a `prefers-color-scheme: dark` override;
 - `base.css` -- element styles (typography, links, form controls, tables, code,
-  `.sr-only`, small utilities) built on those tokens.
+  `.sr-only`, small utilities) built on those tokens;
+- `webui.css` -- the generated bundle of tokens, elements and every layered
+  component (`@layer tokens, elements, layouts, primitives, composites,
+  patterns, marketing`);
+- `css/` -- one component per file, grouped by layer (T2 primitives, T3
+  composites, T4 patterns), plus the layout primitives (Stack, Cluster, Center,
+  Sidebar, Switcher, Cover, Grid, Frame, H-Scroll);
+- `themes/` and `fonts/` -- one stylesheet per registry id;
+- `js/` -- framework-free ES modules for the interactive components
+  (`WebUiTabs`, `WebUiDisclosure`, `WebUiDialog`, `WebUiTooltip`, `WebUiMenu`,
+  `WebUiCopy`) and the browser i18n helper (`WebUiI18n`).
 
-Shell components (topbar, cards, badges, pagination) and Jinja macros are **not**
-here yet. The UI interaction contract is maintained in `python-user`'s
-`UI_CONTRACT.md`, which specifies that the shared layer is extracted only after
-two applications implement it, the block names stop changing and the deviations
-are written down. Until then each application keeps its own components and this
-package stays the stable, framework-free core they all can share.
+Applications decide which pieces they serve; an isolated network is enough,
+because nothing here loads from a CDN.
 
 ## Layout
 
 ```
 src/rhosocial/webui/
-├── assets.py          WebUiAssets: where the stylesheets live
+├── assets.py          WebUiAssets: where the stylesheets and modules live
+├── bundle.py          CssBundle: deterministic webui.css roll-up
 ├── registries.py      ThemeRegistry, FontRegistry: the shipped ids
 ├── preferences.py     WebUiPreferences: an application's allowed subset
 └── static/
     ├── tokens.css     design tokens (light + dark)
     ├── base.css       element-level styles
+    ├── webui.css      generated bundle (do not edit by hand)
+    ├── css/           layered component sources, one component per file
     ├── themes/        one stylesheet per theme id (explicit schemes)
-    └── fonts/         one stylesheet per optional font pack
+    ├── fonts/         one stylesheet per optional font pack
+    └── js/            optional ES modules, no build step
 ```
+
+Regenerate the bundle after editing a component:
+
+```powershell
+.\.venv3.14\Scripts\python.exe tools\build_css.py
+```
+
+`tests/test_bundle.py` fails when the committed bundle is stale.
 
 ## Themes, schemes, fonts and languages
 
@@ -59,13 +77,12 @@ offers; a selector is only shown when there is more than one option. Cookie
 values are registry ids, validated against that subset -- never a path.
 
 Each theme declares the schemes it supports (a theme may be inherently dark)
-and each font pack only sets `--font-*` variables.
+and `resolve` never returns a scheme the chosen theme cannot render; each font
+pack only sets `--font-*` variables.
 
 ## Usage
 
 ```python
-from pathlib import Path
-
 from fastapi.staticfiles import StaticFiles
 from rhosocial.webui import WebUiAssets
 
@@ -74,7 +91,8 @@ app.mount(
     StaticFiles(directory=WebUiAssets.static_directory()),
     name="webui",
 )
-# then link /static/webui/tokens.css and /static/webui/base.css, in that order
+# then link /static/webui/webui.css (or tokens.css + base.css + the
+# component files you want), followed by the chosen theme and font files
 ```
 
 No web framework is imported by this package; serving the files is the

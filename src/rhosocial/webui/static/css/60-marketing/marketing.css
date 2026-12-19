@@ -1,0 +1,148 @@
+/* src/rhosocial/webui/static/css/60-marketing/marketing.css
+   The public-page layer: hero, ticker, pricing, quote and the lead form.
+   An application loads it only for marketing pages; admin screens do not
+   need it. Motion pauses on hover/focus and stops under reduced motion. */
+
+.ticker {
+  overflow: hidden;
+  padding-block: var(--space-2);
+  border-block: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.ticker__inner {
+  display: flex;
+  inline-size: max-content;
+  animation: webui-ticker 24s linear infinite;
+}
+
+.ticker:hover .ticker__inner,
+.ticker:focus-within .ticker__inner {
+  animation-play-state: paused;
+}
+
+.ticker__inner span {
+  padding-inline: 2rem;
+  border-inline-end: 1px solid var(--border);
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+
+.hero {
+  padding-block: var(--space-6);
+  text-align: center;
+}
+
+.eyebrow {
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+}
+
+.hero h1 {
+  font-size: clamp(1.8rem, 5vw, 3rem);
+}
+
+.lead {
+  max-inline-size: 40rem;
+  margin-inline: auto;
+  color: var(--muted);
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  justify-content: center;
+}
+
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: var(--space-4);
+  margin-block: var(--space-6);
+}
+
+.pricing {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-5);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.pricing--featured {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+
+.pricing h2 {
+  margin: 0;
+}
+
+.pricing ul {
+  flex: 1;
+  margin: 0;
+  padding-inline-start: 1.1rem;
+  color: var(--muted);
+}
+
+.pricing__price {
+  margin: 0;
+  font-size: 1.8rem;
+  font-weight: 700;
+}
+
+.pricing__price span {
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-weight: 400;
+}
+
+.quote {
+  margin-block: var(--space-6);
+  padding: var(--space-5);
+  border-inline-start: 4px solid var(--accent);
+  background: var(--surface);
+  font-size: 1.1rem;
+}
+
+.quote footer {
+  margin-block-start: var(--space-2);
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.lead-form {
+  max-inline-size: 40rem;
+}
+
+@media (max-width: 40rem) {
+  .pricing-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero h1 {
+    font-size: 1.7rem;
+  }
+}
+
+@keyframes webui-ticker {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ticker__inner {
+    animation: none;
+  }
+}
+
+[dir="rtl"] .ticker__inner {
+  animation-direction: reverse;
+}

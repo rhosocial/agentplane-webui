@@ -1,0 +1,7 @@
+/* src/rhosocial/webui/static/fonts/humanist.css
+   Optional typography pack: it only changes the font variables.
+   The stacks fall back through Noto for CJK, Arabic and Indic scripts. */
+
+:root[data-font="humanist"] {
+  --font-sans: "Seravek", "Gill Sans", "Trebuchet MS", "Noto Sans", sans-serif;
+}

@@ -1,0 +1,36 @@
+/* src/rhosocial/webui/static/css/30-primitives/progress.css
+   A determinate meter. Set the value on the element (value/max attributes)
+   and the inline size of the bar with --progress; keep the text visible. */
+
+.progress {
+  overflow: hidden;
+  block-size: 0.5rem;
+  border-radius: var(--radius-pill);
+  background: var(--border);
+}
+
+.progress__bar {
+  block-size: 100%;
+  inline-size: var(--progress, 0%);
+  border-radius: inherit;
+  background: var(--accent);
+  transition: inline-size 200ms ease;
+}
+
+.progress--ok .progress__bar {
+  background: var(--ok);
+}
+
+.progress--warn .progress__bar {
+  background: var(--warn);
+}
+
+.progress--danger .progress__bar {
+  background: var(--danger);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .progress__bar {
+    transition: none;
+  }
+}

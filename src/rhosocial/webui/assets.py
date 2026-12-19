@@ -56,6 +56,21 @@ class WebUiAssets:
         return cls.static_directory() / "js"
 
     @classmethod
+    def bundle_stylesheet(cls) -> Path:
+        """The generated bundle of every layered stylesheet."""
+        return cls.static_directory() / "webui.css"
+
+    @classmethod
+    def component_css_directory(cls) -> Path:
+        """The layered component sources (``<NN>-<layer>/<component>.css``)."""
+        return cls.static_directory() / "css"
+
+    @classmethod
+    def javascript_modules(cls) -> tuple[Path, ...]:
+        """Every shipped ES module, in file-name order."""
+        return tuple(sorted(cls.js_directory().glob("*.js")))
+
+    @classmethod
     def i18n_script(cls) -> Path:
         """The browser i18n module (catalogue loading, RTL, translation)."""
         return cls.js_directory() / "i18n.js"

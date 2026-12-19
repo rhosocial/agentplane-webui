@@ -1,33 +1,18 @@
+import { WebUiCopy } from "../src/rhosocial/webui/static/js/copy.js";
+import { WebUiDialog } from "../src/rhosocial/webui/static/js/dialog.js";
+import { WebUiDisclosure } from "../src/rhosocial/webui/static/js/disclosure.js";
 import { WebUiI18n } from "../src/rhosocial/webui/static/js/i18n.js";
+import { WebUiMenu } from "../src/rhosocial/webui/static/js/menu.js";
+import { WebUiTabs } from "../src/rhosocial/webui/static/js/tabs.js";
+import { WebUiTooltip } from "../src/rhosocial/webui/static/js/tooltip.js";
 
 // demo/demo.js
-// Scenario gallery behaviour: tabs, presentation switchers and the chat
-// stream. The demo server streams a scripted answer over SSE; without it the
-// page falls back to a local timer over the same script. No model call.
+// Scenario gallery behaviour: presentation axes, the shared interactive
+// components and the chat stream. The demo server streams a scripted answer
+// over SSE; without it the page falls back to a local timer over the same
+// script. No model call.
 (() => {
   "use strict";
-
-  // ---- scenario tabs ------------------------------------------------------
-  const tabs = Array.from(document.querySelectorAll(".demo-tabs [role='tab']"));
-  const panels = tabs.map((tab) => document.getElementById(tab.getAttribute("aria-controls")));
-
-  const activate = (index) => {
-    tabs.forEach((tab, position) => {
-      const selected = position === index;
-      tab.setAttribute("aria-selected", String(selected));
-      tab.tabIndex = selected ? 0 : -1;
-      panels[position].hidden = !selected;
-    });
-    if (tabs[index].id === "tab-chat") startChat();
-  };
-
-  tabs.forEach((tab, index) => {
-    tab.addEventListener("click", () => activate(index));
-    tab.addEventListener("keydown", (event) => {
-      if (event.key === "ArrowRight") activate((index + 1) % tabs.length);
-      if (event.key === "ArrowLeft") activate((index - 1 + tabs.length) % tabs.length);
-    });
-  });
 
   // ---- language catalogs --------------------------------------------------
   const i18n = new WebUiI18n({
@@ -48,10 +33,26 @@ import { WebUiI18n } from "../src/rhosocial/webui/static/js/i18n.js";
 
   // ---- presentation axes --------------------------------------------------
   const root = document.documentElement;
+  const themeSelect = document.getElementById("theme-select");
+  const schemeSelect = document.getElementById("scheme-select");
+
   const toggleLinks = (prefix, selected) => {
     document.querySelectorAll(`link[id^="${prefix}-"]`).forEach((link) => {
       link.disabled = link.id !== `${prefix}-${selected}`;
     });
+  };
+
+  // A dark-only theme must not offer light: disable unsupported schemes and
+  // fall back to auto, mirroring what WebUiPreferences.resolve does server side.
+  const syncSchemes = () => {
+    if (!schemeSelect) return;
+    const option = themeSelect ? themeSelect.selectedOptions[0] : null;
+    const supported = (option && option.dataset.schemes ? option.dataset.schemes : "light dark").split(" ");
+    Array.from(schemeSelect.options).forEach((item) => {
+      item.disabled = item.value !== "auto" && !supported.includes(item.value);
+    });
+    const current = schemeSelect.selectedOptions[0];
+    if (current && current.disabled) schemeSelect.value = "auto";
   };
 
   const axes = [
@@ -70,6 +71,11 @@ import { WebUiI18n } from "../src/rhosocial/webui/static/js/i18n.js";
     const apply = () => {
       root.setAttribute(attribute, control.value);
       if (links) toggleLinks(links, control.value);
+      if (id === "theme-select" && schemeSelect) {
+        const before = schemeSelect.value;
+        syncSchemes();
+        if (schemeSelect.value !== before) schemeSelect.dispatchEvent(new Event("change"));
+      }
       if (id === "lang-select") {
         const option = control.selectedOptions[0];
         root.setAttribute("dir", option && option.dir ? option.dir : "ltr");
@@ -151,7 +157,7 @@ def merge_intervals(intervals):
 
   const renderArtifact = () => {
     if (!artifactBody) return;
-    const key = versionSelect ? versionSelect.value.split(" ")[0] : "v3";
+    const key = versionSelect ? versionSelect.value : "v3";
     artifactBody.textContent = VERSIONS[key] || VERSIONS.v3;
   };
 
@@ -210,7 +216,7 @@ def merge_intervals(intervals):
     });
     source.addEventListener("artifact", (event) => {
       VERSIONS.v3 = JSON.parse(event.data).code;
-      if (versionSelect) versionSelect.value = "v3（最新）";
+      if (versionSelect) versionSelect.value = "v3";
       renderArtifact();
     });
     source.addEventListener("done", () => stop());
@@ -253,5 +259,22 @@ def merge_intervals(intervals):
     if (close) close.addEventListener("click", () => { artifact.hidden = true; });
   }
 
-  if (!tabs[0]) activate(0);
+  // ---- shared interactive components --------------------------------------
+  WebUiDisclosure.enhanceAll();
+  WebUiTooltip.enhanceAll();
+  WebUiMenu.enhanceAll();
+  WebUiDialog.enhanceAll();
+  WebUiCopy.enhanceAll();
+  WebUiTabs.enhanceAll();
+
+  // The scenario switcher is the same tab pattern, with a side effect.
+  const scenario = document.querySelector(".demo-tabs");
+  const scenarioTabs = scenario ? Array.from(scenario.querySelectorAll("[role='tab']")) : [];
+  if (scenario && scenarioTabs.length) {
+    new WebUiTabs(scenario, {
+      onActivate: (index) => {
+        if (scenarioTabs[index].id === "tab-chat") void startChat();
+      },
+    });
+  }
 })();

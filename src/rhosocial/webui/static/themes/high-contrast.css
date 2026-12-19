@@ -1,0 +1,57 @@
+/* src/rhosocial/webui/static/themes/high-contrast.css
+   high-contrast: light, dark theme. Only tokens are set here;
+   components consume them unchanged. */
+
+:root[data-theme="high-contrast"] {
+  color-scheme: light;
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --border: #000000;
+  --text: #000000;
+  --muted: #333333;
+  --accent: #0000cc;
+  --danger: #a30000;
+  --ok: #005500;
+  --warn: #6b4500;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root[data-theme="high-contrast"] {
+    color-scheme: dark;
+    --bg: #000000;
+    --surface: #000000;
+    --border: #ffffff;
+    --text: #ffffff;
+    --muted: #cccccc;
+    --accent: #7aa2ff;
+    --danger: #ff8080;
+    --ok: #7bd39a;
+    --warn: #ffd166;
+  }
+}
+
+:root[data-theme="high-contrast"][data-scheme="light"] {
+  color-scheme: light;
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --border: #000000;
+  --text: #000000;
+  --muted: #333333;
+  --accent: #0000cc;
+  --danger: #a30000;
+  --ok: #005500;
+  --warn: #6b4500;
+}
+
+:root[data-theme="high-contrast"][data-scheme="dark"] {
+  color-scheme: dark;
+  --bg: #000000;
+  --surface: #000000;
+  --border: #ffffff;
+  --text: #ffffff;
+  --muted: #cccccc;
+  --accent: #7aa2ff;
+  --danger: #ff8080;
+  --ok: #7bd39a;
+  --warn: #ffd166;
+}

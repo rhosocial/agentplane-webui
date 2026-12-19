@@ -1,0 +1,60 @@
+/* src/rhosocial/webui/static/css/40-composites/disclosure.css
+   A show/hide region. With JS, WebUiDisclosure (js/disclosure.js) drives a
+   button[aria-expanded] + region; without JS the same look applies to a
+   native details/summary, which stays the no-script baseline. */
+
+.disclosure {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  margin-block-end: var(--space-3);
+}
+
+.disclosure__trigger,
+.disclosure > summary {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  inline-size: 100%;
+  padding: var(--space-3) var(--space-4);
+  border: 0;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  font-weight: 600;
+  text-align: start;
+  cursor: pointer;
+  list-style: none;
+}
+
+.disclosure > summary::-webkit-details-marker {
+  display: none;
+}
+
+.disclosure__trigger::after,
+.disclosure > summary::after {
+  content: "▸";
+  margin-inline-start: auto;
+  color: var(--muted);
+  transition: transform 120ms ease;
+}
+
+.disclosure__trigger[aria-expanded="true"]::after,
+.disclosure[open] > summary::after {
+  transform: rotate(90deg);
+}
+
+.disclosure__panel {
+  padding: 0 var(--space-4) var(--space-4);
+}
+
+.disclosure__panel[hidden] {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .disclosure__trigger::after,
+  .disclosure > summary::after {
+    transition: none;
+  }
+}

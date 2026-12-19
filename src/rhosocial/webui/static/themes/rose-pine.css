@@ -1,0 +1,57 @@
+/* src/rhosocial/webui/static/themes/rose-pine.css
+   rose-pine: light, dark theme. Only tokens are set here;
+   components consume them unchanged. */
+
+:root[data-theme="rose-pine"] {
+  color-scheme: light;
+  --bg: #faf4ed;
+  --surface: #fffaf3;
+  --border: #dfd8d2;
+  --text: #575279;
+  --muted: #797593;
+  --accent: #907aa9;
+  --danger: #b4637a;
+  --ok: #56949f;
+  --warn: #ea9d34;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root[data-theme="rose-pine"] {
+    color-scheme: dark;
+    --bg: #191724;
+    --surface: #1f1d2e;
+    --border: #403d52;
+    --text: #e0def4;
+    --muted: #908caa;
+    --accent: #c4a7e7;
+    --danger: #eb6f92;
+    --ok: #9ccfd8;
+    --warn: #f6c177;
+  }
+}
+
+:root[data-theme="rose-pine"][data-scheme="light"] {
+  color-scheme: light;
+  --bg: #faf4ed;
+  --surface: #fffaf3;
+  --border: #dfd8d2;
+  --text: #575279;
+  --muted: #797593;
+  --accent: #907aa9;
+  --danger: #b4637a;
+  --ok: #56949f;
+  --warn: #ea9d34;
+}
+
+:root[data-theme="rose-pine"][data-scheme="dark"] {
+  color-scheme: dark;
+  --bg: #191724;
+  --surface: #1f1d2e;
+  --border: #403d52;
+  --text: #e0def4;
+  --muted: #908caa;
+  --accent: #c4a7e7;
+  --danger: #eb6f92;
+  --ok: #9ccfd8;
+  --warn: #f6c177;
+}

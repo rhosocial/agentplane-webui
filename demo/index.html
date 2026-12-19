@@ -4,15 +4,30 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>agentplane-webui · 场景演示</title>
-  <link rel="stylesheet" href="../src/rhosocial/webui/static/tokens.css">
-  <link rel="stylesheet" href="../src/rhosocial/webui/static/base.css">
+  <link rel="stylesheet" href="../src/rhosocial/webui/static/webui.css">
   <link rel="stylesheet" href="../src/rhosocial/webui/static/themes/default.css" id="theme-default">
   <link rel="stylesheet" href="../src/rhosocial/webui/static/themes/terminal.css" id="theme-terminal" disabled>
   <link rel="stylesheet" href="../src/rhosocial/webui/static/themes/synthwave.css" id="theme-synthwave" disabled>
   <link rel="stylesheet" href="../src/rhosocial/webui/static/themes/paper.css" id="theme-paper" disabled>
+  <link rel="stylesheet" href="../src/rhosocial/webui/static/themes/nord.css" id="theme-nord" disabled>
+  <link rel="stylesheet" href="../src/rhosocial/webui/static/themes/solarized.css" id="theme-solarized" disabled>
+  <link rel="stylesheet" href="../src/rhosocial/webui/static/themes/dracula.css" id="theme-dracula" disabled>
+  <link rel="stylesheet" href="../src/rhosocial/webui/static/themes/gruvbox.css" id="theme-gruvbox" disabled>
+  <link rel="stylesheet" href="../src/rhosocial/webui/static/themes/rose-pine.css" id="theme-rose-pine" disabled>
+  <link rel="stylesheet" href="../src/rhosocial/webui/static/themes/tokyo-night.css" id="theme-tokyo-night" disabled>
+  <link rel="stylesheet" href="../src/rhosocial/webui/static/themes/catppuccin.css" id="theme-catppuccin" disabled>
+  <link rel="stylesheet" href="../src/rhosocial/webui/static/themes/monokai.css" id="theme-monokai" disabled>
+  <link rel="stylesheet" href="../src/rhosocial/webui/static/themes/github.css" id="theme-github" disabled>
+  <link rel="stylesheet" href="../src/rhosocial/webui/static/themes/high-contrast.css" id="theme-high-contrast" disabled>
   <link rel="stylesheet" href="../src/rhosocial/webui/static/fonts/serif.css" id="font-serif" disabled>
   <link rel="stylesheet" href="../src/rhosocial/webui/static/fonts/mono.css" id="font-mono" disabled>
   <link rel="stylesheet" href="../src/rhosocial/webui/static/fonts/display.css" id="font-display" disabled>
+  <link rel="stylesheet" href="../src/rhosocial/webui/static/fonts/humanist.css" id="font-humanist" disabled>
+  <link rel="stylesheet" href="../src/rhosocial/webui/static/fonts/geometric.css" id="font-geometric" disabled>
+  <link rel="stylesheet" href="../src/rhosocial/webui/static/fonts/rounded.css" id="font-rounded" disabled>
+  <link rel="stylesheet" href="../src/rhosocial/webui/static/fonts/slab.css" id="font-slab" disabled>
+  <link rel="stylesheet" href="../src/rhosocial/webui/static/fonts/condensed.css" id="font-condensed" disabled>
+  <link rel="stylesheet" href="../src/rhosocial/webui/static/fonts/handwriting.css" id="font-handwriting" disabled>
   <link rel="stylesheet" href="demo.css">
 </head>
 <body>
@@ -24,16 +39,27 @@
     <button role="tab" id="tab-marketing" aria-controls="panel-marketing" aria-selected="false">营销页</button>
     <button role="tab" id="tab-chat" aria-controls="panel-chat" aria-selected="false">对话与工件</button>
     <button role="tab" id="tab-states" aria-controls="panel-states" aria-selected="false" data-i18n="tab.states">状态</button>
+    <button role="tab" id="tab-components" aria-controls="panel-components" aria-selected="false">组件</button>
   </nav>
   <div class="demo-controls">
     <label class="picker">
       <span class="picker__icon" aria-hidden="true">🎨</span>
       <span class="sr-only">主题</span>
       <select id="theme-select">
-        <option value="default">Default</option>
-        <option value="terminal">Terminal</option>
-        <option value="synthwave">Synthwave</option>
-        <option value="paper">Paper</option>
+        <option value="default" data-schemes="light dark">Default</option>
+        <option value="terminal" data-schemes="dark">Terminal</option>
+        <option value="synthwave" data-schemes="dark">Synthwave</option>
+        <option value="paper" data-schemes="light">Paper</option>
+        <option value="nord" data-schemes="dark">Nord</option>
+        <option value="solarized" data-schemes="light dark">Solarized</option>
+        <option value="dracula" data-schemes="dark">Dracula</option>
+        <option value="gruvbox" data-schemes="light dark">Gruvbox</option>
+        <option value="rose-pine" data-schemes="light dark">Rosé Pine</option>
+        <option value="tokyo-night" data-schemes="dark">Tokyo Night</option>
+        <option value="catppuccin" data-schemes="light dark">Catppuccin</option>
+        <option value="monokai" data-schemes="dark">Monokai</option>
+        <option value="github" data-schemes="light dark">GitHub</option>
+        <option value="high-contrast" data-schemes="light dark">High contrast</option>
       </select>
     </label>
     <label class="picker">
@@ -53,6 +79,12 @@
         <option value="serif">Serif</option>
         <option value="mono">Mono</option>
         <option value="display">Display</option>
+        <option value="humanist">Humanist</option>
+        <option value="geometric">Geometric</option>
+        <option value="rounded">Rounded</option>
+        <option value="slab">Slab</option>
+        <option value="condensed">Condensed</option>
+        <option value="handwriting">Handwriting</option>
       </select>
     </label>
     <label class="picker">
@@ -297,13 +329,13 @@
       </div>
       <aside class="artifact" id="artifact" aria-label="工件">
         <header class="artifact__head">
-          <div class="artifact__tabs" role="tablist" aria-label="工件标签">
-            <button role="tab" aria-selected="true">merge_intervals.py</button>
-            <button role="tab" aria-selected="false">说明.md</button>
+          <div class="artifact__tabs" role="tablist" aria-label="工件标签" data-tabs>
+            <button role="tab" id="artifact-tab-code" aria-controls="artifact-code" aria-selected="true">merge_intervals.py</button>
+            <button role="tab" id="artifact-tab-notes" aria-controls="artifact-notes" aria-selected="false" tabindex="-1">说明.md</button>
           </div>
           <div class="artifact__actions">
             <select class="select select--sm" id="artifact-version" aria-label="版本">
-              <option>v3（最新）</option><option>v2</option><option>v1</option>
+              <option value="v3">v3（最新）</option><option value="v2">v2</option><option value="v1">v1</option>
             </select>
             <button class="icon-button" type="button" aria-label="复制工件" title="复制">
               <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9" fill="none" stroke="currentColor" stroke-width="2"/></svg>
@@ -316,7 +348,9 @@
             </button>
           </div>
         </header>
-        <pre class="artifact__body" id="artifact-body"><code># 生成中…</code></pre>
+        <pre class="artifact__body" id="artifact-code" role="tabpanel" aria-labelledby="artifact-tab-code" tabindex="0"><code id="artifact-body"># 生成中…</code></pre>
+        <pre class="artifact__body" id="artifact-notes" role="tabpanel" aria-labelledby="artifact-tab-notes" tabindex="0" hidden>合并区间：先排序，再线性扫描。
+时间 O(n log n)，空间 O(n)。</pre>
       </aside>
     </div>
   </section>
@@ -337,6 +371,184 @@
       <div class="empty"><p>还没有数据源。</p><button class="button button--primary">注册数据源</button></div>
       <div class="skeleton" aria-hidden="true"><span></span><span></span><span></span></div>
       <div class="spinner" role="status" aria-label="加载中"></div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════════
+       场景 6：组件词汇（T2–T4）
+       ═══════════════════════════════════════════════════════════════════ -->
+  <section id="panel-components" role="tabpanel" aria-labelledby="tab-components" hidden>
+    <div class="app-shell stack">
+      <h1>组件词汇</h1>
+
+      <section class="card">
+        <div class="card__head"><h2>布局原语</h2><span class="badge">T2</span></div>
+        <div class="grid" style="--grid-min: 9rem">
+          <div class="card stack" style="margin: 0"><strong>Stack</strong><span class="muted">纵向节奏</span></div>
+          <div class="card stack" style="margin: 0"><strong>Grid</strong><span class="muted">自适应列</span></div>
+          <div class="card stack" style="margin: 0"><strong>Center</strong><span class="muted">可读行宽</span></div>
+        </div>
+        <div class="cluster" style="margin-block: var(--space-3)">
+          <span class="chip">Cluster</span><span class="chip">自动换行</span><span class="chip">gap 可调</span>
+        </div>
+        <div class="sidebar" style="--sidebar-width: 12rem">
+          <div class="card" style="margin: 0">Sidebar 侧栏</div>
+          <div class="card" style="margin: 0">主内容区随可用宽度伸缩，窄屏时自动堆叠。</div>
+        </div>
+        <div class="switcher" style="margin-block-start: var(--space-3)">
+          <div class="card" style="margin: 0">Switcher A</div>
+          <div class="card" style="margin: 0">Switcher B</div>
+          <div class="card" style="margin: 0">Switcher C</div>
+        </div>
+        <div class="h-scroll" tabindex="0" role="region" aria-label="横向滚动示例" style="margin-block-start: var(--space-3)">
+          <div class="cluster" style="flex-wrap: nowrap">
+            <span class="chip">横向滚动</span><span class="chip">键盘可聚焦</span><span class="chip">scroll-snap</span>
+            <span class="chip">稳定滚动槽</span><span class="chip">RTL 自动镜像</span><span class="chip">触摸滑动</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card__head"><h2>按钮与徽标</h2><span class="badge">T2</span></div>
+        <div class="cluster">
+          <button class="button button--primary" type="button">主要</button>
+          <button class="button" type="button">次要</button>
+          <button class="button button--ghost" type="button">幽灵</button>
+          <button class="button button--danger" type="button">危险</button>
+          <button class="button button--primary" type="button" disabled>禁用</button>
+          <button class="button button--primary is-busy" type="button" aria-busy="true">保存中</button>
+        </div>
+        <div class="cluster" style="margin-block-start: var(--space-3)">
+          <button class="button button--sm" type="button">小号</button>
+          <button class="button" type="button">中号</button>
+          <button class="button button--lg" type="button">大号</button>
+        </div>
+        <div class="cluster" style="margin-block-start: var(--space-3)">
+          <span class="badge">muted</span>
+          <span class="badge badge--ok badge--dot">ok</span>
+          <span class="badge badge--warn badge--dot">warn</span>
+          <span class="badge badge--error badge--dot">error</span>
+          <span class="badge badge--info">info</span>
+        </div>
+        <p class="small muted" style="margin-block-start: var(--space-3)">快捷键：<kbd>Ctrl</kbd> + <kbd>K</kbd> 打开命令面板</p>
+      </section>
+
+      <section class="card">
+        <div class="card__head"><h2>标签页（WebUiTabs）</h2><span class="badge">T3 + JS</span></div>
+        <div class="tabs" role="tablist" aria-label="示例标签" data-tabs>
+          <button role="tab" id="demo-tab-1" aria-controls="demo-tabpanel-1" aria-selected="true">概览</button>
+          <button role="tab" id="demo-tab-2" aria-controls="demo-tabpanel-2" aria-selected="false" tabindex="-1">成员</button>
+          <button role="tab" id="demo-tab-3" aria-controls="demo-tabpanel-3" aria-selected="false" tabindex="-1">设置</button>
+        </div>
+        <div class="tabpanel" role="tabpanel" id="demo-tabpanel-1" aria-labelledby="demo-tab-1" tabindex="0">
+          概览面板。左右方向键切换，Home / End 跳到首尾；在 RTL 下方向键跟随视觉方向。
+        </div>
+        <div class="tabpanel" role="tabpanel" id="demo-tabpanel-2" aria-labelledby="demo-tab-2" tabindex="0" hidden>
+          成员面板。只有被选中的标签在 Tab 序列里，其余用方向键到达。
+        </div>
+        <div class="tabpanel" role="tabpanel" id="demo-tabpanel-3" aria-labelledby="demo-tab-3" tabindex="0" hidden>
+          设置面板。
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card__head"><h2>折叠、提示、菜单与对话框</h2><span class="badge">T3 + JS</span></div>
+
+        <div class="disclosure">
+          <button class="disclosure__trigger" type="button" aria-expanded="false" aria-controls="demo-disclosure" data-disclosure>高级选项</button>
+          <div class="disclosure__panel" id="demo-disclosure" hidden>
+            <p class="muted" style="margin: 0">这里是折叠区域的内容。按钮带 aria-expanded 与 aria-controls，面板用 hidden 控制显示。</p>
+          </div>
+        </div>
+
+        <details class="disclosure">
+          <summary>无 JS 基线：原生 details / summary</summary>
+          <div class="disclosure__panel">没有脚本时，原生元素照样能展开与收起。</div>
+        </details>
+
+        <div class="cluster" style="margin-block: var(--space-3)">
+          <button class="button button--ghost" type="button" data-tooltip="保存后立即生效，可在审计记录中追溯">悬停或聚焦查看提示</button>
+
+          <button class="button button--ghost" type="button" data-menu aria-controls="demo-menu" aria-expanded="false">操作菜单</button>
+          <div class="menu" id="demo-menu" role="menu" hidden>
+            <div class="menu__label">数据源</div>
+            <button role="menuitem" type="button">重命名</button>
+            <button role="menuitem" type="button">复制链接</button>
+            <div class="menu__separator" role="separator"></div>
+            <button role="menuitem" type="button" aria-disabled="true">归档（不可用）</button>
+            <button role="menuitem" type="button">删除</button>
+          </div>
+
+          <button class="button button--primary" type="button" data-dialog-open="demo-dialog">打开对话框</button>
+        </div>
+
+        <dialog class="dialog" id="demo-dialog" data-dialog aria-labelledby="demo-dialog-title">
+          <div class="dialog__head">
+            <h2 id="demo-dialog-title">重命名数据源</h2>
+            <button class="icon-button" type="button" data-dialog-close aria-label="关闭">✕</button>
+          </div>
+          <div class="field">
+            <label for="dialog-name">名称</label>
+            <input class="input" id="dialog-name" value="analytics-prod" autofocus>
+            <p class="field__hint">保存后立即生效。</p>
+          </div>
+          <div class="dialog__actions">
+            <button class="button button--ghost" type="button" data-dialog-close>取消</button>
+            <button class="button button--primary" type="button" data-dialog-close>保存</button>
+          </div>
+        </dialog>
+      </section>
+
+      <section class="card">
+        <div class="card__head"><h2>面包屑与分页</h2><span class="badge">T3</span></div>
+        <nav aria-label="面包屑">
+          <ol class="breadcrumb">
+            <li><a href="#">首页</a></li>
+            <li><a href="#">数据源</a></li>
+            <li><span aria-current="page">连接设置</span></li>
+          </ol>
+        </nav>
+        <nav class="pagination" aria-label="分页示例">
+          <button class="button button--ghost button--sm" type="button" disabled>上一页</button>
+          <div class="pagination__pages">
+            <button class="pagination__page" type="button" aria-current="page">1</button>
+            <button class="pagination__page" type="button">2</button>
+            <button class="pagination__page" type="button">3</button>
+            <span class="muted">…</span>
+            <button class="pagination__page" type="button">14</button>
+          </div>
+          <button class="button button--ghost button--sm" type="button">下一页</button>
+        </nav>
+      </section>
+
+      <section class="card">
+        <div class="card__head"><h2>代码块、进度与吐司</h2><span class="badge">T4</span></div>
+        <div class="code-block">
+          <div class="code-block__head">
+            <span>python</span>
+            <div class="code-block__actions">
+              <button class="icon-button" type="button" aria-label="复制代码" data-copy="#demo-code">⧉</button>
+            </div>
+          </div>
+          <pre><code id="demo-code">from rhosocial.webui import WebUiPreferences
+
+preferences = WebUiPreferences(fonts=("sans", "serif"))
+resolved = preferences.resolve(font=cookie_font)</code></pre>
+        </div>
+        <div class="progress" role="progressbar" aria-label="上传进度" aria-valuenow="64" aria-valuemin="0" aria-valuemax="100">
+          <div class="progress__bar" style="--progress: 64%"></div>
+        </div>
+        <div class="toasts" style="position: static; margin-block-start: var(--space-3); max-inline-size: none">
+          <div class="toast toast--ok" role="status">
+            <span>配置已保存。</span>
+            <button class="icon-button toast__close" type="button" aria-label="关闭">✕</button>
+          </div>
+          <div class="toast toast--warn" role="status">
+            <span>配额即将用尽。</span>
+            <button class="icon-button toast__close" type="button" aria-label="关闭">✕</button>
+          </div>
+        </div>
+      </section>
     </div>
   </section>
 </main>

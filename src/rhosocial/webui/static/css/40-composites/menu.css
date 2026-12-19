@@ -1,0 +1,59 @@
+/* src/rhosocial/webui/static/css/40-composites/menu.css
+   APG menu button. WebUiMenu (js/menu.js) wires aria-expanded, arrow keys,
+   Home/End, Escape and focus return; the markup supplies role="menu" and
+   role="menuitem" children. */
+
+.menu {
+  min-inline-size: 10rem;
+  padding: var(--space-1);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  box-shadow: var(--shadow-md);
+}
+
+.menu [role="menuitem"],
+.menu__item {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  inline-size: 100%;
+  padding: var(--space-1) var(--space-2);
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.menu [role="menuitem"]:hover,
+.menu [role="menuitem"]:focus {
+  background: var(--bg);
+  outline: none;
+}
+
+.menu [role="menuitem"]:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+.menu [role="menuitem"][aria-disabled="true"] {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.menu__separator {
+  block-size: 1px;
+  margin: var(--space-1) 0;
+  background: var(--border);
+}
+
+.menu__label {
+  padding: var(--space-1) var(--space-2);
+  color: var(--muted);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}

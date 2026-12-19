@@ -1,0 +1,57 @@
+/* src/rhosocial/webui/static/themes/github.css
+   github: light, dark theme. Only tokens are set here;
+   components consume them unchanged. */
+
+:root[data-theme="github"] {
+  color-scheme: light;
+  --bg: #ffffff;
+  --surface: #f6f8fa;
+  --border: #d0d7de;
+  --text: #1f2328;
+  --muted: #656d76;
+  --accent: #0969da;
+  --danger: #cf222e;
+  --ok: #1a7f37;
+  --warn: #9a6700;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root[data-theme="github"] {
+    color-scheme: dark;
+    --bg: #0d1117;
+    --surface: #161b22;
+    --border: #30363d;
+    --text: #e6edf3;
+    --muted: #8d96a0;
+    --accent: #4493f8;
+    --danger: #f85149;
+    --ok: #3fb950;
+    --warn: #d29922;
+  }
+}
+
+:root[data-theme="github"][data-scheme="light"] {
+  color-scheme: light;
+  --bg: #ffffff;
+  --surface: #f6f8fa;
+  --border: #d0d7de;
+  --text: #1f2328;
+  --muted: #656d76;
+  --accent: #0969da;
+  --danger: #cf222e;
+  --ok: #1a7f37;
+  --warn: #9a6700;
+}
+
+:root[data-theme="github"][data-scheme="dark"] {
+  color-scheme: dark;
+  --bg: #0d1117;
+  --surface: #161b22;
+  --border: #30363d;
+  --text: #e6edf3;
+  --muted: #8d96a0;
+  --accent: #4493f8;
+  --danger: #f85149;
+  --ok: #3fb950;
+  --warn: #d29922;
+}

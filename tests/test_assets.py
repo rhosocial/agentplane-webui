@@ -81,10 +81,10 @@ def test_assets_are_inside_the_package() -> None:
 
 def test_static_directory_has_no_unexpected_files() -> None:
     names = {path.name for path in WebUiAssets.static_directory().iterdir() if path.is_file()}
-    assert names == set(WebUiAssets.stylesheet_names())
+    assert names == {*WebUiAssets.stylesheet_names(), WebUiAssets.bundle_stylesheet().name}
 
 
-@pytest.mark.parametrize("name", ["tokens.css", "base.css"])
+@pytest.mark.parametrize("name", ["tokens.css", "base.css", "webui.css"])
 def test_stylesheets_end_with_lf(name: str) -> None:
     data = (WebUiAssets.static_directory() / name).read_bytes()
     assert b"\r\n" not in data
@@ -98,3 +98,22 @@ def test_i18n_module_ships_and_is_framework_free() -> None:
     assert "export class WebUiI18n" in text
     assert "import " not in text
     assert "\r\n" not in text
+
+
+def test_javascript_modules_are_framework_free() -> None:
+    names = [path.name for path in WebUiAssets.javascript_modules()]
+    for expected in (
+        "copy.js",
+        "dialog.js",
+        "disclosure.js",
+        "i18n.js",
+        "menu.js",
+        "tabs.js",
+        "tooltip.js",
+    ):
+        assert expected in names
+    for path in WebUiAssets.javascript_modules():
+        text = path.read_text(encoding="utf-8")
+        assert text.startswith(f"// src/rhosocial/webui/static/js/{path.name}")
+        assert "import " not in text
+        assert "\r\n" not in text

@@ -1,0 +1,59 @@
+/* src/rhosocial/webui/static/css/50-patterns/artifact.css
+   Tessera Panel: the side panel holding generated artifacts with tabs,
+   version selection and actions. The panel is an enhancement; the main
+   document must stay readable without it. */
+
+.artifact {
+  min-inline-size: 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.artifact[hidden] {
+  display: none;
+}
+
+.artifact__head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-2) var(--space-3);
+  border-block-end: 1px solid var(--border);
+}
+
+.artifact__tabs {
+  display: flex;
+  gap: var(--space-3);
+}
+
+.artifact__tabs button {
+  padding: 0.3rem 0.1rem;
+  border: 0;
+  border-block-end: 2px solid transparent;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.artifact__tabs button[aria-selected="true"] {
+  border-block-end-color: var(--accent);
+  color: var(--text);
+}
+
+.artifact__actions {
+  display: flex;
+  gap: var(--space-1);
+  align-items: center;
+}
+
+.artifact__body {
+  max-block-size: 30rem;
+  margin: 0;
+  padding: var(--space-3);
+  overflow: auto;
+  font-size: 0.85rem;
+}

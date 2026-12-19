@@ -1,0 +1,91 @@
+/* src/rhosocial/webui/static/css/40-composites\field.css
+   Form structure: fieldset groups, a field with label, hint and inline
+   error, and the shared input/select/textarea classes. */
+
+.form fieldset {
+  padding: var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  margin-block-end: var(--space-4);
+}
+
+.form legend {
+  padding-inline: var(--space-2);
+  font-weight: 700;
+}
+
+.field-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: var(--space-3);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin-block-end: var(--space-3);
+}
+
+.field > label {
+  font-weight: 600;
+}
+
+.field__hint {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.field__error {
+  margin: 0;
+  color: var(--danger);
+  font-size: 0.85rem;
+}
+
+.field [aria-invalid="true"] {
+  border-color: var(--danger);
+}
+
+.required {
+  color: var(--danger);
+}
+
+.check {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  margin-block-end: var(--space-2);
+}
+
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.input,
+.select,
+.textarea {
+  padding: var(--space-1) 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text);
+}
+
+.field .input,
+.field .select,
+.field .textarea {
+  inline-size: 100%;
+}
+
+.textarea {
+  inline-size: 100%;
+  resize: vertical;
+}
+
+.select--sm {
+  padding-block: 0.1rem;
+  font-size: 0.8rem;
+}

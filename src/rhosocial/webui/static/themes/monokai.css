@@ -1,0 +1,16 @@
+/* src/rhosocial/webui/static/themes/monokai.css
+   monokai: dark theme. Only tokens are set here;
+   components consume them unchanged. */
+
+:root[data-theme="monokai"] {
+  color-scheme: dark;
+  --bg: #272822;
+  --surface: #31322b;
+  --border: #49483e;
+  --text: #f8f8f2;
+  --muted: #a6a69a;
+  --accent: #a6e22e;
+  --danger: #f92672;
+  --ok: #a6e22e;
+  --warn: #e6db74;
+}

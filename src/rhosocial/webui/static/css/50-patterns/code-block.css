@@ -1,0 +1,47 @@
+/* src/rhosocial/webui/static/css/50-patterns/code-block.css
+   A fenced code block with its language label and copy action. The copy
+   button is a progressive enhancement: without JS the code stays readable.
+   Highlighting is the application's business (server-side preferred). */
+
+.code-block {
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  margin-block-end: var(--space-3);
+}
+
+.code-block__head {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-1) var(--space-3);
+  border-block-end: 1px solid var(--border);
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+}
+
+.code-block__actions {
+  display: flex;
+  gap: var(--space-1);
+  align-items: center;
+}
+
+.code-block pre {
+  margin: 0;
+  padding: var(--space-3);
+  overflow-x: auto;
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+
+.code-block code {
+  font-size: 0.85rem;
+}
+
+[data-copied="true"] {
+  color: var(--ok);
+}

@@ -1,0 +1,16 @@
+/* src/rhosocial/webui/static/themes/nord.css
+   nord: dark theme. Only tokens are set here;
+   components consume them unchanged. */
+
+:root[data-theme="nord"] {
+  color-scheme: dark;
+  --bg: #2e3440;
+  --surface: #3b4252;
+  --border: #4c566a;
+  --text: #eceff4;
+  --muted: #a3aec2;
+  --accent: #88c0d0;
+  --danger: #bf616a;
+  --ok: #a3be8c;
+  --warn: #ebcb8b;
+}

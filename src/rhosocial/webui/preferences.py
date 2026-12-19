@@ -93,9 +93,18 @@ class WebUiPreferences(BaseModel):
     ) -> ResolvedPreferences:
         """Validate requested values and fall back to the defaults."""
         chosen_theme = theme if theme in self.themes else self.default_theme
-        chosen_scheme: Scheme = (
-            scheme if scheme in self.schemes else self.default_scheme
-        )
+        chosen_scheme: Scheme = scheme if scheme in self.schemes else self.default_scheme
+        selected = ThemeRegistry.get(chosen_theme)
+        if selected is not None and not selected.supports(chosen_scheme):
+            # A dark-only theme never gets light: fall back to auto when the
+            # application offers it, else to the first scheme both allow.
+            if "auto" in self.schemes:
+                chosen_scheme = "auto"
+            else:
+                chosen_scheme = next(
+                    (item for item in selected.schemes if item in self.schemes),
+                    self.default_scheme,
+                )
         chosen_font = font if font in self.fonts else self.default_font
         return ResolvedPreferences(
             theme=chosen_theme,

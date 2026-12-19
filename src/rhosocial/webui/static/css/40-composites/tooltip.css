@@ -1,0 +1,30 @@
+/* src/rhosocial/webui/static/css/40-composites/tooltip.css
+   A non-interactive description. WebUiTooltip (js/tooltip.js) creates the
+   element, points aria-describedby at it and positions it; hover and focus
+   both open it, Escape closes it. Never put actions inside a tooltip. */
+
+.tooltip {
+  position: absolute;
+  z-index: 40;
+  max-inline-size: 18rem;
+  padding: var(--space-1) var(--space-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow-md);
+  font-size: 0.8rem;
+  line-height: 1.4;
+}
+
+.tooltip[hidden] {
+  display: none;
+}
+
+.tooltip[data-placement="block-start"] {
+  margin-block-end: var(--space-1);
+}
+
+.tooltip[data-placement="block-end"] {
+  margin-block-start: var(--space-1);
+}

@@ -1,0 +1,49 @@
+/* src/rhosocial/webui/static/css/40-composites/tabs.css
+   APG tabs. The markup owns the roles; WebUiTabs (js/tabs.js) owns the
+   keyboard model: one tab in the tab sequence, arrows move, Home/End jump. */
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  border-block-end: 1px solid var(--border);
+}
+
+.tabs [role="tab"] {
+  padding: var(--space-2) var(--space-3);
+  border: 0;
+  border-block-end: 2px solid transparent;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  cursor: pointer;
+}
+
+.tabs [role="tab"]:hover {
+  color: var(--text);
+}
+
+.tabs [role="tab"][aria-selected="true"] {
+  border-block-end-color: var(--accent);
+  color: var(--text);
+  font-weight: 600;
+}
+
+.tabs [role="tab"]:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+.tabs [role="tab"][disabled] {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.tabpanel {
+  padding-block: var(--space-3);
+}
+
+.tabpanel:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}

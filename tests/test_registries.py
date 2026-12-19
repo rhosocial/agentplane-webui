@@ -46,6 +46,18 @@ def test_theme_supports_schemes() -> None:
     assert theme.supports("dark")
 
 
+def test_schemes_follow_the_theme() -> None:
+    assert ThemeRegistry.schemes_for("default") == ("auto", "light", "dark")
+    assert ThemeRegistry.schemes_for("terminal") == ("auto", "dark")
+    assert ThemeRegistry.schemes_for("paper") == ("auto", "light")
+    assert ThemeRegistry.schemes_for("missing") == ()
+
+
+def test_a_dark_only_theme_never_resolves_to_light() -> None:
+    preferences = WebUiPreferences(themes=("terminal",), default_theme="terminal")
+    assert preferences.resolve(scheme="light").scheme == "auto"
+
+
 def test_preferences_defaults() -> None:
     preferences = WebUiPreferences.defaults()
     assert preferences.themes == ThemeRegistry.ids()

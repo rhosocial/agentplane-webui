@@ -50,6 +50,16 @@ class ThemeRegistry:
         Theme(id="terminal", label="Terminal", schemes=("dark",), default_font="mono"),
         Theme(id="synthwave", label="Synthwave", schemes=("dark",)),
         Theme(id="paper", label="Paper", schemes=("light",), default_font="serif"),
+        Theme(id="nord", label="Nord", schemes=("dark",)),
+        Theme(id="solarized", label="Solarized", schemes=("light", "dark")),
+        Theme(id="dracula", label="Dracula", schemes=("dark",)),
+        Theme(id="gruvbox", label="Gruvbox", schemes=("light", "dark")),
+        Theme(id="rose-pine", label="Rosé Pine", schemes=("light", "dark")),
+        Theme(id="tokyo-night", label="Tokyo Night", schemes=("dark",)),
+        Theme(id="catppuccin", label="Catppuccin", schemes=("light", "dark")),
+        Theme(id="monokai", label="Monokai", schemes=("dark",)),
+        Theme(id="github", label="GitHub", schemes=("light", "dark")),
+        Theme(id="high-contrast", label="High contrast", schemes=("light", "dark")),
     )
 
     @classmethod
@@ -63,6 +73,14 @@ class ThemeRegistry:
                 return theme
         return None
 
+    @classmethod
+    def schemes_for(cls, theme_id: str) -> tuple[Scheme, ...]:
+        """The colour schemes a theme can render, ``auto`` included."""
+        theme = cls.get(theme_id)
+        if theme is None:
+            return ()
+        return ("auto", *theme.schemes)
+
 
 class FontRegistry:
     """The built-in font packs; ``sans`` is the system default."""
@@ -73,6 +91,12 @@ class FontRegistry:
         FontPack(id="serif", label="Serif"),
         FontPack(id="mono", label="Mono"),
         FontPack(id="display", label="Display"),
+        FontPack(id="humanist", label="Humanist"),
+        FontPack(id="geometric", label="Geometric"),
+        FontPack(id="rounded", label="Rounded"),
+        FontPack(id="slab", label="Slab"),
+        FontPack(id="condensed", label="Condensed"),
+        FontPack(id="handwriting", label="Handwriting"),
     )
 
     @classmethod

@@ -1,0 +1,37 @@
+/* src/rhosocial/webui/static/css/30-primitives/skeleton.css
+   Placeholder shapes for content that is still loading. Mark the container
+   aria-hidden="true" and announce the loading state separately. */
+
+.skeleton {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-block-end: var(--space-3);
+}
+
+.skeleton > span {
+  block-size: 0.9rem;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(90deg, var(--border), var(--surface), var(--border));
+  background-size: 200% 100%;
+  animation: webui-shimmer 1.4s linear infinite;
+}
+
+.skeleton > :nth-child(2) {
+  inline-size: 80%;
+}
+
+.skeleton > :nth-child(3) {
+  inline-size: 60%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton > span {
+    animation: none;
+  }
+}
+
+@keyframes webui-shimmer {
+  from { background-position: 200% 0; }
+  to { background-position: -200% 0; }
+}

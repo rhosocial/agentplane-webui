@@ -1,0 +1,161 @@
+/* src/rhosocial/webui/static/css/50-patterns/chat.css
+   Tessera conversation surface: the message list, the streaming cursor and
+   the composer. The conversation loop itself belongs to the harness; these
+   are the display pieces only. Model output is untrusted: render sanitized
+   Markdown in .message__body, never raw HTML. */
+
+.chat-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(18rem, 24rem);
+  gap: var(--space-4);
+  align-items: start;
+}
+
+@media (max-width: 60rem) {
+  .chat-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.chat {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-inline-size: 0;
+}
+
+.chat__messages {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-block-size: 24rem;
+}
+
+.chat__status {
+  margin: 0;
+}
+
+.message {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  max-inline-size: 100%;
+  min-inline-size: 0;
+}
+
+.message__meta {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.message__body {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.message--user {
+  align-items: flex-end;
+}
+
+.message--user .message__body {
+  max-inline-size: 85%;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.message--assistant .message__body {
+  padding-inline: var(--space-1);
+}
+
+.message--tool .message__body {
+  padding: var(--space-2) var(--space-3);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+}
+
+.message--system .message__body {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+@media (max-width: 40rem) {
+  .message--user .message__body {
+    max-inline-size: 100%;
+  }
+}
+
+.dot {
+  inline-size: 0.5rem;
+  block-size: 0.5rem;
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+}
+
+.cursor {
+  display: inline-block;
+  inline-size: 0.5rem;
+  block-size: 0.9rem;
+  margin-inline-start: 2px;
+  background: var(--accent);
+  vertical-align: text-bottom;
+  animation: webui-blink 1s steps(1) infinite;
+}
+
+.composer {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.composer:focus-within {
+  border-color: var(--accent);
+}
+
+.composer__input {
+  inline-size: 100%;
+  min-block-size: 3.5rem;
+  padding: var(--space-3) var(--space-4) var(--space-1);
+  border: 0;
+  background: none;
+  resize: none;
+}
+
+.composer__input:focus-visible {
+  outline: none;
+}
+
+.composer__bar {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-2) var(--space-3);
+}
+
+.composer__group {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+}
+
+@keyframes webui-blink {
+  50% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cursor {
+    animation: none;
+  }
+}

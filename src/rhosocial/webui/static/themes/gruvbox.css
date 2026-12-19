@@ -1,0 +1,57 @@
+/* src/rhosocial/webui/static/themes/gruvbox.css
+   gruvbox: light, dark theme. Only tokens are set here;
+   components consume them unchanged. */
+
+:root[data-theme="gruvbox"] {
+  color-scheme: light;
+  --bg: #fbf1c7;
+  --surface: #f2e5bc;
+  --border: #d5c4a1;
+  --text: #3c3836;
+  --muted: #7c6f64;
+  --accent: #af3a03;
+  --danger: #9d0006;
+  --ok: #79740e;
+  --warn: #b57614;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root[data-theme="gruvbox"] {
+    color-scheme: dark;
+    --bg: #282828;
+    --surface: #32302f;
+    --border: #504945;
+    --text: #ebdbb2;
+    --muted: #a89984;
+    --accent: #fe8019;
+    --danger: #fb4934;
+    --ok: #b8bb26;
+    --warn: #fabd2f;
+  }
+}
+
+:root[data-theme="gruvbox"][data-scheme="light"] {
+  color-scheme: light;
+  --bg: #fbf1c7;
+  --surface: #f2e5bc;
+  --border: #d5c4a1;
+  --text: #3c3836;
+  --muted: #7c6f64;
+  --accent: #af3a03;
+  --danger: #9d0006;
+  --ok: #79740e;
+  --warn: #b57614;
+}
+
+:root[data-theme="gruvbox"][data-scheme="dark"] {
+  color-scheme: dark;
+  --bg: #282828;
+  --surface: #32302f;
+  --border: #504945;
+  --text: #ebdbb2;
+  --muted: #a89984;
+  --accent: #fe8019;
+  --danger: #fb4934;
+  --ok: #b8bb26;
+  --warn: #fabd2f;
+}

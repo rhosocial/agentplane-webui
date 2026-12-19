@@ -1,0 +1,56 @@
+/* src/rhosocial/webui/static/css/50-patterns/app-shell.css
+   The top bar every application repeats: brand, primary navigation and the
+   identity/tools cluster. It wraps rather than overflowing at narrow widths. */
+
+.app-shell {
+  display: block;
+}
+
+.app-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-4);
+  align-items: center;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  margin-block-end: var(--space-5);
+}
+
+.app-brand {
+  font-weight: 700;
+}
+
+.app-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.app-nav a {
+  color: var(--muted);
+}
+
+.app-nav a.is-active {
+  border-block-end: 2px solid var(--accent);
+  color: var(--text);
+}
+
+.app-tools {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  margin-inline-start: auto;
+}
+
+@media (max-width: 40rem) {
+  .app-topbar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .app-tools {
+    margin-inline-start: 0;
+  }
+}

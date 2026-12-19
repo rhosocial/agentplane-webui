@@ -1,0 +1,16 @@
+/* src/rhosocial/webui/static/themes/dracula.css
+   dracula: dark theme. Only tokens are set here;
+   components consume them unchanged. */
+
+:root[data-theme="dracula"] {
+  color-scheme: dark;
+  --bg: #282a36;
+  --surface: #343746;
+  --border: #44475a;
+  --text: #f8f8f2;
+  --muted: #9aa0b5;
+  --accent: #bd93f9;
+  --danger: #ff5555;
+  --ok: #50fa7b;
+  --warn: #f1fa8c;
+}

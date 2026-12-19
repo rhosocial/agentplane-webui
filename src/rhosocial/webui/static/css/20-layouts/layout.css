@@ -1,0 +1,130 @@
+/* src/rhosocial/webui/static/css/20-layouts/layout.css
+   Structural primitives. They compose with any theme, font or direction and
+   never set colours of their own; every gap is a custom property with a token
+   fallback, so a consumer can tune one instance without touching the class. */
+
+/* Stack: vertical rhythm between siblings. */
+.stack {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+
+.stack > * + * {
+  margin-block-start: var(--stack-gap, var(--space-3));
+}
+
+/* Cluster: a wrapping row of related items. */
+.cluster {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--cluster-gap, var(--space-3));
+  align-items: var(--cluster-align, center);
+  justify-content: var(--cluster-justify, flex-start);
+}
+
+/* Center: a readable measure, centered in the available space. */
+.center {
+  box-sizing: content-box;
+  display: flex;
+  flex-direction: column;
+  align-items: var(--center-align, center);
+  margin-inline: auto;
+  max-inline-size: var(--center-max, 60rem);
+  padding-inline: var(--center-pad, var(--space-4));
+}
+
+/* Sidebar: one narrow column beside a flexible main column. */
+.sidebar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sidebar-gap, var(--space-4));
+}
+
+.sidebar > * {
+  flex-basis: var(--sidebar-width, 20rem);
+  flex-grow: 1;
+}
+
+.sidebar > :last-child {
+  flex-basis: 0;
+  flex-grow: 999;
+  min-inline-size: var(--sidebar-min, 55%);
+}
+
+/* Switcher: equal columns while they fit, one column when they do not. */
+.switcher {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--switcher-gap, var(--space-3));
+}
+
+.switcher > * {
+  flex-basis: calc((var(--switcher-threshold, 30rem) - 100%) * 999);
+  flex-grow: 1;
+}
+
+/* Cover: a full-height column with its centre pushed into the middle. */
+.cover {
+  display: flex;
+  flex-direction: column;
+  min-block-size: var(--cover-min, 100svh);
+  padding-block: var(--cover-pad, var(--space-5));
+}
+
+.cover > * {
+  margin-block: var(--cover-pad, var(--space-5));
+}
+
+.cover > :first-child:not(.cover__center) {
+  margin-block-start: 0;
+}
+
+.cover > :last-child:not(.cover__center) {
+  margin-block-end: 0;
+}
+
+.cover > .cover__center {
+  margin-block: auto;
+}
+
+/* Grid: as many equal columns as fit, never narrower than the minimum. */
+.grid {
+  display: grid;
+  gap: var(--grid-gap, var(--space-4));
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(min(var(--grid-min, 16rem), 100%), 1fr)
+  );
+}
+
+/* Frame: a fixed aspect-ratio box for media. */
+.frame {
+  aspect-ratio: var(--frame-ratio, 16 / 9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.frame > img,
+.frame > video,
+.frame > svg {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+/* Horizontal scroller: keyboard focusable by the consumer (tabindex="0"),
+   stable gutter, snapping children, no vertical drift. */
+.h-scroll {
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-gutter: stable;
+  overscroll-behavior-inline: contain;
+  scroll-snap-type: inline proximity;
+}
+
+.h-scroll > * {
+  scroll-snap-align: start;
+}

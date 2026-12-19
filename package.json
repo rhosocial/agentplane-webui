@@ -21,8 +21,12 @@
     "LICENSE"
   ],
   "exports": {
+    "./webui.css": "./src/rhosocial/webui/static/webui.css",
     "./tokens.css": "./src/rhosocial/webui/static/tokens.css",
     "./base.css": "./src/rhosocial/webui/static/base.css",
+    "./themes/*": "./src/rhosocial/webui/static/themes/*",
+    "./fonts/*": "./src/rhosocial/webui/static/fonts/*",
+    "./js/*": "./src/rhosocial/webui/static/js/*",
     "./templates/*": "./src/rhosocial/webui/templates/*",
     "./package.json": "./package.json"
   },

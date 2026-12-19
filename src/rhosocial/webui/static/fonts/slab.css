@@ -1,0 +1,7 @@
+/* src/rhosocial/webui/static/fonts/slab.css
+   Optional typography pack: it only changes the font variables.
+   The stacks fall back through Noto for CJK, Arabic and Indic scripts. */
+
+:root[data-font="slab"] {
+  --font-sans: "Rockwell", "Roboto Slab", "Noto Serif", Georgia, serif;
+}

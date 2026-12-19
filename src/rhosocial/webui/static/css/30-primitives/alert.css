@@ -1,0 +1,37 @@
+/* src/rhosocial/webui/static/css/30-primitives/alert.css
+   Inline feedback. Use role="status" for non-urgent messages and role="alert"
+   for errors that must interrupt; the border colour follows the severity. */
+
+.alert {
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--border);
+  border-inline-start-width: 4px;
+  border-radius: var(--radius);
+  margin-block-end: var(--space-3);
+}
+
+.alert ul {
+  margin: var(--space-1) 0 0;
+  padding-inline-start: 1.2rem;
+}
+
+.alert--info {
+  border-color: color-mix(in srgb, var(--accent) 40%, var(--border));
+  border-inline-start-color: var(--accent);
+}
+
+.alert--ok {
+  border-color: color-mix(in srgb, var(--ok) 40%, var(--border));
+  border-inline-start-color: var(--ok);
+}
+
+.alert--warn {
+  border-color: color-mix(in srgb, var(--warn) 40%, var(--border));
+  border-inline-start-color: var(--warn);
+}
+
+.alert--error {
+  border-color: color-mix(in srgb, var(--danger) 40%, var(--border));
+  border-inline-start-color: var(--danger);
+  color: var(--danger);
+}

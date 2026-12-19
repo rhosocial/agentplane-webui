@@ -1,0 +1,43 @@
+/* src/rhosocial/webui/static/css/40-composites/stat.css
+   Metric tiles: one label, one value, an optional delta. The grid is the
+   layout; the tile is the component. */
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  gap: var(--space-3);
+  margin-block-end: var(--space-5);
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.stat__label {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.stat__value {
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+.stat__delta {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.stat__delta--up {
+  color: var(--ok);
+}
+
+.stat__delta--down {
+  color: var(--danger);
+}

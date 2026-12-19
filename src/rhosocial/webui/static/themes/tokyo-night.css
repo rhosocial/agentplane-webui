@@ -1,0 +1,16 @@
+/* src/rhosocial/webui/static/themes/tokyo-night.css
+   tokyo-night: dark theme. Only tokens are set here;
+   components consume them unchanged. */
+
+:root[data-theme="tokyo-night"] {
+  color-scheme: dark;
+  --bg: #1a1b26;
+  --surface: #24283b;
+  --border: #3b4261;
+  --text: #c0caf5;
+  --muted: #7f8bb3;
+  --accent: #7aa2f7;
+  --danger: #f7768e;
+  --ok: #9ece6a;
+  --warn: #e0af68;
+}
