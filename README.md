@@ -58,7 +58,10 @@ The same assets ship through two channels, so a consumer picks what fits:
 | npm | `rhosocial-webui` | Static sites and CDN consumers |
 
 The npm package is the CDN path: no user has to prepare a CDN of their own.
-Pin an exact version and load the same files from a public mirror:
+**npm publication is pending the `rhosocial` npm organization**, so until it exists
+consumers use the Python package (or a local path) and applications serve the files
+themselves. Pin an exact version and load the same files from a public mirror once
+it is published:
 
 ```
 # China (npmmirror, mirrors the npm registry)
