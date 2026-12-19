@@ -1,0 +1,43 @@
+/* src/rhosocial/webui/static/css/30-primitives/segmented.css
+   A segmented control: mutually exclusive views of the same data. It is a
+   group of buttons or links; the active one is marked with aria-pressed or
+   aria-current, never by class alone. */
+
+.segmented {
+  display: inline-flex;
+  overflow: hidden;
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+}
+
+.segmented > * {
+  padding: 0.2rem 0.65rem;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.85rem;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.segmented > * + * {
+  border-inline-start: var(--border-width) solid var(--border);
+}
+
+.segmented > *:hover {
+  color: var(--text);
+  text-decoration: none;
+}
+
+.segmented > [aria-current="page"],
+.segmented > [aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.segmented > *:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}

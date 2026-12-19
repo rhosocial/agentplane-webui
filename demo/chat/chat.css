@@ -88,7 +88,7 @@
 }
 
 .chat-shell[data-mode="console"] .chat-rail__copilot,
-.chat-shell[data-mode="console"] #role-picker {
+body[data-mode="console"] #role-picker {
   display: none;
 }
 

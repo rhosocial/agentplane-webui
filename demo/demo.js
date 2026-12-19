@@ -37,6 +37,9 @@ import { LANGUAGES } from "./languages.js";
   });
 
   const applyLanguage = async (language) => {
+    if (!i18n.hasCatalog(i18n.defaultLanguage)) {
+      await i18n.load(i18n.defaultLanguage, `locales/${i18n.defaultLanguage}.json`);
+    }
     if (!i18n.hasCatalog(language)) {
       await i18n.load(language, `locales/${language}.json`);
     }

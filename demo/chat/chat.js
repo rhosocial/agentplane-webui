@@ -24,7 +24,6 @@ import { ChatRenderer } from "./render.js";
   const messages = document.getElementById("messages");
   const empty = document.getElementById("chat-empty");
   const status = document.getElementById("run-status");
-  const title = document.getElementById("conversation-title");
   const langSelect = document.getElementById("lang-select");
   const roleSelect = document.getElementById("role-select");
   const themeSelect = document.getElementById("theme-select");
@@ -34,7 +33,7 @@ import { ChatRenderer } from "./render.js";
   const input = document.getElementById("composer-input");
   const store = new WebUiChatStore();
   let client = null;
-  let mode = "console";
+  const mode = shell.dataset.mode || "console";
   let mentions = [];
   let mentionIndex = 0;
   const contextItems = [];
@@ -70,6 +69,9 @@ import { ChatRenderer } from "./render.js";
   };
 
   const applyLanguage = async (language) => {
+    if (!i18n.hasCatalog(i18n.defaultLanguage)) {
+      i18n.setCatalog(i18n.defaultLanguage, await loadCatalog(i18n.defaultLanguage));
+    }
     i18n.setCatalog(language, await loadCatalog(language));
     i18n.apply(language);
     if (client && client.sessionId) void client.setLanguage(language);
@@ -282,45 +284,32 @@ import { ChatRenderer } from "./render.js";
   });
   shell.dataset.artifact = "closed";
 
-  // ---- mode & role --------------------------------------------------------
-  const setMode = async (next) => {
-    if (next === mode) return;
-    mode = next;
-    shell.dataset.mode = mode;
-    document.querySelectorAll("[data-mode]").forEach((button) => {
-      button.setAttribute("aria-pressed", String(button.dataset.mode === mode));
-    });
-    title.setAttribute("data-i18n", `chatdemo.session.${mode}`);
-    i18n.localize(shell);
-    document.querySelectorAll("[data-session]").forEach((button) => {
-      const active = (button.dataset.session === "copilot") === (mode === "copilot");
-      button.classList.toggle("is-active", active);
-      button.setAttribute("aria-current", active ? "true" : "false");
-    });
-    await createSession();
+  // ---- role and session reset --------------------------------------------
+  roleSelect.addEventListener("change", () => {
+    if (client) void client.setRole(roleSelect.value);
+  });
+
+  const resetSession = async () => {
+    if (!client) return;
+    client.disconnect();
+    await client.reset();
+    store.reset();
+    client.connect();
   };
 
-  document.querySelectorAll("[data-mode]").forEach((button) => {
-    button.addEventListener("click", () => void setMode(button.dataset.mode));
+  document.getElementById("new-chat").addEventListener("click", () => {
+    void resetSession();
   });
 
   document.querySelectorAll("[data-session]").forEach((button) => {
     button.addEventListener("click", () => {
-      void setMode(button.dataset.session === "copilot" ? "copilot" : "console");
+      document.querySelectorAll("[data-session]").forEach((item) => {
+        const active = item === button;
+        item.classList.toggle("is-active", active);
+        item.setAttribute("aria-current", active ? "true" : "false");
+      });
+      void resetSession();
     });
-  });
-
-  document.getElementById("new-chat").addEventListener("click", () => {
-    void (async () => {
-      client.disconnect();
-      await client.reset();
-      store.reset();
-      client.connect();
-    })();
-  });
-
-  roleSelect.addEventListener("change", () => {
-    if (client) void client.setRole(roleSelect.value);
   });
 
   document.querySelectorAll("[data-context]").forEach((button) => {
