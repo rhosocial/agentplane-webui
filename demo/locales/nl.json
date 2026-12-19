@@ -10,5 +10,20 @@
   "demo.controls.language": "Taal",
   "pagination.previous": "Vorige",
   "pagination.next": "Volgende",
-  "forms.save": "Opslaan"
+  "pagination.status": "{start}–{end} van {total} getoond",
+  "pagination.loading": "Laden…",
+  "pagination.page": "Pagina {page}",
+  "forms.save": "Opslaan",
+  "toast.close": "Sluiten",
+  "elicitation.form.title": "Invoer nodig",
+  "elicitation.url.title": "Rond af in je browser",
+  "elicitation.url.warning": "Alleen dit domein wordt geopend; controleer het voordat je verdergaat.",
+  "elicitation.url.open": "Pagina openen",
+  "elicitation.action.accept": "Verzenden",
+  "elicitation.action.decline": "Weigeren",
+  "elicitation.action.cancel": "Annuleren",
+  "elicitation.field.required": "Dit veld is verplicht.",
+  "artifact.version": "Versie {version}",
+  "artifact.empty": "Het artefact is leeg.",
+  "reference.remove": "Verwijzing verwijderen"
 }

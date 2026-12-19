@@ -1,0 +1,19 @@
+{
+  "elicitation.form.title": "Wymagane dane",
+  "elicitation.url.title": "Dokończ w przeglądarce",
+  "elicitation.url.warning": "Otworzy się tylko ta domena; sprawdź ją przed kontynuowaniem.",
+  "elicitation.url.open": "Otwórz stronę",
+  "elicitation.action.accept": "Wyślij",
+  "elicitation.action.decline": "Odrzuć",
+  "elicitation.action.cancel": "Anuluj",
+  "elicitation.field.required": "To pole jest wymagane.",
+  "pagination.status": "Wyświetlono {start}–{end} z {total}",
+  "pagination.loading": "Ładowanie…",
+  "pagination.previous": "Poprzednia",
+  "pagination.next": "Następna",
+  "pagination.page": "Strona {page}",
+  "toast.close": "Zamknij",
+  "artifact.version": "Wersja {version}",
+  "artifact.empty": "Artefakt jest pusty.",
+  "reference.remove": "Usuń odwołanie"
+}

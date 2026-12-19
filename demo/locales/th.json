@@ -10,5 +10,20 @@
   "demo.controls.language": "ภาษา",
   "pagination.previous": "ก่อนหน้า",
   "pagination.next": "ถัดไป",
-  "forms.save": "บันทึก"
+  "pagination.status": "กำลังแสดง {start}–{end} จาก {total}",
+  "pagination.loading": "กำลังโหลด…",
+  "pagination.page": "หน้า {page}",
+  "forms.save": "บันทึก",
+  "toast.close": "ปิด",
+  "elicitation.form.title": "ต้องกรอกข้อมูล",
+  "elicitation.url.title": "ทำในเบราว์เซอร์ให้เสร็จ",
+  "elicitation.url.warning": "จะเปิดเฉพาะโดเมนนี้เท่านั้น ตรวจสอบก่อนดำเนินการต่อ",
+  "elicitation.url.open": "เปิดหน้า",
+  "elicitation.action.accept": "ส่ง",
+  "elicitation.action.decline": "ปฏิเสธ",
+  "elicitation.action.cancel": "ยกเลิก",
+  "elicitation.field.required": "ต้องกรอกช่องนี้",
+  "artifact.version": "เวอร์ชัน {version}",
+  "artifact.empty": "อาร์ติแฟกต์ว่างเปล่า",
+  "reference.remove": "ลบการอ้างอิง"
 }

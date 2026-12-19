@@ -10,5 +10,20 @@
   "demo.controls.language": "Язык",
   "pagination.previous": "Назад",
   "pagination.next": "Вперёд",
-  "forms.save": "Сохранить"
+  "pagination.status": "Показано {start}–{end} из {total}",
+  "pagination.loading": "Загрузка…",
+  "pagination.page": "Страница {page}",
+  "forms.save": "Сохранить",
+  "toast.close": "Закрыть",
+  "elicitation.form.title": "Требуется ввод",
+  "elicitation.url.title": "Завершите в браузере",
+  "elicitation.url.warning": "Откроется только этот домен; проверьте его перед продолжением.",
+  "elicitation.url.open": "Открыть страницу",
+  "elicitation.action.accept": "Отправить",
+  "elicitation.action.decline": "Отклонить",
+  "elicitation.action.cancel": "Отмена",
+  "elicitation.field.required": "Это поле обязательно.",
+  "artifact.version": "Версия {version}",
+  "artifact.empty": "Артефакт пуст.",
+  "reference.remove": "Удалить ссылку"
 }

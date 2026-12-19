@@ -1,0 +1,19 @@
+{
+  "elicitation.form.title": "Потрібне введення",
+  "elicitation.url.title": "Завершіть у браузері",
+  "elicitation.url.warning": "Відкриється лише цей домен; перевірте його перед продовженням.",
+  "elicitation.url.open": "Відкрити сторінку",
+  "elicitation.action.accept": "Надіслати",
+  "elicitation.action.decline": "Відхилити",
+  "elicitation.action.cancel": "Скасувати",
+  "elicitation.field.required": "Це поле обов'язкове.",
+  "pagination.status": "Показано {start}–{end} з {total}",
+  "pagination.loading": "Завантаження…",
+  "pagination.previous": "Назад",
+  "pagination.next": "Далі",
+  "pagination.page": "Сторінка {page}",
+  "toast.close": "Закрити",
+  "artifact.version": "Версія {version}",
+  "artifact.empty": "Артефакт порожній.",
+  "reference.remove": "Видалити посилання"
+}

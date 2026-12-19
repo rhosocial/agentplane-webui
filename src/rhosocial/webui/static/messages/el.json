@@ -1,0 +1,19 @@
+{
+  "elicitation.form.title": "Απαιτείται είσοδος",
+  "elicitation.url.title": "Ολοκληρώστε στο πρόγραμμα περιήγησης",
+  "elicitation.url.warning": "Θα ανοίξει μόνο αυτός ο τομέας· ελέγξτε τον πριν συνεχίσετε.",
+  "elicitation.url.open": "Άνοιγμα σελίδας",
+  "elicitation.action.accept": "Υποβολή",
+  "elicitation.action.decline": "Απόρριψη",
+  "elicitation.action.cancel": "Ακύρωση",
+  "elicitation.field.required": "Αυτό το πεδίο είναι υποχρεωτικό.",
+  "pagination.status": "Εμφάνιση {start}–{end} από {total}",
+  "pagination.loading": "Φόρτωση…",
+  "pagination.previous": "Προηγούμενο",
+  "pagination.next": "Επόμενο",
+  "pagination.page": "Σελίδα {page}",
+  "toast.close": "Κλείσιμο",
+  "artifact.version": "Έκδοση {version}",
+  "artifact.empty": "Το τεχνούργημα είναι κενό.",
+  "reference.remove": "Αφαίρεση αναφοράς"
+}

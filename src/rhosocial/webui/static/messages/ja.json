@@ -1,0 +1,19 @@
+{
+  "elicitation.form.title": "入力が必要です",
+  "elicitation.url.title": "ブラウザで完了してください",
+  "elicitation.url.warning": "開くのは次のドメインのみです。確認してから続行してください。",
+  "elicitation.url.open": "ページを開く",
+  "elicitation.action.accept": "送信",
+  "elicitation.action.decline": "拒否",
+  "elicitation.action.cancel": "キャンセル",
+  "elicitation.field.required": "この項目は必須です。",
+  "pagination.status": "{total} 件中 {start}–{end} を表示",
+  "pagination.loading": "読み込み中…",
+  "pagination.previous": "前へ",
+  "pagination.next": "次へ",
+  "pagination.page": "{page} ページ",
+  "toast.close": "閉じる",
+  "artifact.version": "バージョン {version}",
+  "artifact.empty": "成果物は空です。",
+  "reference.remove": "参照を削除"
+}

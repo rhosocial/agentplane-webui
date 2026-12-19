@@ -1,0 +1,19 @@
+{
+  "elicitation.form.title": "ورودی لازم است",
+  "elicitation.url.title": "در مرورگر تکمیل کنید",
+  "elicitation.url.warning": "فقط این دامنه باز می‌شود؛ پیش از ادامه آن را بررسی کنید.",
+  "elicitation.url.open": "باز کردن صفحه",
+  "elicitation.action.accept": "ارسال",
+  "elicitation.action.decline": "رد",
+  "elicitation.action.cancel": "لغو",
+  "elicitation.field.required": "این فیلد الزامی است.",
+  "pagination.status": "نمایش {start}–{end} از {total}",
+  "pagination.loading": "در حال بارگذاری…",
+  "pagination.previous": "قبلی",
+  "pagination.next": "بعدی",
+  "pagination.page": "صفحه {page}",
+  "toast.close": "بستن",
+  "artifact.version": "نسخه {version}",
+  "artifact.empty": "مصنوع خالی است.",
+  "reference.remove": "حذف ارجاع"
+}

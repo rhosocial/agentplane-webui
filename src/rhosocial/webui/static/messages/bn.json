@@ -1,0 +1,19 @@
+{
+  "elicitation.form.title": "ইনপুট প্রয়োজন",
+  "elicitation.url.title": "ব্রাউজারে সম্পন্ন করুন",
+  "elicitation.url.warning": "শুধু এই ডোমেইনটি খোলা হবে; এগোনোর আগে যাচাই করুন।",
+  "elicitation.url.open": "পৃষ্ঠা খুলুন",
+  "elicitation.action.accept": "জমা দিন",
+  "elicitation.action.decline": "প্রত্যাখ্যান করুন",
+  "elicitation.action.cancel": "বাতিল",
+  "elicitation.field.required": "এই ফিল্ডটি আবশ্যক।",
+  "pagination.status": "{total}-এর মধ্যে {start}–{end} দেখানো হচ্ছে",
+  "pagination.loading": "লোড হচ্ছে…",
+  "pagination.previous": "আগের",
+  "pagination.next": "পরের",
+  "pagination.page": "পৃষ্ঠা {page}",
+  "toast.close": "বন্ধ করুন",
+  "artifact.version": "সংস্করণ {version}",
+  "artifact.empty": "আর্টিফ্যাক্ট খালি।",
+  "reference.remove": "রেফারেন্স সরান"
+}

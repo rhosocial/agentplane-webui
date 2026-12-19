@@ -1,0 +1,19 @@
+{
+  "elicitation.form.title": "Se necesita tu entrada",
+  "elicitation.url.title": "Completa en tu navegador",
+  "elicitation.url.warning": "Solo se abrirá este dominio; compruébalo antes de continuar.",
+  "elicitation.url.open": "Abrir página",
+  "elicitation.action.accept": "Enviar",
+  "elicitation.action.decline": "Rechazar",
+  "elicitation.action.cancel": "Cancelar",
+  "elicitation.field.required": "Este campo es obligatorio.",
+  "pagination.status": "Mostrando {start}–{end} de {total}",
+  "pagination.loading": "Cargando…",
+  "pagination.previous": "Anterior",
+  "pagination.next": "Siguiente",
+  "pagination.page": "Página {page}",
+  "toast.close": "Cerrar",
+  "artifact.version": "Versión {version}",
+  "artifact.empty": "El artefacto está vacío.",
+  "reference.remove": "Quitar referencia"
+}

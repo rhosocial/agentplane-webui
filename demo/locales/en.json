@@ -283,5 +283,16 @@
   "components.formControls.hex": "Hex value",
   "components.formControls.colorHint": "the text is the source",
   "components.formControls.range": "Range",
-  "components.formControls.file": "File"
+  "components.formControls.file": "File",
+  "elicitation.form.title": "Input needed",
+  "elicitation.url.title": "Complete in your browser",
+  "elicitation.url.warning": "Only this origin will open; check it before continuing.",
+  "elicitation.url.open": "Open page",
+  "elicitation.action.accept": "Submit",
+  "elicitation.action.decline": "Decline",
+  "elicitation.action.cancel": "Cancel",
+  "elicitation.field.required": "This field is required.",
+  "artifact.version": "Version {version}",
+  "artifact.empty": "The artifact is empty.",
+  "reference.remove": "Remove reference"
 }

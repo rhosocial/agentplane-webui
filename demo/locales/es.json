@@ -10,5 +10,20 @@
   "demo.controls.language": "Idioma",
   "pagination.previous": "Anterior",
   "pagination.next": "Siguiente",
-  "forms.save": "Guardar"
+  "pagination.status": "Mostrando {start}–{end} de {total}",
+  "pagination.loading": "Cargando…",
+  "pagination.page": "Página {page}",
+  "forms.save": "Guardar",
+  "toast.close": "Cerrar",
+  "elicitation.form.title": "Se necesita tu entrada",
+  "elicitation.url.title": "Completa en tu navegador",
+  "elicitation.url.warning": "Solo se abrirá este dominio; compruébalo antes de continuar.",
+  "elicitation.url.open": "Abrir página",
+  "elicitation.action.accept": "Enviar",
+  "elicitation.action.decline": "Rechazar",
+  "elicitation.action.cancel": "Cancelar",
+  "elicitation.field.required": "Este campo es obligatorio.",
+  "artifact.version": "Versión {version}",
+  "artifact.empty": "El artefacto está vacío.",
+  "reference.remove": "Quitar referencia"
 }

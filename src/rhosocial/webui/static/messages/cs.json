@@ -1,0 +1,19 @@
+{
+  "elicitation.form.title": "Je potřeba zadat údaj",
+  "elicitation.url.title": "Dokončete v prohlížeči",
+  "elicitation.url.warning": "Otevře se pouze tato doména; před pokračováním ji zkontrolujte.",
+  "elicitation.url.open": "Otevřít stránku",
+  "elicitation.action.accept": "Odeslat",
+  "elicitation.action.decline": "Odmítnout",
+  "elicitation.action.cancel": "Zrušit",
+  "elicitation.field.required": "Toto pole je povinné.",
+  "pagination.status": "Zobrazeno {start}–{end} z {total}",
+  "pagination.loading": "Načítání…",
+  "pagination.previous": "Předchozí",
+  "pagination.next": "Další",
+  "pagination.page": "Stránka {page}",
+  "toast.close": "Zavřít",
+  "artifact.version": "Verze {version}",
+  "artifact.empty": "Artefakt je prázdný.",
+  "reference.remove": "Odebrat odkaz"
+}

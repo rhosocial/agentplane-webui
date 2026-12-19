@@ -1,0 +1,19 @@
+{
+  "elicitation.form.title": "Saisie requise",
+  "elicitation.url.title": "Terminez dans votre navigateur",
+  "elicitation.url.warning": "Seul ce domaine s'ouvrira ; vérifiez-le avant de continuer.",
+  "elicitation.url.open": "Ouvrir la page",
+  "elicitation.action.accept": "Envoyer",
+  "elicitation.action.decline": "Refuser",
+  "elicitation.action.cancel": "Annuler",
+  "elicitation.field.required": "Ce champ est obligatoire.",
+  "pagination.status": "{start}–{end} sur {total} affichés",
+  "pagination.loading": "Chargement…",
+  "pagination.previous": "Précédent",
+  "pagination.next": "Suivant",
+  "pagination.page": "Page {page}",
+  "toast.close": "Fermer",
+  "artifact.version": "Version {version}",
+  "artifact.empty": "L'artefact est vide.",
+  "reference.remove": "Retirer la référence"
+}

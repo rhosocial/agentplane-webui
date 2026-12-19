@@ -1,0 +1,19 @@
+{
+  "elicitation.form.title": "Girdi gerekli",
+  "elicitation.url.title": "Tarayıcınızda tamamlayın",
+  "elicitation.url.warning": "Yalnızca bu alan adı açılacak; devam etmeden önce kontrol edin.",
+  "elicitation.url.open": "Sayfayı aç",
+  "elicitation.action.accept": "Gönder",
+  "elicitation.action.decline": "Reddet",
+  "elicitation.action.cancel": "İptal",
+  "elicitation.field.required": "Bu alan zorunludur.",
+  "pagination.status": "{total} içinden {start}–{end} gösteriliyor",
+  "pagination.loading": "Yükleniyor…",
+  "pagination.previous": "Önceki",
+  "pagination.next": "Sonraki",
+  "pagination.page": "Sayfa {page}",
+  "toast.close": "Kapat",
+  "artifact.version": "Sürüm {version}",
+  "artifact.empty": "Eser boş.",
+  "reference.remove": "Başvuruyu kaldır"
+}

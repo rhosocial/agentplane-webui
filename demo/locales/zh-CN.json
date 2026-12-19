@@ -283,5 +283,16 @@
   "components.formControls.hex": "十六进制值",
   "components.formControls.colorHint": "文本是主数据源",
   "components.formControls.range": "滑块",
-  "components.formControls.file": "文件"
+  "components.formControls.file": "文件",
+  "elicitation.form.title": "需要你的输入",
+  "elicitation.url.title": "需要在浏览器中完成",
+  "elicitation.url.warning": "只会打开下面这个域名；请核对后再继续。",
+  "elicitation.url.open": "打开页面",
+  "elicitation.action.accept": "提交",
+  "elicitation.action.decline": "拒绝",
+  "elicitation.action.cancel": "取消",
+  "elicitation.field.required": "此项必填。",
+  "artifact.version": "版本 {version}",
+  "artifact.empty": "工件为空。",
+  "reference.remove": "移除引用"
 }

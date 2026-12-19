@@ -10,5 +10,20 @@
   "demo.controls.language": "Limbă",
   "pagination.previous": "Anterior",
   "pagination.next": "Următor",
-  "forms.save": "Salvare"
+  "pagination.status": "Se afișează {start}–{end} din {total}",
+  "pagination.loading": "Se încarcă…",
+  "pagination.page": "Pagina {page}",
+  "forms.save": "Salvare",
+  "toast.close": "Închide",
+  "elicitation.form.title": "Este necesară o valoare",
+  "elicitation.url.title": "Finalizează în browser",
+  "elicitation.url.warning": "Se va deschide doar acest domeniu; verifică-l înainte de a continua.",
+  "elicitation.url.open": "Deschide pagina",
+  "elicitation.action.accept": "Trimite",
+  "elicitation.action.decline": "Refuză",
+  "elicitation.action.cancel": "Anulează",
+  "elicitation.field.required": "Acest câmp este obligatoriu.",
+  "artifact.version": "Versiunea {version}",
+  "artifact.empty": "Artefactul este gol.",
+  "reference.remove": "Elimină referința"
 }

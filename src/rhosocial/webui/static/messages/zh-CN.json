@@ -1,0 +1,19 @@
+{
+  "elicitation.form.title": "需要你的输入",
+  "elicitation.url.title": "需要在浏览器中完成",
+  "elicitation.url.warning": "只会打开下面这个域名；请核对后再继续。",
+  "elicitation.url.open": "打开页面",
+  "elicitation.action.accept": "提交",
+  "elicitation.action.decline": "拒绝",
+  "elicitation.action.cancel": "取消",
+  "elicitation.field.required": "此项必填。",
+  "pagination.status": "显示 {start}–{end} / 共 {total} 条",
+  "pagination.loading": "正在加载…",
+  "pagination.previous": "上一页",
+  "pagination.next": "下一页",
+  "pagination.page": "第 {page} 页",
+  "toast.close": "关闭",
+  "artifact.version": "版本 {version}",
+  "artifact.empty": "工件为空。",
+  "reference.remove": "移除引用"
+}

@@ -10,5 +10,20 @@
   "demo.controls.language": "Jazyk",
   "pagination.previous": "Předchozí",
   "pagination.next": "Další",
-  "forms.save": "Uložit"
+  "pagination.status": "Zobrazeno {start}–{end} z {total}",
+  "pagination.loading": "Načítání…",
+  "pagination.page": "Stránka {page}",
+  "forms.save": "Uložit",
+  "toast.close": "Zavřít",
+  "elicitation.form.title": "Je potřeba zadat údaj",
+  "elicitation.url.title": "Dokončete v prohlížeči",
+  "elicitation.url.warning": "Otevře se pouze tato doména; před pokračováním ji zkontrolujte.",
+  "elicitation.url.open": "Otevřít stránku",
+  "elicitation.action.accept": "Odeslat",
+  "elicitation.action.decline": "Odmítnout",
+  "elicitation.action.cancel": "Zrušit",
+  "elicitation.field.required": "Toto pole je povinné.",
+  "artifact.version": "Verze {version}",
+  "artifact.empty": "Artefakt je prázdný.",
+  "reference.remove": "Odebrat odkaz"
 }

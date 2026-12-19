@@ -1,0 +1,19 @@
+{
+  "elicitation.form.title": "مطلوب إدخال",
+  "elicitation.url.title": "أكمل في المتصفح",
+  "elicitation.url.warning": "سيُفتح هذا النطاق فقط؛ تحقق منه قبل المتابعة.",
+  "elicitation.url.open": "افتح الصفحة",
+  "elicitation.action.accept": "إرسال",
+  "elicitation.action.decline": "رفض",
+  "elicitation.action.cancel": "إلغاء",
+  "elicitation.field.required": "هذا الحقل مطلوب.",
+  "pagination.status": "عرض {start}–{end} من {total}",
+  "pagination.loading": "جارٍ التحميل…",
+  "pagination.previous": "السابق",
+  "pagination.next": "التالي",
+  "pagination.page": "الصفحة {page}",
+  "toast.close": "إغلاق",
+  "artifact.version": "الإصدار {version}",
+  "artifact.empty": "المخرَج فارغ.",
+  "reference.remove": "إزالة المرجع"
+}

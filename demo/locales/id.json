@@ -10,5 +10,20 @@
   "demo.controls.language": "Bahasa",
   "pagination.previous": "Sebelumnya",
   "pagination.next": "Berikutnya",
-  "forms.save": "Simpan"
+  "pagination.status": "Menampilkan {start}–{end} dari {total}",
+  "pagination.loading": "Memuat…",
+  "pagination.page": "Halaman {page}",
+  "forms.save": "Simpan",
+  "toast.close": "Tutup",
+  "elicitation.form.title": "Masukan diperlukan",
+  "elicitation.url.title": "Selesaikan di peramban",
+  "elicitation.url.warning": "Hanya domain ini yang akan dibuka; periksa sebelum melanjutkan.",
+  "elicitation.url.open": "Buka halaman",
+  "elicitation.action.accept": "Kirim",
+  "elicitation.action.decline": "Tolak",
+  "elicitation.action.cancel": "Batal",
+  "elicitation.field.required": "Kolom ini wajib diisi.",
+  "artifact.version": "Versi {version}",
+  "artifact.empty": "Artefak kosong.",
+  "reference.remove": "Hapus referensi"
 }

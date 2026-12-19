@@ -10,5 +10,20 @@
   "demo.controls.language": "भाषा",
   "pagination.previous": "पिछला",
   "pagination.next": "अगला",
-  "forms.save": "सहेजें"
+  "pagination.status": "{total} में से {start}–{end} दिख रहे हैं",
+  "pagination.loading": "लोड हो रहा है…",
+  "pagination.page": "पृष्ठ {page}",
+  "forms.save": "सहेजें",
+  "toast.close": "बंद करें",
+  "elicitation.form.title": "इनपुट आवश्यक है",
+  "elicitation.url.title": "ब्राउज़र में पूरा करें",
+  "elicitation.url.warning": "केवल यही डोमेन खुलेगा; जारी रखने से पहले जाँचें।",
+  "elicitation.url.open": "पृष्ठ खोलें",
+  "elicitation.action.accept": "सबमिट करें",
+  "elicitation.action.decline": "अस्वीकार करें",
+  "elicitation.action.cancel": "रद्द करें",
+  "elicitation.field.required": "यह फ़ील्ड आवश्यक है।",
+  "artifact.version": "संस्करण {version}",
+  "artifact.empty": "आर्टिफ़ैक्ट खाली है।",
+  "reference.remove": "संदर्भ हटाएँ"
 }

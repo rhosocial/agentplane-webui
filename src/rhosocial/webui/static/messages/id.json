@@ -1,0 +1,19 @@
+{
+  "elicitation.form.title": "Masukan diperlukan",
+  "elicitation.url.title": "Selesaikan di peramban",
+  "elicitation.url.warning": "Hanya domain ini yang akan dibuka; periksa sebelum melanjutkan.",
+  "elicitation.url.open": "Buka halaman",
+  "elicitation.action.accept": "Kirim",
+  "elicitation.action.decline": "Tolak",
+  "elicitation.action.cancel": "Batal",
+  "elicitation.field.required": "Kolom ini wajib diisi.",
+  "pagination.status": "Menampilkan {start}–{end} dari {total}",
+  "pagination.loading": "Memuat…",
+  "pagination.previous": "Sebelumnya",
+  "pagination.next": "Berikutnya",
+  "pagination.page": "Halaman {page}",
+  "toast.close": "Tutup",
+  "artifact.version": "Versi {version}",
+  "artifact.empty": "Artefak kosong.",
+  "reference.remove": "Hapus referensi"
+}

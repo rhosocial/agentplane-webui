@@ -1,0 +1,19 @@
+{
+  "elicitation.form.title": "Cần nhập",
+  "elicitation.url.title": "Hoàn tất trong trình duyệt",
+  "elicitation.url.warning": "Chỉ tên miền này sẽ mở; hãy kiểm tra trước khi tiếp tục.",
+  "elicitation.url.open": "Mở trang",
+  "elicitation.action.accept": "Gửi",
+  "elicitation.action.decline": "Từ chối",
+  "elicitation.action.cancel": "Hủy",
+  "elicitation.field.required": "Trường này là bắt buộc.",
+  "pagination.status": "Đang hiển thị {start}–{end} trên {total}",
+  "pagination.loading": "Đang tải…",
+  "pagination.previous": "Trước",
+  "pagination.next": "Tiếp",
+  "pagination.page": "Trang {page}",
+  "toast.close": "Đóng",
+  "artifact.version": "Phiên bản {version}",
+  "artifact.empty": "Tạo tác trống.",
+  "reference.remove": "Xóa tham chiếu"
+}
