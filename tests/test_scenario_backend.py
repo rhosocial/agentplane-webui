@@ -10,7 +10,7 @@ from pathlib import Path
 
 from scenario_backend import JsonResponse, ScenarioRegistry
 
-BACKEND_SOURCE = '''
+BACKEND_SOURCE = """
 # backend.py
 from scenario_backend import JsonResponse, ScenarioBackend
 
@@ -25,7 +25,7 @@ class EchoBackend(ScenarioBackend):
     def handle_post(self, handler, path, payload):
         JsonResponse.send(handler, 201, {"path": path, "value": payload.get("value")})
         return True
-'''
+"""
 
 
 class FakeHandler:
