@@ -8,9 +8,11 @@
 //   WebUiTooltip.enhanceAll();          // every [data-tooltip]
 
 export class WebUiTooltip {
-  constructor(target, { text = null, placement = "block-start" } = {}) {
+  constructor(target, { text = null, placement = "block-start", i18n = null } = {}) {
     if (!target) throw new Error("WebUiTooltip: a target element is required");
     this.target = target;
+    this.i18n = i18n;
+    this.key = target.getAttribute("data-tooltip-key");
     if (target.hasAttribute("title")) {
       target.dataset.tooltipTitle = target.getAttribute("title");
       target.removeAttribute("title");
@@ -39,9 +41,9 @@ export class WebUiTooltip {
     target.addEventListener("keydown", this.onKeyDown);
   }
 
-  static enhanceAll(root = document) {
+  static enhanceAll(root = document, options = {}) {
     return Array.from(root.querySelectorAll("[data-tooltip]"), (target) =>
-      new WebUiTooltip(target)
+      new WebUiTooltip(target, options)
     );
   }
 
@@ -49,8 +51,15 @@ export class WebUiTooltip {
     return !this.element.hidden;
   }
 
+  get label() {
+    if (this.key && this.i18n) return this.i18n.t(this.key);
+    return this.text;
+  }
+
   show() {
-    if (!this.text) return;
+    const label = this.label;
+    if (!label) return;
+    this.element.textContent = label;
     this.element.hidden = false;
     this.position();
   }

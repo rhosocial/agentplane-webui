@@ -1,14 +1,14 @@
 {
-  "上一页": "Vorige",
-  "下一页": "Volgende",
-  "主题": "Thema",
-  "保存": "Opslaan",
-  "字体": "Lettertype",
-  "对话与工件": "Chat en artefacten",
-  "明暗": "Modus",
-  "状态": "Statussen",
-  "管理面板": "Dashboard",
-  "营销页": "Marketing",
-  "表单": "Formulieren",
-  "语言": "Taal"
+  "tab.dashboard": "Dashboard",
+  "tab.forms": "Formulieren",
+  "tab.marketing": "Marketing",
+  "tab.chat": "Chat en artefacten",
+  "tab.states": "Statussen",
+  "demo.controls.theme": "Thema",
+  "demo.controls.scheme": "Modus",
+  "demo.controls.font": "Lettertype",
+  "demo.controls.language": "Taal",
+  "pagination.previous": "Vorige",
+  "pagination.next": "Volgende",
+  "forms.save": "Opslaan"
 }

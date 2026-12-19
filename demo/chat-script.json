@@ -1,0 +1,16 @@
+{
+  "message": {
+    "answer": [
+      "chat.demo.answer.intro",
+      "chat.demo.answer.code",
+      "chat.demo.answer.complexity"
+    ]
+  },
+  "artifact": {
+    "versions": [
+      { "id": "v3", "label": "chat.version.latest", "content": "chat.demo.version.v3" },
+      { "id": "v2", "label": "chat.version.v2", "content": "chat.demo.version.v2" },
+      { "id": "v1", "label": "chat.version.v1", "content": "chat.demo.version.v1" }
+    ]
+  }
+}

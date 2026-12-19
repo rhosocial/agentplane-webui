@@ -1,12 +1,20 @@
 // src/rhosocial/webui/static/js/i18n.js
-// Framework-free browser i18n: language normalization, RTL direction and a
-// gettext-style catalogue keyed by the source string in the markup.
+// Framework-free browser i18n. The markup names the text it needs
+// (data-i18n="key"), never a source string; catalogues map keys to messages,
+// and a message may use placeholders, plural and select forms:
+//
+//   { "pagination.status": "Showing {start}-{end} of {total}" }
+//   { "table.items": "{count, plural, one {# item} other {# items}}" }
 //
 // Usage:
-//   const i18n = new WebUiI18n({ languages: ["zh-CN", "en", "ar"] });
-//   i18n.collect();
-//   await i18n.load("en", "locales/en.json");
-//   i18n.apply("en");
+//   const i18n = new WebUiI18n({ languages: ["en", "zh-CN"], defaultLanguage: "en" });
+//   await i18n.load("zh-CN", "locales/zh-CN.json");
+//   i18n.apply("zh-CN");
+//
+// Locale-aware values (numbers, dates, currency, lists, relative time) go
+// through Intl with the active language, so each surface formats the same way.
+
+import { WebUiMessage } from "./message.js";
 
 export const RTL_LANGUAGES = ["ar", "fa", "he", "ur"];
 
@@ -16,15 +24,23 @@ const NEIGHBOURS = { pt: "es", gl: "es", ca: "es", uk: "ru", be: "ru", fa: "ar",
 export class WebUiI18n {
   static TRANSLATABLE_ATTRIBUTES = ["placeholder", "title", "aria-label", "alt"];
 
-  constructor({ languages = [], defaultLanguage = "en", rtlLanguages = RTL_LANGUAGES } = {}) {
+  constructor({
+    languages = [],
+    defaultLanguage = "en",
+    rtlLanguages = RTL_LANGUAGES,
+    currency = "CNY",
+    catalogs = {},
+  } = {}) {
     this.languages = [...languages];
     this.defaultLanguage = defaultLanguage;
     this.rtlLanguages = [...rtlLanguages];
+    this.currencyCode = currency;
     this.catalogs = new Map();
+    Object.entries(catalogs).forEach(([language, catalog]) => {
+      this.setCatalog(language, catalog);
+    });
     this.current = defaultLanguage;
-    this.textOriginals = new WeakMap();
-    this.attributeOriginals = new WeakMap();
-    this.keyedOriginals = new WeakMap();
+    this.listeners = new Set();
   }
 
   // ---- language tags ------------------------------------------------------
@@ -54,22 +70,144 @@ export class WebUiI18n {
     return this.isRtl(tag) ? "rtl" : "ltr";
   }
 
+  // ---- catalogues ---------------------------------------------------------
+  setCatalog(language, catalog) {
+    this.catalogs.set(
+      language,
+      catalog instanceof Map ? catalog : new Map(Object.entries(catalog))
+    );
+    return this;
+  }
+
+  hasCatalog(language) {
+    return this.catalogs.has(language);
+  }
+
+  catalog(language = this.current) {
+    return this.catalogs.get(language) || null;
+  }
+
+  async load(language, url) {
+    try {
+      // Catalogues change while a deployment is being developed: never cache.
+      const response = await fetch(url, { cache: "no-store" });
+      if (!response.ok) return false;
+      this.setCatalog(language, await response.json());
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  // ---- messages -----------------------------------------------------------
+  raw(key, language = this.current) {
+    const catalog = this.catalog(language);
+    const value = catalog ? catalog.get(key) : undefined;
+    if (value !== undefined) return value;
+    if (language !== this.defaultLanguage) {
+      const fallback = this.catalog(this.defaultLanguage);
+      if (fallback && fallback.has(key)) return fallback.get(key);
+    }
+    return undefined;
+  }
+
+  t(key, params = {}, language = this.current) {
+    const template = this.raw(key, language);
+    if (template === undefined) return key;
+    return new WebUiMessage(template).format(params, this.formatters(language));
+  }
+
+  formatters(language) {
+    return {
+      plural: (count) => new Intl.PluralRules(language).select(count),
+      number: (value) => this.number(value, {}, language),
+      date: (value) => this.date(value, { dateStyle: "medium" }, language),
+      time: (value) => this.date(value, { timeStyle: "short" }, language),
+      currency: (value) => this.currency(value, {}, language),
+    };
+  }
+
   // ---- locale-aware formatting -------------------------------------------
-  formatNumber(value, options = {}) {
-    return new Intl.NumberFormat(this.current, options).format(value);
+  number(value, options = {}, language = this.current) {
+    return new Intl.NumberFormat(language, options).format(value);
   }
 
-  formatDate(value, options = { dateStyle: "medium" }) {
+  date(value, options = { dateStyle: "medium" }, language = this.current) {
     const date = value instanceof Date ? value : new Date(value);
-    return new Intl.DateTimeFormat(this.current, options).format(date);
+    return new Intl.DateTimeFormat(language, options).format(date);
   }
 
-  formatRelative(value, unit, options = { numeric: "auto" }) {
-    return new Intl.RelativeTimeFormat(this.current, options).format(value, unit);
+  currency(value, options = {}, language = this.current) {
+    return new Intl.NumberFormat(language, {
+      style: "currency",
+      currency: this.currencyCode,
+      ...options,
+    }).format(value);
   }
 
-  formatList(items, options = {}) {
-    return new Intl.ListFormat(this.current, options).format(items);
+  relative(value, unit, options = { numeric: "auto" }, language = this.current) {
+    return new Intl.RelativeTimeFormat(language, options).format(value, unit);
+  }
+
+  list(items, options = {}, language = this.current) {
+    return new Intl.ListFormat(language, options).format(items);
+  }
+
+  // ---- change notification ------------------------------------------------
+  subscribe(listener) {
+    this.listeners.add(listener);
+    return () => this.listeners.delete(listener);
+  }
+
+  notify(language = this.current) {
+    this.listeners.forEach((listener) => listener(language));
+  }
+
+  // ---- DOM application ----------------------------------------------------
+  params(element) {
+    const raw = element.getAttribute("data-i18n-params");
+    if (!raw) return {};
+    try {
+      return JSON.parse(raw);
+    } catch {
+      return {};
+    }
+  }
+
+  localize(root = document.body, language = this.current) {
+    root.querySelectorAll("[data-i18n]").forEach((element) => {
+      element.textContent = this.t(element.getAttribute("data-i18n"), this.params(element), language);
+    });
+    WebUiI18n.TRANSLATABLE_ATTRIBUTES.forEach((attribute) => {
+      root.querySelectorAll(`[data-i18n-${attribute}]`).forEach((element) => {
+        element.setAttribute(
+          attribute,
+          this.t(element.getAttribute(`data-i18n-${attribute}`), this.params(element), language)
+        );
+      });
+    });
+    root.querySelectorAll("[data-i18n-number]").forEach((element) => {
+      element.textContent = this.number(Number(element.getAttribute("data-i18n-number")), {}, language);
+    });
+    root.querySelectorAll("[data-i18n-date]").forEach((element) => {
+      element.textContent = this.date(element.getAttribute("data-i18n-date"), undefined, language);
+    });
+    root.querySelectorAll("[data-i18n-currency]").forEach((element) => {
+      element.textContent = this.currency(
+        Number(element.getAttribute("data-i18n-currency")),
+        {},
+        language
+      );
+    });
+  }
+
+  apply(language, { root = document.documentElement, scope = document.documentElement } = {}) {
+    this.current = language;
+    root.setAttribute("lang", language);
+    root.setAttribute("dir", this.direction(language));
+    if (scope) this.localize(scope, language);
+    this.notify(language);
+    return this;
   }
 
   // ---- pseudo-localization ------------------------------------------------
@@ -89,126 +227,5 @@ export class WebUiI18n {
     });
     const padding = Math.max(0, Math.round(source.length * (expansion - 1)));
     return `⟦${mapped}${"·".repeat(padding)}⟧`;
-  }
-
-  // ---- catalogues ---------------------------------------------------------
-  setCatalog(lang, catalog) {
-    this.catalogs.set(lang, catalog instanceof Map ? catalog : new Map(Object.entries(catalog)));
-  }
-
-  hasCatalog(lang) {
-    return this.catalogs.has(lang);
-  }
-
-  async load(lang, url) {
-    try {
-      // Catalogues change while a deployment is being developed: never cache them.
-      const response = await fetch(url, { cache: "no-store" });
-      if (!response.ok) return false;
-      this.setCatalog(lang, await response.json());
-      return true;
-    } catch {
-      return false;
-    }
-  }
-
-  catalog(lang = this.current) {
-    return this.catalogs.get(lang) || null;
-  }
-
-  t(key, params = {}) {
-    const catalog = this.catalog();
-    const template = (catalog && catalog.get(key)) || key;
-    return template.replace(/\{(\w+)\}/g, (match, name) =>
-      Object.prototype.hasOwnProperty.call(params, name) ? String(params[name]) : match
-    );
-  }
-
-  // ---- DOM application ----------------------------------------------------
-  collect(root = document.body) {
-    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
-    let node = walker.nextNode();
-    while (node) {
-      const parent = node.parentElement;
-      if (
-        parent &&
-        parent.tagName !== "SCRIPT" &&
-        parent.tagName !== "STYLE" &&
-        node.nodeValue.trim() &&
-        !this.textOriginals.has(node)
-      ) {
-        this.textOriginals.set(node, node.nodeValue);
-      }
-      node = walker.nextNode();
-    }
-    root.querySelectorAll("*").forEach((element) => {
-      if (this.attributeOriginals.has(element)) return;
-      const stored = new Map();
-      WebUiI18n.TRANSLATABLE_ATTRIBUTES.forEach((name) => {
-        const value = element.getAttribute(name);
-        if (value && value.trim()) stored.set(name, value);
-      });
-      if (stored.size) this.attributeOriginals.set(element, stored);
-    });
-    root.querySelectorAll("[data-i18n]").forEach((element) => {
-      if (this.keyedOriginals.has(element)) return;
-      const attributes = new Map();
-      WebUiI18n.TRANSLATABLE_ATTRIBUTES.forEach((name) => {
-        if (element.hasAttribute(`data-i18n-${name}`)) {
-          attributes.set(name, element.getAttribute(name) || "");
-        }
-      });
-      this.keyedOriginals.set(element, {
-        text: element.textContent,
-        attributes,
-      });
-    });
-  }
-
-  translate(lang = this.current, root = document.body) {
-    const catalog = this.catalog(lang);
-    this.applyKeyed(catalog, root);
-    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
-    let node = walker.nextNode();
-    while (node) {
-      const original = this.textOriginals.get(node);
-      if (original !== undefined) {
-        const key = original.trim();
-        const target = catalog ? catalog.get(key) : undefined;
-        node.nodeValue = target === undefined ? original : original.replace(key, target);
-      }
-      node = walker.nextNode();
-    }
-    root.querySelectorAll("*").forEach((element) => {
-      const stored = this.attributeOriginals.get(element);
-      if (!stored) return;
-      stored.forEach((value, name) => {
-        const target = catalog ? catalog.get(value.trim()) : undefined;
-        element.setAttribute(name, target === undefined ? value : target);
-      });
-    });
-  }
-
-  applyKeyed(catalog, root = document.body) {
-    root.querySelectorAll("[data-i18n]").forEach((element) => {
-      const stored = this.keyedOriginals.get(element);
-      if (!stored) return;
-      const key = element.getAttribute("data-i18n");
-      const target = catalog ? catalog.get(key) : undefined;
-      element.textContent = target === undefined ? stored.text : target;
-      stored.attributes.forEach((original, name) => {
-        const attributeKey = element.getAttribute(`data-i18n-${name}`);
-        const attributeTarget = catalog && attributeKey ? catalog.get(attributeKey) : undefined;
-        element.setAttribute(name, attributeTarget === undefined ? original : attributeTarget);
-      });
-    });
-  }
-
-  apply(lang, { root = document.documentElement, body = document.body } = {}) {
-    this.current = lang;
-    root.setAttribute("lang", lang);
-    root.setAttribute("dir", this.direction(lang));
-    if (body) this.translate(lang, body);
-    return this;
   }
 }

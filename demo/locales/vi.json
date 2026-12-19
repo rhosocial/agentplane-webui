@@ -1,14 +1,14 @@
 {
-  "上一页": "Trước",
-  "下一页": "Tiếp",
-  "主题": "Giao diện",
-  "保存": "Lưu",
-  "字体": "Phông chữ",
-  "对话与工件": "Trò chuyện & hiện vật",
-  "明暗": "Chế độ",
-  "状态": "Trạng thái",
-  "管理面板": "Bảng điều khiển",
-  "营销页": "Tiếp thị",
-  "表单": "Biểu mẫu",
-  "语言": "Ngôn ngữ"
+  "tab.dashboard": "Bảng điều khiển",
+  "tab.forms": "Biểu mẫu",
+  "tab.marketing": "Tiếp thị",
+  "tab.chat": "Trò chuyện & hiện vật",
+  "tab.states": "Trạng thái",
+  "demo.controls.theme": "Giao diện",
+  "demo.controls.scheme": "Chế độ",
+  "demo.controls.font": "Phông chữ",
+  "demo.controls.language": "Ngôn ngữ",
+  "pagination.previous": "Trước",
+  "pagination.next": "Tiếp",
+  "forms.save": "Lưu"
 }

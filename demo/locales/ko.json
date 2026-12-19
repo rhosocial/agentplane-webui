@@ -1,14 +1,14 @@
 {
-  "上一页": "이전",
-  "下一页": "다음",
-  "主题": "테마",
-  "保存": "저장",
-  "字体": "글꼴",
-  "对话与工件": "채팅 및 아티팩트",
-  "明暗": "모드",
-  "状态": "상태",
-  "管理面板": "대시보드",
-  "营销页": "마케팅",
-  "表单": "양식",
-  "语言": "언어"
+  "tab.dashboard": "대시보드",
+  "tab.forms": "양식",
+  "tab.marketing": "마케팅",
+  "tab.chat": "채팅 및 아티팩트",
+  "tab.states": "상태",
+  "demo.controls.theme": "테마",
+  "demo.controls.scheme": "모드",
+  "demo.controls.font": "글꼴",
+  "demo.controls.language": "언어",
+  "pagination.previous": "이전",
+  "pagination.next": "다음",
+  "forms.save": "저장"
 }

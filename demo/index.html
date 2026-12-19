@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>agentplane-webui · 场景演示</title>
+  <title data-i18n="app.title"></title>
   <link rel="stylesheet" href="../src/rhosocial/webui/static/webui.css">
   <link rel="stylesheet" href="../src/rhosocial/webui/static/themes/default.css" id="theme-default">
   <link rel="stylesheet" href="../src/rhosocial/webui/static/themes/terminal.css" id="theme-terminal" disabled>
@@ -32,140 +32,120 @@
 </head>
 <body>
 <header class="demo-bar">
-  <span class="demo-brand">agentplane-webui</span>
-  <nav class="demo-tabs" role="tablist" aria-label="场景">
-    <button role="tab" id="tab-dashboard" aria-controls="panel-dashboard" aria-selected="true">管理面板</button>
-    <button role="tab" id="tab-forms" aria-controls="panel-forms" aria-selected="false">表单</button>
-    <button role="tab" id="tab-marketing" aria-controls="panel-marketing" aria-selected="false">营销页</button>
-    <button role="tab" id="tab-chat" aria-controls="panel-chat" aria-selected="false">对话与工件</button>
-    <button role="tab" id="tab-states" aria-controls="panel-states" aria-selected="false" data-i18n="tab.states">状态</button>
-    <button role="tab" id="tab-components" aria-controls="panel-components" aria-selected="false">组件</button>
+  <span class="demo-brand" data-i18n="demo.brand"></span>
+  <nav class="demo-tabs" role="tablist" aria-label="Scenarios" data-i18n-aria-label="demo.scenarios">
+    <button role="tab" id="tab-dashboard" aria-controls="panel-dashboard" aria-selected="true" data-i18n="tab.dashboard"></button>
+    <button role="tab" id="tab-forms" aria-controls="panel-forms" aria-selected="false" data-i18n="tab.forms"></button>
+    <button role="tab" id="tab-marketing" aria-controls="panel-marketing" aria-selected="false" data-i18n="tab.marketing"></button>
+    <button role="tab" id="tab-chat" aria-controls="panel-chat" aria-selected="false" data-i18n="tab.chat"></button>
+    <button role="tab" id="tab-states" aria-controls="panel-states" aria-selected="false" data-i18n="tab.states"></button>
+    <button role="tab" id="tab-components" aria-controls="panel-components" aria-selected="false" data-i18n="tab.components"></button>
   </nav>
   <div class="demo-controls">
     <label class="picker">
       <span class="picker__icon" aria-hidden="true">🎨</span>
-      <span class="sr-only">主题</span>
+      <span class="sr-only" data-i18n="demo.controls.theme"></span>
       <select id="theme-select">
-        <option value="default" data-schemes="light dark">Default</option>
-        <option value="terminal" data-schemes="dark">Terminal</option>
-        <option value="synthwave" data-schemes="dark">Synthwave</option>
-        <option value="paper" data-schemes="light">Paper</option>
-        <option value="nord" data-schemes="dark">Nord</option>
-        <option value="solarized" data-schemes="light dark">Solarized</option>
-        <option value="dracula" data-schemes="dark">Dracula</option>
-        <option value="gruvbox" data-schemes="light dark">Gruvbox</option>
-        <option value="rose-pine" data-schemes="light dark">Rosé Pine</option>
-        <option value="tokyo-night" data-schemes="dark">Tokyo Night</option>
-        <option value="catppuccin" data-schemes="light dark">Catppuccin</option>
-        <option value="monokai" data-schemes="dark">Monokai</option>
-        <option value="github" data-schemes="light dark">GitHub</option>
-        <option value="high-contrast" data-schemes="light dark">High contrast</option>
+        <option value="default" data-schemes="light dark" data-i18n="theme.default"></option>
+        <option value="terminal" data-schemes="dark" data-i18n="theme.terminal"></option>
+        <option value="synthwave" data-schemes="dark" data-i18n="theme.synthwave"></option>
+        <option value="paper" data-schemes="light" data-i18n="theme.paper"></option>
+        <option value="nord" data-schemes="dark" data-i18n="theme.nord"></option>
+        <option value="solarized" data-schemes="light dark" data-i18n="theme.solarized"></option>
+        <option value="dracula" data-schemes="dark" data-i18n="theme.dracula"></option>
+        <option value="gruvbox" data-schemes="light dark" data-i18n="theme.gruvbox"></option>
+        <option value="rose-pine" data-schemes="light dark" data-i18n="theme.rose-pine"></option>
+        <option value="tokyo-night" data-schemes="dark" data-i18n="theme.tokyo-night"></option>
+        <option value="catppuccin" data-schemes="light dark" data-i18n="theme.catppuccin"></option>
+        <option value="monokai" data-schemes="dark" data-i18n="theme.monokai"></option>
+        <option value="github" data-schemes="light dark" data-i18n="theme.github"></option>
+        <option value="high-contrast" data-schemes="light dark" data-i18n="theme.high-contrast"></option>
       </select>
     </label>
     <label class="picker">
       <span class="picker__icon" aria-hidden="true">◐</span>
-      <span class="sr-only">明暗</span>
+      <span class="sr-only" data-i18n="demo.controls.scheme"></span>
       <select id="scheme-select">
-        <option value="auto">跟随系统</option>
-        <option value="light">浅色</option>
-        <option value="dark">深色</option>
+        <option value="auto" data-i18n="scheme.auto"></option>
+        <option value="light" data-i18n="scheme.light"></option>
+        <option value="dark" data-i18n="scheme.dark"></option>
       </select>
     </label>
     <label class="picker">
       <span class="picker__icon" aria-hidden="true">Aa</span>
-      <span class="sr-only">字体</span>
+      <span class="sr-only" data-i18n="demo.controls.font"></span>
       <select id="font-select">
-        <option value="sans">Sans</option>
-        <option value="serif">Serif</option>
-        <option value="mono">Mono</option>
-        <option value="display">Display</option>
-        <option value="humanist">Humanist</option>
-        <option value="geometric">Geometric</option>
-        <option value="rounded">Rounded</option>
-        <option value="slab">Slab</option>
-        <option value="condensed">Condensed</option>
-        <option value="handwriting">Handwriting</option>
+        <option value="sans" data-i18n="font.sans"></option>
+        <option value="serif" data-i18n="font.serif"></option>
+        <option value="mono" data-i18n="font.mono"></option>
+        <option value="display" data-i18n="font.display"></option>
+        <option value="humanist" data-i18n="font.humanist"></option>
+        <option value="geometric" data-i18n="font.geometric"></option>
+        <option value="rounded" data-i18n="font.rounded"></option>
+        <option value="slab" data-i18n="font.slab"></option>
+        <option value="condensed" data-i18n="font.condensed"></option>
+        <option value="handwriting" data-i18n="font.handwriting"></option>
       </select>
     </label>
     <label class="picker">
       <span class="picker__icon" aria-hidden="true">🌐</span>
-      <span class="sr-only">语言</span>
-      <select id="lang-select">
-        <option value="zh-CN" dir="ltr">简体中文</option>
-        <option value="en" dir="ltr">English</option>
-        <option value="ja" dir="ltr">日本語</option>
-        <option value="de" dir="ltr">Deutsch</option>
-        <option value="fr" dir="ltr">Français</option>
-        <option value="ko" dir="ltr">한국어</option>
-        <option value="pt" dir="ltr">Português</option>
-        <option value="nl" dir="ltr">Nederlands</option>
-        <option value="it" dir="ltr">Italiano</option>
-        <option value="ru" dir="ltr">Русский</option>
-        <option value="es" dir="ltr">Español</option>
-        <option value="tr" dir="ltr">Türkçe</option>
-        <option value="el" dir="ltr">Ελληνικά</option>
-        <option value="ar" dir="rtl">العربية</option>
-        <option value="hi" dir="ltr">हिन्दी</option>
-        <option value="id" dir="ltr">Bahasa Indonesia</option>
-        <option value="vi" dir="ltr">Tiếng Việt</option>
-        <option value="pl" dir="ltr">Polski</option>
-        <option value="th" dir="ltr">ไทย</option>
-        <option value="uk" dir="ltr">Українська</option>
-        <option value="fa" dir="rtl">فارسی</option>
-        <option value="bn" dir="ltr">বাংলা</option>
-        <option value="ro" dir="ltr">Română</option>
-        <option value="cs" dir="ltr">Čeština</option>
-      </select>
+      <span class="sr-only" data-i18n="demo.controls.language"></span>
+      <select id="lang-select"></select>
     </label>
   </div>
 </header>
 
 <main class="demo-main">
-  <!-- ═══════════════════════════════════════════════════════════════════
-       场景 1：管理面板
+  <!-- Scenario 1: dashboard
        ═══════════════════════════════════════════════════════════════════ -->
   <section id="panel-dashboard" role="tabpanel" aria-labelledby="tab-dashboard">
     <div class="app-shell">
       <header class="app-topbar">
         <span class="app-brand">LLM Center</span>
-        <nav class="app-nav" aria-label="主导航">
-          <a class="is-active" href="#">概览</a>
-          <a href="#">演练场</a>
-          <a href="#">执行记录</a>
-          <a href="#">管理</a>
+        <nav class="app-nav" aria-label="Main" data-i18n-aria-label="dashboard.nav.label">
+          <a class="is-active" href="#" data-i18n="dashboard.nav.overview"></a>
+          <a href="#" data-i18n="dashboard.nav.playground"></a>
+          <a href="#" data-i18n="dashboard.nav.executions"></a>
+          <a href="#" data-i18n="dashboard.nav.admin"></a>
         </nav>
         <div class="app-tools">
-          <span class="badge badge--ok">已就绪</span>
+          <span class="badge badge--ok" data-i18n="dashboard.ready"></span>
           <span class="avatar" aria-hidden="true">RS</span>
         </div>
       </header>
 
-      <h1>概览</h1>
+      <h1 data-i18n="dashboard.title"></h1>
       <div class="stat-grid">
-        <article class="stat"><span class="stat__label">请求</span><span class="stat__value numeric">12,480</span></article>
-        <article class="stat"><span class="stat__label">失败率</span><span class="stat__value numeric">0.8%</span></article>
-        <article class="stat"><span class="stat__label">p95 延迟</span><span class="stat__value numeric">412 ms</span></article>
-        <article class="stat"><span class="stat__label">成本</span><span class="stat__value numeric">$12.40</span></article>
+        <article class="stat"><span class="stat__label" data-i18n="stat.requests"></span><span class="stat__value numeric" data-i18n-number="12480"></span></article>
+        <article class="stat"><span class="stat__label" data-i18n="stat.failureRate"></span><span class="stat__value numeric">0.8%</span></article>
+        <article class="stat"><span class="stat__label" data-i18n="stat.p95"></span><span class="stat__value numeric" data-i18n-number="412"></span></article>
+        <article class="stat"><span class="stat__label" data-i18n="stat.cost"></span><span class="stat__value numeric">$12.40</span></article>
       </div>
 
       <div class="card">
         <div class="card__head">
-          <h2>执行记录</h2>
+          <h2 data-i18n="dashboard.executions"></h2>
           <div class="filter-bar">
-            <label class="sr-only" for="status-filter">状态</label>
+            <label class="sr-only" for="status-filter" data-i18n="filter.status"></label>
             <select id="status-filter" class="select">
-              <option>全部状态</option>
+              <option data-i18n="filter.allStatus"></option>
               <option>succeeded</option>
               <option>failed</option>
             </select>
-            <input class="input" type="search" placeholder="搜索主体…" aria-label="搜索主体">
-            <button class="button">筛选</button>
+            <input class="input" type="search" data-i18n-placeholder="filter.searchSubject" data-i18n-aria-label="filter.searchSubject">
+            <button class="button" type="button" data-i18n="filter.apply"></button>
           </div>
         </div>
-        <div class="table-scroll" tabindex="0" role="region" aria-label="执行记录表格">
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Executions" data-i18n-aria-label="table.region">
           <table class="table">
             <thead>
-              <tr><th scope="col">编号</th><th scope="col">主体</th><th scope="col" data-i18n="table.status">状态</th><th scope="col">行数</th><th scope="col">延迟</th></tr>
+              <tr>
+                <th scope="col" data-i18n="table.id"></th>
+                <th scope="col" data-i18n="table.subject"></th>
+                <th scope="col" data-i18n="table.status"></th>
+                <th scope="col" data-i18n="table.rows"></th>
+                <th scope="col" data-i18n="table.latency"></th>
+              </tr>
             </thead>
             <tbody>
               <tr><td>#1042</td><td>user-1</td><td><span class="badge badge--ok">succeeded</span></td><td>1</td><td class="numeric">210 ms</td></tr>
@@ -174,14 +154,14 @@
             </tbody>
           </table>
         </div>
-        <nav class="pagination" aria-label="分页">
-          <button class="button button--ghost" id="prev-page" disabled>
+        <nav class="pagination" id="executions-pagination" aria-label="Pagination" data-i18n-aria-label="pagination.label">
+          <button class="button button--ghost" type="button" id="prev-page" data-pagination-previous>
             <svg class="directional" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            上一页
+            <span data-i18n="pagination.previous"></span>
           </button>
-          <span class="muted" id="page-status" role="status">显示 1–3 / 共 42 条</span>
-          <button class="button button--ghost" id="next-page">
-            下一页
+          <span class="muted" id="page-status" role="status" data-pagination-status></span>
+          <button class="button button--ghost" type="button" id="next-page" data-pagination-next>
+            <span data-i18n="pagination.next"></span>
             <svg class="directional" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </button>
         </nav>
@@ -189,116 +169,149 @@
     </div>
   </section>
 
-  <!-- ═══════════════════════════════════════════════════════════════════
-       场景 2：表单
+  <!-- Scenario 2: forms
        ═══════════════════════════════════════════════════════════════════ -->
   <section id="panel-forms" role="tabpanel" aria-labelledby="tab-forms" hidden>
     <div class="app-shell">
-      <h1>数据源设置</h1>
+      <h1 data-i18n="forms.title"></h1>
       <div class="alert alert--error" role="alert">
-        <strong>有 2 个字段需要修正</strong>
-        <ul><li><a href="#field-name">名称不能为空</a></li><li><a href="#field-port">端口必须在 1–65535</a></li></ul>
+        <strong data-i18n="forms.errorTitle"></strong>
+        <ul>
+          <li><a href="#field-name" data-i18n="forms.error.name"></a></li>
+          <li><a href="#field-port" data-i18n="forms.error.port"></a></li>
+        </ul>
       </div>
       <form class="card form" novalidate>
         <fieldset>
-          <legend>连接</legend>
+          <legend data-i18n="forms.connection"></legend>
           <div class="field-row">
             <div class="field">
-              <label for="field-name">名称 <span class="required">*</span></label>
+              <label for="field-name" data-i18n="forms.name"></label>
               <input class="input" id="field-name" aria-describedby="name-error" aria-invalid="true" value="">
-              <p class="field__error" id="name-error">名称不能为空。</p>
+              <p class="field__error" id="name-error" data-i18n="forms.error.name"></p>
             </div>
             <div class="field">
-              <label for="field-backend">后端</label>
+              <label for="field-backend" data-i18n="forms.backend"></label>
               <select class="select" id="field-backend"><option>PostgreSQL</option><option>SQLite</option></select>
             </div>
           </div>
           <div class="field-row">
-            <div class="field"><label for="field-host">主机</label><input class="input" id="field-host" value="postgres-19.n.rho.im"></div>
-            <div class="field"><label for="field-port">端口 <span class="required">*</span></label><input class="input" id="field-port" aria-invalid="true" value="70000"><p class="field__error">端口必须在 1–65535。</p></div>
+            <div class="field"><label for="field-host" data-i18n="forms.host"></label><input class="input" id="field-host" value="postgres-19.n.rho.im"></div>
+            <div class="field">
+              <label for="field-port" data-i18n="forms.port"></label>
+              <input class="input" id="field-port" aria-invalid="true" value="70000">
+              <p class="field__error" data-i18n="forms.error.port"></p>
+            </div>
           </div>
-          <div class="field"><label for="field-password">密码</label><input class="input" id="field-password" type="password" value="••••••••"><p class="field__hint">只写字段：保存后不再显示。</p></div>
+          <div class="field">
+            <label for="field-password" data-i18n="forms.password"></label>
+            <input class="input" id="field-password" type="password" value="••••••••">
+            <p class="field__hint" data-i18n="forms.passwordHint"></p>
+          </div>
         </fieldset>
         <fieldset>
-          <legend>选项</legend>
-          <label class="check"><input type="checkbox" checked> 启用只读</label>
-          <label class="check"><input type="checkbox"> 记录结果（受内容治理约束）</label>
-          <label class="check"><input type="checkbox" indeterminate> 全选</label>
+          <legend data-i18n="forms.options"></legend>
+          <label class="check"><input type="checkbox" checked> <span data-i18n="forms.readOnly"></span></label>
+          <label class="check"><input type="checkbox"> <span data-i18n="forms.recordResults"></span></label>
+          <label class="check"><input type="checkbox" indeterminate> <span data-i18n="forms.selectAll"></span></label>
         </fieldset>
         <div class="form-actions">
-          <button class="button button--primary" type="submit">保存</button>
-          <button class="button button--ghost" type="button">取消</button>
-          <button class="button" type="button" disabled>不可用</button>
+          <button class="button button--primary" type="submit" data-i18n="forms.save"></button>
+          <button class="button button--ghost" type="button" data-i18n="forms.cancel"></button>
+          <button class="button" type="button" disabled data-i18n="forms.unavailable"></button>
         </div>
       </form>
     </div>
   </section>
 
-  <!-- ═══════════════════════════════════════════════════════════════════
-       场景 3：营销页
+  <!-- Scenario 3: marketing
        ═══════════════════════════════════════════════════════════════════ -->
   <section id="panel-marketing" role="tabpanel" aria-labelledby="tab-marketing" hidden>
     <div class="marketing">
       <div class="ticker" aria-hidden="true">
         <div class="ticker__inner">
-          <span>类型注解即字段</span><span>同步/异步同一套 API</span><span>10 种后端</span><span>零全局状态</span>
-          <span>类型注解即字段</span><span>同步/异步同一套 API</span><span>10 种后端</span><span>零全局状态</span>
+          <span data-i18n="marketing.ticker.typed"></span><span data-i18n="marketing.ticker.parity"></span><span data-i18n="marketing.ticker.backends"></span><span data-i18n="marketing.ticker.stateless"></span>
+          <span data-i18n="marketing.ticker.typed"></span><span data-i18n="marketing.ticker.parity"></span><span data-i18n="marketing.ticker.backends"></span><span data-i18n="marketing.ticker.stateless"></span>
         </div>
       </div>
       <section class="hero">
-        <p class="eyebrow">// DESIGN SYSTEM</p>
-        <h1>一个设计系统，<br>服务所有 RhoSocial 界面。</h1>
-        <p class="lead">tokens、基础组件、营销页与管理页模式，按需引入。</p>
-        <div class="hero__actions"><button class="button button--primary">开始使用</button><button class="button button--ghost">查看文档</button></div>
+        <p class="eyebrow" data-i18n="marketing.eyebrow"></p>
+        <h1 data-i18n="marketing.hero.title"></h1>
+        <p class="lead" data-i18n="marketing.hero.lead"></p>
+        <div class="hero__actions">
+          <button class="button button--primary" type="button" data-i18n="marketing.cta.start"></button>
+          <button class="button button--ghost" type="button" data-i18n="marketing.cta.docs"></button>
+        </div>
       </section>
 
       <div class="pricing-grid">
         <article class="pricing">
-          <h2>开发</h2><p class="pricing__price">¥0<span>/ 月</span></p>
-          <ul><li>本地运行</li><li>SQLite</li><li>社区支持</li></ul>
-          <button class="button button--ghost">选择</button>
+          <h2 data-i18n="marketing.plan.dev"></h2>
+          <p class="pricing__price">¥0<span data-i18n="marketing.perMonth"></span></p>
+          <ul>
+            <li data-i18n="marketing.plan.dev.feature1"></li>
+            <li data-i18n="marketing.plan.dev.feature2"></li>
+            <li data-i18n="marketing.plan.dev.feature3"></li>
+          </ul>
+          <button class="button button--ghost" type="button" data-i18n="marketing.choose"></button>
         </article>
         <article class="pricing pricing--featured">
-          <span class="badge badge--ok">推荐</span>
-          <h2>团队</h2><p class="pricing__price">¥299<span>/ 月</span></p>
-          <ul><li>PostgreSQL</li><li>配额与审计</li><li>邮件支持</li></ul>
-          <button class="button button--primary">选择</button>
+          <span class="badge badge--ok" data-i18n="marketing.recommended"></span>
+          <h2 data-i18n="marketing.plan.team"></h2>
+          <p class="pricing__price">¥299<span data-i18n="marketing.perMonth"></span></p>
+          <ul>
+            <li data-i18n="marketing.plan.team.feature1"></li>
+            <li data-i18n="marketing.plan.team.feature2"></li>
+            <li data-i18n="marketing.plan.team.feature3"></li>
+          </ul>
+          <button class="button button--primary" type="button" data-i18n="marketing.choose"></button>
         </article>
         <article class="pricing">
-          <h2>企业</h2><p class="pricing__price">联系我们</p>
-          <ul><li>私有部署</li><li>mTLS 规划</li><li>专属支持</li></ul>
-          <button class="button button--ghost">联系销售</button>
+          <h2 data-i18n="marketing.plan.enterprise"></h2>
+          <p class="pricing__price" data-i18n="marketing.contactUs"></p>
+          <ul>
+            <li data-i18n="marketing.plan.enterprise.feature1"></li>
+            <li data-i18n="marketing.plan.enterprise.feature2"></li>
+            <li data-i18n="marketing.plan.enterprise.feature3"></li>
+          </ul>
+          <button class="button button--ghost" type="button" data-i18n="marketing.contactSales"></button>
         </article>
       </div>
 
       <blockquote class="quote">
-        “统一之后，四个应用的头栏和表格终于长得一样了。”
-        <footer>— <strong>Rho Social 平台组</strong></footer>
+        <span data-i18n="marketing.quote"></span>
+        <footer>— <strong data-i18n="marketing.quote.author"></strong></footer>
       </blockquote>
 
       <form class="card lead-form">
-        <h2>获取更新</h2>
+        <h2 data-i18n="marketing.lead.title"></h2>
         <div class="field-row">
-          <div class="field"><label for="lead-name">姓名</label><input class="input" id="lead-name"></div>
-          <div class="field"><label for="lead-email">邮箱 <span class="required">*</span></label><input class="input" id="lead-email" type="email"></div>
+          <div class="field"><label for="lead-name" data-i18n="marketing.lead.name"></label><input class="input" id="lead-name"></div>
+          <div class="field"><label for="lead-email" data-i18n="marketing.lead.email"></label><input class="input" id="lead-email" type="email"></div>
         </div>
-        <div class="field"><label for="lead-intent">用途</label><select class="select" id="lead-intent"><option>管理后台</option><option>开发者门户</option><option>营销站点</option></select></div>
-        <label class="check"><input type="checkbox"> 同意隐私政策（必填）</label>
-        <button class="button button--primary" type="submit">提交</button>
+        <div class="field">
+          <label for="lead-intent" data-i18n="marketing.lead.intent"></label>
+          <select class="select" id="lead-intent">
+            <option data-i18n="marketing.lead.intent.admin"></option>
+            <option data-i18n="marketing.lead.intent.dev"></option>
+            <option data-i18n="marketing.lead.intent.site"></option>
+          </select>
+        </div>
+        <label class="check"><input type="checkbox"> <span data-i18n="marketing.lead.consent"></span></label>
+        <button class="button button--primary" type="submit" data-i18n="marketing.lead.submit"></button>
       </form>
     </div>
   </section>
 
-  <!-- ═══════════════════════════════════════════════════════════════════
-       场景 4：对话与工件（模拟流式）
+  <!-- Scenario 4: chat and artifacts (simulated streaming)
        ═══════════════════════════════════════════════════════════════════ -->
   <section id="panel-chat" role="tabpanel" aria-labelledby="tab-chat" hidden>
     <div class="chat-layout">
       <div class="chat">
         <div class="chat__messages" id="chat-messages" aria-live="polite">
           <article class="message message--user">
-            <div class="message__meta">你</div>
-            <div class="message__body">写一个 Python 函数，合并重叠区间，并解释复杂度。</div>
+            <div class="message__meta" data-i18n="chat.you"></div>
+            <div class="message__body" data-i18n="chat.userMessage"></div>
           </article>
           <article class="message message--assistant" id="assistant-message">
             <div class="message__meta"><span class="dot" aria-hidden="true"></span>Tessera<span class="cursor" aria-hidden="true"></span></div>
@@ -307,121 +320,123 @@
         </div>
         <p class="chat__status small muted" id="chat-status" role="status"></p>
         <form class="composer" onsubmit="return false">
-          <label class="sr-only" for="composer-input">消息</label>
-          <textarea class="composer__input" id="composer-input" rows="2" placeholder="给 Tessera 发消息…（Enter 发送，Shift+Enter 换行）"></textarea>
+          <label class="sr-only" for="composer-input" data-i18n="chat.composer.input"></label>
+          <textarea class="composer__input" id="composer-input" rows="2" data-i18n-placeholder="chat.composer.placeholder"></textarea>
           <div class="composer__bar">
             <div class="composer__group">
-              <button class="icon-button" type="button" aria-label="附件" title="附件">
+              <button class="icon-button" type="button" data-i18n-aria-label="chat.composer.attach" data-i18n-title="chat.composer.attach">
                 <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
               </button>
               <span class="chip">Tessera 1.5</span>
             </div>
             <div class="composer__group">
-              <button class="icon-button" type="button" id="stop-button" aria-label="停止" title="停止" hidden>
+              <button class="icon-button" type="button" id="stop-button" data-i18n-aria-label="chat.composer.stop" data-i18n-title="chat.composer.stop" hidden>
                 <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="1.5" fill="currentColor"/></svg>
               </button>
-              <button class="icon-button icon-button--primary" type="button" id="send-button" aria-label="发送" title="发送">
+              <button class="icon-button icon-button--primary" type="button" id="send-button" data-i18n-aria-label="chat.composer.send" data-i18n-title="chat.composer.send">
                 <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
               </button>
             </div>
           </div>
         </form>
       </div>
-      <aside class="artifact" id="artifact" aria-label="工件">
+      <aside class="artifact" id="artifact" data-i18n-aria-label="chat.artifact.label" role="complementary">
         <header class="artifact__head">
-          <div class="artifact__tabs" role="tablist" aria-label="工件标签" data-tabs>
+          <div class="artifact__tabs" role="tablist" data-i18n-aria-label="chat.artifact.tabs" data-tabs>
             <button role="tab" id="artifact-tab-code" aria-controls="artifact-code" aria-selected="true">merge_intervals.py</button>
-            <button role="tab" id="artifact-tab-notes" aria-controls="artifact-notes" aria-selected="false" tabindex="-1">说明.md</button>
+            <button role="tab" id="artifact-tab-notes" aria-controls="artifact-notes" aria-selected="false" tabindex="-1">notes.md</button>
           </div>
           <div class="artifact__actions">
-            <select class="select select--sm" id="artifact-version" aria-label="版本">
-              <option value="v3">v3（最新）</option><option value="v2">v2</option><option value="v1">v1</option>
-            </select>
-            <button class="icon-button" type="button" aria-label="复制工件" title="复制">
+            <select class="select select--sm" id="artifact-version" data-i18n-aria-label="chat.artifact.version"></select>
+            <button class="icon-button" type="button" data-i18n-aria-label="chat.artifact.copy" data-i18n-title="chat.artifact.copy">
               <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9" fill="none" stroke="currentColor" stroke-width="2"/></svg>
             </button>
-            <button class="icon-button" type="button" aria-label="下载工件" title="下载">
+            <button class="icon-button" type="button" data-i18n-aria-label="chat.artifact.download" data-i18n-title="chat.artifact.download">
               <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 4v10M7 10l5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </button>
-            <button class="icon-button" type="button" id="artifact-close" aria-label="关闭工件" title="关闭">
+            <button class="icon-button" type="button" id="artifact-close" data-i18n-aria-label="chat.artifact.close" data-i18n-title="chat.artifact.close">
               <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
             </button>
           </div>
         </header>
-        <pre class="artifact__body" id="artifact-code" role="tabpanel" aria-labelledby="artifact-tab-code" tabindex="0"><code id="artifact-body"># 生成中…</code></pre>
-        <pre class="artifact__body" id="artifact-notes" role="tabpanel" aria-labelledby="artifact-tab-notes" tabindex="0" hidden>合并区间：先排序，再线性扫描。
-时间 O(n log n)，空间 O(n)。</pre>
+        <pre class="artifact__body" id="artifact-code" role="tabpanel" aria-labelledby="artifact-tab-code" tabindex="0"><code id="artifact-body"></code></pre>
+        <pre class="artifact__body" id="artifact-notes" role="tabpanel" aria-labelledby="artifact-tab-notes" tabindex="0" hidden data-i18n="chat.artifact.notesBody"></pre>
       </aside>
     </div>
   </section>
 
-  <!-- ═══════════════════════════════════════════════════════════════════
-       场景 5：状态
+  <!-- Scenario 5: states
        ═══════════════════════════════════════════════════════════════════ -->
   <section id="panel-states" role="tabpanel" aria-labelledby="tab-states" hidden>
     <div class="app-shell">
-      <h1>状态与反馈</h1>
+      <h1 data-i18n="states.title"></h1>
       <div class="state-row">
         <span class="badge">muted</span><span class="badge badge--ok">ok</span><span class="badge badge--warn">warn</span><span class="badge badge--error">error</span>
       </div>
-      <div class="alert alert--info" role="status">信息提示：任务已排队。</div>
-      <div class="alert alert--ok" role="status">成功：配置已保存。</div>
-      <div class="alert alert--warn" role="status">警告：配额即将用尽。</div>
-      <div class="alert alert--error" role="alert">错误：上游不可用，请稍后重试。</div>
-      <div class="empty"><p>还没有数据源。</p><button class="button button--primary">注册数据源</button></div>
+      <div class="alert alert--info" role="status" data-i18n="states.info"></div>
+      <div class="alert alert--ok" role="status" data-i18n="states.success"></div>
+      <div class="alert alert--warn" role="status" data-i18n="states.warning"></div>
+      <div class="alert alert--error" role="alert" data-i18n="states.error"></div>
+      <div class="empty">
+        <p data-i18n="states.empty"></p>
+        <button class="button button--primary" type="button" data-i18n="states.register"></button>
+      </div>
       <div class="skeleton" aria-hidden="true"><span></span><span></span><span></span></div>
-      <div class="spinner" role="status" aria-label="加载中"></div>
+      <div class="spinner" role="status" data-i18n-aria-label="states.loading"></div>
     </div>
   </section>
 
-  <!-- ═══════════════════════════════════════════════════════════════════
-       场景 6：组件词汇（T2–T4）
+  <!-- Scenario 6: component vocabulary (T2-T4)
        ═══════════════════════════════════════════════════════════════════ -->
   <section id="panel-components" role="tabpanel" aria-labelledby="tab-components" hidden>
     <div class="app-shell stack">
-      <h1>组件词汇</h1>
+      <h1 data-i18n="components.title"></h1>
 
       <section class="card">
-        <div class="card__head"><h2>布局原语</h2><span class="badge">T2</span></div>
+        <div class="card__head"><h2 data-i18n="components.layout.title"></h2><span class="badge">T2</span></div>
         <div class="grid" style="--grid-min: 9rem">
-          <div class="card stack" style="margin: 0"><strong>Stack</strong><span class="muted">纵向节奏</span></div>
-          <div class="card stack" style="margin: 0"><strong>Grid</strong><span class="muted">自适应列</span></div>
-          <div class="card stack" style="margin: 0"><strong>Center</strong><span class="muted">可读行宽</span></div>
+          <div class="card stack" style="margin: 0"><strong>Stack</strong><span class="muted" data-i18n="components.layout.stack"></span></div>
+          <div class="card stack" style="margin: 0"><strong>Grid</strong><span class="muted" data-i18n="components.layout.grid"></span></div>
+          <div class="card stack" style="margin: 0"><strong>Center</strong><span class="muted" data-i18n="components.layout.center"></span></div>
         </div>
         <div class="cluster" style="margin-block: var(--space-3)">
-          <span class="chip">Cluster</span><span class="chip">自动换行</span><span class="chip">gap 可调</span>
+          <span class="chip">Cluster</span><span class="chip" data-i18n="components.layout.cluster"></span><span class="chip" data-i18n="components.layout.gap"></span>
         </div>
         <div class="sidebar" style="--sidebar-width: 12rem">
-          <div class="card" style="margin: 0">Sidebar 侧栏</div>
-          <div class="card" style="margin: 0">主内容区随可用宽度伸缩，窄屏时自动堆叠。</div>
+          <div class="card" style="margin: 0" data-i18n="components.layout.sidebar"></div>
+          <div class="card" style="margin: 0" data-i18n="components.layout.sidebarBody"></div>
         </div>
         <div class="switcher" style="margin-block-start: var(--space-3)">
           <div class="card" style="margin: 0">Switcher A</div>
           <div class="card" style="margin: 0">Switcher B</div>
           <div class="card" style="margin: 0">Switcher C</div>
         </div>
-        <div class="h-scroll" tabindex="0" role="region" aria-label="横向滚动示例" style="margin-block-start: var(--space-3)">
+        <div class="h-scroll" tabindex="0" role="region" style="margin-block-start: var(--space-3)" data-i18n-aria-label="components.layout.scrollLabel">
           <div class="cluster" style="flex-wrap: nowrap">
-            <span class="chip">横向滚动</span><span class="chip">键盘可聚焦</span><span class="chip">scroll-snap</span>
-            <span class="chip">稳定滚动槽</span><span class="chip">RTL 自动镜像</span><span class="chip">触摸滑动</span>
+            <span class="chip" data-i18n="components.layout.scroll"></span>
+            <span class="chip" data-i18n="components.layout.scroll.focus"></span>
+            <span class="chip" data-i18n="components.layout.scroll.snap"></span>
+            <span class="chip" data-i18n="components.layout.scroll.gutter"></span>
+            <span class="chip" data-i18n="components.layout.scroll.rtl"></span>
+            <span class="chip" data-i18n="components.layout.scroll.touch"></span>
           </div>
         </div>
       </section>
 
       <section class="card">
-        <div class="card__head"><h2>按钮与徽标</h2><span class="badge">T2</span></div>
+        <div class="card__head"><h2 data-i18n="components.buttons.title"></h2><span class="badge">T2</span></div>
         <div class="cluster">
-          <button class="button button--primary" type="button">主要</button>
-          <button class="button" type="button">次要</button>
-          <button class="button button--ghost" type="button">幽灵</button>
-          <button class="button button--danger" type="button">危险</button>
-          <button class="button button--primary" type="button" disabled>禁用</button>
-          <button class="button button--primary is-busy" type="button" aria-busy="true">保存中</button>
+          <button class="button button--primary" type="button" data-i18n="components.buttons.primary"></button>
+          <button class="button" type="button" data-i18n="components.buttons.secondary"></button>
+          <button class="button button--ghost" type="button" data-i18n="components.buttons.ghost"></button>
+          <button class="button button--danger" type="button" data-i18n="components.buttons.danger"></button>
+          <button class="button button--primary" type="button" disabled data-i18n="components.buttons.disabled"></button>
+          <button class="button button--primary is-busy" type="button" aria-busy="true" data-i18n="components.buttons.busy"></button>
         </div>
         <div class="cluster" style="margin-block-start: var(--space-3)">
-          <button class="button button--sm" type="button">小号</button>
-          <button class="button" type="button">中号</button>
-          <button class="button button--lg" type="button">大号</button>
+          <button class="button button--sm" type="button" data-i18n="components.buttons.small"></button>
+          <button class="button" type="button" data-i18n="components.buttons.medium"></button>
+          <button class="button button--lg" type="button" data-i18n="components.buttons.large"></button>
         </div>
         <div class="cluster" style="margin-block-start: var(--space-3)">
           <span class="badge">muted</span>
@@ -430,86 +445,91 @@
           <span class="badge badge--error badge--dot">error</span>
           <span class="badge badge--info">info</span>
         </div>
-        <p class="small muted" style="margin-block-start: var(--space-3)">快捷键：<kbd>Ctrl</kbd> + <kbd>K</kbd> 打开命令面板</p>
+        <p class="cluster small muted" style="margin-block-start: var(--space-3)">
+          <span data-i18n="components.shortcut.label"></span>
+          <span data-shortcut="Mod+K"></span>
+        </p>
       </section>
 
       <section class="card">
-        <div class="card__head"><h2>标签页（WebUiTabs）</h2><span class="badge">T3 + JS</span></div>
-        <div class="tabs" role="tablist" aria-label="示例标签" data-tabs>
-          <button role="tab" id="demo-tab-1" aria-controls="demo-tabpanel-1" aria-selected="true">概览</button>
-          <button role="tab" id="demo-tab-2" aria-controls="demo-tabpanel-2" aria-selected="false" tabindex="-1">成员</button>
-          <button role="tab" id="demo-tab-3" aria-controls="demo-tabpanel-3" aria-selected="false" tabindex="-1">设置</button>
-        </div>
-        <div class="tabpanel" role="tabpanel" id="demo-tabpanel-1" aria-labelledby="demo-tab-1" tabindex="0">
-          概览面板。左右方向键切换，Home / End 跳到首尾；在 RTL 下方向键跟随视觉方向。
-        </div>
-        <div class="tabpanel" role="tabpanel" id="demo-tabpanel-2" aria-labelledby="demo-tab-2" tabindex="0" hidden>
-          成员面板。只有被选中的标签在 Tab 序列里，其余用方向键到达。
-        </div>
-        <div class="tabpanel" role="tabpanel" id="demo-tabpanel-3" aria-labelledby="demo-tab-3" tabindex="0" hidden>
-          设置面板。
+        <div class="card__head"><h2 data-i18n="components.plural.title"></h2><span class="badge">Intl</span></div>
+        <div class="cluster">
+          <span class="badge" data-i18n="components.plural.items" data-i18n-params='{"count": 1}'></span>
+          <span class="badge" data-i18n="components.plural.items" data-i18n-params='{"count": 3}'></span>
+          <span class="numeric" data-i18n-number="12480"></span>
+          <time data-i18n-date="2026-12-19"></time>
         </div>
       </section>
 
       <section class="card">
-        <div class="card__head"><h2>折叠、提示、菜单与对话框</h2><span class="badge">T3 + JS</span></div>
+        <div class="card__head"><h2 data-i18n="components.tabs.title"></h2><span class="badge">T3 + JS</span></div>
+        <div class="tabs" role="tablist" data-i18n-aria-label="components.tabs.label" data-tabs>
+          <button role="tab" id="demo-tab-1" aria-controls="demo-tabpanel-1" aria-selected="true" data-i18n="components.tabs.overview"></button>
+          <button role="tab" id="demo-tab-2" aria-controls="demo-tabpanel-2" aria-selected="false" tabindex="-1" data-i18n="components.tabs.members"></button>
+          <button role="tab" id="demo-tab-3" aria-controls="demo-tabpanel-3" aria-selected="false" tabindex="-1" data-i18n="components.tabs.settings"></button>
+        </div>
+        <div class="tabpanel" role="tabpanel" id="demo-tabpanel-1" aria-labelledby="demo-tab-1" tabindex="0" data-i18n="components.tabs.overviewBody"></div>
+        <div class="tabpanel" role="tabpanel" id="demo-tabpanel-2" aria-labelledby="demo-tab-2" tabindex="0" hidden data-i18n="components.tabs.membersBody"></div>
+        <div class="tabpanel" role="tabpanel" id="demo-tabpanel-3" aria-labelledby="demo-tab-3" tabindex="0" hidden data-i18n="components.tabs.settingsBody"></div>
+      </section>
+
+      <section class="card">
+        <div class="card__head"><h2 data-i18n="components.overlays.title"></h2><span class="badge">T3 + JS</span></div>
 
         <div class="disclosure">
-          <button class="disclosure__trigger" type="button" aria-expanded="false" aria-controls="demo-disclosure" data-disclosure>高级选项</button>
-          <div class="disclosure__panel" id="demo-disclosure" hidden>
-            <p class="muted" style="margin: 0">这里是折叠区域的内容。按钮带 aria-expanded 与 aria-controls，面板用 hidden 控制显示。</p>
-          </div>
+          <button class="disclosure__trigger" type="button" aria-expanded="false" aria-controls="demo-disclosure" data-disclosure data-i18n="components.disclosure.trigger"></button>
+          <div class="disclosure__panel" id="demo-disclosure" hidden data-i18n="components.disclosure.body"></div>
         </div>
 
         <details class="disclosure">
-          <summary>无 JS 基线：原生 details / summary</summary>
-          <div class="disclosure__panel">没有脚本时，原生元素照样能展开与收起。</div>
+          <summary data-i18n="components.details.summary"></summary>
+          <div class="disclosure__panel" data-i18n="components.details.body"></div>
         </details>
 
         <div class="cluster" style="margin-block: var(--space-3)">
-          <button class="button button--ghost" type="button" data-tooltip="保存后立即生效，可在审计记录中追溯">悬停或聚焦查看提示</button>
+          <button class="button button--ghost" type="button" data-tooltip data-tooltip-key="components.tooltip.text" data-i18n="components.tooltip.trigger"></button>
 
-          <button class="button button--ghost" type="button" data-menu aria-controls="demo-menu" aria-expanded="false">操作菜单</button>
+          <button class="button button--ghost" type="button" data-menu aria-controls="demo-menu" aria-expanded="false" data-i18n="components.menu.trigger"></button>
           <div class="menu" id="demo-menu" role="menu" hidden>
-            <div class="menu__label">数据源</div>
-            <button role="menuitem" type="button">重命名</button>
-            <button role="menuitem" type="button">复制链接</button>
+            <div class="menu__label" data-i18n="components.menu.label"></div>
+            <button role="menuitem" type="button" data-i18n="components.menu.rename"></button>
+            <button role="menuitem" type="button" data-i18n="components.menu.copy"></button>
             <div class="menu__separator" role="separator"></div>
-            <button role="menuitem" type="button" aria-disabled="true">归档（不可用）</button>
-            <button role="menuitem" type="button">删除</button>
+            <button role="menuitem" type="button" aria-disabled="true" data-i18n="components.menu.archive"></button>
+            <button role="menuitem" type="button" data-i18n="components.menu.delete"></button>
           </div>
 
-          <button class="button button--primary" type="button" data-dialog-open="demo-dialog">打开对话框</button>
+          <button class="button button--primary" type="button" data-dialog-open="demo-dialog" data-i18n="components.dialog.open"></button>
         </div>
 
         <dialog class="dialog" id="demo-dialog" data-dialog aria-labelledby="demo-dialog-title">
           <div class="dialog__head">
-            <h2 id="demo-dialog-title">重命名数据源</h2>
-            <button class="icon-button" type="button" data-dialog-close aria-label="关闭">✕</button>
+            <h2 id="demo-dialog-title" data-i18n="components.dialog.title"></h2>
+            <button class="icon-button" type="button" data-dialog-close data-i18n-aria-label="components.dialog.close">✕</button>
           </div>
           <div class="field">
-            <label for="dialog-name">名称</label>
+            <label for="dialog-name" data-i18n="components.dialog.name"></label>
             <input class="input" id="dialog-name" value="analytics-prod" autofocus>
-            <p class="field__hint">保存后立即生效。</p>
+            <p class="field__hint" data-i18n="components.dialog.hint"></p>
           </div>
           <div class="dialog__actions">
-            <button class="button button--ghost" type="button" data-dialog-close>取消</button>
-            <button class="button button--primary" type="button" data-dialog-close>保存</button>
+            <button class="button button--ghost" type="button" data-dialog-close data-i18n="components.dialog.cancel"></button>
+            <button class="button button--primary" type="button" data-dialog-close data-i18n="components.dialog.save"></button>
           </div>
         </dialog>
       </section>
 
       <section class="card">
-        <div class="card__head"><h2>面包屑与分页</h2><span class="badge">T3</span></div>
-        <nav aria-label="面包屑">
+        <div class="card__head"><h2 data-i18n="components.breadcrumb.title"></h2><span class="badge">T3</span></div>
+        <nav data-i18n-aria-label="components.breadcrumb.label">
           <ol class="breadcrumb">
-            <li><a href="#">首页</a></li>
-            <li><a href="#">数据源</a></li>
-            <li><span aria-current="page">连接设置</span></li>
+            <li><a href="#" data-i18n="components.breadcrumb.home"></a></li>
+            <li><a href="#" data-i18n="components.breadcrumb.sources"></a></li>
+            <li><span aria-current="page" data-i18n="components.breadcrumb.current"></span></li>
           </ol>
         </nav>
-        <nav class="pagination" aria-label="分页示例">
-          <button class="button button--ghost button--sm" type="button" disabled>上一页</button>
+        <nav class="pagination" aria-label="Pagination" data-i18n-aria-label="pagination.label">
+          <button class="button button--ghost button--sm" type="button" disabled data-i18n="pagination.previous"></button>
           <div class="pagination__pages">
             <button class="pagination__page" type="button" aria-current="page">1</button>
             <button class="pagination__page" type="button">2</button>
@@ -517,17 +537,17 @@
             <span class="muted">…</span>
             <button class="pagination__page" type="button">14</button>
           </div>
-          <button class="button button--ghost button--sm" type="button">下一页</button>
+          <button class="button button--ghost button--sm" type="button" data-i18n="pagination.next"></button>
         </nav>
       </section>
 
       <section class="card">
-        <div class="card__head"><h2>代码块、进度与吐司</h2><span class="badge">T4</span></div>
+        <div class="card__head"><h2 data-i18n="components.code.title"></h2><span class="badge">T4</span></div>
         <div class="code-block">
           <div class="code-block__head">
             <span>python</span>
             <div class="code-block__actions">
-              <button class="icon-button" type="button" aria-label="复制代码" data-copy="#demo-code">⧉</button>
+              <button class="icon-button" type="button" data-copy="#demo-code" data-i18n-aria-label="components.code.copy">⧉</button>
             </div>
           </div>
           <pre><code id="demo-code">from rhosocial.webui import WebUiPreferences
@@ -535,20 +555,20 @@
 preferences = WebUiPreferences(fonts=("sans", "serif"))
 resolved = preferences.resolve(font=cookie_font)</code></pre>
         </div>
-        <div class="progress" role="progressbar" aria-label="上传进度" aria-valuenow="64" aria-valuemin="0" aria-valuemax="100">
+        <div class="progress" role="progressbar" data-i18n-aria-label="components.progress.label" aria-valuenow="64" aria-valuemin="0" aria-valuemax="100">
           <div class="progress__bar" style="--progress: 64%"></div>
         </div>
         <div class="toasts" style="position: static; margin-block-start: var(--space-3); max-inline-size: none">
           <div class="toast toast--ok" role="status">
-            <span>配置已保存。</span>
-            <button class="icon-button toast__close" type="button" aria-label="关闭">✕</button>
+            <span data-i18n="components.toast.saved"></span>
+            <button class="icon-button toast__close" type="button" data-i18n-aria-label="toast.close">✕</button>
           </div>
           <div class="toast toast--warn" role="status">
-            <span>配额即将用尽。</span>
-            <button class="icon-button toast__close" type="button" aria-label="关闭">✕</button>
+            <span data-i18n="components.toast.quota"></span>
+            <button class="icon-button toast__close" type="button" data-i18n-aria-label="toast.close">✕</button>
           </div>
         </div>
-        <button class="button button--ghost button--sm" type="button" id="demo-toast" style="margin-block-start: var(--space-3)">显示一条吐司</button>
+        <button class="button button--ghost button--sm" type="button" id="demo-toast" style="margin-block-start: var(--space-3)" data-i18n="components.toast.show"></button>
       </section>
     </div>
   </section>

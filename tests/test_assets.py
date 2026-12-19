@@ -96,7 +96,9 @@ def test_i18n_module_ships_and_is_framework_free() -> None:
     assert path.is_file()
     text = path.read_text(encoding="utf-8")
     assert "export class WebUiI18n" in text
-    assert "import " not in text
+    for line in text.splitlines():
+        if line.startswith("import "):
+            assert 'from "./' in line, line
     assert "\r\n" not in text
 
 
@@ -108,6 +110,9 @@ def test_javascript_modules_are_framework_free() -> None:
         "disclosure.js",
         "i18n.js",
         "menu.js",
+        "message.js",
+        "pagination.js",
+        "shortcut.js",
         "tabs.js",
         "toast.js",
         "tooltip.js",
@@ -116,5 +121,8 @@ def test_javascript_modules_are_framework_free() -> None:
     for path in WebUiAssets.javascript_modules():
         text = path.read_text(encoding="utf-8")
         assert text.startswith(f"// src/rhosocial/webui/static/js/{path.name}")
-        assert "import " not in text
+        # Only sibling modules may be imported: no package, no CDN, no build.
+        for line in text.splitlines():
+            if line.startswith("import "):
+                assert 'from "./' in line, (path.name, line)
         assert "\r\n" not in text

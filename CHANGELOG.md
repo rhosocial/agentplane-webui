@@ -15,9 +15,11 @@
   tabs, empty state, tooltip, dialog, menu, disclosure, toast, code block,
   Tessera chat and artifact patterns.
 - Framework-free ES modules: `WebUiTabs`, `WebUiDisclosure`, `WebUiDialog`,
-  `WebUiTooltip`, `WebUiMenu`, `WebUiCopy`, `WebUiToast` and `WebUiI18n`
-  (now with `Intl` number/date/relative-time/list formatting and
-  pseudo-localization).
+  `WebUiTooltip`, `WebUiMenu`, `WebUiCopy`, `WebUiToast`, `WebUiPagination`,
+  `WebUiShortcut` and `WebUiI18n` with `WebUiMessage` (placeholders, plural and
+  select forms, `Intl` number/date/relative-time/list formatting and
+  pseudo-localization). Text is keyed, never stored as source strings in the
+  markup.
 - Ten more themes (Nord, Solarized, Dracula, Gruvbox, Rosé Pine, Tokyo Night,
   Catppuccin, Monokai, GitHub, high contrast) and six more font packs
   (humanist, geometric, rounded, slab, condensed, handwriting).

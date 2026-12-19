@@ -7,7 +7,11 @@
 //   toasts.show("Saved.", { variant: "ok" });
 
 export class WebUiToast {
-  constructor(region = null, { timeout = 5000 } = {}) {
+  static MESSAGES = {
+    close: "toast.close",
+  };
+
+  constructor(region = null, { timeout = 5000, i18n = null } = {}) {
     this.region = region || document.createElement("div");
     if (!region) {
       this.region.className = "toasts";
@@ -16,6 +20,7 @@ export class WebUiToast {
       document.body.append(this.region);
     }
     this.timeout = timeout;
+    this.i18n = i18n;
     this.timers = new Map();
   }
 
@@ -25,13 +30,16 @@ export class WebUiToast {
     toast.setAttribute("role", "status");
     const text = document.createElement("span");
     text.textContent = message;
-    const close = document.createElement("button");
-    close.type = "button";
-    close.className = "icon-button toast__close";
-    close.setAttribute("aria-label", "关闭");
-    close.textContent = "✕";
-    close.addEventListener("click", () => this.dismiss(toast));
-    toast.append(text, close);
+    toast.append(text);
+    if (this.i18n) {
+      const close = document.createElement("button");
+      close.type = "button";
+      close.className = "icon-button toast__close";
+      close.setAttribute("aria-label", this.i18n.t(WebUiToast.MESSAGES.close));
+      close.textContent = "✕";
+      close.addEventListener("click", () => this.dismiss(toast));
+      toast.append(close);
+    }
     this.region.append(toast);
     if (timeout > 0) {
       this.timers.set(toast, window.setTimeout(() => this.dismiss(toast), timeout));

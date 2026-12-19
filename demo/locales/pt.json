@@ -1,14 +1,14 @@
 {
-  "上一页": "Anterior",
-  "下一页": "Próximo",
-  "主题": "Tema",
-  "保存": "Salvar",
-  "字体": "Fonte",
-  "对话与工件": "Chat e artefatos",
-  "明暗": "Modo",
-  "状态": "Estados",
-  "管理面板": "Painel",
-  "营销页": "Marketing",
-  "表单": "Formulários",
-  "语言": "Idioma"
+  "tab.dashboard": "Painel",
+  "tab.forms": "Formulários",
+  "tab.marketing": "Marketing",
+  "tab.chat": "Chat e artefatos",
+  "tab.states": "Estados",
+  "demo.controls.theme": "Tema",
+  "demo.controls.scheme": "Modo",
+  "demo.controls.font": "Fonte",
+  "demo.controls.language": "Idioma",
+  "pagination.previous": "Anterior",
+  "pagination.next": "Próximo",
+  "forms.save": "Salvar"
 }

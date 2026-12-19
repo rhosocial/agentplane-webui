@@ -1,14 +1,14 @@
 {
-  "上一页": "Předchozí",
-  "下一页": "Další",
-  "主题": "Motiv",
-  "保存": "Uložit",
-  "字体": "Písmo",
-  "对话与工件": "Chat a artefakty",
-  "明暗": "Režim",
-  "状态": "Stavy",
-  "管理面板": "Panel",
-  "营销页": "Marketing",
-  "表单": "Formuláře",
-  "语言": "Jazyk"
+  "tab.dashboard": "Panel",
+  "tab.forms": "Formuláře",
+  "tab.marketing": "Marketing",
+  "tab.chat": "Chat a artefakty",
+  "tab.states": "Stavy",
+  "demo.controls.theme": "Motiv",
+  "demo.controls.scheme": "Režim",
+  "demo.controls.font": "Písmo",
+  "demo.controls.language": "Jazyk",
+  "pagination.previous": "Předchozí",
+  "pagination.next": "Další",
+  "forms.save": "Uložit"
 }

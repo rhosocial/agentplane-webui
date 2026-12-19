@@ -80,6 +80,26 @@ Each theme declares the schemes it supports (a theme may be inherently dark)
 and `resolve` never returns a scheme the chosen theme cannot render; each font
 pack only sets `--font-*` variables.
 
+## Internationalization
+
+The markup names text, it never contains it: a string is a key
+(`data-i18n="tab.dashboard"`, `data-i18n-placeholder="chat.composer.placeholder"`)
+and per-language catalogues map keys to messages. `WebUiI18n` supports
+`{name}` placeholders, `{count, plural, ...}` (via `Intl.PluralRules`) and
+`{gender, select, ...}`, plus `Intl` number, date, currency, list and
+relative-time formatting. Catalogues are one file per language and keep the
+source catalogue's key order, so they can be merged later without conflicts.
+`WebUiMessage` is the formatter behind both.
+
+Components own their own strings: `WebUiPagination` declares
+`pagination.status`, `pagination.previous` and friends, `WebUiToast` declares
+`toast.close`, and every component that renders text accepts an `i18n`
+instance instead of hardcoding a language.
+
+The demo conversation is configuration, not code: `demo/chat-script.json`
+names the message keys and the catalogues hold the text, for both the browser
+simulation and the SSE server.
+
 ## Usage
 
 ```python

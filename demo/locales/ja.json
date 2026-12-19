@@ -1,14 +1,14 @@
 {
-  "上一页": "前へ",
-  "下一页": "次へ",
-  "主题": "テーマ",
-  "保存": "保存",
-  "字体": "フォント",
-  "对话与工件": "チャットと成果物",
-  "明暗": "モード",
-  "状态": "状態",
-  "管理面板": "ダッシュボード",
-  "营销页": "マーケティング",
-  "表单": "フォーム",
-  "语言": "言語"
+  "tab.dashboard": "ダッシュボード",
+  "tab.forms": "フォーム",
+  "tab.marketing": "マーケティング",
+  "tab.chat": "チャットと成果物",
+  "tab.states": "状態",
+  "demo.controls.theme": "テーマ",
+  "demo.controls.scheme": "モード",
+  "demo.controls.font": "フォント",
+  "demo.controls.language": "言語",
+  "pagination.previous": "前へ",
+  "pagination.next": "次へ",
+  "forms.save": "保存"
 }

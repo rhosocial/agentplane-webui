@@ -20,30 +20,56 @@ import mimetypes
 import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from urllib.parse import urlparse
+from urllib.parse import parse_qs, urlparse
 
 ROOT = Path(__file__).resolve().parents[1]
 HOST = "127.0.0.1"
 PORT = 8765
 CHUNK_DELAY_SECONDS = 0.03
 
-ANSWER = (
-    "合并重叠区间的做法是：先按起点排序，再依次扫描，当前区间的起点不超过已合并区间的终点时就合并，"
-    "否则追加新区间。\n\n"
-    "def merge_intervals(intervals):\n"
-    "    if not intervals:\n"
-    "        return []\n"
-    "    intervals.sort(key=lambda item: item[0])\n"
-    "    merged = [list(intervals[0])]\n"
-    "    for start, end in intervals[1:]:\n"
-    "        if start <= merged[-1][1]:\n"
-    "            merged[-1][1] = max(merged[-1][1], end)\n"
-    "        else:\n"
-    "            merged.append([start, end])\n"
-    "    return merged\n\n"
-    "时间复杂度 O(n log n)，主要来自排序；空间 O(n)。"
-)
-ARTIFACT = ANSWER[ANSWER.index("def merge_intervals") :]
+
+class DemoScript:
+    """The configurable conversation demo.
+
+    ``chat-script.json`` names the message keys and the locale catalogues hold
+    the text, so changing the demo means editing those data files, never this
+    server.
+    """
+
+    SCRIPT = ROOT / "demo" / "chat-script.json"
+    LOCALES = ROOT / "demo" / "locales"
+    FALLBACK = "zh-CN"
+
+    @classmethod
+    def configuration(cls) -> dict[str, object]:
+        return json.loads(cls.SCRIPT.read_text(encoding="utf-8"))
+
+    @classmethod
+    def catalog(cls, language: str) -> dict[str, str]:
+        path = cls.LOCALES / f"{language}.json"
+        if not path.is_file():
+            path = cls.LOCALES / f"{cls.FALLBACK}.json"
+        return json.loads(path.read_text(encoding="utf-8"))
+
+    @classmethod
+    def text(cls, language: str, key: str) -> str:
+        catalog = cls.catalog(language)
+        if key in catalog:
+            return catalog[key]
+        return cls.catalog(cls.FALLBACK).get(key, key)
+
+    @classmethod
+    def answer(cls, language: str) -> str:
+        message = cls.configuration().get("message", {})
+        keys = message.get("answer", []) if isinstance(message, dict) else []
+        return "\n\n".join(cls.text(language, str(key)) for key in keys)
+
+    @classmethod
+    def artifact(cls, language: str) -> tuple[str, str]:
+        artifact = cls.configuration().get("artifact", {})
+        versions = artifact.get("versions", []) if isinstance(artifact, dict) else []
+        first = versions[0] if versions else {"id": "v3", "content": ""}
+        return str(first.get("id", "v3")), cls.text(language, str(first.get("content", "")))
 
 
 class DemoHandler(BaseHTTPRequestHandler):
@@ -52,12 +78,14 @@ class DemoHandler(BaseHTTPRequestHandler):
     server_version = "agentplane-webui-demo"
 
     def do_GET(self) -> None:  # noqa: N802 - http.server's method name
-        path = urlparse(self.path).path
+        parsed = urlparse(self.path)
+        path = parsed.path
         if path == "/demo/health":
             self.send_json({"status": "ok", "sse": True})
             return
         if path == "/demo/stream":
-            self.stream()
+            language = parse_qs(parsed.query).get("lang", [DemoScript.FALLBACK])[0]
+            self.stream(language)
             return
         self.serve_static(path)
 
@@ -69,18 +97,20 @@ class DemoHandler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(body)
 
-    def stream(self) -> None:
+    def stream(self, language: str) -> None:
         self.send_response(200)
         self.send_header("Content-Type", "text/event-stream; charset=utf-8")
         self.send_header("Cache-Control", "no-cache")
         self.send_header("X-Accel-Buffering", "no")
         self.end_headers()
-        for index in range(0, len(ANSWER), 3):
-            chunk = ANSWER[index : index + 3]
+        answer = DemoScript.answer(language)
+        for index in range(0, len(answer), 3):
+            chunk = answer[index : index + 3]
             payload = json.dumps({"delta": chunk}, ensure_ascii=False)
             self.write_event("delta", payload)
             time.sleep(CHUNK_DELAY_SECONDS)
-        self.write_event("artifact", json.dumps({"code": ARTIFACT}, ensure_ascii=False))
+        version, code = DemoScript.artifact(language)
+        self.write_event("artifact", json.dumps({"version": version, "code": code}, ensure_ascii=False))
         self.write_event("done", "{}")
 
     def write_event(self, name: str, payload: str) -> None:

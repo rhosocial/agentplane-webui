@@ -10,10 +10,22 @@ run in environments without a browser; axe stays the reference tool.
 
 from __future__ import annotations
 
+import json
+import re
 from html.parser import HTMLParser
 from pathlib import Path
 
-DEMO_INDEX = Path(__file__).resolve().parents[1] / "demo" / "index.html"
+DEMO = Path(__file__).resolve().parents[1] / "demo"
+DEMO_INDEX = DEMO / "index.html"
+LOCALES = DEMO / "locales"
+#: Attributes whose value is a message key (the others carry values).
+KEY_ATTRIBUTES = (
+    "data-i18n",
+    "data-i18n-placeholder",
+    "data-i18n-title",
+    "data-i18n-aria-label",
+    "data-i18n-alt",
+)
 
 
 class DemoMarkup(HTMLParser):
@@ -35,6 +47,10 @@ class DemoMarkup(HTMLParser):
         values = dict(attrs)
         if values.get("id"):
             self.ids.append(values["id"] or "")
+        if self._button is not None and (
+            values.get("data-i18n") or values.get("data-i18n-aria-label")
+        ):
+            self._button["_has_i18n_child"] = "true"
         if tag == "label":
             self._label_depth += 1
             if values.get("for"):
@@ -82,6 +98,7 @@ def test_every_control_has_a_label() -> None:
     for control in markup.controls:
         has_label = bool(
             control.get("aria-label")
+            or control.get("data-i18n-aria-label")
             or control.get("_wrapped")
             or control.get("id") in markup.label_targets
         )
@@ -90,7 +107,14 @@ def test_every_control_has_a_label() -> None:
 
 def test_every_button_has_a_name() -> None:
     for button in parsed().buttons:
-        name = button.get("aria-label") or button.get("_text") or button.get("title")
+        name = (
+            button.get("aria-label")
+            or button.get("_text")
+            or button.get("title")
+            or button.get("data-i18n")
+            or button.get("data-i18n-aria-label")
+            or button.get("_has_i18n_child")
+        )
         assert name, button
 
 
@@ -104,3 +128,21 @@ def test_every_tab_controls_a_panel() -> None:
     for tab in markup.tabs:
         assert tab.get("aria-controls"), tab
         assert tab["aria-controls"] in markup.ids, tab
+
+
+def test_every_key_used_by_the_page_exists() -> None:
+    html = DEMO_INDEX.read_text(encoding="utf-8")
+    used: set[str] = set()
+    for attribute in KEY_ATTRIBUTES:
+        used.update(re.findall(rf'{attribute}="([^"]+)"', html))
+    catalog = json.loads((LOCALES / "zh-CN.json").read_text(encoding="utf-8"))
+    assert sorted(used - set(catalog)) == []
+
+
+def test_catalogues_are_subsets_in_source_order() -> None:
+    source = list(json.loads((LOCALES / "zh-CN.json").read_text(encoding="utf-8")))
+    for path in sorted(LOCALES.glob("*.json")):
+        catalog = list(json.loads(path.read_text(encoding="utf-8")))
+        assert set(catalog) <= set(source), path.name
+        positions = [source.index(key) for key in catalog]
+        assert positions == sorted(positions), path.name
