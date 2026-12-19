@@ -649,24 +649,10 @@ export class WebGLViewport {
     const depth = room && Number.isFinite(room.depth) ? room.depth : 4;
     const height = room && Number.isFinite(room.height) ? room.height : 2.8;
     const extent = Math.max(width, depth, height);
-    this.camera.position.set(extent * 0.9, extent * 0.62, extent * 1.05);
-    this.controls.target.set(0, Math.min(1.1, height * 0.4), 0);
+    this.camera.position.set(extent * 0.8, extent * 1.7, extent * 1.0);
+    this.controls.target.set(0, Math.min(0.6, height * 0.25), 0);
     this.controls.update();
     this.needsRender = true;
-    this.camera.updateMatrixWorld();
-    this.entries.forEach((entry, id) => {
-      const box = new THREE.Box3().setFromObject(entry.object);
-      if (box.isEmpty()) return;
-      const centre = box.getCenter(new THREE.Vector3()).project(this.camera);
-      const size = box.getSize(new THREE.Vector3());
-      console.log(
-        "NDC",
-        id,
-        centre.x.toFixed(2),
-        centre.y.toFixed(2),
-        size.toArray().map((value) => value.toFixed(1)).join("x")
-      );
-    });
   }
 
   focusSelection() {

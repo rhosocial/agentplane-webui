@@ -80,8 +80,10 @@ class BackendCheck:
         handler = self.get("/projects")
         self.expect(handler.status, 200)
         body = handler.payload()
-        self.expect([item["id"] for item in body["projects"]],
-                    ["analytics-prod", "billing-prod", "support-prod"])
+        self.expect(
+            [item["id"] for item in body["projects"]],
+            ["analytics-prod", "billing-prod", "support-prod"],
+        )
         self.expect(body["default"], "analytics-prod")
         self.expect([len(item["savedQueries"]) for item in body["projects"]], [2, 2, 3])
         self.expect([item["executions"] for item in body["projects"]], [3, 3, 3])

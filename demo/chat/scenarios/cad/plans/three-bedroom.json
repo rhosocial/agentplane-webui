@@ -1,6 +1,6 @@
 {
   "id": "three-bedroom",
-  "nameKey": "cad.project.threeBedroom",
+  "nameKey": "cad.project.three-bedroom",
   "floors": [
     {
       "id": "main",
@@ -1954,13 +1954,13 @@
           },
           {
             "kind": "text",
-            "id": "label-bedroom-b",
+            "id": "label-bedroomB",
             "layerId": "labels",
             "position": {
               "x": 8000,
               "y": 9500
             },
-            "textKey": "cad.room.bedroom-b",
+            "textKey": "cad.room.bedroomB",
             "height": 300,
             "area": 10.7
           },
@@ -2002,25 +2002,25 @@
           },
           {
             "kind": "text",
-            "id": "label-bedroom-a",
+            "id": "label-bedroomA",
             "layerId": "labels",
             "position": {
               "x": 8000,
               "y": 3400
             },
-            "textKey": "cad.room.bedroom-a",
+            "textKey": "cad.room.bedroomA",
             "height": 300,
             "area": 12.7
           },
           {
             "kind": "text",
-            "id": "label-bedroom-c",
+            "id": "label-bedroomC",
             "layerId": "labels",
             "position": {
               "x": 1400,
               "y": 3100
             },
-            "textKey": "cad.room.bedroom-c",
+            "textKey": "cad.room.bedroomC",
             "height": 300,
             "area": 9.6
           },
@@ -2042,7 +2042,7 @@
             "layerId": "labels",
             "position": {
               "x": 4600,
-              "y": 700
+              "y": 900
             },
             "textKey": "cad.room.balcony",
             "height": 220,

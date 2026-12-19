@@ -364,12 +364,14 @@ export class CadViewport {
 
     const mid = this.midpoint(lineA, lineB);
     const side = entity.offset >= 0 ? -1 : 1;
+    // Level of detail: a crowded chain keeps its lines and drops its text.
+    if (Math.hypot(lineB.x - lineA.x, lineB.y - lineA.y) < 64) return group;
     const text = this.svgElement(
       "text",
       { x: mid.x, y: mid.y + side * 15, "text-anchor": "middle" },
       "cad-dimension__text"
     );
-    text.textContent = this.app.units.length(geometry.value);
+    text.textContent = this.app.units.measure(geometry.value);
     group.append(text);
     return group;
   }

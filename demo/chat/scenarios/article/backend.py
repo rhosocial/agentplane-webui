@@ -51,9 +51,7 @@ class ArticleDocument:
         variants = seed.get("variants", {})
         translations = seed.get("translations", {})
         self.variants: dict[str, Any] = variants if isinstance(variants, dict) else {}
-        self.translations: dict[str, Any] = (
-            translations if isinstance(translations, dict) else {}
-        )
+        self.translations: dict[str, Any] = translations if isinstance(translations, dict) else {}
 
     def snapshot(self) -> dict[str, Any]:
         return {
@@ -221,9 +219,7 @@ class ArticleBackend(ScenarioBackend):
             JsonResponse.send(handler, 422, {"error": "invalid_payload"})
             return True
         if revision != document.revision:
-            JsonResponse.send(
-                handler, 409, {"error": "conflict", "revision": document.revision}
-            )
+            JsonResponse.send(handler, 409, {"error": "conflict", "revision": document.revision})
             return True
         if not 0 < len(blocks) <= self.MAX_BLOCKS:
             JsonResponse.send(handler, 422, {"error": "invalid_blocks"})
@@ -322,9 +318,7 @@ class ArticleBackend(ScenarioBackend):
         )
 
     # ---- suggest -------------------------------------------------------------
-    def suggest(
-        self, handler: Any, document: ArticleDocument, payload: dict[str, Any]
-    ) -> bool:
+    def suggest(self, handler: Any, document: ArticleDocument, payload: dict[str, Any]) -> bool:
         block_id = payload.get("blockId")
         field = payload.get("field", "text")
         start = payload.get("start")

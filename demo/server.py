@@ -167,7 +167,9 @@ class DemoHandler(BaseHTTPRequestHandler):
             self.write_event("delta", payload)
             time.sleep(CHUNK_DELAY_SECONDS)
         version, code = DemoScript.artifact(language)
-        self.write_event("artifact", json.dumps({"version": version, "code": code}, ensure_ascii=False))
+        self.write_event(
+            "artifact", json.dumps({"version": version, "code": code}, ensure_ascii=False)
+        )
         self.write_event("done", "{}")
 
     def write_event(self, name: str, payload: str) -> None:

@@ -14,9 +14,9 @@ export class Timeline {
         id: "camera",
         nameKey: "threejs.track.camera",
         keys: [
-          { t: 0, v: 24 },
-          { t: 2000, v: 204 },
-          { t: 4000, v: 384 },
+          { t: 0, v: -12 },
+          { t: 2000, v: 20 },
+          { t: 4000, v: -12 },
         ],
       },
       {

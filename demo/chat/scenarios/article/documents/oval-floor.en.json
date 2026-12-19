@@ -23,7 +23,7 @@
     {
       "id": "o2",
       "type": "paragraph",
-      "text": "This flat has an almost oval outline: the walls turn along arcs, so room depths differ. The plan labels 27 spaces for about 358.8 m²: an elevator hall at the centre, living and dining rooms to the west, bedrooms to the east."
+      "text": "This flat has an almost oval outline: the walls turn along arcs, so room depths differ. The plan labels 27 spaces for about 358.8 m²: an elevator hall at the centre, living and dining rooms to the west, bedrooms to the east. The plan has no compass, so west and east follow the left and right of the drawing."
     },
     {
       "id": "o3",
@@ -115,6 +115,6 @@
     }
   },
   "translations": {
-    "o2": "这套平层的外轮廓接近椭圆：墙体沿弧线转折，房间的进深因此各不相同。图上共标注 27 个空间，合计约 358.8 m²；电梯厅在正中心，西翼是客厅与餐厅，东翼是卧室群。"
+    "o2": "这套平层的外轮廓接近椭圆：墙体沿弧线转折，房间的进深因此各不相同。图上共标注 27 个空间，合计约 358.8 m²；电梯厅在正中心，西翼是客厅与餐厅，东翼是卧室群。原图没有指北针，东西两翼按图面左右描述。"
   }
 }

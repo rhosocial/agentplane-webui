@@ -167,9 +167,7 @@ class NlqBackend(ScenarioBackend):
     }
 
     # ---- requests -----------------------------------------------------------
-    def handle_get(
-        self, handler: Any, path: str, query: dict[str, list[str]]
-    ) -> bool:
+    def handle_get(self, handler: Any, path: str, query: dict[str, list[str]]) -> bool:
         route = path.rstrip("/") or "/"
         if route == "/projects":
             JsonResponse.send(handler, 200, self.projects())

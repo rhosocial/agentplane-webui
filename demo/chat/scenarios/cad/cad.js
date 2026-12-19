@@ -55,19 +55,24 @@ class CadCatalog {
 
 class CadProjects {
   // The demo projects, each one drawing (a project may hold several floors).
+  // The plan files live next to this module, so the URLs survive any page path.
   static LIST = [
-    { id: "three-bedroom", url: "chat/scenarios/cad/plans/three-bedroom.json" },
-    { id: "three-storey", url: "chat/scenarios/cad/plans/three-storey.json" },
-    { id: "oval", url: "chat/scenarios/cad/plans/oval.json" },
+    { id: "three-bedroom", file: "plans/three-bedroom.json" },
+    { id: "three-storey", file: "plans/three-storey.json" },
+    { id: "oval", file: "plans/oval.json" },
   ];
 
   static find(id) {
     return CadProjects.LIST.find((item) => item.id === id) || CadProjects.LIST[0];
   }
 
+  static url(id) {
+    return new URL(CadProjects.find(id).file, import.meta.url).href;
+  }
+
   static async load(id) {
     try {
-      const response = await fetch(CadProjects.find(id).url, { cache: "no-store" });
+      const response = await fetch(CadProjects.url(id), { cache: "no-store" });
       return response.ok ? await response.json() : null;
     } catch {
       return null;
@@ -117,7 +122,8 @@ class CadApp {
     this.viewport.mount();
     this.workspace.render();
     this.contextBar.render();
-    await this.loadProject(CadProjects.LIST[0].id);
+    const params = new URLSearchParams(window.location.search);
+    await this.loadProject(params.get("project") || CadProjects.LIST[0].id, params.get("floor"));
     this.componentsReady = true;
   }
 
@@ -160,6 +166,7 @@ class CadApp {
       layerList: document.getElementById("layer-list"),
       entityList: document.getElementById("entity-list"),
       inspector: document.getElementById("inspector"),
+      filterInput: document.getElementById("entity-filter"),
     });
     this.chat = new CadChat({ app: this, root: document.getElementById("messages") });
     this.chat.mount(
@@ -196,7 +203,7 @@ class CadApp {
     }));
   }
 
-  async loadProject(id) {
+  async loadProject(id, floorId = null) {
     const project = await CadProjects.load(id);
     if (!project) {
       this.chat.assistant("cad.chat.planUnavailable");
@@ -205,7 +212,8 @@ class CadApp {
     this.project = project;
     this.projectSelect.value = project.id;
     this.picker.setProjects(this.projectList());
-    this.loadFloor(project.floors[0].id, { announce: !this.firstLoad });
+    const floor = project.floors.find((item) => item.id === floorId) || project.floors[0];
+    this.loadFloor(floor.id, { announce: !this.firstLoad });
   }
 
   loadFloor(floorId, { announce = true } = {}) {
@@ -234,7 +242,6 @@ class CadApp {
       });
     } else {
       this.chat.welcome();
-      this.chat.assistant("cad.chat.hint");
     }
     this.firstLoad = false;
   }
@@ -259,7 +266,10 @@ class CadApp {
   }
 
   updateTitle() {
-    if (this.title && this.project) this.title.textContent = this.t(this.project.nameKey);
+    if (!this.project) return;
+    if (this.title) this.title.textContent = this.t(this.project.nameKey);
+    const planType = document.getElementById("plan-type");
+    if (planType) planType.textContent = this.t(`cad.project.${this.project.id}.type`);
   }
 
   // ---- language and presentation ------------------------------------------

@@ -124,7 +124,8 @@ export class CadChat {
 
   welcome() {
     this.assistant("cad.chat.welcome", {
-      id: this.app.drawing.document.id,
+      project: this.app.project ? this.t(this.app.project.nameKey) : this.app.drawing.document.id,
+      floor: this.app.floor ? this.t(this.app.floor.nameKey) : "",
       version: this.app.drawing.version,
       units: this.t("cad.unit.mm"),
       entities: this.app.i18n.number(this.app.drawing.entities.length),

@@ -6,16 +6,21 @@
 
 .cad-scenario {
   --cad-layer-1: var(--text);
-  --cad-layer-2: var(--muted);
+  --cad-layer-2: var(--text);
   --cad-layer-3: var(--warn);
-  --cad-layer-4: var(--muted);
-  --cad-layer-5: var(--accent);
+  --cad-layer-4: var(--accent);
+  --cad-layer-5: var(--muted);
   --cad-layer-6: var(--text);
   --cad-grid: color-mix(in srgb, var(--border) 55%, transparent);
   --cad-grid-major: color-mix(in srgb, var(--border) 90%, transparent);
   --cad-axis: color-mix(in srgb, var(--muted) 45%, transparent);
   --cad-paper: var(--surface);
   --cad-ghost: var(--warn);
+}
+
+/* The project picker shares the topbar with the presentation controls. */
+.cad-scenario .project-picker {
+  min-inline-size: 0;
 }
 
 /* ---- shell ---------------------------------------------------------------- */
@@ -50,6 +55,12 @@
 
 .cad-panel__hint {
   margin-block: 0 var(--space-2);
+}
+
+.cad-panel__filter {
+  inline-size: 100%;
+  margin-block-end: var(--space-2);
+  font-size: 0.85rem;
 }
 
 /* Layers */
@@ -378,9 +389,14 @@
   stroke-linejoin: round;
 }
 
-/* Layer-specific weights: walls dominate, furniture and glazing recede. */
+/* Layer-specific weights: walls and columns dominate, annotation recedes. */
 .cad-entity[data-layer="walls"] .cad-shape {
   stroke-width: 2.4;
+}
+
+.cad-entity[data-layer="columns"] .cad-shape {
+  fill: var(--cad-entity-color, var(--text));
+  stroke-width: 1;
 }
 
 .cad-entity[data-layer="doors"] .cad-shape,
@@ -392,17 +408,16 @@
   stroke-width: 1;
 }
 
-.cad-entity[data-layer="furniture"] .cad-shape {
-  stroke-width: 1;
-  stroke-dasharray: 4 3;
-  opacity: 0.75;
-}
-
 .cad-label {
   fill: var(--cad-entity-color, var(--text));
   stroke: none;
   font-family: var(--font-sans);
   pointer-events: none;
+}
+
+.cad-label__area {
+  fill: var(--muted);
+  font-size: 0.8em;
 }
 
 .cad-entity[data-selected="true"] .cad-shape {

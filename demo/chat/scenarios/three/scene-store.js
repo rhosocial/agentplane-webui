@@ -171,7 +171,10 @@ export class SceneStore {
   //: nodes/materials/effects/version without knowing about projects.
   static firstSelectable(document) {
     const nodes = document && Array.isArray(document.nodes) ? document.nodes : [];
-    const node = nodes.find((item) => item.kind !== "group") || nodes[0];
+    const node =
+      nodes.find((item) => item.kind === "mesh" && item.modelId) ||
+      nodes.find((item) => item.kind !== "group") ||
+      nodes[0];
     return node ? { kind: "node", id: node.id } : SceneStore.defaultSelection();
   }
 
@@ -486,7 +489,7 @@ export class SceneStore {
         to: material.roughness,
       });
     }
-    const light = this.node("key-light");
+    const light = this.node("key-light") || this.node("ceiling-light");
     if (light && light.light) {
       const from = light.light.intensity;
       light.light.intensity = Math.min(2, Number((from + 0.3).toFixed(2)));

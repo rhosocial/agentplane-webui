@@ -106,9 +106,9 @@
       "visible": true,
       "locked": false,
       "transform": {
-        "position": [-1.5, 1.4, 0],
+        "position": [-1.5, 1.4, -0.929],
         "rotation": [0, 0, 0],
-        "scale": [0.08, 2.8, 4.13]
+        "scale": [0.08, 2.8, 2.272]
       },
       "geometry": "box",
       "materialId": "mat-wall"

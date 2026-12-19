@@ -179,7 +179,13 @@ class ChatSession:
         with self._condition:
             artifact = self.artifacts.setdefault(
                 artifact_id,
-                {"id": artifact_id, "title": title, "kind": kind, "language": language, "versions": []},
+                {
+                    "id": artifact_id,
+                    "title": title,
+                    "kind": kind,
+                    "language": language,
+                    "versions": [],
+                },
             )
             versions = artifact["versions"]
             if base_version is not None and base_version != len(versions):
@@ -317,7 +323,13 @@ class ScriptedAgent:
 
     # ---- emitters -----------------------------------------------------------
     def emit_thinking(self, block: dict[str, Any], message_id: str) -> None:
-        self.publish("part.added", {"messageId": message_id, "part": {"type": "thinking", "text": "", "state": "streaming"}})
+        self.publish(
+            "part.added",
+            {
+                "messageId": message_id,
+                "part": {"type": "thinking", "text": "", "state": "streaming"},
+            },
+        )
         self.stream_text(
             "thinking.delta",
             message_id,
@@ -325,10 +337,18 @@ class ScriptedAgent:
             int(block.get("chunks", 8)),
             float(block.get("delay", CHUNK_DELAY)),
         )
-        self.publish("part.updated", {"messageId": message_id, "part": {"type": "thinking", "state": "done", "durationMs": 2400}})
+        self.publish(
+            "part.updated",
+            {
+                "messageId": message_id,
+                "part": {"type": "thinking", "state": "done", "durationMs": 2400},
+            },
+        )
 
     def emit_text(self, block: dict[str, Any], message_id: str) -> None:
-        self.publish("part.added", {"messageId": message_id, "part": {"type": "text", "markdown": ""}})
+        self.publish(
+            "part.added", {"messageId": message_id, "part": {"type": "text", "markdown": ""}}
+        )
         self.stream_text(
             "content.delta",
             message_id,
@@ -399,7 +419,9 @@ class ScriptedAgent:
         if needs_approval:
             decision = self.session.wait_decision(call_id)
             if decision != "approve":
-                self.publish("tool.finished", {"callId": call_id, "state": "denied", "durationMs": 0})
+                self.publish(
+                    "tool.finished", {"callId": call_id, "state": "denied", "durationMs": 0}
+                )
                 return
             self.publish("tool.updated", {"callId": call_id, "state": "running"})
         duration = int(block.get("durationMs", 800))
@@ -467,7 +489,10 @@ class ScriptedAgent:
         )
         self.publish(
             "part.added",
-            {"messageId": message_id, "part": {"type": "artifact", "artifactId": block["id"], "version": version}},
+            {
+                "messageId": message_id,
+                "part": {"type": "artifact", "artifactId": block["id"], "version": version},
+            },
         )
 
     def emit_table(self, block: dict[str, Any], message_id: str) -> None:
@@ -526,9 +551,11 @@ class ScriptedAgent:
                     "action": self.session.t(block["actionKey"]),
                     "target": block["target"],
                     "scope": block.get("scope"),
-                    "permission": self.session.t(block["permissionKey"])
-                    if block.get("permissionKey")
-                    else None,
+                    "permission": (
+                        self.session.t(block["permissionKey"])
+                        if block.get("permissionKey")
+                        else None
+                    ),
                 },
             },
         )
@@ -704,7 +731,9 @@ class ChatBackend:
     ) -> None:
         content = str(payload.get("content", ""))
         base = payload.get("baseVersion")
-        base_version = int(base) if isinstance(base, (int, float, str)) and str(base).isdigit() else None
+        base_version = (
+            int(base) if isinstance(base, (int, float, str)) and str(base).isdigit() else None
+        )
         artifact = session.artifacts.get(artifact_id)
         title = artifact["title"] if artifact else artifact_id
         kind = artifact["kind"] if artifact else "code"
@@ -713,7 +742,14 @@ class ChatBackend:
             artifact_id, content, title, kind, language, base_version=base_version
         )
         if version is None:
-            self.send_json(handler, 409, {"error": "version_conflict", "latest": len(artifact["versions"]) if artifact else 0})
+            self.send_json(
+                handler,
+                409,
+                {
+                    "error": "version_conflict",
+                    "latest": len(artifact["versions"]) if artifact else 0,
+                },
+            )
             return
         session.publish(
             "artifact.updated",
@@ -721,7 +757,9 @@ class ChatBackend:
         )
         self.send_json(handler, 200, {"version": version})
 
-    def send_artifact_version(self, handler: Any, session: ChatSession, artifact_id: str, version: str) -> None:
+    def send_artifact_version(
+        self, handler: Any, session: ChatSession, artifact_id: str, version: str
+    ) -> None:
         artifact = session.artifacts.get(artifact_id)
         if artifact is None:
             self.send_json(handler, 404, {"error": "unknown_artifact"})
@@ -731,7 +769,11 @@ class ChatBackend:
         if entry is None:
             self.send_json(handler, 404, {"error": "unknown_version"})
             return
-        self.send_json(handler, 200, {"artifactId": artifact_id, "version": number, "content": entry["content"]})
+        self.send_json(
+            handler,
+            200,
+            {"artifactId": artifact_id, "version": number, "content": entry["content"]},
+        )
 
     # ---- SSE ----------------------------------------------------------------
     def stream_events(self, handler: Any, session: ChatSession) -> None:

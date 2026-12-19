@@ -2,7 +2,7 @@
 // The CAD drawing model of the Copilot scenario: layers, the typed entity
 // union, the undoable version history and the selection set. Geometry stays
 // in drawing units (millimetres) until a formatter turns it into text; the
-// plan itself is data (plan.json), shared with the scenario's mock backend.
+// plans themselves are data (plans/*.json), shared with the scenario backend.
 
 export const CAD_GRID_STEP = 10;
 
@@ -89,6 +89,14 @@ export class CadUnits {
 
   length(value) {
     return `${this.number(value)} ${this.symbol}`;
+  }
+
+  // Dimension text drops the decimal when the value is a whole millimetre,
+  // which keeps the dense chains around a plan readable.
+  measure(value) {
+    const rounded = Math.round(value);
+    const text = Math.abs(value - rounded) < 0.05 ? this.integer(value) : this.number(value);
+    return `${text} ${this.symbol}`;
   }
 
   angle(radians) {

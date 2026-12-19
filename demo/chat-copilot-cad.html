@@ -123,6 +123,7 @@
     </div>
     <div class="tabpanel cad-panel" id="panel-entities" role="tabpanel" aria-labelledby="tab-entities" tabindex="0">
       <p class="small muted cad-panel__hint" data-i18n="cad.list.hint"></p>
+      <input class="input cad-panel__filter" id="entity-filter" type="search" autocomplete="off" data-i18n-placeholder="cad.list.filter" data-i18n-aria-label="cad.list.filter">
       <ul class="cad-entities" id="entity-list" role="listbox" aria-multiselectable="true" tabindex="-1" data-i18n-aria-label="cad.list.label"></ul>
     </div>
     <div class="tabpanel cad-panel" id="panel-properties" role="tabpanel" aria-labelledby="tab-properties" tabindex="0" hidden>
@@ -133,10 +134,10 @@
   <section class="cad-stage" aria-labelledby="cad-title">
     <header class="cad-stage__head">
       <div class="cad-stage__title">
-        <h1 id="cad-title" data-i18n="cad.drawing.name"></h1>
+        <h1 id="cad-title"></h1>
         <span class="badge" id="version-badge">v1</span>
         <span class="badge badge--muted" data-i18n="cad.unit.mm"></span>
-        <span class="badge badge--muted" data-i18n="cad.plan.type"></span>
+        <span class="badge badge--muted" id="plan-type"></span>
         <div class="segmented" id="floor-selector" role="group" data-i18n-aria-label="cad.floor.label" hidden></div>
       </div>
       <div class="cad-stage__tools">

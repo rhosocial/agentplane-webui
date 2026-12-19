@@ -10,22 +10,40 @@ import { WebUiTabs } from "../../../../src/rhosocial/webui/static/js/tabs.js";
 import { CadDom } from "./dom.js";
 
 export class CadWorkspace {
-  constructor({ app, tablist, layerList, entityList, inspector }) {
+  constructor({ app, tablist, layerList, entityList, inspector, filterInput = null }) {
     this.app = app;
     this.tablist = tablist;
     this.layerList = layerList;
     this.entityList = entityList;
     this.inspector = inspector;
+    this.filterInput = filterInput;
+    this.query = "";
     this.tabs = new WebUiTabs(tablist);
     this.activeId = app.selection.anchorId || app.selection.list()[0] || null;
     this.collapsed = new Set();
     entityList.addEventListener("keydown", (event) => this.onListKeyDown(event));
+    if (filterInput) {
+      filterInput.addEventListener("input", () => {
+        this.query = filterInput.value;
+        this.renderEntities();
+      });
+    }
   }
 
   render() {
     this.renderLayers();
     this.renderEntities();
     this.renderInspector();
+  }
+
+  // A project or floor switch starts a fresh rail: groups expanded, no row,
+  // no filter.
+  reset() {
+    this.collapsed.clear();
+    this.activeId = null;
+    this.query = "";
+    if (this.filterInput) this.filterInput.value = "";
+    this.render();
   }
 
   // ---- layers -------------------------------------------------------------
@@ -83,10 +101,26 @@ export class CadWorkspace {
   }
 
   // ---- entity listbox -----------------------------------------------------
-  // The ids a keyboard user can reach: selectable entities of expanded groups.
+  matches(entity) {
+    const query = this.query.trim().toLowerCase();
+    if (!query) return true;
+    const view = this.app.entityView(entity.id);
+    const haystack = [
+      entity.id,
+      entity.kind,
+      view ? view.layerName : "",
+      view ? view.summary : "",
+    ]
+      .join(" ")
+      .toLowerCase();
+    return haystack.includes(query);
+  }
+
+  // The ids a keyboard user can reach: selectable, matching, expanded groups.
   selectableIds() {
     return this.app.drawing.entities
       .filter((entity) => !this.collapsed.has(entity.layerId))
+      .filter((entity) => this.matches(entity))
       .filter((entity) => this.app.drawing.isSelectable(entity))
       .map((entity) => entity.id);
   }
@@ -95,7 +129,7 @@ export class CadWorkspace {
     const groups = [];
     this.app.drawing.layers.forEach((layer) => {
       const entities = this.app.drawing.entities.filter(
-        (entity) => entity.layerId === layer.id
+        (entity) => entity.layerId === layer.id && this.matches(entity)
       );
       if (entities.length) groups.push({ layer, entities });
     });
