@@ -403,7 +403,8 @@ body[data-mode="console"] #role-picker {
 /* ---- responsive ---------------------------------------------------------- */
 @media (max-width: 60rem) {
   .chat-shell,
-  .chat-shell[data-mode="copilot"] {
+  .chat-shell[data-mode="copilot"],
+  .chat-shell[data-artifact="closed"]:not([data-mode="copilot"]) {
     grid-template-columns: minmax(0, 1fr);
     block-size: auto;
   }
