@@ -1,0 +1,18 @@
+/* src/rhosocial/webui/static/themes/editorial.css
+   Editorial: warm cream, editorial red and serif display.
+   Only tokens are set here; components consume them unchanged. */
+
+:root[data-theme="editorial"] {
+  color-scheme: light;
+  --bg: #f5f0e6;
+  --surface: #faf6ec;
+  --border: #141413;
+  --text: #141413;
+  --muted: #5a5852;
+  --accent: #c8102e;
+  --danger: #b42318;
+  --ok: #197c36;
+  --warn: #8a5a00;
+  --font-sans: 'Inter Tight', system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}

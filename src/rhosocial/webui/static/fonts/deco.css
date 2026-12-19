@@ -1,0 +1,9 @@
+/* src/rhosocial/webui/static/fonts/deco.css
+   Deco: Abril Fatface display over Josefin Sans.
+   Only font variables are set; the display metrics of the source pack
+   (weight, tracking, leading) are not tokens in this system. */
+
+:root[data-font="deco"] {
+  --font-sans: 'Abril Fatface', "Noto Serif", serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}

@@ -1,0 +1,20 @@
+/* src/rhosocial/webui/static/themes/noir.css
+   Noir: art-deco noir: pure black, champagne gold and a serif display.
+   Only tokens are set here; components consume them unchanged. */
+
+:root[data-theme="noir"] {
+  color-scheme: dark;
+  --bg: #0a0807;
+  --surface: #0f0d0b;
+  --border: rgba(212, 166, 74, 0.22);
+  --text: #f0e5cc;
+  --muted: #a39278;
+  --accent: #d4a64a;
+  --danger: #ff7b72;
+  --ok: #56d364;
+  --warn: #e3b341;
+  --on-accent: #000000;
+  --on-danger: #000000;
+  --font-sans: 'Inter Tight', system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}

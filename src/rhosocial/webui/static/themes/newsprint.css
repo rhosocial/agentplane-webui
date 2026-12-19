@@ -1,0 +1,18 @@
+/* src/rhosocial/webui/static/themes/newsprint.css
+   Newsprint: high-contrast tabloid newsprint with one breaking-news red.
+   Only tokens are set here; components consume them unchanged. */
+
+:root[data-theme="newsprint"] {
+  color-scheme: light;
+  --bg: #f2eee5;
+  --surface: #f9f5ec;
+  --border: #0a0a0a;
+  --text: #0a0a0a;
+  --muted: #333333;
+  --accent: #d62828;
+  --danger: #b42318;
+  --ok: #197c36;
+  --warn: #8a5a00;
+  --font-sans: 'Fraunces', Georgia, "Noto Serif", serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}

@@ -1,0 +1,9 @@
+/* src/rhosocial/webui/static/fonts/gloock.css
+   Gloock: Gloock display over Inter Tight.
+   Only font variables are set; the display metrics of the source pack
+   (weight, tracking, leading) are not tokens in this system. */
+
+:root[data-font="gloock"] {
+  --font-sans: 'Gloock', 'Fraunces', "Noto Serif", serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}

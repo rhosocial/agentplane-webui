@@ -1,0 +1,21 @@
+/* src/rhosocial/webui/static/themes/blueprint.css
+   Blueprint: navy drafting paper with cyan lines.
+   Only tokens are set here; components consume them unchanged. */
+
+:root[data-theme="blueprint"] {
+  color-scheme: dark;
+  --bg: #0e2340;
+  --surface: #122b4a;
+  --border: rgba(79, 213, 255, 0.18);
+  --text: #e6f4ff;
+  --muted: #8bb0d4;
+  --accent: #4fd5ff;
+  --danger: #ff7b72;
+  --ok: #56d364;
+  --warn: #e3b341;
+  --on-accent: #000000;
+  --on-danger: #000000;
+  --font-sans:
+    'Space Grotesk', system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}

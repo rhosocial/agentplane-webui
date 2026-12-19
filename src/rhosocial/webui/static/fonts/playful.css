@@ -1,0 +1,9 @@
+/* src/rhosocial/webui/static/fonts/playful.css
+   Playful: Caveat display over Inter Tight.
+   Only font variables are set; the display metrics of the source pack
+   (weight, tracking, leading) are not tokens in this system. */
+
+:root[data-font="playful"] {
+  --font-sans: 'Caveat', 'Comic Sans MS', cursive;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}

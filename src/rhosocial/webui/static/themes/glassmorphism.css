@@ -1,0 +1,19 @@
+/* src/rhosocial/webui/static/themes/glassmorphism.css
+   Glassmorphism: frosted glass: translucent white cards over a cool grey field.
+   Only tokens are set here; components consume them unchanged. */
+
+:root[data-theme="glassmorphism"] {
+  color-scheme: light;
+  --bg: #eef0f5;
+  --surface: rgba(255, 255, 255, 0.55);
+  --border: rgba(99, 102, 241, 0.12);
+  --text: #1a1c2b;
+  --muted: #5a5e76;
+  --accent: #6366f1;
+  --danger: #b42318;
+  --ok: #197c36;
+  --warn: #8a5a00;
+  --on-accent: #000000;
+  --font-sans: 'Inter Tight', system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}

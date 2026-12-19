@@ -1,0 +1,9 @@
+/* src/rhosocial/webui/static/fonts/tight.css
+   Tight Sans: Inter Tight for text and display.
+   Only font variables are set; the display metrics of the source pack
+   (weight, tracking, leading) are not tokens in this system. */
+
+:root[data-font="tight"] {
+  --font-sans: 'Inter Tight', system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}

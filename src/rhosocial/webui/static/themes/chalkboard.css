@@ -1,0 +1,20 @@
+/* src/rhosocial/webui/static/themes/chalkboard.css
+   Chalkboard: dusty classroom blackboard with chalk writing.
+   Only tokens are set here; components consume them unchanged. */
+
+:root[data-theme="chalkboard"] {
+  color-scheme: dark;
+  --bg: #2f4a3c;
+  --surface: #355842;
+  --border: rgba(245, 241, 232, 0.25);
+  --text: #f5f1e8;
+  --muted: #b8b2a0;
+  --accent: #f9e68c;
+  --danger: #ff938b;
+  --ok: #56d364;
+  --warn: #e3b341;
+  --on-accent: #000000;
+  --on-danger: #000000;
+  --font-sans: 'Kalam', 'Comic Sans MS', cursive;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}

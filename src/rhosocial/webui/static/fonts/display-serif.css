@@ -1,0 +1,9 @@
+/* src/rhosocial/webui/static/fonts/display-serif.css
+   Display Serif: Cormorant Garamond headings over Inter Tight.
+   Only font variables are set; the display metrics of the source pack
+   (weight, tracking, leading) are not tokens in this system. */
+
+:root[data-font="display-serif"] {
+  --font-sans: 'Cormorant Garamond', 'Fraunces', "Noto Serif", serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}

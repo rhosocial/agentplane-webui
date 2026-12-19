@@ -1,0 +1,19 @@
+/* src/rhosocial/webui/static/themes/solarpunk.css
+   Solarpunk: optimistic earthy-tech: wheat cream, sage, marigold and terracotta.
+   Only tokens are set here; components consume them unchanged. */
+
+:root[data-theme="solarpunk"] {
+  color-scheme: light;
+  --bg: #f4edd9;
+  --surface: #faf5e4;
+  --border: rgba(31, 48, 32, 0.14);
+  --text: #1f3020;
+  --muted: #5c6b4f;
+  --accent: #3f6745;
+  --danger: #b42318;
+  --ok: #197c36;
+  --warn: #8a5a00;
+  --font-sans:
+    'Space Grotesk', system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}

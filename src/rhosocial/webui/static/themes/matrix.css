@@ -1,0 +1,20 @@
+/* src/rhosocial/webui/static/themes/matrix.css
+   Matrix: hacker green on pure black.
+   Only tokens are set here; components consume them unchanged. */
+
+:root[data-theme="matrix"] {
+  color-scheme: dark;
+  --bg: #000000;
+  --surface: #030603;
+  --border: rgba(0, 255, 65, 0.22);
+  --text: #00ff41;
+  --muted: #00b82e;
+  --accent: #39ff14;
+  --danger: #ff7b72;
+  --ok: #56d364;
+  --warn: #e3b341;
+  --on-accent: #000000;
+  --on-danger: #000000;
+  --font-sans: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}

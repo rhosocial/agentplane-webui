@@ -1,0 +1,19 @@
+/* src/rhosocial/webui/static/themes/anderson.css
+   Anderson: warm pastel palette of butter cream, dusty pink, mint and marigold.
+   Only tokens are set here; components consume them unchanged. */
+
+:root[data-theme="anderson"] {
+  color-scheme: light;
+  --bg: #f6e9cd;
+  --surface: #fcf2dc;
+  --border: rgba(43, 59, 80, 0.14);
+  --text: #2b3b50;
+  --muted: #5e6f80;
+  --accent: #b66e79;
+  --danger: #b42318;
+  --ok: #197a35;
+  --warn: #8a5a00;
+  --on-accent: #000000;
+  --font-sans: 'Inter Tight', system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}

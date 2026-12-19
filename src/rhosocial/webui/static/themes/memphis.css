@@ -1,0 +1,20 @@
+/* src/rhosocial/webui/static/themes/memphis.css
+   Memphis: 1980s Memphis white canvas with bold geometric accents.
+   Only tokens are set here; components consume them unchanged. */
+
+:root[data-theme="memphis"] {
+  color-scheme: light;
+  --bg: #fefefe;
+  --surface: #ffffff;
+  --border: #0a0a0a;
+  --text: #0a0a0a;
+  --muted: #444444;
+  --accent: #ec407a;
+  --danger: #b42318;
+  --ok: #1a7f37;
+  --warn: #8a5a00;
+  --on-accent: #000000;
+  --font-sans:
+    'Space Grotesk', system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}

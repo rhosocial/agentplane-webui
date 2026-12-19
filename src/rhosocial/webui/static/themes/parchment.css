@@ -1,0 +1,18 @@
+/* src/rhosocial/webui/static/themes/parchment.css
+   Parchment: medieval manuscript: aged parchment, brown ink and serif.
+   Only tokens are set here; components consume them unchanged. */
+
+:root[data-theme="parchment"] {
+  color-scheme: light;
+  --bg: #f5e6c8;
+  --surface: #fbf3e4;
+  --border: rgba(59, 36, 19, 0.14);
+  --text: #3b2413;
+  --muted: #7a5c3e;
+  --accent: #8b4513;
+  --danger: #b42318;
+  --ok: #187734;
+  --warn: #8a5a00;
+  --font-sans: 'EB Garamond', 'Cormorant Garamond', "Noto Serif", serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}

@@ -1,0 +1,21 @@
+/* src/rhosocial/webui/static/themes/tokyo.css
+   Tokyo: flat deep blue-purple Tokyo Night palette with vivid syntax accents.
+   Only tokens are set here; components consume them unchanged. */
+
+:root[data-theme="tokyo"] {
+  color-scheme: dark;
+  --bg: #1a1b26;
+  --surface: #24283b;
+  --border: #292e42;
+  --text: #c0caf5;
+  --muted: #7982a9;
+  --accent: #7aa2f7;
+  --danger: #ff7b72;
+  --ok: #56d364;
+  --warn: #e3b341;
+  --on-accent: #000000;
+  --on-danger: #000000;
+  --font-sans:
+    'Space Grotesk', system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}

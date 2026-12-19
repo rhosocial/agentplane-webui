@@ -1,0 +1,18 @@
+/* src/rhosocial/webui/static/themes/sumi.css
+   Sumi: rice paper, sumi ink and a hinomaru seal red.
+   Only tokens are set here; components consume them unchanged. */
+
+:root[data-theme="sumi"] {
+  color-scheme: light;
+  --bg: #f0e8d4;
+  --surface: #f6f0df;
+  --border: rgba(30, 25, 20, 0.18);
+  --text: #1e1914;
+  --muted: #5f574a;
+  --accent: #a9261f;
+  --danger: #b42318;
+  --ok: #187734;
+  --warn: #8a5a00;
+  --font-sans: 'Newsreader', Georgia, "Noto Serif", serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}

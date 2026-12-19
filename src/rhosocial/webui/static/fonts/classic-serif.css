@@ -1,0 +1,9 @@
+/* src/rhosocial/webui/static/fonts/classic-serif.css
+   Classic Serif: EB Garamond throughout.
+   Only font variables are set; the display metrics of the source pack
+   (weight, tracking, leading) are not tokens in this system. */
+
+:root[data-font="classic-serif"] {
+  --font-sans: 'EB Garamond', Georgia, "Noto Serif", serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
