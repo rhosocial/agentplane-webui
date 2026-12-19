@@ -45,8 +45,8 @@ export class WebGLViewport {
     this.materials = new Map();
     this.assets = new Map();
     this.effects = { bloom: 0, glow: 0, drift: 0, outline: false, noise: false };
-    this.idleTime = 0;
     this.particleClock = 0;
+    this.lastOrbit = null;
     this.turntable = false;
     this.needsRender = true;
     this.width = 0;
@@ -201,8 +201,8 @@ export class WebGLViewport {
     const reduced = this.reducedMotion.matches;
     const delta = Math.min(this.clock.getDelta(), 0.05);
     if (!reduced) {
-      // Idle animation: a gentle stage sway and the particle drift.
-      this.idleTime += delta;
+      // Idle animation: the particle drift. The room itself never turns;
+      // orbiting is always the camera moving around it.
       this.particleClock += delta * (0.5 + this.effects.drift * 2);
       this.updateParticles();
       this.updateNoise();
@@ -223,8 +223,16 @@ export class WebGLViewport {
         entry.light.intensity = entry.baseIntensity * lightScale;
       }
     });
-    const sway = this.reducedMotion.matches ? 0 : Math.sin(this.idleTime * 0.5) * 0.04;
-    this.stage.rotation.y = THREE.MathUtils.degToRad(Number(view.orbit) || 0) + sway;
+    // The stage stays axis-aligned with the grid. The timeline's camera track
+    // is applied as a delta orbit of the camera around the target, so a user
+    // orbit is never overwritten and the room never turns under the grid.
+    const orbit = Number(view.orbit) || 0;
+    if (this.lastOrbit === null) {
+      this.lastOrbit = orbit;
+    } else if (Math.abs(orbit - this.lastOrbit) > 1e-3) {
+      this.orbit(orbit - this.lastOrbit, 0);
+      this.lastOrbit = orbit;
+    }
   }
 
   // ---- store mirror -------------------------------------------------------
@@ -640,6 +648,7 @@ export class WebGLViewport {
     this.camera.position.fromArray(WebGLViewport.CAMERA_HOME.position);
     this.controls.target.fromArray(WebGLViewport.CAMERA_HOME.target);
     this.controls.update();
+    this.lastOrbit = null;
     this.needsRender = true;
   }
 
@@ -652,6 +661,7 @@ export class WebGLViewport {
     this.camera.position.set(extent * 0.8, extent * 1.7, extent * 1.0);
     this.controls.target.set(0, Math.min(0.6, height * 0.25), 0);
     this.controls.update();
+    this.lastOrbit = null;
     this.needsRender = true;
   }
 
