@@ -1,0 +1,32 @@
+/* src/rhosocial/webui/static/css/30-primitives/scheme-toggle.css
+   The cycling scheme button that replaces the scheme select. It shows the
+   current value (icon plus label) and is a plain button, so Enter and Space
+   both work. */
+
+.scheme-toggle {
+  display: inline-flex;
+  gap: 0.3rem;
+  align-items: center;
+  padding: 0.15rem 0.5rem;
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.scheme-toggle:hover {
+  border-color: var(--muted);
+}
+
+.scheme-toggle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.scheme-toggle__icon {
+  font-size: 1rem;
+  line-height: 1;
+}
