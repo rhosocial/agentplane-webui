@@ -1,0 +1,99 @@
+/* src/rhosocial/webui/static/css/40-composites/elicitation.css
+   Structured questions from a server: schema-driven forms, URL consent,
+   clarifications and confirmations. The server supplies the text; the
+   actions are always accept/decline/cancel or allow/deny. */
+
+.elicitation {
+  padding: var(--space-3) var(--space-4);
+  border: var(--border-width) solid var(--border);
+  border-inline-start-width: 4px;
+  border-inline-start-color: var(--accent);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  margin-block: var(--space-2);
+}
+
+.elicitation__message {
+  margin-block: 0 var(--space-2);
+  font-weight: 600;
+}
+
+.elicitation__form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.elicitation__field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.elicitation__field > label {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.elicitation__hint {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.elicitation__error {
+  margin: 0;
+  color: var(--danger);
+  font-size: 0.8rem;
+}
+
+.elicitation__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-block-start: var(--space-2);
+}
+
+.elicitation__origin {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--warn);
+  overflow-wrap: anywhere;
+}
+
+.elicitation[data-state="resolved"] .elicitation__actions {
+  display: none;
+}
+
+.elicitation[data-state="declined"] {
+  border-inline-start-color: var(--muted);
+  opacity: 0.75;
+}
+
+.clarify__options {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin-block: var(--space-2);
+  padding: 0;
+  border: 0;
+}
+
+.confirm-card {
+  padding: var(--space-3) var(--space-4);
+  border: var(--border-width) solid var(--warn);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  margin-block: var(--space-2);
+}
+
+.confirm-card__target {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  overflow-wrap: anywhere;
+}
+
+.confirm-card__meta {
+  color: var(--muted);
+  font-size: 0.8rem;
+}

@@ -1,0 +1,89 @@
+/* src/rhosocial/webui/static/css/50-patterns/preview.css
+   In-conversation previews: markdown, diff, image, video and audio. Every
+   preview is untrusted content; HTML never renders here (it belongs in the
+   sandboxed artifact iframe). Media never autoplays. */
+
+.preview {
+  overflow: hidden;
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  margin-block: var(--space-2);
+}
+
+.preview__head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-1) var(--space-3);
+  border-block-end: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.preview__body {
+  padding: var(--space-3);
+  overflow: auto;
+  max-block-size: 32rem;
+}
+
+.preview__media {
+  display: block;
+  max-inline-size: 100%;
+  max-block-size: 24rem;
+  margin: 0;
+}
+
+.preview__caption {
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  border-block-start: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.preview__transcript {
+  padding: 0 var(--space-3) var(--space-2);
+}
+
+.preview__transcript > summary {
+  color: var(--muted);
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.preview__transcript p {
+  margin: var(--space-1) 0 0;
+  font-size: 0.85rem;
+}
+
+.diff {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+
+.diff__line {
+  display: block;
+  padding-inline: var(--space-2);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.diff__line--add {
+  background: color-mix(in srgb, var(--ok) 14%, transparent);
+}
+
+.diff__line--remove {
+  background: color-mix(in srgb, var(--danger) 14%, transparent);
+}
+
+.diff__gutter {
+  display: inline-block;
+  inline-size: 2.5rem;
+  color: var(--muted);
+  user-select: none;
+}

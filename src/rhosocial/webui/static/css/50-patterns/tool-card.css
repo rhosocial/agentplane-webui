@@ -1,0 +1,98 @@
+/* src/rhosocial/webui/static/css/50-patterns/tool-card.css
+   Tool, MCP and skill calls share one card. The kind is a badge, the state is
+   text plus colour, and the arguments and result are collapsible plain text. */
+
+.tool-card {
+  overflow: hidden;
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  margin-block: var(--space-2);
+}
+
+.tool-card__head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  align-items: center;
+  padding: var(--space-2) var(--space-3);
+}
+
+.tool-card__name {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.tool-card__state {
+  margin-inline-start: auto;
+}
+
+.tool-card__body {
+  padding: 0 var(--space-3) var(--space-2);
+}
+
+.tool-card__label {
+  margin: var(--space-1) 0 0;
+  color: var(--muted);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.tool-card__args,
+.tool-card__result {
+  margin: 0;
+  font-size: 0.8rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.tool-card__args {
+  color: var(--muted);
+}
+
+.tool-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  padding: 0 var(--space-3) var(--space-3);
+}
+
+.tool-card[data-state="awaiting-approval"] {
+  border-color: var(--warn);
+}
+
+.tool-card[data-state="denied"],
+.tool-card[data-state="failed"] {
+  border-color: var(--danger);
+}
+
+.tool-card[data-state="running"] .tool-card__state::before {
+  content: "";
+  display: inline-block;
+  inline-size: 0.6rem;
+  block-size: 0.6rem;
+  margin-inline-end: 0.3rem;
+  border: 2px solid currentColor;
+  border-block-start-color: transparent;
+  border-radius: var(--radius-pill);
+  animation: webui-spin 700ms linear infinite;
+}
+
+.tool-card__details {
+  padding: 0 var(--space-3);
+}
+
+.tool-card__details > summary {
+  padding-block: var(--space-1);
+  color: var(--muted);
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tool-card[data-state="running"] .tool-card__state::before {
+    animation: none;
+  }
+}

@@ -9,6 +9,8 @@ import { WebUiTabs } from "../src/rhosocial/webui/static/js/tabs.js";
 import { WebUiToast } from "../src/rhosocial/webui/static/js/toast.js";
 import { WebUiTooltip } from "../src/rhosocial/webui/static/js/tooltip.js";
 
+import { LANGUAGES } from "./languages.js";
+
 // demo/demo.js
 // Scenario gallery behaviour. Every user-visible string is named by a key in
 // the markup and translated by WebUiI18n; the conversation demo is configured
@@ -17,34 +19,6 @@ import { WebUiTooltip } from "../src/rhosocial/webui/static/js/tooltip.js";
 // same configured answer over SSE; without it the page replays it locally.
 (() => {
   "use strict";
-
-  // Endonyms are data: a language names itself the same way in every locale.
-  const LANGUAGES = [
-    { tag: "zh-CN", dir: "ltr", name: "简体中文" },
-    { tag: "en", dir: "ltr", name: "English" },
-    { tag: "ja", dir: "ltr", name: "日本語" },
-    { tag: "de", dir: "ltr", name: "Deutsch" },
-    { tag: "fr", dir: "ltr", name: "Français" },
-    { tag: "ko", dir: "ltr", name: "한국어" },
-    { tag: "pt", dir: "ltr", name: "Português" },
-    { tag: "nl", dir: "ltr", name: "Nederlands" },
-    { tag: "it", dir: "ltr", name: "Italiano" },
-    { tag: "ru", dir: "ltr", name: "Русский" },
-    { tag: "es", dir: "ltr", name: "Español" },
-    { tag: "tr", dir: "ltr", name: "Türkçe" },
-    { tag: "el", dir: "ltr", name: "Ελληνικά" },
-    { tag: "ar", dir: "rtl", name: "العربية" },
-    { tag: "hi", dir: "ltr", name: "हिन्दी" },
-    { tag: "id", dir: "ltr", name: "Bahasa Indonesia" },
-    { tag: "vi", dir: "ltr", name: "Tiếng Việt" },
-    { tag: "pl", dir: "ltr", name: "Polski" },
-    { tag: "th", dir: "ltr", name: "ไทย" },
-    { tag: "uk", dir: "ltr", name: "Українська" },
-    { tag: "fa", dir: "rtl", name: "فارسی" },
-    { tag: "bn", dir: "ltr", name: "বাংলা" },
-    { tag: "ro", dir: "ltr", name: "Română" },
-    { tag: "cs", dir: "ltr", name: "Čeština" },
-  ];
 
   // ---- i18n ---------------------------------------------------------------
   const i18n = new WebUiI18n({

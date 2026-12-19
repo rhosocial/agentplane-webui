@@ -104,6 +104,11 @@
   box-sizing: border-box;
 }
 
+/* A hidden attribute must win over a component's own display value. */
+[hidden] {
+  display: none !important;
+}
+
 html {
   font-family: var(--font-sans);
 }
@@ -1255,6 +1260,67 @@ kbd {
   align-items: center;
 }
 
+/* ---- css/40-composites/conversation.css ---- */
+/* src/rhosocial/webui/static/css/40-composites/conversation.css
+   A conversation switcher: a list of sessions with a title and metadata.
+   The active item uses aria-current, not only a class. */
+
+.conversation-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.conversation-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  inline-size: 100%;
+  padding: var(--space-2) var(--space-3);
+  border: var(--border-width) solid transparent;
+  border-radius: var(--radius-control);
+  background: none;
+  color: var(--text);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.conversation-item:hover {
+  background: var(--bg);
+}
+
+.conversation-item[aria-current="true"],
+.conversation-item.is-active {
+  border-color: var(--border);
+  background: var(--bg);
+}
+
+.conversation-item:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.conversation-item__title {
+  overflow: hidden;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.conversation-item__meta {
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+.conversation-item__badge {
+  margin-inline-start: auto;
+}
+
 /* ---- css/40-composites/dialog.css ---- */
 /* src/rhosocial/webui/static/css/40-composites/dialog.css
    A modal on top of the native <dialog> element, so Escape, the top layer
@@ -1355,6 +1421,107 @@ kbd {
   .disclosure > summary::after {
     transition: none;
   }
+}
+
+/* ---- css/40-composites/elicitation.css ---- */
+/* src/rhosocial/webui/static/css/40-composites/elicitation.css
+   Structured questions from a server: schema-driven forms, URL consent,
+   clarifications and confirmations. The server supplies the text; the
+   actions are always accept/decline/cancel or allow/deny. */
+
+.elicitation {
+  padding: var(--space-3) var(--space-4);
+  border: var(--border-width) solid var(--border);
+  border-inline-start-width: 4px;
+  border-inline-start-color: var(--accent);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  margin-block: var(--space-2);
+}
+
+.elicitation__message {
+  margin-block: 0 var(--space-2);
+  font-weight: 600;
+}
+
+.elicitation__form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.elicitation__field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.elicitation__field > label {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.elicitation__hint {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.elicitation__error {
+  margin: 0;
+  color: var(--danger);
+  font-size: 0.8rem;
+}
+
+.elicitation__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-block-start: var(--space-2);
+}
+
+.elicitation__origin {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--warn);
+  overflow-wrap: anywhere;
+}
+
+.elicitation[data-state="resolved"] .elicitation__actions {
+  display: none;
+}
+
+.elicitation[data-state="declined"] {
+  border-inline-start-color: var(--muted);
+  opacity: 0.75;
+}
+
+.clarify__options {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin-block: var(--space-2);
+  padding: 0;
+  border: 0;
+}
+
+.confirm-card {
+  padding: var(--space-3) var(--space-4);
+  border: var(--border-width) solid var(--warn);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  margin-block: var(--space-2);
+}
+
+.confirm-card__target {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  overflow-wrap: anywhere;
+}
+
+.confirm-card__meta {
+  color: var(--muted);
+  font-size: 0.8rem;
 }
 
 /* ---- css/40-composites/empty.css ---- */
@@ -1571,6 +1738,113 @@ kbd {
   background: var(--bg);
   color: var(--text);
   font-weight: 600;
+}
+
+/* ---- css/40-composites/references.css ---- */
+/* src/rhosocial/webui/static/css/40-composites/references.css
+   References attached to a prompt: the chips above the composer and the
+   @ mention list. A reference is a handle (artifact id, version, selection),
+   never a copy of the content. */
+
+.composer-references {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  padding: var(--space-2) var(--space-3) 0;
+}
+
+.reference-chip {
+  display: inline-flex;
+  gap: 0.3rem;
+  align-items: center;
+  max-inline-size: 100%;
+  padding: 0.1rem 0.3rem 0.1rem 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  background: var(--bg);
+  font-size: 0.8rem;
+}
+
+.reference-chip--stale {
+  border-color: var(--warn);
+}
+
+.reference-chip--missing {
+  border-color: var(--danger);
+  opacity: 0.7;
+}
+
+.reference-chip__title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.reference-chip__meta {
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+.reference-chip__remove {
+  display: inline-grid;
+  place-items: center;
+  inline-size: 1rem;
+  block-size: 1rem;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.reference-chip__remove:hover {
+  background: var(--border);
+}
+
+.mentions {
+  position: absolute;
+  inset-block-end: 100%;
+  inset-inline-start: var(--space-3);
+  z-index: 20;
+  min-inline-size: 12rem;
+  max-block-size: 14rem;
+  overflow-y: auto;
+  padding: var(--space-1);
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  box-shadow: var(--shadow-md);
+}
+
+.mentions[hidden] {
+  display: none;
+}
+
+.mention {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  inline-size: 100%;
+  padding: var(--space-1) var(--space-2);
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.mention:hover,
+.mention[aria-selected="true"] {
+  background: var(--bg);
+}
+
+.mention__kind {
+  margin-inline-start: auto;
+  color: var(--muted);
+  font-size: 0.75rem;
 }
 
 /* ---- css/40-composites/stat.css ---- */
@@ -1910,6 +2184,217 @@ kbd {
   font-size: 0.85rem;
 }
 
+/* ---- css/50-patterns/chat-parts.css ---- */
+/* src/rhosocial/webui/static/css/50-patterns/chat-parts.css
+   The remaining message parts and the small affordances around a message:
+   thinking, usage, feedback, artifact cards, receipts, delegated links,
+   permission and error notices, and the empty state. */
+
+.part {
+  margin-block: var(--space-2);
+}
+
+.part:first-child {
+  margin-block-start: 0;
+}
+
+.part:last-child {
+  margin-block-end: 0;
+}
+
+/* ---- thinking ------------------------------------------------------------ */
+.part--thinking {
+  padding-inline-start: var(--space-3);
+  border-inline-start: 2px solid var(--border);
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.thinking__summary {
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.thinking__summary::marker {
+  color: var(--muted);
+}
+
+.thinking__body {
+  margin-block-start: var(--space-1);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.thinking__shimmer {
+  background: linear-gradient(90deg, var(--muted), var(--text), var(--muted));
+  background-size: 200% 100%;
+  background-clip: text;
+  color: transparent;
+  animation: webui-shimmer 1.6s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .thinking__shimmer {
+    animation: none;
+    background: none;
+    color: var(--muted);
+  }
+}
+
+/* ---- message meta -------------------------------------------------------- */
+.message__references {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  margin-block: var(--space-1);
+}
+
+.message__footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  align-items: center;
+  margin-block-start: var(--space-1);
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+.feedback {
+  display: inline-flex;
+  gap: var(--space-1);
+}
+
+.feedback button {
+  padding: 0 0.3rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.feedback button[aria-pressed="true"] {
+  border-color: var(--border);
+  color: var(--text);
+}
+
+/* ---- artifact card ------------------------------------------------------- */
+.artifact-card {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  align-items: center;
+  padding: var(--space-2) var(--space-3);
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  margin-block: var(--space-2);
+}
+
+.artifact-card__title {
+  font-weight: 600;
+}
+
+.artifact-card__meta {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.artifact-card__actions {
+  display: flex;
+  gap: var(--space-1);
+  margin-inline-start: auto;
+}
+
+/* ---- receipt ------------------------------------------------------------- */
+.receipt {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius-card);
+  margin-block: var(--space-2);
+  font-size: 0.8rem;
+}
+
+.receipt dt {
+  color: var(--muted);
+}
+
+.receipt dd {
+  margin: 0;
+  font-weight: 600;
+}
+
+/* ---- delegated link ------------------------------------------------------ */
+.delegated {
+  padding: var(--space-3);
+  border: var(--border-width) solid var(--border);
+  border-inline-start: 4px solid var(--accent);
+  border-radius: var(--radius-card);
+  margin-block: var(--space-2);
+}
+
+.delegated__origin {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  overflow-wrap: anywhere;
+}
+
+.delegated__note {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.delegated__countdown {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---- permission and error ------------------------------------------------ */
+.permission-card {
+  padding: var(--space-2) var(--space-3);
+  border: var(--border-width) solid var(--danger);
+  border-radius: var(--radius-card);
+  background: color-mix(in srgb, var(--danger) 8%, transparent);
+  margin-block: var(--space-2);
+  font-size: 0.85rem;
+}
+
+.error-card {
+  padding: var(--space-2) var(--space-3);
+  border: var(--border-width) solid var(--danger);
+  border-radius: var(--radius-card);
+  background: color-mix(in srgb, var(--danger) 8%, transparent);
+  margin-block: var(--space-2);
+  font-size: 0.85rem;
+}
+
+.error-card__code {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+}
+
+/* ---- empty state --------------------------------------------------------- */
+.chat-empty {
+  margin-block: auto;
+  padding: var(--space-6) var(--space-4);
+  color: var(--muted);
+  text-align: center;
+}
+
+.chat-empty__title {
+  margin-block: 0 var(--space-1);
+  color: var(--text);
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.chat-empty[hidden] {
+  display: none;
+}
+
 /* ---- css/50-patterns/chat.css ---- */
 /* src/rhosocial/webui/static/css/50-patterns/chat.css
    Tessera conversation surface: the message list, the streaming cursor and
@@ -2120,6 +2605,197 @@ kbd {
 
 [data-copied="true"] {
   color: var(--ok);
+}
+
+/* ---- css/50-patterns/preview.css ---- */
+/* src/rhosocial/webui/static/css/50-patterns/preview.css
+   In-conversation previews: markdown, diff, image, video and audio. Every
+   preview is untrusted content; HTML never renders here (it belongs in the
+   sandboxed artifact iframe). Media never autoplays. */
+
+.preview {
+  overflow: hidden;
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  margin-block: var(--space-2);
+}
+
+.preview__head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-1) var(--space-3);
+  border-block-end: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.preview__body {
+  padding: var(--space-3);
+  overflow: auto;
+  max-block-size: 32rem;
+}
+
+.preview__media {
+  display: block;
+  max-inline-size: 100%;
+  max-block-size: 24rem;
+  margin: 0;
+}
+
+.preview__caption {
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  border-block-start: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.preview__transcript {
+  padding: 0 var(--space-3) var(--space-2);
+}
+
+.preview__transcript > summary {
+  color: var(--muted);
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.preview__transcript p {
+  margin: var(--space-1) 0 0;
+  font-size: 0.85rem;
+}
+
+.diff {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+
+.diff__line {
+  display: block;
+  padding-inline: var(--space-2);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.diff__line--add {
+  background: color-mix(in srgb, var(--ok) 14%, transparent);
+}
+
+.diff__line--remove {
+  background: color-mix(in srgb, var(--danger) 14%, transparent);
+}
+
+.diff__gutter {
+  display: inline-block;
+  inline-size: 2.5rem;
+  color: var(--muted);
+  user-select: none;
+}
+
+/* ---- css/50-patterns/tool-card.css ---- */
+/* src/rhosocial/webui/static/css/50-patterns/tool-card.css
+   Tool, MCP and skill calls share one card. The kind is a badge, the state is
+   text plus colour, and the arguments and result are collapsible plain text. */
+
+.tool-card {
+  overflow: hidden;
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  margin-block: var(--space-2);
+}
+
+.tool-card__head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  align-items: center;
+  padding: var(--space-2) var(--space-3);
+}
+
+.tool-card__name {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.tool-card__state {
+  margin-inline-start: auto;
+}
+
+.tool-card__body {
+  padding: 0 var(--space-3) var(--space-2);
+}
+
+.tool-card__label {
+  margin: var(--space-1) 0 0;
+  color: var(--muted);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.tool-card__args,
+.tool-card__result {
+  margin: 0;
+  font-size: 0.8rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.tool-card__args {
+  color: var(--muted);
+}
+
+.tool-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  padding: 0 var(--space-3) var(--space-3);
+}
+
+.tool-card[data-state="awaiting-approval"] {
+  border-color: var(--warn);
+}
+
+.tool-card[data-state="denied"],
+.tool-card[data-state="failed"] {
+  border-color: var(--danger);
+}
+
+.tool-card[data-state="running"] .tool-card__state::before {
+  content: "";
+  display: inline-block;
+  inline-size: 0.6rem;
+  block-size: 0.6rem;
+  margin-inline-end: 0.3rem;
+  border: 2px solid currentColor;
+  border-block-start-color: transparent;
+  border-radius: var(--radius-pill);
+  animation: webui-spin 700ms linear infinite;
+}
+
+.tool-card__details {
+  padding: 0 var(--space-3);
+}
+
+.tool-card__details > summary {
+  padding-block: var(--space-1);
+  color: var(--muted);
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tool-card[data-state="running"] .tool-card__state::before {
+    animation: none;
+  }
 }
 
 }

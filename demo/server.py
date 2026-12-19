@@ -22,6 +22,8 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 
+from chat_backend import ChatBackend
+
 ROOT = Path(__file__).resolve().parents[1]
 HOST = "127.0.0.1"
 PORT = 8765
@@ -80,6 +82,11 @@ class DemoHandler(BaseHTTPRequestHandler):
     def do_GET(self) -> None:  # noqa: N802 - http.server's method name
         parsed = urlparse(self.path)
         path = parsed.path
+        if path.startswith("/chat/api/"):
+            if self.chat_backend().handle_get(self, path):
+                return
+            self.send_error(404)
+            return
         if path == "/demo/health":
             self.send_json({"status": "ok", "sse": True})
             return
@@ -88,6 +95,21 @@ class DemoHandler(BaseHTTPRequestHandler):
             self.stream(language)
             return
         self.serve_static(path)
+
+    def do_POST(self) -> None:  # noqa: N802 - http.server's method name
+        path = urlparse(self.path).path
+        if not path.startswith("/chat/api/"):
+            self.send_error(404)
+            return
+        payload = ChatBackend.read_json(self)
+        if payload is None:
+            ChatBackend.send_json(self, 400, {"error": "invalid_body"})
+            return
+        self.chat_backend().handle_post(self, path, payload)
+
+    def chat_backend(self) -> ChatBackend:
+        """The chat backend owned by this server instance."""
+        return self.server.chat  # type: ignore[attr-defined]
 
     def send_json(self, payload: dict[str, object]) -> None:
         body = json.dumps(payload).encode()
@@ -140,12 +162,16 @@ class DemoHandler(BaseHTTPRequestHandler):
         """Keep the demo console quiet; the browser devtools show requests."""
 
 
-class DemoServer:
-    """The threaded HTTP server the demo runs on."""
+class DemoServer(ThreadingHTTPServer):
+    """The threaded HTTP server the demo runs on, with the chat backend."""
+
+    def __init__(self, address: tuple[str, int], handler: type[BaseHTTPRequestHandler]) -> None:
+        super().__init__(address, handler)
+        self.chat = ChatBackend()
 
     @classmethod
-    def create(cls, host: str = HOST, port: int = PORT) -> ThreadingHTTPServer:
-        return ThreadingHTTPServer((host, port), DemoHandler)
+    def create(cls, host: str = HOST, port: int = PORT) -> DemoServer:
+        return cls((host, port), DemoHandler)
 
     @classmethod
     def run(cls, host: str = HOST, port: int = PORT) -> None:

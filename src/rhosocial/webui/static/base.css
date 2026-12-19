@@ -9,6 +9,11 @@
   box-sizing: border-box;
 }
 
+/* A hidden attribute must win over a component's own display value. */
+[hidden] {
+  display: none !important;
+}
+
 html {
   font-family: var(--font-sans);
 }

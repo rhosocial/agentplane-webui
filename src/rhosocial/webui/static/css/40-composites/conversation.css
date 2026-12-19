@@ -1,0 +1,59 @@
+/* src/rhosocial/webui/static/css/40-composites/conversation.css
+   A conversation switcher: a list of sessions with a title and metadata.
+   The active item uses aria-current, not only a class. */
+
+.conversation-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.conversation-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  inline-size: 100%;
+  padding: var(--space-2) var(--space-3);
+  border: var(--border-width) solid transparent;
+  border-radius: var(--radius-control);
+  background: none;
+  color: var(--text);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.conversation-item:hover {
+  background: var(--bg);
+}
+
+.conversation-item[aria-current="true"],
+.conversation-item.is-active {
+  border-color: var(--border);
+  background: var(--bg);
+}
+
+.conversation-item:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.conversation-item__title {
+  overflow: hidden;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.conversation-item__meta {
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+.conversation-item__badge {
+  margin-inline-start: auto;
+}

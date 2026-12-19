@@ -1,16 +1,69 @@
 {
-  "message": {
-    "answer": [
-      "chat.demo.answer.intro",
-      "chat.demo.answer.code",
-      "chat.demo.answer.complexity"
-    ]
-  },
-  "artifact": {
-    "versions": [
-      { "id": "v3", "label": "chat.version.latest", "content": "chat.demo.version.v3" },
-      { "id": "v2", "label": "chat.version.v2", "content": "chat.demo.version.v2" },
-      { "id": "v1", "label": "chat.version.v1", "content": "chat.demo.version.v1" }
-    ]
+  "scenarios": {
+    "console": {
+      "turns": [
+        {
+          "blocks": [
+            { "kind": "thinking", "key": "chatdemo.thinking.merge", "chunks": 10 },
+            { "kind": "text", "key": "chatdemo.answer.merge", "chunks": 14 },
+            { "kind": "code", "language": "python", "filename": "merge_intervals.py", "key": "chatdemo.code.merge" },
+            { "kind": "tool", "tool": "tool", "name": "run_tests", "args": { "file": "merge_intervals.py" }, "resultKey": "chatdemo.tool.tests.result", "durationMs": 1200 },
+            { "kind": "preview", "preview": "diff", "titleKey": "chatdemo.diff.title", "key": "chatdemo.diff.merge" },
+            { "kind": "artifact", "id": "merge", "titleKey": "chatdemo.artifact.merge.title", "artifactKind": "code", "language": "python", "contentKey": "chatdemo.code.merge" }
+          ]
+        },
+        {
+          "blocks": [
+            { "kind": "text", "key": "chatdemo.answer.settings", "chunks": 12 },
+            {
+              "kind": "elicitation",
+              "mode": "form",
+              "messageKey": "chatdemo.elicit.connection.message",
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "connection": { "type": "string", "titleKey": "chatdemo.elicit.connection.field", "enum": ["analytics-prod", "billing-prod"], "default": "analytics-prod" },
+                  "window": { "type": "string", "titleKey": "chatdemo.elicit.window.field", "enum": ["7d", "30d", "90d"], "default": "30d" },
+                  "includeArchived": { "type": "boolean", "titleKey": "chatdemo.elicit.archived.field", "descriptionKey": "chatdemo.elicit.archived.hint", "default": false }
+                },
+                "required": ["connection", "window"]
+              }
+            },
+            { "kind": "tool", "tool": "mcp", "server": "nlq", "name": "update_settings", "needsApproval": true, "args": { "connection": "analytics-prod", "window": "30d" }, "resultKey": "chatdemo.tool.settings.result", "durationMs": 900 },
+            { "kind": "preview", "preview": "image", "src": "chat/assets/architecture.svg", "altKey": "chatdemo.image.alt", "captionKey": "chatdemo.image.caption" },
+            { "kind": "preview", "preview": "audio", "src": "chat/assets/chime.wav", "captionKey": "chatdemo.audio.caption", "transcriptKey": "chatdemo.audio.transcript" }
+          ]
+        }
+      ]
+    },
+    "copilot": {
+      "turns": [
+        {
+          "blocks": [
+            { "kind": "clarify", "questionKey": "chatdemo.clarify.window", "multiple": false, "options": [
+              { "value": "7d", "labelKey": "chatdemo.range.7d" },
+              { "value": "30d", "labelKey": "chatdemo.range.30d" },
+              { "value": "90d", "labelKey": "chatdemo.range.90d" }
+            ] },
+            { "kind": "tool", "tool": "mcp", "server": "nlq", "name": "introspect_schema", "args": { "connection": "analytics-prod" }, "resultKey": "chatdemo.tool.introspect.result", "durationMs": 700 },
+            { "kind": "text", "key": "chatdemo.answer.found", "chunks": 10 },
+            { "kind": "tool", "tool": "mcp", "server": "nlq", "name": "run_named_query", "needsApproval": true, "args": { "query": "quarterly-failures", "window": "30d" }, "resultKey": "chatdemo.tool.query.result", "durationMs": 1400 },
+            { "kind": "table", "captionKey": "chatdemo.table.caption", "columnKeys": ["chatdemo.table.subject", "chatdemo.table.status", "chatdemo.table.count"], "rows": [["service-billing", "failed", 18], ["user-2", "failed", 6], ["user-1", "rate_limited", 4]], "total": 28 },
+            { "kind": "receipt", "executionId": "exec_1042", "status": "succeeded", "rows": 3, "latencyMs": 412 },
+            { "kind": "text", "key": "chatdemo.answer.share", "chunks": 8 },
+            { "kind": "confirm", "actionKey": "chatdemo.confirm.save", "target": "saved-query/quarterly-failures", "scope": "analytics-prod", "permissionKey": "chatdemo.perm.analyst" },
+            { "kind": "delegated", "purposeKey": "chatdemo.delegated.purpose", "origin": "nlq.rho.im", "url": "https://nlq.rho.im/delegated/demo", "expiresIn": 300 }
+          ]
+        },
+        {
+          "blocks": [
+            { "kind": "text", "key": "chatdemo.answer.export", "chunks": 10 },
+            { "kind": "elicitation", "mode": "url", "messageKey": "chatdemo.elicit.url.message", "url": "https://login.example.com/device", "origin": "login.example.com" },
+            { "kind": "tool", "tool": "mcp", "server": "nlq", "name": "export_results", "requires": "analyst", "args": { "execution": "exec_1042", "format": "csv" }, "resultKey": "chatdemo.tool.export.result", "durationMs": 1100 },
+            { "kind": "error", "code": "export_too_large", "messageKey": "chatdemo.error.export", "retryable": true }
+          ]
+        }
+      ]
+    }
   }
 }
