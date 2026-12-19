@@ -26,43 +26,47 @@
     <button role="tab" id="tab-states" aria-controls="panel-states" aria-selected="false" data-i18n="tab.states">状态</button>
   </nav>
   <div class="demo-controls">
-    <div class="picker" role="group" aria-label="主题">
-      <span class="picker__label">主题</span>
-      <div class="swatches" id="theme-picker">
-        <button type="button" class="swatch" data-value="default" aria-pressed="true" aria-label="Default" title="Default"><span class="swatch__chip swatch--default" aria-hidden="true"></span></button>
-        <button type="button" class="swatch" data-value="terminal" aria-pressed="false" aria-label="Terminal" title="Terminal"><span class="swatch__chip swatch--terminal" aria-hidden="true"></span></button>
-        <button type="button" class="swatch" data-value="synthwave" aria-pressed="false" aria-label="Synthwave" title="Synthwave"><span class="swatch__chip swatch--synthwave" aria-hidden="true"></span></button>
-        <button type="button" class="swatch" data-value="paper" aria-pressed="false" aria-label="Paper" title="Paper"><span class="swatch__chip swatch--paper" aria-hidden="true"></span></button>
-      </div>
-    </div>
-    <div class="picker" role="group" aria-label="明暗">
-      <span class="picker__label">明暗</span>
-      <div class="segmented" id="scheme-picker">
-        <button type="button" data-value="auto" aria-pressed="true">自动</button>
-        <button type="button" data-value="light" aria-pressed="false">浅色</button>
-        <button type="button" data-value="dark" aria-pressed="false">深色</button>
-      </div>
-    </div>
-    <div class="picker" role="group" aria-label="字体">
-      <span class="picker__label">字体</span>
-      <div class="font-picker" id="font-picker">
-        <button type="button" data-value="sans" aria-pressed="true" style="font-family: var(--font-sans)">Aa</button>
-        <button type="button" data-value="serif" aria-pressed="false" style="font-family: Georgia, serif">Aa</button>
-        <button type="button" data-value="mono" aria-pressed="false" style="font-family: var(--font-mono)">Aa</button>
-        <button type="button" data-value="display" aria-pressed="false" style="font-family: 'Segoe UI Display', 'Helvetica Neue', sans-serif">Aa</button>
-      </div>
-    </div>
-    <div class="picker" role="group" aria-label="语言">
-      <span class="picker__label">语言</span>
-      <div class="chips" id="lang-picker">
-        <button type="button" data-value="zh-CN" data-dir="ltr" aria-pressed="true">简</button>
-        <button type="button" data-value="en" data-dir="ltr" aria-pressed="false">EN</button>
-        <button type="button" data-value="ar" data-dir="rtl" aria-pressed="false">ع</button>
-        <button type="button" data-value="fr" data-dir="ltr" aria-pressed="false">FR</button>
-        <button type="button" data-value="ru" data-dir="ltr" aria-pressed="false">RU</button>
-        <button type="button" data-value="es" data-dir="ltr" aria-pressed="false">ES</button>
-      </div>
-    </div>
+    <label class="picker">
+      <span class="picker__icon" aria-hidden="true">🎨</span>
+      <span class="sr-only">主题</span>
+      <select id="theme-select">
+        <option value="default">Default</option>
+        <option value="terminal">Terminal</option>
+        <option value="synthwave">Synthwave</option>
+        <option value="paper">Paper</option>
+      </select>
+    </label>
+    <label class="picker">
+      <span class="picker__icon" aria-hidden="true">◐</span>
+      <span class="sr-only">明暗</span>
+      <select id="scheme-select">
+        <option value="auto">跟随系统</option>
+        <option value="light">浅色</option>
+        <option value="dark">深色</option>
+      </select>
+    </label>
+    <label class="picker">
+      <span class="picker__icon" aria-hidden="true">Aa</span>
+      <span class="sr-only">字体</span>
+      <select id="font-select">
+        <option value="sans">Sans</option>
+        <option value="serif">Serif</option>
+        <option value="mono">Mono</option>
+        <option value="display">Display</option>
+      </select>
+    </label>
+    <label class="picker">
+      <span class="picker__icon" aria-hidden="true">🌐</span>
+      <span class="sr-only">语言</span>
+      <select id="lang-select">
+        <option value="zh-CN" dir="ltr">简体中文</option>
+        <option value="en" dir="ltr">English</option>
+        <option value="ar" dir="rtl">العربية</option>
+        <option value="fr" dir="ltr">Français</option>
+        <option value="ru" dir="ltr">Русский</option>
+        <option value="es" dir="ltr">Español</option>
+      </select>
+    </label>
   </div>
 </header>
 

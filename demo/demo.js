@@ -51,39 +51,32 @@ import { WebUiI18n } from "../src/rhosocial/webui/static/js/i18n.js";
     });
   };
 
-  const bindPicker = (id, { attribute, key, links }) => {
-    const picker = document.getElementById(id);
-    if (!picker) return;
-    const buttons = Array.from(picker.querySelectorAll("button[data-value]"));
-    if (!buttons.length) return;
-    const stored = window.localStorage.getItem(key);
-    const initial =
-      buttons.find((button) => button.dataset.value === stored) ||
-      buttons.find((button) => button.getAttribute("aria-pressed") === "true") ||
-      buttons[0];
-    const apply = (value) => {
-      buttons.forEach((button) => {
-        button.setAttribute("aria-pressed", String(button.dataset.value === value));
-      });
-      root.setAttribute(attribute, value);
-      if (links) toggleLinks(links, value);
-      if (attribute === "lang") {
-        const selected = buttons.find((button) => button.dataset.value === value);
-        root.setAttribute("dir", selected?.dataset.dir || "ltr");
-        void applyLanguage(value);
-      }
-      window.localStorage.setItem(key, value);
-    };
-    buttons.forEach((button) => {
-      button.addEventListener("click", () => apply(button.dataset.value));
-    });
-    apply(initial.dataset.value);
-  };
+  const axes = [
+    { id: "theme-select", attribute: "data-theme", key: "webui-demo-theme", links: "theme" },
+    { id: "scheme-select", attribute: "data-scheme", key: "webui-demo-scheme" },
+    { id: "font-select", attribute: "data-font", key: "webui-demo-font", links: "font" },
+    { id: "lang-select", attribute: "lang", key: "webui-demo-lang" },
+  ];
 
-  bindPicker("theme-picker", { attribute: "data-theme", key: "webui-demo-theme", links: "theme" });
-  bindPicker("scheme-picker", { attribute: "data-scheme", key: "webui-demo-scheme" });
-  bindPicker("font-picker", { attribute: "data-font", key: "webui-demo-font", links: "font" });
-  bindPicker("lang-picker", { attribute: "lang", key: "webui-demo-lang" });
+  axes.forEach(({ id, attribute, key, links }) => {
+    const control = document.getElementById(id);
+    if (!control) return;
+    const stored = window.localStorage.getItem(key);
+    const known = Array.from(control.options).some((option) => option.value === stored);
+    if (stored !== null && known) control.value = stored;
+    const apply = () => {
+      root.setAttribute(attribute, control.value);
+      if (links) toggleLinks(links, control.value);
+      if (id === "lang-select") {
+        const option = control.selectedOptions[0];
+        root.setAttribute("dir", option && option.dir ? option.dir : "ltr");
+        void applyLanguage(control.value);
+      }
+      window.localStorage.setItem(key, control.value);
+    };
+    control.addEventListener("change", apply);
+    apply();
+  });
 
   // ---- pagination with a busy state ---------------------------------------
   const pageState = { page: 1, pages: 14, size: 3, total: 42 };
