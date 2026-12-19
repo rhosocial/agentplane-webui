@@ -54,6 +54,43 @@ export class WebUiI18n {
     return this.isRtl(tag) ? "rtl" : "ltr";
   }
 
+  // ---- locale-aware formatting -------------------------------------------
+  formatNumber(value, options = {}) {
+    return new Intl.NumberFormat(this.current, options).format(value);
+  }
+
+  formatDate(value, options = { dateStyle: "medium" }) {
+    const date = value instanceof Date ? value : new Date(value);
+    return new Intl.DateTimeFormat(this.current, options).format(date);
+  }
+
+  formatRelative(value, unit, options = { numeric: "auto" }) {
+    return new Intl.RelativeTimeFormat(this.current, options).format(value, unit);
+  }
+
+  formatList(items, options = {}) {
+    return new Intl.ListFormat(this.current, options).format(items);
+  }
+
+  // ---- pseudo-localization ------------------------------------------------
+  static PSEUDO_ACCENTS = {
+    a: "á", b: "ƀ", c: "ç", d: "ð", e: "é", f: "ƒ", g: "ĝ", h: "ĥ", i: "í",
+    j: "ĵ", k: "ķ", l: "ļ", m: "ɱ", n: "ñ", o: "ó", p: "þ", q: "ǫ", r: "ŕ",
+    s: "š", t: "ţ", u: "ú", v: "ṽ", w: "ŵ", x: "ẋ", y: "ý", z: "ž",
+  };
+
+  //: Accented and ~35% longer, to expose untranslated strings and overflow.
+  static pseudo(text, { expansion = 1.35 } = {}) {
+    const source = String(text);
+    const mapped = source.replace(/[A-Za-z]/g, (letter) => {
+      const lower = letter.toLowerCase();
+      const accent = WebUiI18n.PSEUDO_ACCENTS[lower] || letter;
+      return letter === lower ? accent : accent.toUpperCase();
+    });
+    const padding = Math.max(0, Math.round(source.length * (expansion - 1)));
+    return `⟦${mapped}${"·".repeat(padding)}⟧`;
+  }
+
   // ---- catalogues ---------------------------------------------------------
   setCatalog(lang, catalog) {
     this.catalogs.set(lang, catalog instanceof Map ? catalog : new Map(Object.entries(catalog)));

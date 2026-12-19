@@ -4,6 +4,7 @@ import { WebUiDisclosure } from "../src/rhosocial/webui/static/js/disclosure.js"
 import { WebUiI18n } from "../src/rhosocial/webui/static/js/i18n.js";
 import { WebUiMenu } from "../src/rhosocial/webui/static/js/menu.js";
 import { WebUiTabs } from "../src/rhosocial/webui/static/js/tabs.js";
+import { WebUiToast } from "../src/rhosocial/webui/static/js/toast.js";
 import { WebUiTooltip } from "../src/rhosocial/webui/static/js/tooltip.js";
 
 // demo/demo.js
@@ -266,6 +267,14 @@ def merge_intervals(intervals):
   WebUiDialog.enhanceAll();
   WebUiCopy.enhanceAll();
   WebUiTabs.enhanceAll();
+
+  const toasts = new WebUiToast();
+  const toastButton = document.getElementById("demo-toast");
+  if (toastButton) {
+    toastButton.addEventListener("click", () => {
+      toasts.show("已保存：演示吐司会自动消失。", { variant: "ok" });
+    });
+  }
 
   // The scenario switcher is the same tab pattern, with a side effect.
   const scenario = document.querySelector(".demo-tabs");

@@ -109,6 +109,7 @@ def test_javascript_modules_are_framework_free() -> None:
         "i18n.js",
         "menu.js",
         "tabs.js",
+        "toast.js",
         "tooltip.js",
     ):
         assert expected in names
