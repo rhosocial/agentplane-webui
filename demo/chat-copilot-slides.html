@@ -26,6 +26,7 @@
   <link rel="stylesheet" href="../src/rhosocial/webui/static/fonts/slab.css" id="font-slab" disabled>
   <link rel="stylesheet" href="../src/rhosocial/webui/static/fonts/condensed.css" id="font-condensed" disabled>
   <link rel="stylesheet" href="chat/chat.css">
+  <link rel="stylesheet" href="chat/scenarios/slides/slides.css">
 </head>
 <body data-mode="copilot">
 <header class="chat-topbar">
@@ -35,10 +36,10 @@
     <button type="button" data-menu aria-controls="copilot-menu" aria-expanded="false" aria-current="page" data-i18n="chatdemo.mode.copilot"></button>
     <div class="menu" id="copilot-menu" role="menu" hidden>
       <a role="menuitem" href="chat-copilot.html" data-i18n="chatdemo.scenario.nlq"></a>
-      <a role="menuitem" href="chat-copilot-article.html"><span data-i18n="chatdemo.scenario.article"></span><span class="badge" data-i18n="chatdemo.scenario.planned"></span></a>
-      <a role="menuitem" href="chat-copilot-cad.html"><span data-i18n="chatdemo.scenario.cad"></span><span class="badge" data-i18n="chatdemo.scenario.planned"></span></a>
-      <a role="menuitem" href="chat-copilot-three.html"><span data-i18n="chatdemo.scenario.three"></span><span class="badge" data-i18n="chatdemo.scenario.planned"></span></a>
-      <a role="menuitem" href="chat-copilot-slides.html"><span data-i18n="chatdemo.scenario.slides"></span><span class="badge" data-i18n="chatdemo.scenario.planned"></span></a>
+      <a role="menuitem" href="chat-copilot-article.html"><span data-i18n="chatdemo.scenario.article"></span></a>
+      <a role="menuitem" href="chat-copilot-cad.html"><span data-i18n="chatdemo.scenario.cad"></span></a>
+      <a role="menuitem" href="chat-copilot-three.html"><span data-i18n="chatdemo.scenario.three"></span></a>
+      <a role="menuitem" href="chat-copilot-slides.html" aria-current="page"><span data-i18n="chatdemo.scenario.slides"></span></a>
     </div>
   </nav>
   <div class="chat-controls">
@@ -90,30 +91,229 @@
     </label>
     <label class="picker" id="role-picker">
       <span class="picker__icon" aria-hidden="true">👤</span>
-      <span class="sr-only" data-i18n="chatdemo.role"></span>
+      <span class="sr-only" data-i18n="deck.role.label"></span>
       <select id="role-select">
-        <option value="viewer" data-i18n="chatdemo.role.viewer"></option>
-        <option value="analyst" selected data-i18n="chatdemo.role.analyst"></option>
-        <option value="admin" data-i18n="chatdemo.role.admin"></option>
+        <option value="viewer" data-i18n="deck.role.viewer"></option>
+        <option value="editor" selected data-i18n="deck.role.editor"></option>
+        <option value="owner" data-i18n="deck.role.owner"></option>
       </select>
     </label>
   </div>
 </header>
 
-<main class="chat-shell" id="chat-main" data-mode="copilot" data-scenario="slides">
-  <section class="workspace" style="grid-column: 1 / -1">
-    <header class="workspace__head">
-      <h1 data-i18n="chatdemo.scenario.slides"></h1>
-      <span class="badge" data-i18n="chatdemo.scenario.planned"></span>
+<main class="deck-shell" id="deck-main" data-chat="open" data-inspector="open" data-notes="open" data-role="editor">
+  <a class="skip-link" href="#deck-stage" data-i18n="deck.skip"></a>
+
+  <section class="deck-workspace" id="deck-workspace" aria-labelledby="deck-title">
+    <header class="deck-topbar">
+      <div class="deck-topbar__title">
+        <h1 id="deck-title"></h1>
+        <span class="badge" id="deck-version"></span>
+        <span class="badge badge--ok" id="deck-save" role="status"></span>
+      </div>
+      <div class="deck-topbar__actions">
+        <button class="icon-button" type="button" id="deck-undo" data-tooltip-key="deck.undo"
+                data-i18n-aria-label="deck.undo">↶</button>
+        <button class="icon-button" type="button" id="deck-redo" data-tooltip-key="deck.redo"
+                data-i18n-aria-label="deck.redo">↷</button>
+        <span class="deck-topbar__divider" aria-hidden="true"></span>
+        <button class="button button--sm" type="button" id="deck-present" data-i18n="deck.present"></button>
+        <button class="button button--sm" type="button" id="deck-export" data-i18n="deck.export"></button>
+        <button class="icon-button" type="button" id="inspector-toggle" aria-expanded="true"
+                aria-controls="deck-inspector" data-tooltip-key="deck.inspector.toggle"
+                data-i18n-aria-label="deck.inspector.toggle">▤</button>
+        <button class="icon-button" type="button" id="chat-toggle" aria-expanded="true"
+                aria-controls="deck-chat" data-tooltip-key="deck.chat.toggle"
+                data-i18n-aria-label="deck.chat.toggle">◧</button>
+      </div>
     </header>
-    <section class="card">
-      <h2 data-i18n="chatdemo.placeholder.title"></h2>
-      <p class="muted" data-i18n="chatdemo.placeholder.body"></p>
-      <p class="small muted" data-i18n="chatdemo.placeholder.next"></p>
-    </section>
+
+    <div class="deck-body">
+      <nav class="deck-filmstrip" id="deck-filmstrip" aria-labelledby="filmstrip-title">
+        <div class="deck-filmstrip__head">
+          <h2 id="filmstrip-title" data-i18n="filmstrip.label"></h2>
+          <span class="badge badge--muted numeric" id="filmstrip-count"></span>
+        </div>
+        <ol class="filmstrip" id="filmstrip" role="listbox" aria-labelledby="filmstrip-title"></ol>
+        <div class="filmstrip__actions">
+          <button class="icon-button" type="button" id="slide-add" data-tooltip-key="filmstrip.add"
+                  data-i18n-aria-label="filmstrip.add">＋</button>
+          <button class="icon-button" type="button" id="slide-duplicate" data-tooltip-key="filmstrip.duplicate"
+                  data-i18n-aria-label="filmstrip.duplicate">⧉</button>
+          <button class="icon-button" type="button" id="slide-up" data-tooltip-key="filmstrip.up"
+                  data-i18n-aria-label="filmstrip.up">↑</button>
+          <button class="icon-button" type="button" id="slide-down" data-tooltip-key="filmstrip.down"
+                  data-i18n-aria-label="filmstrip.down">↓</button>
+          <button class="icon-button" type="button" id="slide-delete" data-tooltip-key="filmstrip.delete"
+                  data-i18n-aria-label="filmstrip.delete">🗑</button>
+        </div>
+      </nav>
+
+      <section class="deck-canvas" aria-labelledby="stage-title">
+        <div class="deck-stage" id="deck-stage" tabindex="-1" aria-describedby="stage-hint">
+          <h2 class="sr-only" id="stage-title" data-i18n="stage.label"></h2>
+          <p class="sr-only" id="stage-hint" data-i18n="stage.hint"></p>
+          <div class="slide-frame" id="slide-frame">
+            <article class="slide" id="slide"></article>
+          </div>
+          <p class="deck-stage__meta small muted" id="stage-meta"></p>
+        </div>
+        <section class="deck-notes" aria-labelledby="notes-title">
+          <header class="deck-notes__head">
+            <h2 id="notes-title" data-i18n="notes.label"></h2>
+            <button class="icon-button" type="button" id="notes-toggle" aria-expanded="true"
+                    aria-controls="notes-body" data-tooltip-key="notes.toggle"
+                    data-i18n-aria-label="notes.toggle">▾</button>
+          </header>
+          <div class="deck-notes__body" id="notes-body">
+            <label class="sr-only" for="notes-input" data-i18n="notes.label"></label>
+            <textarea class="textarea" id="notes-input" rows="3" dir="auto"></textarea>
+            <p class="field__hint" data-i18n="notes.hint"></p>
+          </div>
+        </section>
+      </section>
+
+      <aside class="deck-inspector" id="deck-inspector" aria-labelledby="inspector-title">
+        <h2 class="sr-only" id="inspector-title" data-i18n="inspector.label"></h2>
+        <div class="tabs" role="tablist" data-tabs aria-labelledby="inspector-title">
+          <button role="tab" id="tab-content" aria-controls="panel-content" aria-selected="true"
+                  data-i18n="inspector.tab.content"></button>
+          <button role="tab" id="tab-layout" aria-controls="panel-layout"
+                  data-i18n="inspector.tab.layout"></button>
+          <button role="tab" id="tab-theme" aria-controls="panel-theme"
+                  data-i18n="inspector.tab.theme"></button>
+          <button role="tab" id="tab-notes" aria-controls="panel-notes"
+                  data-i18n="inspector.tab.notes"></button>
+        </div>
+        <div class="deck-inspector__panels">
+          <div class="tabpanel" role="tabpanel" id="panel-content" aria-labelledby="tab-content" tabindex="0">
+            <div class="field" data-field="title">
+              <label for="insp-title" id="insp-title-label" data-i18n="inspector.field.title"></label>
+              <input class="input" id="insp-title" type="text">
+            </div>
+            <div class="field" data-field="subtitle">
+              <label for="insp-subtitle" id="insp-subtitle-label" data-i18n="inspector.field.subtitle"></label>
+              <input class="input" id="insp-subtitle" type="text">
+            </div>
+            <div class="field" data-field="body">
+              <label for="insp-body" data-i18n="inspector.field.body"></label>
+              <textarea class="textarea" id="insp-body" rows="5"></textarea>
+              <p class="field__hint" data-i18n="inspector.field.bodyHint"></p>
+            </div>
+          </div>
+          <div class="tabpanel" role="tabpanel" id="panel-layout" aria-labelledby="tab-layout" tabindex="0" hidden>
+            <fieldset class="deck-layouts">
+              <legend data-i18n="inspector.layout.legend"></legend>
+              <label class="deck-layouts__option"><input type="radio" name="slide-layout" value="title"><span data-i18n="slide.layout.title"></span></label>
+              <label class="deck-layouts__option"><input type="radio" name="slide-layout" value="bullets"><span data-i18n="slide.layout.bullets"></span></label>
+              <label class="deck-layouts__option"><input type="radio" name="slide-layout" value="split"><span data-i18n="slide.layout.split"></span></label>
+              <label class="deck-layouts__option"><input type="radio" name="slide-layout" value="quote"><span data-i18n="slide.layout.quote"></span></label>
+              <label class="deck-layouts__option"><input type="radio" name="slide-layout" value="closing"><span data-i18n="slide.layout.closing"></span></label>
+            </fieldset>
+            <div class="field">
+              <span class="field__label" id="insp-dir-label" data-i18n="inspector.dir.label"></span>
+              <div class="segmented" role="group" aria-labelledby="insp-dir-label">
+                <button type="button" data-dir="ltr" aria-pressed="true" data-i18n="inspector.dir.ltr"></button>
+                <button type="button" data-dir="rtl" aria-pressed="false" data-i18n="inspector.dir.rtl"></button>
+              </div>
+              <p class="field__hint" data-i18n="inspector.dir.hint"></p>
+            </div>
+            <div class="field">
+              <span class="field__label" id="insp-order-label" data-i18n="inspector.order.label"></span>
+              <ol class="deck-order" id="deck-order" aria-labelledby="insp-order-label"></ol>
+            </div>
+          </div>
+          <div class="tabpanel" role="tabpanel" id="panel-theme" aria-labelledby="tab-theme" tabindex="0" hidden>
+            <fieldset class="deck-themes">
+              <legend data-i18n="inspector.theme.legend"></legend>
+              <label class="deck-themes__option" data-theme-option="aurora">
+                <input type="radio" name="deck-theme" value="aurora">
+                <span class="deck-themes__swatch" data-deck-theme="aurora" aria-hidden="true"></span>
+                <span data-i18n="inspector.theme.aurora"></span>
+              </label>
+              <label class="deck-themes__option" data-theme-option="paper">
+                <input type="radio" name="deck-theme" value="paper">
+                <span class="deck-themes__swatch" data-deck-theme="paper" aria-hidden="true"></span>
+                <span data-i18n="inspector.theme.paper"></span>
+              </label>
+              <label class="deck-themes__option" data-theme-option="noir">
+                <input type="radio" name="deck-theme" value="noir">
+                <span class="deck-themes__swatch" data-deck-theme="noir" aria-hidden="true"></span>
+                <span data-i18n="inspector.theme.noir"></span>
+              </label>
+            </fieldset>
+            <div class="deck-contrast">
+              <h3 data-i18n="inspector.theme.contrast"></h3>
+              <p class="small muted" id="deck-contrast"></p>
+              <p class="field__hint" data-i18n="inspector.theme.note"></p>
+            </div>
+            <div class="deck-lang">
+              <h3 data-i18n="inspector.notes.lang"></h3>
+              <p class="small muted" id="deck-lang"></p>
+            </div>
+          </div>
+          <div class="tabpanel" role="tabpanel" id="panel-notes" aria-labelledby="tab-notes" tabindex="0" hidden>
+            <div class="field">
+              <label for="insp-notes" data-i18n="inspector.notes.label"></label>
+              <textarea class="textarea" id="insp-notes" rows="8" dir="auto"></textarea>
+              <p class="field__hint" data-i18n="notes.hint"></p>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
   </section>
+
+  <div class="deck-resizer" id="deck-resizer"></div>
+
+  <aside class="deck-chat" id="deck-chat" aria-labelledby="conversation-title">
+    <header class="deck-chat__head">
+      <h2 id="conversation-title">Tessera</h2>
+      <span class="badge badge--info" data-i18n="chat.context"></span>
+      <span class="badge badge--muted" data-i18n="chat.scripted"></span>
+    </header>
+    <ol class="chat-messages" id="chat-messages" role="log" aria-live="polite" aria-relevant="additions text"
+        tabindex="0" aria-labelledby="conversation-title"></ol>
+    <div class="command-chips" id="command-chips" role="group" aria-label="Quick commands" data-i18n-aria-label="chat.commands"></div>
+    <form class="composer" id="composer">
+      <div class="composer-references" id="references" hidden></div>
+      <label class="sr-only" for="composer-input" data-i18n="chat.composer.input"></label>
+      <textarea class="composer__input" id="composer-input" rows="2"
+                data-i18n-placeholder="chat.composer.placeholder"></textarea>
+      <div class="composer__bar">
+        <div class="composer__group">
+          <label class="sr-only" for="scope-select" data-i18n="chat.scope.label"></label>
+          <select class="select select--sm" id="scope-select">
+            <option value="deck" data-i18n="chat.scope.deck"></option>
+            <option value="slide" selected data-i18n="chat.scope.slide"></option>
+            <option value="element" data-i18n="chat.scope.element" disabled></option>
+          </select>
+          <span class="chip">Tessera 1.5</span>
+        </div>
+        <div class="composer__group">
+          <button class="icon-button icon-button--primary" type="submit" id="send-button"
+                  data-i18n-aria-label="chat.composer.send" data-i18n-title="chat.composer.send">↑</button>
+        </div>
+      </div>
+    </form>
+  </aside>
+
+  <div id="deck-live" class="sr-only" role="status" aria-live="polite"></div>
+  <div class="toasts" id="deck-toasts" aria-live="polite"></div>
 </main>
 
-<script type="module" src="chat/placeholder.js"></script>
+<dialog class="dialog" id="confirm-delete" aria-labelledby="confirm-delete-title">
+  <div class="dialog__head">
+    <h2 id="confirm-delete-title" data-i18n="dialog.delete.title"></h2>
+    <button class="icon-button" type="button" id="confirm-close" data-i18n-aria-label="dialog.close">✕</button>
+  </div>
+  <p id="confirm-delete-body"></p>
+  <div class="dialog__actions">
+    <button class="button button--ghost" type="button" id="confirm-cancel" data-i18n="dialog.cancel" autofocus></button>
+    <button class="button button--danger" type="button" id="confirm-ok" data-i18n="dialog.delete.confirm"></button>
+  </div>
+</dialog>
+
+<script type="module" src="chat/scenarios/slides/slides.js"></script>
 </body>
 </html>

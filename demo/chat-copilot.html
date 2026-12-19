@@ -26,6 +26,7 @@
   <link rel="stylesheet" href="../src/rhosocial/webui/static/fonts/slab.css" id="font-slab" disabled>
   <link rel="stylesheet" href="../src/rhosocial/webui/static/fonts/condensed.css" id="font-condensed" disabled>
   <link rel="stylesheet" href="chat/chat.css">
+  <link rel="stylesheet" href="chat/scenarios/nlq/nlq.css">
 </head>
 <body data-mode="copilot">
 <a class="skip-link" href="#chat-main" data-i18n="chatdemo.skip"></a>
@@ -37,10 +38,10 @@
     <button type="button" data-menu aria-controls="copilot-menu" aria-expanded="false" aria-current="page" data-i18n="chatdemo.mode.copilot"></button>
     <div class="menu" id="copilot-menu" role="menu" hidden>
       <a role="menuitem" href="chat-copilot.html" data-i18n="chatdemo.scenario.nlq"></a>
-      <a role="menuitem" href="chat-copilot-article.html"><span data-i18n="chatdemo.scenario.article"></span><span class="badge" data-i18n="chatdemo.scenario.planned"></span></a>
-      <a role="menuitem" href="chat-copilot-cad.html"><span data-i18n="chatdemo.scenario.cad"></span><span class="badge" data-i18n="chatdemo.scenario.planned"></span></a>
-      <a role="menuitem" href="chat-copilot-three.html"><span data-i18n="chatdemo.scenario.three"></span><span class="badge" data-i18n="chatdemo.scenario.planned"></span></a>
-      <a role="menuitem" href="chat-copilot-slides.html"><span data-i18n="chatdemo.scenario.slides"></span><span class="badge" data-i18n="chatdemo.scenario.planned"></span></a>
+      <a role="menuitem" href="chat-copilot-article.html"><span data-i18n="chatdemo.scenario.article"></span></a>
+      <a role="menuitem" href="chat-copilot-cad.html"><span data-i18n="chatdemo.scenario.cad"></span></a>
+      <a role="menuitem" href="chat-copilot-three.html"><span data-i18n="chatdemo.scenario.three"></span></a>
+      <a role="menuitem" href="chat-copilot-slides.html"><span data-i18n="chatdemo.scenario.slides"></span></a>
     </div>
   </nav>
   <div class="chat-controls">
@@ -152,34 +153,90 @@
       <span class="badge" data-i18n="chatdemo.copilot.readOnly"></span>
     </header>
 
-    <form class="card workspace__query" id="workspace-query">
+    <form class="card workspace__query" id="workspace-query" data-nlq-scope>
       <label for="workspace-input" data-i18n="chatdemo.workspace.query"></label>
       <textarea class="textarea" id="workspace-input" rows="2" data-i18n-placeholder="chatdemo.workspace.placeholder"></textarea>
       <div class="cluster">
+        <label class="nlq-field" for="nlq-named-query">
+          <span class="sr-only" data-nlq-text="nlq.named.label"></span>
+          <select class="select select--sm nlq-field__control" id="nlq-named-query">
+            <option value="" data-nlq-text="nlq.named.placeholder"></option>
+          </select>
+        </label>
         <button class="button button--primary" type="submit" data-i18n="chatdemo.workspace.run"></button>
         <span class="chip">quarterly-failures</span>
         <span class="chip">30d</span>
+        <span class="sr-only" id="nlq-query-status" role="status" aria-live="polite"></span>
       </div>
     </form>
 
-    <section class="card workspace__result" aria-labelledby="workspace-result-title">
-      <h2 id="workspace-result-title" data-i18n="chatdemo.workspace.result"></h2>
+    <section class="card workspace__result" aria-labelledby="workspace-result-title" data-nlq-scope>
+      <div class="workspace__section-head">
+        <h2 id="workspace-result-title" data-i18n="chatdemo.workspace.result"></h2>
+        <div class="cluster">
+          <button class="button button--ghost button--sm" type="button" id="nlq-export" disabled data-nlq-text="nlq.result.export"></button>
+          <span class="sr-only" id="nlq-export-status" role="status" aria-live="polite"></span>
+        </div>
+      </div>
       <div id="workspace-result" class="stack">
         <p class="muted" id="workspace-empty" data-i18n="chatdemo.workspace.empty"></p>
       </div>
     </section>
 
-    <section class="card workspace__executions" aria-labelledby="workspace-executions-title">
-      <h2 id="workspace-executions-title" data-i18n="chatdemo.workspace.executions"></h2>
+    <section class="card workspace__executions" aria-labelledby="workspace-executions-title" data-nlq-scope>
+      <div class="workspace__section-head">
+        <h2 id="workspace-executions-title" data-i18n="chatdemo.workspace.executions"></h2>
+        <span class="small muted" id="nlq-execution-count" role="status" aria-live="polite"></span>
+      </div>
+      <div class="cluster nlq-filters">
+        <label class="nlq-field" for="nlq-execution-search">
+          <span class="sr-only" data-nlq-text="nlq.executions.search"></span>
+          <input class="input nlq-field__control" id="nlq-execution-search" type="search" autocomplete="off" data-nlq-placeholder="nlq.executions.searchPlaceholder">
+        </label>
+        <label class="nlq-field" for="nlq-execution-status">
+          <span class="sr-only" data-nlq-text="nlq.executions.statusFilter"></span>
+          <select class="select nlq-field__control" id="nlq-execution-status">
+            <option value="" data-nlq-text="nlq.executions.allStatuses"></option>
+          </select>
+        </label>
+      </div>
       <div class="table-scroll" tabindex="0" role="region" aria-label="Executions" data-i18n-aria-label="table.region">
-        <table class="table">
+        <table class="table nlq-table" id="nlq-executions">
+          <caption class="sr-only" data-nlq-text="nlq.executions.caption"></caption>
           <thead>
-            <tr><th scope="col" data-i18n="table.id"></th><th scope="col" data-i18n="table.status"></th><th scope="col" data-i18n="table.rows"></th><th scope="col" data-i18n="table.latency"></th></tr>
+            <tr>
+              <th scope="col" data-nlq-text="nlq.executions.id"></th>
+              <th scope="col" data-nlq-text="nlq.executions.status"></th>
+              <th scope="col" data-nlq-text="nlq.executions.rows"></th>
+              <th scope="col" data-nlq-text="nlq.executions.latency"></th>
+              <th scope="col"><span class="sr-only" data-nlq-text="nlq.executions.details"></span></th>
+            </tr>
           </thead>
-          <tbody>
-            <tr><td>#1042</td><td><span class="badge badge--ok">succeeded</span></td><td>3</td><td class="numeric">412 ms</td></tr>
-            <tr><td>#1041</td><td><span class="badge badge--warn">rate_limited</span></td><td>0</td><td class="numeric">88 ms</td></tr>
-            <tr><td>#1040</td><td><span class="badge badge--error">failed</span></td><td>0</td><td class="numeric">1.2 s</td></tr>
+          <tbody id="nlq-executions-body">
+            <tr data-execution="1042" data-status="succeeded" data-rows="3" data-latency-ms="412" data-query="quarterly-failures" data-connection="analytics-prod" data-read-only="true" data-started="2026-12-19T09:41:00+08:00">
+              <th scope="row" class="numeric">#1042</th>
+              <td><span class="badge badge--ok">succeeded</span></td>
+              <td class="numeric">3</td>
+              <td class="numeric">412 ms</td>
+              <td><button class="button button--ghost button--sm" type="button" data-receipt="#1042" data-nlq-text="nlq.executions.details" data-nlq-aria-label="nlq.executions.detailsFor" data-nlq-params='{"id":"#1042"}'></button></td>
+            </tr>
+            <tr data-execution="1041" data-status="rate_limited" data-rows="0" data-latency-ms="88" data-query="provider-health" data-connection="analytics-prod" data-read-only="true" data-started="2026-12-19T09:38:00+08:00">
+              <th scope="row" class="numeric">#1041</th>
+              <td><span class="badge badge--warn">rate_limited</span></td>
+              <td class="numeric">0</td>
+              <td class="numeric">88 ms</td>
+              <td><button class="button button--ghost button--sm" type="button" data-receipt="#1041" data-nlq-text="nlq.executions.details" data-nlq-aria-label="nlq.executions.detailsFor" data-nlq-params='{"id":"#1041"}'></button></td>
+            </tr>
+            <tr data-execution="1040" data-status="failed" data-rows="0" data-latency-ms="1200" data-query="quarterly-failures" data-connection="analytics-prod" data-read-only="true" data-started="2026-12-19T09:35:00+08:00">
+              <th scope="row" class="numeric">#1040</th>
+              <td><span class="badge badge--error">failed</span></td>
+              <td class="numeric">0</td>
+              <td class="numeric">1.2 s</td>
+              <td><button class="button button--ghost button--sm" type="button" data-receipt="#1040" data-nlq-text="nlq.executions.details" data-nlq-aria-label="nlq.executions.detailsFor" data-nlq-params='{"id":"#1040"}'></button></td>
+            </tr>
+            <tr class="nlq-no-match" hidden>
+              <td colspan="5" data-nlq-text="nlq.executions.empty"></td>
+            </tr>
           </tbody>
         </table>
       </div>
@@ -244,6 +301,18 @@
   </aside>
 </main>
 
+<dialog class="dialog nlq-receipt" id="nlq-receipt" aria-labelledby="nlq-receipt-title" data-nlq-scope>
+  <div class="dialog__head">
+    <h2 id="nlq-receipt-title"></h2>
+    <button class="icon-button" type="button" data-dialog-close data-nlq-aria-label="nlq.receipt.close" data-nlq-title="nlq.receipt.close">✕</button>
+  </div>
+  <dl class="nlq-receipt__fields" id="nlq-receipt-fields"></dl>
+  <div class="dialog__actions">
+    <button class="button button--ghost" type="button" data-dialog-close data-nlq-text="nlq.receipt.close"></button>
+  </div>
+</dialog>
+
 <script type="module" src="chat/chat.js"></script>
+<script type="module" src="chat/scenarios/nlq/nlq.js"></script>
 </body>
 </html>

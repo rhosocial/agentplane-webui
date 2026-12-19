@@ -26,8 +26,11 @@
   <link rel="stylesheet" href="../src/rhosocial/webui/static/fonts/slab.css" id="font-slab" disabled>
   <link rel="stylesheet" href="../src/rhosocial/webui/static/fonts/condensed.css" id="font-condensed" disabled>
   <link rel="stylesheet" href="chat/chat.css">
+  <link rel="stylesheet" href="chat/scenarios/three/three.css">
 </head>
 <body data-mode="copilot">
+<a class="skip-link" href="#chat-main" data-i18n="chatdemo.skip"></a>
+
 <header class="chat-topbar">
   <span class="chat-brand">Tessera</span>
   <nav class="segmented mode-switcher" data-i18n-aria-label="chatdemo.mode.label">
@@ -35,10 +38,10 @@
     <button type="button" data-menu aria-controls="copilot-menu" aria-expanded="false" aria-current="page" data-i18n="chatdemo.mode.copilot"></button>
     <div class="menu" id="copilot-menu" role="menu" hidden>
       <a role="menuitem" href="chat-copilot.html" data-i18n="chatdemo.scenario.nlq"></a>
-      <a role="menuitem" href="chat-copilot-article.html"><span data-i18n="chatdemo.scenario.article"></span><span class="badge" data-i18n="chatdemo.scenario.planned"></span></a>
-      <a role="menuitem" href="chat-copilot-cad.html"><span data-i18n="chatdemo.scenario.cad"></span><span class="badge" data-i18n="chatdemo.scenario.planned"></span></a>
-      <a role="menuitem" href="chat-copilot-three.html"><span data-i18n="chatdemo.scenario.three"></span><span class="badge" data-i18n="chatdemo.scenario.planned"></span></a>
-      <a role="menuitem" href="chat-copilot-slides.html"><span data-i18n="chatdemo.scenario.slides"></span><span class="badge" data-i18n="chatdemo.scenario.planned"></span></a>
+      <a role="menuitem" href="chat-copilot-article.html"><span data-i18n="chatdemo.scenario.article"></span></a>
+      <a role="menuitem" href="chat-copilot-cad.html"><span data-i18n="chatdemo.scenario.cad"></span></a>
+      <a role="menuitem" href="chat-copilot-three.html" aria-current="page"><span data-i18n="chatdemo.scenario.three"></span></a>
+      <a role="menuitem" href="chat-copilot-slides.html"><span data-i18n="chatdemo.scenario.slides"></span></a>
     </div>
   </nav>
   <div class="chat-controls">
@@ -100,20 +103,197 @@
   </div>
 </header>
 
-<main class="chat-shell" id="chat-main" data-mode="copilot" data-scenario="three">
-  <section class="workspace" style="grid-column: 1 / -1">
-    <header class="workspace__head">
-      <h1 data-i18n="chatdemo.scenario.three"></h1>
-      <span class="badge" data-i18n="chatdemo.scenario.planned"></span>
+<main class="editor-shell" id="chat-main" data-mode="copilot" data-scenario="three">
+  <aside class="editor-rail" aria-labelledby="tree-title">
+    <header class="editor-rail__head">
+      <h2 id="tree-title" data-i18n="threejs.tree.title"></h2>
     </header>
-    <section class="card">
-      <h2 data-i18n="chatdemo.placeholder.title"></h2>
-      <p class="muted" data-i18n="chatdemo.placeholder.body"></p>
-      <p class="small muted" data-i18n="chatdemo.placeholder.next"></p>
+    <div class="tree" id="scene-tree" role="tree" aria-labelledby="tree-title" aria-describedby="tree-hint"></div>
+    <p class="small muted" id="tree-hint" data-i18n="threejs.tree.hint"></p>
+    <section class="editor-rail__note" aria-labelledby="rail-note-title">
+      <h3 id="rail-note-title" data-i18n="threejs.rail.equivalent"></h3>
+      <p class="small muted" data-i18n="threejs.rail.equivalentBody"></p>
     </section>
+  </aside>
+
+  <section class="viewport" aria-labelledby="viewport-title">
+    <header class="viewport__head">
+      <div class="viewport__title-row">
+        <h2 id="viewport-title" data-i18n="threejs.viewport.title"></h2>
+        <span class="badge numeric" id="scene-version"></span>
+        <span class="badge badge--warn" id="scene-dirty" hidden data-i18n="threejs.scene.dirty"></span>
+        <button class="button button--sm" type="button" id="commit-button" data-i18n="threejs.scene.commit"></button>
+      </div>
+      <div class="viewport__toolbar" role="toolbar" data-i18n-aria-label="threejs.viewport.toolbar">
+        <button class="button button--sm button--ghost" type="button" id="focus-selected" data-i18n="threejs.viewport.focus"></button>
+        <button class="button button--sm button--ghost" type="button" id="snapshot-button" data-i18n="threejs.viewport.snapshot"></button>
+        <label class="switch switch--sm">
+          <input type="checkbox" id="turntable-toggle">
+          <span class="switch__track" aria-hidden="true"></span>
+          <span data-i18n="threejs.viewport.turntable"></span>
+        </label>
+      </div>
+    </header>
+    <div class="viewport__stage" dir="ltr">
+      <canvas class="viewport__canvas" id="viewport-canvas" aria-hidden="true"></canvas>
+    </div>
+    <p class="small muted viewport__hint" id="viewport-hint" data-i18n="threejs.viewport.hint"></p>
+    <p class="small muted viewport__renderer" data-i18n="threejs.viewport.renderer"></p>
+    <footer class="viewport__footer">
+      <p class="small" id="scene-description"></p>
+      <details class="disclosure">
+        <summary data-i18n="threejs.description.details"></summary>
+        <ul class="scene-list" id="scene-description-list"></ul>
+      </details>
+      <figure class="snapshot" id="snapshot-figure" hidden>
+        <img id="snapshot-image" alt="">
+        <figcaption class="small muted">
+          <span data-i18n="threejs.snapshot.caption"></span>
+          <a class="button button--sm button--ghost" id="snapshot-download" download="scene-snapshot.png" data-i18n="threejs.snapshot.download"></a>
+        </figcaption>
+      </figure>
+    </footer>
   </section>
+
+  <aside class="inspector" id="inspector" aria-labelledby="inspector-title">
+    <header class="inspector__head">
+      <h2 id="inspector-title" data-i18n="threejs.inspector.title"></h2>
+      <p class="inspector__selection">
+        <span class="inspector__name" id="selection-name"></span>
+        <span class="badge" id="selection-kind"></span>
+        <span class="badge badge--warn" id="selection-locked" hidden data-i18n="threejs.inspector.locked"></span>
+      </p>
+    </header>
+
+    <section class="inspector__section" data-section="object" aria-labelledby="section-object">
+      <h3 id="section-object" data-i18n="threejs.inspector.object"></h3>
+      <fieldset class="property-vector">
+        <legend data-i18n="threejs.prop.position"></legend>
+        <label>X <input type="number" step="0.1" data-prop="transform.position.0"></label>
+        <label>Y <input type="number" step="0.1" data-prop="transform.position.1"></label>
+        <label>Z <input type="number" step="0.1" data-prop="transform.position.2"></label>
+      </fieldset>
+      <fieldset class="property-vector">
+        <legend data-i18n="threejs.prop.rotation"></legend>
+        <label>X <input type="number" step="1" data-prop="transform.rotation.0"></label>
+        <label>Y <input type="number" step="1" data-prop="transform.rotation.1"></label>
+        <label>Z <input type="number" step="1" data-prop="transform.rotation.2"></label>
+      </fieldset>
+      <fieldset class="property-vector">
+        <legend data-i18n="threejs.prop.scale"></legend>
+        <label>X <input type="number" step="0.05" data-prop="transform.scale.0"></label>
+        <label>Y <input type="number" step="0.05" data-prop="transform.scale.1"></label>
+        <label>Z <input type="number" step="0.05" data-prop="transform.scale.2"></label>
+      </fieldset>
+    </section>
+
+    <section class="inspector__section" data-section="material" aria-labelledby="section-material">
+      <h3 id="section-material" data-i18n="threejs.inspector.material"></h3>
+      <p class="small muted" id="material-name"></p>
+      <div class="property-row">
+        <label for="material-color" data-i18n="threejs.prop.color"></label>
+        <span class="color-field">
+          <input type="color" id="material-color" data-material="color">
+          <output class="color-value numeric" id="material-color-value"></output>
+        </span>
+      </div>
+      <div class="property-row">
+        <label for="material-roughness" data-i18n="threejs.prop.roughness"></label>
+        <input type="range" id="material-roughness" min="0" max="1" step="0.01" data-material="roughness">
+        <output class="numeric" id="material-roughness-value" for="material-roughness"></output>
+      </div>
+    </section>
+
+    <section class="inspector__section" data-section="light" aria-labelledby="section-light">
+      <h3 id="section-light" data-i18n="threejs.inspector.light"></h3>
+      <p class="small muted" id="light-name"></p>
+      <div class="property-row">
+        <label for="light-intensity" data-i18n="threejs.prop.intensity"></label>
+        <input type="range" id="light-intensity" min="0" max="2" step="0.05" data-light="intensity">
+        <output class="numeric" id="light-intensity-value" for="light-intensity"></output>
+      </div>
+      <div class="property-row">
+        <label for="light-color" data-i18n="threejs.prop.color"></label>
+        <span class="color-field">
+          <input type="color" id="light-color" data-light="color">
+          <output class="color-value numeric" id="light-color-value"></output>
+        </span>
+      </div>
+    </section>
+
+    <section class="inspector__section" data-section="camera" aria-labelledby="section-camera">
+      <h3 id="section-camera" data-i18n="threejs.inspector.camera"></h3>
+      <div class="property-row">
+        <label for="camera-fov" data-i18n="threejs.prop.fov"></label>
+        <input type="range" id="camera-fov" min="20" max="90" step="1" data-camera="fov">
+        <output class="numeric" id="camera-fov-value" for="camera-fov"></output>
+      </div>
+    </section>
+
+    <section class="inspector__section" aria-labelledby="section-effects">
+      <header class="inspector__section-head">
+        <h3 id="section-effects" data-i18n="threejs.effects.title"></h3>
+        <span class="badge badge--muted" id="effect-count"></span>
+      </header>
+      <ol class="effect-stack" id="effect-stack"></ol>
+      <form class="cluster effect-add" id="effect-add">
+        <label class="sr-only" for="effect-kind" data-i18n="threejs.effects.add"></label>
+        <select class="select select--sm" id="effect-kind">
+          <option value="bloom" data-i18n="threejs.effect.bloom"></option>
+          <option value="outline" data-i18n="threejs.effect.outline"></option>
+          <option value="noise" data-i18n="threejs.effect.noise"></option>
+          <option value="glow" data-i18n="threejs.effect.glow"></option>
+          <option value="drift" data-i18n="threejs.effect.drift"></option>
+        </select>
+        <button class="button button--sm" type="submit" data-i18n="threejs.effects.addAction"></button>
+      </form>
+    </section>
+  </aside>
+
+  <section class="timeline" id="timeline" aria-labelledby="timeline-title">
+    <header class="timeline__head">
+      <h2 id="timeline-title" data-i18n="threejs.timeline.title"></h2>
+      <div class="timeline__transport">
+        <button class="icon-button" type="button" id="play-button" aria-pressed="false" data-i18n-aria-label="threejs.timeline.play">▶</button>
+        <output class="numeric" id="timeline-time"></output>
+        <button class="button button--sm button--ghost" type="button" id="keyframe-button" data-i18n="threejs.timeline.key"></button>
+      </div>
+    </header>
+    <div class="timeline__ruler" dir="ltr">
+      <label class="sr-only" for="playhead" data-i18n="threejs.timeline.playhead"></label>
+      <input type="range" id="playhead" min="0" max="4000" step="50" value="1200">
+    </div>
+    <ol class="timeline__tracks" id="timeline-tracks"></ol>
+  </section>
+
+  <aside class="chat-panel editor-chat" id="chat-panel" aria-labelledby="conversation-title">
+    <header class="chat-panel__head">
+      <h2 id="conversation-title" data-i18n="threejs.chat.title"></h2>
+      <span class="badge" id="chat-context"></span>
+    </header>
+    <ol class="chat-messages" id="messages" role="log" aria-live="off" tabindex="0" data-i18n-aria-label="threejs.chat.log"></ol>
+    <p class="chat-empty" id="chat-empty" hidden>
+      <span class="chat-empty__title" data-i18n="chatdemo.empty.title"></span>
+      <span data-i18n="chatdemo.empty.hint"></span>
+    </p>
+    <form class="composer" id="composer">
+      <div class="composer-references" id="references" hidden></div>
+      <label class="sr-only" for="composer-input" data-i18n="chatdemo.composer.label"></label>
+      <textarea class="composer__input" id="composer-input" rows="2" data-i18n-placeholder="threejs.chat.placeholder"></textarea>
+      <div class="composer__bar">
+        <div class="composer__group">
+          <span class="chip" data-i18n="threejs.chat.model"></span>
+        </div>
+        <div class="composer__group">
+          <button class="icon-button icon-button--primary" type="submit" id="send-button" data-i18n-aria-label="chat.composer.send" data-i18n-title="chat.composer.send">↑</button>
+        </div>
+      </div>
+    </form>
+  </aside>
+
+  <p class="sr-only" id="editor-announcer" aria-live="polite" aria-atomic="true"></p>
 </main>
 
-<script type="module" src="chat/placeholder.js"></script>
+<script type="module" src="chat/scenarios/three/three.js"></script>
 </body>
 </html>

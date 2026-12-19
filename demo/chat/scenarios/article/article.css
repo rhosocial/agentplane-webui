@@ -1,0 +1,590 @@
+/* demo/chat/scenarios/article/article.css
+   The article-editing Copilot. Only the composition and this scenario's own
+   pieces live here: the outline, the document canvas, the conversation rail,
+   the selection toolbar and the suggestion card. Buttons, badges, chips, tabs,
+   messages, the composer and the diff base come from webui.css. Logical
+   properties throughout so an RTL interface mirrors without overrides. */
+
+/* ---- page frame ---------------------------------------------------------- */
+body.article-page {
+  display: flex;
+  flex-direction: column;
+  block-size: 100svh;
+  overflow: hidden;
+}
+
+.article-shell {
+  --rail-width: var(--artifact-width, 24rem);
+  display: grid;
+  flex: 1;
+  grid-template-areas:
+    "outline canvas handle rail"
+    "status status status status";
+  grid-template-columns: 13rem minmax(0, 1fr) 0.35rem var(--rail-width);
+  grid-template-rows: minmax(0, 1fr) auto;
+  min-block-size: 0;
+}
+
+/* ---- outline ------------------------------------------------------------- */
+.editor-outline {
+  grid-area: outline;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-block-size: 0;
+  padding: var(--space-3);
+  overflow-y: auto;
+  border-inline-end: var(--border-width) solid var(--border);
+  background: var(--surface);
+}
+
+.editor-outline__title {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.editor-outline__hint {
+  margin: 0;
+  margin-block-start: auto;
+}
+
+.outline-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.outline-item {
+  display: block;
+  inline-size: 100%;
+  padding: var(--space-1) var(--space-2);
+  border: 0;
+  border-inline-start: 2px solid transparent;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.85rem;
+  line-height: 1.35;
+  text-align: start;
+  cursor: pointer;
+}
+
+.outline-item:hover {
+  background: var(--bg);
+  color: var(--text);
+}
+
+.outline-item[aria-current="location"] {
+  border-inline-start-color: var(--accent);
+  background: var(--bg);
+  color: var(--text);
+  font-weight: 600;
+}
+
+.outline-item:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+/* ---- document canvas ----------------------------------------------------- */
+.editor-canvas {
+  grid-area: canvas;
+  min-inline-size: 0;
+  min-block-size: 0;
+  overflow-y: auto;
+  overscroll-behavior-block: contain;
+}
+
+.editor-canvas:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+.doc {
+  max-inline-size: 68ch;
+  margin-inline: auto;
+  padding: var(--space-6) var(--space-5);
+  font-size: 1.02rem;
+  line-height: 1.7;
+}
+
+.doc-head {
+  margin-block-end: var(--space-6);
+}
+
+.doc-eyebrow {
+  margin: 0 0 var(--space-1);
+}
+
+.doc-title {
+  margin: 0 0 var(--space-3);
+  padding: var(--space-1);
+  border-radius: var(--radius-sm);
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  line-height: 1.15;
+}
+
+.doc-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-2);
+  align-items: center;
+}
+
+.doc-section {
+  margin-block-end: var(--space-6);
+  scroll-margin-block-start: var(--space-4);
+}
+
+.doc-section:last-child {
+  margin-block-end: 0;
+}
+
+.doc-heading {
+  margin-block: 0 var(--space-3);
+  font-size: 1.3rem;
+}
+
+.doc-block {
+  margin-block: 0 var(--space-4);
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-sm);
+  transition: background-color 120ms ease;
+}
+
+.doc-block:hover {
+  background: color-mix(in srgb, var(--accent) 4%, transparent);
+}
+
+.doc-block:focus-visible,
+.doc-title:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ---- rail ---------------------------------------------------------------- */
+.editor-rail {
+  grid-area: rail;
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+  min-block-size: 0;
+  border-inline-start: var(--border-width) solid var(--border);
+  background: var(--surface);
+}
+
+.editor-rail > .tabs {
+  flex: none;
+  padding-inline: var(--space-2);
+}
+
+.rail-panel {
+  flex: 1;
+  min-block-size: 0;
+  padding-block: 0;
+}
+
+.rail-panel--chat {
+  display: flex;
+  flex-direction: column;
+}
+
+.rail-chat-head {
+  display: flex;
+  flex: none;
+  gap: var(--space-2);
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-2) var(--space-3);
+  border-block-end: var(--border-width) solid var(--border);
+}
+
+.rail-chat-head__title {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.rail-panel--chat .chat-messages {
+  flex: 1;
+  min-block-size: 0;
+  padding: var(--space-3);
+}
+
+/* An empty log yields its space to the empty state, so the hint centers. */
+.rail-panel--chat .chat-messages:empty {
+  flex: 0 0 auto;
+  padding-block: 0;
+}
+
+.rail-panel--chat .composer {
+  flex: none;
+  margin: 0 var(--space-3) var(--space-3);
+}
+
+.rail-panel--meta {
+  padding: var(--space-3);
+  overflow-y: auto;
+}
+
+.field-heading {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.rail-panel--history {
+  padding: 0;
+  overflow-y: auto;
+}
+
+.history-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.history-item {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--space-2);
+  align-items: start;
+  padding: var(--space-2) var(--space-3);
+  border-block-end: 1px solid var(--border);
+}
+
+.history-item[aria-current="true"] {
+  background: var(--bg);
+}
+
+.history-item__summary {
+  margin: 0;
+  font-size: 0.85rem;
+}
+
+.history-item__time {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+.history-item__body .badge {
+  margin-block-start: var(--space-1);
+}
+
+/* ---- resizer ------------------------------------------------------------- */
+.rail-resizer {
+  grid-area: handle;
+  align-self: stretch;
+  background: transparent;
+  cursor: col-resize;
+  touch-action: none;
+}
+
+.rail-resizer:hover,
+.rail-resizer:focus-visible {
+  background: var(--accent);
+  outline: none;
+}
+
+/* ---- conversation details ------------------------------------------------ */
+.message__time {
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 400;
+}
+
+.message__text {
+  margin-block: 0 var(--space-2);
+}
+
+.message__quote {
+  margin: 0;
+  padding-inline-start: var(--space-3);
+  border-inline-start: 2px solid var(--border);
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.part__stream {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* ---- selection toolbar --------------------------------------------------- */
+.selection-menu {
+  position: fixed;
+  z-index: 60;
+  display: flex;
+  gap: 2px;
+  align-items: center;
+  padding: var(--space-1);
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  box-shadow: var(--shadow-md);
+}
+
+.selection-menu[hidden] {
+  display: none;
+}
+
+.selection-menu button {
+  padding: 0.2rem 0.55rem;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  font-size: 0.8rem;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.selection-menu button:hover {
+  background: var(--bg);
+}
+
+.selection-menu button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+.selection-menu__separator {
+  inline-size: 1px;
+  block-size: 1rem;
+  margin-inline: 2px;
+  background: var(--border);
+}
+
+/* ---- suggestion card ----------------------------------------------------- */
+.suggestion {
+  overflow: hidden;
+  margin-block-start: var(--space-2);
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+}
+
+.suggestion:focus-within {
+  border-color: var(--accent);
+}
+
+.suggestion__head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-2);
+  align-items: center;
+  padding: var(--space-2) var(--space-3);
+  border-block-end: var(--border-width) solid var(--border);
+  background: var(--bg);
+}
+
+.suggestion__icon {
+  color: var(--accent);
+}
+
+.suggestion__title {
+  margin: 0;
+  font-size: 0.85rem;
+}
+
+.suggestion__head .badge {
+  margin-inline-start: auto;
+}
+
+.suggestion__note {
+  margin: 0;
+  padding: var(--space-1) var(--space-3) 0;
+}
+
+.suggestion__diff {
+  padding: var(--space-2) var(--space-3);
+  overflow-wrap: anywhere;
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.suggestion__word--add {
+  background: color-mix(in srgb, var(--ok) 16%, transparent);
+  text-decoration: underline;
+  text-decoration-color: var(--ok);
+}
+
+.suggestion__word--remove {
+  background: color-mix(in srgb, var(--danger) 16%, transparent);
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+.suggestion__changes {
+  margin-inline: var(--space-3);
+  font-size: 0.8rem;
+}
+
+.suggestion__changes > summary {
+  padding-block: var(--space-1);
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.suggestion__change-list {
+  margin: 0 0 var(--space-2);
+  padding-inline-start: 1.1rem;
+}
+
+.suggestion__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+}
+
+.suggestion__state {
+  margin: 0;
+  padding: 0 var(--space-3) var(--space-2);
+}
+
+.suggestion[data-state="applied"] {
+  border-color: var(--ok);
+}
+
+.suggestion[data-state="rejected"] {
+  opacity: 0.75;
+}
+
+.suggestion[data-state="stale"],
+.suggestion[data-state="conflict"] {
+  border-color: var(--warn);
+}
+
+/* ---- status bar ---------------------------------------------------------- */
+.editor-statusbar {
+  grid-area: status;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-4);
+  align-items: center;
+  padding: var(--space-1) var(--space-4);
+  border-block-start: var(--border-width) solid var(--border);
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.editor-statusbar > :last-child {
+  margin-inline-start: auto;
+}
+
+/* ---- responsive ---------------------------------------------------------- */
+@media (max-width: 75rem) {
+  .article-shell {
+    grid-template-areas:
+      "canvas handle rail"
+      "status status status";
+    grid-template-columns: minmax(0, 1fr) 0.35rem var(--rail-width);
+  }
+
+  .editor-outline {
+    display: none;
+  }
+}
+
+@media (max-width: 60rem) {
+  body.article-page {
+    block-size: auto;
+    overflow: visible;
+  }
+
+  .article-shell {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .editor-canvas {
+    overflow: visible;
+    order: 0;
+  }
+
+  .rail-resizer {
+    display: none;
+  }
+
+  .editor-rail {
+    order: 1;
+    border-inline-start: 0;
+    border-block-start: var(--border-width) solid var(--border);
+  }
+
+  .rail-panel--chat {
+    min-block-size: 70svh;
+  }
+
+  .rail-panel--chat .chat-messages {
+    min-block-size: 30svh;
+  }
+
+  .editor-statusbar {
+    order: 2;
+  }
+
+  .doc {
+    padding-inline: var(--space-4);
+  }
+}
+
+/* ---- preferences and media ---------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .doc-block {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .suggestion__word--add,
+  .suggestion__word--remove {
+    background: none;
+  }
+
+  .suggestion,
+  .selection-menu {
+    border: 1px solid CanvasText;
+  }
+}
+
+@media print {
+  .chat-topbar,
+  .editor-outline,
+  .editor-rail,
+  .editor-statusbar,
+  .selection-menu,
+  .rail-resizer {
+    display: none !important;
+  }
+
+  body.article-page {
+    block-size: auto;
+    overflow: visible;
+  }
+
+  .article-shell {
+    display: block;
+  }
+
+  .editor-canvas {
+    overflow: visible;
+  }
+
+  .doc {
+    max-inline-size: none;
+    padding: 0;
+  }
+
+  .doc-block:hover {
+    background: none;
+  }
+}

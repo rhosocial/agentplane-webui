@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title data-i18n="chatdemo.title"></title>
+  <title data-i18n="article.page.title"></title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="../src/rhosocial/webui/static/webui.css">
   <link rel="stylesheet" href="../src/rhosocial/webui/static/themes/default.css" id="theme-default">
@@ -26,8 +26,11 @@
   <link rel="stylesheet" href="../src/rhosocial/webui/static/fonts/slab.css" id="font-slab" disabled>
   <link rel="stylesheet" href="../src/rhosocial/webui/static/fonts/condensed.css" id="font-condensed" disabled>
   <link rel="stylesheet" href="chat/chat.css">
+  <link rel="stylesheet" href="chat/scenarios/article/article.css">
 </head>
-<body data-mode="copilot">
+<body class="article-page" data-mode="copilot">
+<a class="skip-link" href="#editor-canvas" data-i18n="article.skip"></a>
+
 <header class="chat-topbar">
   <span class="chat-brand">Tessera</span>
   <nav class="segmented mode-switcher" data-i18n-aria-label="chatdemo.mode.label">
@@ -35,10 +38,10 @@
     <button type="button" data-menu aria-controls="copilot-menu" aria-expanded="false" aria-current="page" data-i18n="chatdemo.mode.copilot"></button>
     <div class="menu" id="copilot-menu" role="menu" hidden>
       <a role="menuitem" href="chat-copilot.html" data-i18n="chatdemo.scenario.nlq"></a>
-      <a role="menuitem" href="chat-copilot-article.html"><span data-i18n="chatdemo.scenario.article"></span><span class="badge" data-i18n="chatdemo.scenario.planned"></span></a>
-      <a role="menuitem" href="chat-copilot-cad.html"><span data-i18n="chatdemo.scenario.cad"></span><span class="badge" data-i18n="chatdemo.scenario.planned"></span></a>
-      <a role="menuitem" href="chat-copilot-three.html"><span data-i18n="chatdemo.scenario.three"></span><span class="badge" data-i18n="chatdemo.scenario.planned"></span></a>
-      <a role="menuitem" href="chat-copilot-slides.html"><span data-i18n="chatdemo.scenario.slides"></span><span class="badge" data-i18n="chatdemo.scenario.planned"></span></a>
+      <a role="menuitem" href="chat-copilot-article.html"><span data-i18n="chatdemo.scenario.article"></span></a>
+      <a role="menuitem" href="chat-copilot-cad.html"><span data-i18n="chatdemo.scenario.cad"></span></a>
+      <a role="menuitem" href="chat-copilot-three.html"><span data-i18n="chatdemo.scenario.three"></span></a>
+      <a role="menuitem" href="chat-copilot-slides.html"><span data-i18n="chatdemo.scenario.slides"></span></a>
     </div>
   </nav>
   <div class="chat-controls">
@@ -90,30 +93,162 @@
     </label>
     <label class="picker" id="role-picker">
       <span class="picker__icon" aria-hidden="true">👤</span>
-      <span class="sr-only" data-i18n="chatdemo.role"></span>
+      <span class="sr-only" data-i18n="article.role.label"></span>
       <select id="role-select">
-        <option value="viewer" data-i18n="chatdemo.role.viewer"></option>
-        <option value="analyst" selected data-i18n="chatdemo.role.analyst"></option>
-        <option value="admin" data-i18n="chatdemo.role.admin"></option>
+        <option value="author" selected data-i18n="article.role.author"></option>
+        <option value="editor" data-i18n="article.role.editor"></option>
+        <option value="reviewer" data-i18n="article.role.reviewer"></option>
       </select>
     </label>
   </div>
 </header>
 
-<main class="chat-shell" id="chat-main" data-mode="copilot" data-scenario="article">
-  <section class="workspace" style="grid-column: 1 / -1">
-    <header class="workspace__head">
-      <h1 data-i18n="chatdemo.scenario.article"></h1>
-      <span class="badge" data-i18n="chatdemo.scenario.planned"></span>
-    </header>
-    <section class="card">
-      <h2 data-i18n="chatdemo.placeholder.title"></h2>
-      <p class="muted" data-i18n="chatdemo.placeholder.body"></p>
-      <p class="small muted" data-i18n="chatdemo.placeholder.next"></p>
-    </section>
-  </section>
-</main>
+<div class="article-shell" id="article-main">
+  <aside class="editor-outline" aria-labelledby="outline-title">
+    <h2 class="editor-outline__title" id="outline-title" data-i18n="article.outline.label"></h2>
+    <nav aria-labelledby="outline-title">
+      <ol class="outline-list" id="outline-list">
+        <li><button class="outline-item" type="button" data-outline="section-1">Start with the reader</button></li>
+        <li><button class="outline-item" type="button" data-outline="section-2">Tokens before components</button></li>
+        <li><button class="outline-item" type="button" data-outline="section-3">Mirror, don’t repaint</button></li>
+        <li><button class="outline-item" type="button" data-outline="section-4">Test what you cannot see</button></li>
+      </ol>
+    </nav>
+    <p class="editor-outline__hint small muted" data-i18n="article.outline.hint"></p>
+  </aside>
 
-<script type="module" src="chat/placeholder.js"></script>
+  <main class="editor-canvas" id="editor-canvas" tabindex="-1">
+    <article class="doc" id="doc" lang="en" dir="auto" aria-labelledby="doc-title">
+      <header class="doc-head">
+        <p class="doc-eyebrow small muted" data-i18n="article.doc.eyebrow"></p>
+        <h1 class="doc-title" id="doc-title" contenteditable="true" spellcheck="true" aria-multiline="false" data-i18n-aria-label="article.doc.titleLabel">The Quiet Web</h1>
+        <div class="doc-meta">
+          <span class="badge" id="doc-status" data-i18n="article.status.draft"></span>
+          <span class="badge badge--muted" id="doc-locale">en</span>
+          <span class="badge badge--info" id="doc-version">v3</span>
+          <span class="small muted" id="doc-updated"></span>
+          <span class="small muted" id="doc-words"></span>
+        </div>
+      </header>
+
+      <section class="doc-section" id="section-1" data-section-id="s1" aria-labelledby="section-1-heading">
+        <h2 class="doc-heading" id="section-1-heading">Start with the reader</h2>
+        <p class="doc-block" data-block-id="b-1-1" contenteditable="true" spellcheck="true" aria-multiline="true" dir="auto">Most interface copy fails quietly. A button keeps its label, a form keeps its fields, and yet the page stops making sense the moment it is read in another language or at another zoom level. The fix is rarely a better sentence; it is a layout that expects the sentence to change.</p>
+        <p class="doc-block" data-block-id="b-1-2" contenteditable="true" spellcheck="true" aria-multiline="true" dir="auto">Design tokens are the first place this shows. A spacing scale that assumes Latin word lengths collapses under German compounds; a fixed button width that fits 'Save' clips 'Enregistrer'. Tokens that describe relationships, not measurements, survive the swap.</p>
+      </section>
+
+      <section class="doc-section" id="section-2" data-section-id="s2" aria-labelledby="section-2-heading">
+        <h2 class="doc-heading" id="section-2-heading">Tokens before components</h2>
+        <p class="doc-block" data-block-id="b-2-1" contenteditable="true" spellcheck="true" aria-multiline="true" dir="auto">Every color, radius and gap should come from one named value. When a theme changes, components should not notice: they consume semantics (--surface, --danger), never raw hex. This is what makes a design system portable across products and directions.</p>
+        <p class="doc-block" data-block-id="b-2-2" contenteditable="true" spellcheck="true" aria-multiline="true" dir="auto">Logical properties are part of the same discipline. margin-inline-start mirrors under right-to-left without a single override, while margin-left would need every rule repeated. The cost of the discipline is small; the cost of skipping it is a second stylesheet.</p>
+      </section>
+
+      <section class="doc-section" id="section-3" data-section-id="s3" aria-labelledby="section-3-heading">
+        <h2 class="doc-heading" id="section-3-heading">Mirror, don’t repaint</h2>
+        <p class="doc-block" data-block-id="b-3-1" contenteditable="true" spellcheck="true" aria-multiline="true" dir="auto">Arabic and Hebrew do not ask for a different design, only a mirrored one. Navigation moves to the other edge, chevrons point the other way, and numbers stay left-to-right inside the sentence. A page that respects direction is a page that can ship in Cairo and in São Paulo from one template.</p>
+        <p class="doc-block" data-block-id="b-3-2" contenteditable="true" spellcheck="true" aria-multiline="true" dir="auto">Content is messier than chrome. A paragraph may quote 中文, cite <bdi lang="ar">العربية</bdi>, or embed a URL like https://example.com/path. Mark the document language, set dir="auto" on user content, and wrap the fragments in &lt;bdi&gt; so a stray comma cannot reorder the line.</p>
+      </section>
+
+      <section class="doc-section" id="section-4" data-section-id="s4" aria-labelledby="section-4-heading">
+        <h2 class="doc-heading" id="section-4-heading">Test what you cannot see</h2>
+        <p class="doc-block" data-block-id="b-4-1" contenteditable="true" spellcheck="true" aria-multiline="true" dir="auto">Screenshots catch overflow; they do not catch a missing accessible name. Pair every visual check with a structural one: the button has a name, the dialog returns focus, the live region announces once. Accessibility is not a layer painted on at the end; it is the same discipline as direction, applied to a different reader.</p>
+        <p class="doc-block" data-block-id="b-4-2" contenteditable="true" spellcheck="true" aria-multiline="true" dir="auto">None of this is glamorous. It is the quiet work that lets a page be read by someone you will never meet, on a device you will never hold, in a language you do not speak. That is the whole point of a shared web.</p>
+      </section>
+    </article>
+  </main>
+
+  <div class="rail-resizer" id="rail-resizer"></div>
+
+  <aside class="editor-rail" aria-labelledby="rail-title">
+    <h2 class="sr-only" id="rail-title" data-i18n="article.rail.label"></h2>
+    <div class="tabs" role="tablist" data-tabs aria-label="Rail" data-i18n-aria-label="article.rail.label">
+      <button role="tab" id="tab-chat" type="button" aria-controls="panel-chat" aria-selected="true" data-i18n="article.tab.chat"></button>
+      <button role="tab" id="tab-meta" type="button" aria-controls="panel-meta" aria-selected="false" tabindex="-1" data-i18n="article.tab.meta"></button>
+      <button role="tab" id="tab-history" type="button" aria-controls="panel-history" aria-selected="false" tabindex="-1" data-i18n="article.tab.history"></button>
+    </div>
+
+    <section class="tabpanel rail-panel rail-panel--chat" id="panel-chat" role="tabpanel" aria-labelledby="tab-chat">
+      <header class="rail-chat-head">
+        <h3 class="rail-chat-head__title" data-i18n="article.chat.title"></h3>
+        <span class="badge" id="run-status" role="status"></span>
+      </header>
+      <ol class="chat-messages" id="messages" role="log" aria-live="off" aria-relevant="additions" tabindex="0" data-i18n-aria-label="article.chat.messages"></ol>
+      <p class="chat-empty" id="chat-empty">
+        <span class="chat-empty__title" data-i18n="article.chat.empty"></span>
+        <span data-i18n="article.chat.emptyHint"></span>
+      </p>
+      <form class="composer" id="composer">
+        <div class="composer-references" id="references" hidden></div>
+        <label class="sr-only" for="composer-input" data-i18n="article.composer.label"></label>
+        <textarea class="composer__input" id="composer-input" rows="2" data-i18n-placeholder="article.composer.placeholder"></textarea>
+        <div class="composer__bar">
+          <div class="composer__group">
+            <span class="chip" data-i18n="article.composer.model"></span>
+            <span class="small muted"><span data-shortcut="Mod+J"></span> <span data-i18n="article.composer.selectionHint"></span></span>
+          </div>
+          <div class="composer__group">
+            <button class="icon-button" type="button" id="stop-button" hidden data-i18n-aria-label="chat.composer.stop" data-i18n-title="chat.composer.stop">■</button>
+            <button class="icon-button icon-button--primary" type="submit" id="send-button" data-i18n-aria-label="chat.composer.send" data-i18n-title="chat.composer.send">↑</button>
+          </div>
+        </div>
+      </form>
+    </section>
+
+    <section class="tabpanel rail-panel rail-panel--meta" id="panel-meta" role="tabpanel" aria-labelledby="tab-meta" hidden>
+      <form class="form" id="metadata-form">
+        <div class="field">
+          <label for="meta-title" data-i18n="article.meta.title"></label>
+          <input class="input" id="meta-title" type="text" value="The Quiet Web">
+        </div>
+        <div class="field">
+          <label for="meta-slug" data-i18n="article.meta.slug"></label>
+          <input class="input mono" id="meta-slug" type="text" value="the-quiet-web" readonly>
+        </div>
+        <div class="field">
+          <label for="meta-summary" data-i18n="article.meta.summary"></label>
+          <textarea class="textarea" id="meta-summary" rows="3">Why a multilingual design system starts with tokens, not pages.</textarea>
+        </div>
+        <div class="field">
+          <label for="meta-language" data-i18n="article.meta.language"></label>
+          <select class="select" id="meta-language">
+            <option value="en">English</option>
+            <option value="zh-CN">简体中文</option>
+            <option value="fr">Français</option>
+            <option value="ar">العربية</option>
+          </select>
+        </div>
+        <div class="field">
+          <span class="field-heading" data-i18n="article.meta.tags"></span>
+          <div class="cluster" id="meta-tags"></div>
+        </div>
+        <p class="field__hint" data-i18n="article.meta.hint"></p>
+      </form>
+    </section>
+
+    <section class="tabpanel rail-panel rail-panel--history" id="panel-history" role="tabpanel" aria-labelledby="tab-history" tabindex="0" hidden>
+      <ol class="history-list" id="history-list"></ol>
+    </section>
+  </aside>
+
+  <footer class="editor-statusbar">
+    <span id="status-section"></span>
+    <span id="status-words" class="numeric"></span>
+    <span id="status-version" class="numeric"></span>
+    <span id="status-save"></span>
+  </footer>
+</div>
+
+<div class="selection-menu" id="selection-menu" role="toolbar" hidden data-i18n-aria-label="article.selection.label">
+  <button type="button" data-action="rewrite" data-i18n="article.action.rewrite"></button>
+  <button type="button" data-action="shorten" data-i18n="article.action.shorten"></button>
+  <button type="button" data-action="translate" data-i18n="article.action.translate"></button>
+  <span class="selection-menu__separator" aria-hidden="true"></span>
+  <button type="button" data-action="discuss" data-i18n="article.action.discuss"></button>
+</div>
+
+<div class="sr-only" id="status-live" role="status" aria-live="polite"></div>
+<div class="sr-only" id="alert-live" role="alert" aria-live="assertive"></div>
+
+<script type="module" src="chat/scenarios/article/article.js"></script>
 </body>
 </html>

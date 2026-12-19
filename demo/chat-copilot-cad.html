@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title data-i18n="chatdemo.title"></title>
+  <title data-i18n="cad.page.title"></title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="../src/rhosocial/webui/static/webui.css">
   <link rel="stylesheet" href="../src/rhosocial/webui/static/themes/default.css" id="theme-default">
@@ -26,8 +26,13 @@
   <link rel="stylesheet" href="../src/rhosocial/webui/static/fonts/slab.css" id="font-slab" disabled>
   <link rel="stylesheet" href="../src/rhosocial/webui/static/fonts/condensed.css" id="font-condensed" disabled>
   <link rel="stylesheet" href="chat/chat.css">
+  <link rel="stylesheet" href="chat/scenarios/cad/cad.css">
 </head>
-<body data-mode="copilot">
+<body class="cad-scenario" data-mode="copilot">
+<a class="skip-link" href="#chat-main" data-i18n="cad.skip"></a>
+<a class="skip-link" href="#entity-list" data-i18n="cad.skip.list"></a>
+<a class="skip-link" href="#messages" data-i18n="cad.skip.chat"></a>
+
 <header class="chat-topbar">
   <span class="chat-brand">Tessera</span>
   <nav class="segmented mode-switcher" data-i18n-aria-label="chatdemo.mode.label">
@@ -35,10 +40,10 @@
     <button type="button" data-menu aria-controls="copilot-menu" aria-expanded="false" aria-current="page" data-i18n="chatdemo.mode.copilot"></button>
     <div class="menu" id="copilot-menu" role="menu" hidden>
       <a role="menuitem" href="chat-copilot.html" data-i18n="chatdemo.scenario.nlq"></a>
-      <a role="menuitem" href="chat-copilot-article.html"><span data-i18n="chatdemo.scenario.article"></span><span class="badge" data-i18n="chatdemo.scenario.planned"></span></a>
-      <a role="menuitem" href="chat-copilot-cad.html"><span data-i18n="chatdemo.scenario.cad"></span><span class="badge" data-i18n="chatdemo.scenario.planned"></span></a>
-      <a role="menuitem" href="chat-copilot-three.html"><span data-i18n="chatdemo.scenario.three"></span><span class="badge" data-i18n="chatdemo.scenario.planned"></span></a>
-      <a role="menuitem" href="chat-copilot-slides.html"><span data-i18n="chatdemo.scenario.slides"></span><span class="badge" data-i18n="chatdemo.scenario.planned"></span></a>
+      <a role="menuitem" href="chat-copilot-article.html"><span data-i18n="chatdemo.scenario.article"></span></a>
+      <a role="menuitem" href="chat-copilot-cad.html" aria-current="page"><span data-i18n="chatdemo.scenario.cad"></span></a>
+      <a role="menuitem" href="chat-copilot-three.html"><span data-i18n="chatdemo.scenario.three"></span></a>
+      <a role="menuitem" href="chat-copilot-slides.html"><span data-i18n="chatdemo.scenario.slides"></span></a>
     </div>
   </nav>
   <div class="chat-controls">
@@ -90,30 +95,103 @@
     </label>
     <label class="picker" id="role-picker">
       <span class="picker__icon" aria-hidden="true">👤</span>
-      <span class="sr-only" data-i18n="chatdemo.role"></span>
+      <span class="sr-only" data-i18n="cad.role"></span>
       <select id="role-select">
-        <option value="viewer" data-i18n="chatdemo.role.viewer"></option>
-        <option value="analyst" selected data-i18n="chatdemo.role.analyst"></option>
-        <option value="admin" data-i18n="chatdemo.role.admin"></option>
+        <option value="reviewer" data-i18n="cad.role.reviewer"></option>
+        <option value="drafter" selected data-i18n="cad.role.drafter"></option>
+        <option value="engineer" data-i18n="cad.role.engineer"></option>
       </select>
     </label>
   </div>
 </header>
 
-<main class="chat-shell" id="chat-main" data-mode="copilot" data-scenario="cad">
-  <section class="workspace" style="grid-column: 1 / -1">
-    <header class="workspace__head">
-      <h1 data-i18n="chatdemo.scenario.cad"></h1>
-      <span class="badge" data-i18n="chatdemo.scenario.planned"></span>
+<main class="cad-shell" id="chat-main" data-scenario="cad">
+  <aside class="cad-rail" aria-labelledby="cad-rail-title">
+    <h2 class="sr-only" id="cad-rail-title" data-i18n="cad.rail.label"></h2>
+    <div class="tabs cad-tabs" id="cad-tabs" role="tablist" data-i18n-aria-label="cad.tabs.label">
+      <button type="button" role="tab" id="tab-layers" aria-controls="panel-layers" aria-selected="false" data-i18n="cad.layers"></button>
+      <button type="button" role="tab" id="tab-entities" aria-controls="panel-entities" aria-selected="true" data-i18n="cad.entities"></button>
+      <button type="button" role="tab" id="tab-properties" aria-controls="panel-properties" aria-selected="false" data-i18n="cad.properties"></button>
+    </div>
+    <div class="tabpanel cad-panel" id="panel-layers" role="tabpanel" aria-labelledby="tab-layers" tabindex="0" hidden>
+      <ul class="cad-layers" id="layer-list"></ul>
+    </div>
+    <div class="tabpanel cad-panel" id="panel-entities" role="tabpanel" aria-labelledby="tab-entities" tabindex="0">
+      <p class="small muted cad-panel__hint" data-i18n="cad.list.hint"></p>
+      <ul class="cad-entities" id="entity-list" role="listbox" aria-multiselectable="true" tabindex="-1" data-i18n-aria-label="cad.list.label"></ul>
+    </div>
+    <div class="tabpanel cad-panel" id="panel-properties" role="tabpanel" aria-labelledby="tab-properties" tabindex="0" hidden>
+      <div class="cad-inspector" id="inspector"></div>
+    </div>
+  </aside>
+
+  <section class="cad-stage" aria-labelledby="cad-title">
+    <header class="cad-stage__head">
+      <div class="cad-stage__title">
+        <h1 id="cad-title" data-i18n="cad.drawing.name"></h1>
+        <span class="badge" id="version-badge">v1</span>
+        <span class="badge badge--muted" data-i18n="cad.unit.mm"></span>
+      </div>
+      <div class="cad-stage__tools">
+        <div class="segmented" id="cad-view-tools" role="toolbar" data-i18n-aria-label="cad.toolbar.label">
+          <button type="button" data-view-action="zoom-out" data-i18n-aria-label="cad.zoom.out" data-i18n-title="cad.zoom.out">−</button>
+          <button type="button" data-view-action="zoom-in" data-i18n-aria-label="cad.zoom.in" data-i18n-title="cad.zoom.in">＋</button>
+          <button type="button" data-view-action="fit" data-i18n-aria-label="cad.zoom.fit" data-i18n-title="cad.zoom.fit">⤢</button>
+          <button type="button" data-view-action="pan-left" data-i18n-aria-label="cad.pan.left" data-i18n-title="cad.pan.left">←</button>
+          <button type="button" data-view-action="pan-right" data-i18n-aria-label="cad.pan.right" data-i18n-title="cad.pan.right">→</button>
+          <button type="button" data-view-action="pan-up" data-i18n-aria-label="cad.pan.up" data-i18n-title="cad.pan.up">↑</button>
+          <button type="button" data-view-action="pan-down" data-i18n-aria-label="cad.pan.down" data-i18n-title="cad.pan.down">↓</button>
+        </div>
+        <button type="button" class="icon-button" id="cad-undo" disabled data-i18n-aria-label="cad.undo" data-i18n-title="cad.undo"><span class="cad-undo-icon" aria-hidden="true">↶</span></button>
+      </div>
     </header>
-    <section class="card">
-      <h2 data-i18n="chatdemo.placeholder.title"></h2>
-      <p class="muted" data-i18n="chatdemo.placeholder.body"></p>
-      <p class="small muted" data-i18n="chatdemo.placeholder.next"></p>
-    </section>
+
+    <div class="cad-viewport" id="cad-viewport" tabindex="0" role="group" aria-labelledby="cad-title" aria-describedby="cad-viewport-hint">
+      <svg class="cad-canvas" id="cad-canvas" aria-hidden="true" focusable="false" preserveAspectRatio="none"></svg>
+      <p class="cad-hud" aria-hidden="true"><span id="hud-zoom" class="numeric">100%</span><span>·</span><span>mm</span></p>
+    </div>
+    <p class="sr-only" id="cad-viewport-hint" data-i18n="cad.viewport.hint"></p>
+
+    <p class="cad-status">
+      <span id="status-selection"></span>
+      <span id="status-zoom" class="numeric"></span>
+    </p>
+    <p class="sr-only" id="cad-live" role="status" aria-live="polite"></p>
+  </section>
+
+  <section class="cad-chat chat-panel" aria-labelledby="conversation-title">
+    <header class="chat-panel__head">
+      <h2 id="conversation-title" data-i18n="cad.chat.title"></h2>
+      <span class="badge" id="chat-version">v1</span>
+    </header>
+
+    <ol class="chat-messages" id="messages" role="log" aria-live="polite" aria-relevant="additions text" tabindex="0" data-i18n-aria-label="cad.chat.messages"></ol>
+
+    <div class="cad-context">
+      <div class="composer-references" id="context-chips"></div>
+      <div class="cad-quick" id="cad-quick" role="group" data-i18n-aria-label="cad.chat.quick.label">
+        <button class="chip" type="button" data-command="/explain" data-i18n="cad.chat.quick.explain"></button>
+        <button class="chip" type="button" data-command="/measure" data-i18n="cad.chat.quick.measure"></button>
+        <button class="chip" type="button" data-command="/propose" data-i18n="cad.chat.quick.propose"></button>
+      </div>
+    </div>
+
+    <form class="composer cad-composer" id="composer">
+      <label class="sr-only" for="composer-input" data-i18n="cad.chat.label"></label>
+      <textarea class="composer__input" id="composer-input" rows="2" data-i18n-placeholder="cad.chat.placeholder"></textarea>
+      <div class="composer__bar">
+        <div class="composer__group">
+          <span class="chip" data-i18n="cad.chat.model"></span>
+          <span class="chip" data-i18n="cad.chat.local"></span>
+        </div>
+        <div class="composer__group">
+          <button class="icon-button icon-button--primary" type="submit" id="send-button" data-i18n-aria-label="cad.chat.send" data-i18n-title="cad.chat.send">↑</button>
+        </div>
+      </div>
+    </form>
   </section>
 </main>
 
-<script type="module" src="chat/placeholder.js"></script>
+<script type="module" src="chat/scenarios/cad/cad.js"></script>
 </body>
 </html>
