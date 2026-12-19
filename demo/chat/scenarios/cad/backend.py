@@ -33,6 +33,9 @@ class CadBackend(ScenarioBackend):
         self.lock = threading.Lock()
         self.projects: dict[str, dict[str, Any]] = {}
         for path in sorted(self.PLANS.glob("*.json")):
+            if path.name.endswith(".plan.json"):
+                # The structured plan sources are not the served payloads.
+                continue
             project = json.loads(path.read_text(encoding="utf-8"))
             self.projects[str(project["id"])] = project
         self.states: dict[tuple[str, str], dict[str, Any]] = {}
