@@ -49,6 +49,12 @@
     </div>
   </div>
   <div class="chat-controls">
+    <div class="project-picker">
+      <label class="project-picker__label" for="project-select"
+             data-i18n="project.label"></label>
+      <select id="project-select" aria-describedby="project-meta"></select>
+      <span class="project-picker__meta" id="project-meta"></span>
+    </div>
     <label class="picker">
       <span class="picker__icon" aria-hidden="true">🎨</span>
       <span class="sr-only" data-i18n="demo.controls.theme"></span>
@@ -118,13 +124,6 @@
         <span class="badge badge--ok" id="deck-save" role="status"></span>
       </div>
       <div class="deck-topbar__actions">
-        <div class="project-picker">
-          <label class="project-picker__label" for="project-select"
-                 data-i18n="project.label"></label>
-          <select class="select select--sm" id="project-select"></select>
-          <span class="project-picker__meta" id="project-meta"></span>
-        </div>
-        <span class="deck-topbar__divider" aria-hidden="true"></span>
         <button class="icon-button" type="button" id="deck-undo" data-tooltip-key="deck.undo"
                 data-i18n-aria-label="deck.undo">↶</button>
         <button class="icon-button" type="button" id="deck-redo" data-tooltip-key="deck.redo"

@@ -420,9 +420,13 @@ class SlidesApp {
     const known = this.projectList().some((project) => project.id === stored);
     if (stored && known) {
       this.projectSelect.value = stored;
-      this.projectPicker.renderBadge();
+      this.project = stored;
+      // The select menu is a separate control: a change event syncs its label
+      // (switchProject returns early because the project is already set).
+      this.projectSelect.dispatchEvent(new Event("change"));
     }
     this.project = this.projectSelect.value || "components";
+    this.projectPicker.renderBadge();
   }
 
   projectList() {

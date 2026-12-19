@@ -8,6 +8,11 @@
 /* ---- shell --------------------------------------------------------------- */
 .deck-shell {
   --deck-chat-w: var(--artifact-width, 24rem);
+  /* Some themes ship a border that is nearly the surface colour; lift it
+     toward the muted text tone so panel edges stay visible. */
+  --deck-border: color-mix(in srgb, var(--border) 72%, var(--muted));
+  /* Thumbnails stay rectangular even in pill-heavy themes. */
+  --thumb-radius: min(var(--radius-card), var(--radius-sm));
   display: grid;
   grid-template-columns: minmax(0, 1fr) 0.35rem var(--deck-chat-w);
   block-size: calc(100svh - 3.2rem);
@@ -37,7 +42,7 @@
   align-items: center;
   justify-content: space-between;
   padding: var(--space-2) var(--space-3);
-  border-block-end: var(--border-width) solid var(--border);
+  border-block-end: var(--border-width) solid var(--deck-border);
   background: var(--surface);
 }
 
@@ -68,7 +73,7 @@
   inline-size: 1px;
   block-size: 1.4rem;
   margin-inline: var(--space-1);
-  background: var(--border);
+  background: var(--deck-border);
 }
 
 .deck-topbar__actions .button {
@@ -133,7 +138,7 @@
   display: flex;
   flex-direction: column;
   min-block-size: 0;
-  border-inline-end: var(--border-width) solid var(--border);
+  border-inline-end: var(--border-width) solid var(--deck-border);
   background: var(--surface);
 }
 
@@ -143,7 +148,7 @@
   align-items: center;
   justify-content: space-between;
   padding: var(--space-2) var(--space-3);
-  border-block-end: var(--border-width) solid var(--border);
+  border-block-end: var(--border-width) solid var(--deck-border);
 }
 
 .deck-filmstrip__head h2 {
@@ -172,8 +177,8 @@
   flex-direction: column;
   gap: var(--space-1);
   padding: var(--space-1);
-  border: var(--border-width) solid var(--border);
-  border-radius: var(--radius-control);
+  border: var(--border-width) solid var(--deck-border);
+  border-radius: var(--radius-card);
   background: var(--surface);
   cursor: pointer;
 }
@@ -242,7 +247,7 @@
   gap: var(--space-1);
   justify-content: center;
   padding: var(--space-2);
-  border-block-start: var(--border-width) solid var(--border);
+  border-block-start: var(--border-width) solid var(--deck-border);
 }
 
 .filmstrip__actions .icon-button {
@@ -259,7 +264,7 @@
   aspect-ratio: 16 / 9;
   padding: 9%;
   overflow: hidden;
-  border-radius: calc(var(--radius-control) * 0.8);
+  border-radius: var(--thumb-radius);
   background: var(--slide-bg);
 }
 
@@ -681,7 +686,7 @@
 .deck-notes {
   flex: none;
   padding: var(--space-2) var(--space-4) var(--space-3);
-  border-block-start: var(--border-width) solid var(--border);
+  border-block-start: var(--border-width) solid var(--deck-border);
   background: var(--surface);
 }
 
@@ -719,7 +724,7 @@
   display: flex;
   flex-direction: column;
   min-block-size: 0;
-  border-inline-start: var(--border-width) solid var(--border);
+  border-inline-start: var(--border-width) solid var(--deck-border);
   background: var(--surface);
 }
 
@@ -773,7 +778,7 @@
   align-items: center;
   margin-block-end: var(--space-1);
   padding: var(--space-1) var(--space-2);
-  border: var(--border-width) solid var(--border);
+  border: var(--border-width) solid var(--deck-border);
   border-radius: var(--radius-control);
   font-size: 0.85rem;
   cursor: pointer;
@@ -794,7 +799,7 @@
 .deck-themes__swatch {
   inline-size: 2.2rem;
   block-size: 1.2rem;
-  border: var(--border-width) solid var(--border);
+  border: var(--border-width) solid var(--deck-border);
   border-radius: 4px;
   background: var(--slide-bg);
 }
@@ -827,7 +832,7 @@
   place-items: center;
   inline-size: 1.2rem;
   block-size: 1.2rem;
-  border: var(--border-width) solid var(--border);
+  border: var(--border-width) solid var(--deck-border);
   border-radius: 50%;
   background: var(--bg);
   font-size: 0.7rem;
@@ -848,7 +853,7 @@
   gap: var(--space-2);
   align-items: center;
   padding: var(--space-2) var(--space-3);
-  border-block-end: var(--border-width) solid var(--border);
+  border-block-end: var(--border-width) solid var(--deck-border);
 }
 
 .deck-chat__head h2 {
@@ -880,7 +885,7 @@
 .command-chip {
   flex: none;
   padding: 0.15rem 0.6rem;
-  border: var(--border-width) solid var(--border);
+  border: var(--border-width) solid var(--deck-border);
   border-radius: var(--radius-pill);
   background: none;
   color: var(--muted);
@@ -904,7 +909,7 @@
 .proposal {
   margin-block: var(--space-1);
   overflow: hidden;
-  border: var(--border-width) solid var(--border);
+  border: var(--border-width) solid var(--deck-border);
   border-radius: var(--radius-card);
   background: var(--surface);
 }
@@ -915,7 +920,7 @@
   gap: var(--space-1) var(--space-2);
   align-items: center;
   padding: var(--space-2) var(--space-3);
-  border-block-end: var(--border-width) solid var(--border);
+  border-block-end: var(--border-width) solid var(--deck-border);
 }
 
 .proposal__name {
@@ -1040,12 +1045,23 @@
 .toast {
   max-inline-size: min(90vw, 32rem);
   padding: var(--space-2) var(--space-3);
-  border: var(--border-width) solid var(--border);
+  border: var(--border-width) solid var(--deck-border);
   border-radius: var(--radius-pill);
   background: var(--surface);
   color: var(--text);
   box-shadow: var(--shadow-md);
   font-size: 0.85rem;
+}
+
+/* The shared topbar wraps its controls; the picker keeps a usable width. */
+@media (max-width: 48rem) {
+  .chat-topbar .project-picker__meta {
+    display: none;
+  }
+
+  .chat-topbar .project-picker select {
+    max-inline-size: 9rem;
+  }
 }
 
 /* ---- responsive ---------------------------------------------------------- */
@@ -1056,10 +1072,6 @@
 }
 
 @media (max-width: 75rem) {
-  .deck-topbar .project-picker__meta {
-    display: none;
-  }
-
   .deck-shell,
   .deck-shell[data-present="true"] {
     grid-template-columns: minmax(0, 1fr);
@@ -1077,7 +1089,7 @@
 
   .deck-chat {
     max-block-size: 80svh;
-    border-block-start: var(--border-width) solid var(--border);
+    border-block-start: var(--border-width) solid var(--deck-border);
   }
 
   .deck-shell[data-chat="closed"] .deck-chat {
@@ -1093,7 +1105,7 @@
 
   .deck-filmstrip {
     border-inline-end: 0;
-    border-block-end: var(--border-width) solid var(--border);
+    border-block-end: var(--border-width) solid var(--deck-border);
   }
 
   .filmstrip {
@@ -1116,7 +1128,7 @@
 
   .deck-inspector {
     max-block-size: 60svh;
-    border-block-start: var(--border-width) solid var(--border);
+    border-block-start: var(--border-width) solid var(--deck-border);
     border-inline-start: 0;
   }
 
