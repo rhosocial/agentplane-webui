@@ -134,11 +134,6 @@ a:focus-visible {
   outline-offset: 2px;
 }
 
-input[type="checkbox"],
-input[type="radio"] {
-  inline-size: auto;
-}
-
 /* One shared look for the boolean controls, across themes and fonts.
    Checked means filled: the mark is drawn in the on-accent colour. */
 input[type="checkbox"],
@@ -149,6 +144,7 @@ input[type="radio"] {
   inline-size: 1rem;
   block-size: 1rem;
   margin: 0;
+  padding: 0;
   border: 1.5px solid var(--muted);
   border-radius: 3px;
   background: var(--bg);

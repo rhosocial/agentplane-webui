@@ -22,8 +22,11 @@ export class WebUiSchemeToggle {
     this.label = document.createElement("span");
     this.button.append(this.icon, this.label);
     const holder = select.closest("label");
-    if (holder) holder.after(this.button);
-    else select.before(this.button);
+    if (holder) {
+      const icon = holder.querySelector(".picker__icon");
+      if (icon) icon.hidden = true;
+      holder.after(this.button);
+    } else select.before(this.button);
     select.hidden = true;
     this.onClick = this.onClick.bind(this);
     this.button.addEventListener("click", this.onClick);

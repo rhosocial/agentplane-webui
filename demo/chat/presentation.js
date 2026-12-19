@@ -4,6 +4,8 @@
 // adds the missing options and stylesheet links before the page's own axis
 // code runs. The data mirrors ThemeRegistry and FontRegistry.
 
+import { WebUiSelectMenu } from "../../src/rhosocial/webui/static/js/select-menu.js";
+
 export const THEMES = [
   { id: "default", schemes: ["light", "dark"] },
   { id: "terminal", schemes: ["dark"] },
@@ -81,4 +83,10 @@ export const FONTS = ["sans", "serif", "mono", "display", "humanist", "geometric
     if (id !== "sans") ensureLink("font", "fonts", id);
     ensureOption(fontSelect, id, `font.${id}`);
   });
+
+  // The selects stay the source of truth; the menu is the styled surface.
+  WebUiSelectMenu.enhanceAll(
+    document,
+    "#theme-select, #font-select, #lang-select, #role-select, .project-picker select"
+  );
 })();
