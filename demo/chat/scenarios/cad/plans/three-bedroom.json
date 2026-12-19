@@ -554,19 +554,19 @@
             "layerId": "walls",
             "points": [
               {
-                "x": 2651,
+                "x": 1547,
                 "y": 4829
               },
               {
-                "x": 2891,
+                "x": 1787,
                 "y": 4829
               },
               {
-                "x": 2891,
+                "x": 1787,
                 "y": 5800
               },
               {
-                "x": 2651,
+                "x": 1547,
                 "y": 5800
               }
             ],
@@ -578,20 +578,20 @@
             "layerId": "walls",
             "points": [
               {
-                "x": 2651,
+                "x": 1547,
                 "y": 6700
               },
               {
-                "x": 2891,
+                "x": 1787,
                 "y": 6700
               },
               {
-                "x": 2891,
-                "y": 9138
+                "x": 1787,
+                "y": 8041
               },
               {
-                "x": 2651,
-                "y": 9138
+                "x": 1547,
+                "y": 8041
               }
             ],
             "closed": true
@@ -601,11 +601,11 @@
             "id": "wall-west-mid-entry-leaf",
             "layerId": "doors",
             "a": {
-              "x": 2771,
+              "x": 1667,
               "y": 5800
             },
             "b": {
-              "x": 3671,
+              "x": 2567,
               "y": 5800
             }
           },
@@ -614,12 +614,36 @@
             "id": "wall-west-mid-entry-swing",
             "layerId": "doors",
             "center": {
-              "x": 2771,
+              "x": 1667,
               "y": 5800
             },
             "radius": 900,
             "startAngle": 0,
             "endAngle": 1.5707963267948966
+          },
+          {
+            "kind": "polyline",
+            "id": "wall-west-step-1",
+            "layerId": "walls",
+            "points": [
+              {
+                "x": 1667,
+                "y": 7921
+              },
+              {
+                "x": 3562,
+                "y": 7921
+              },
+              {
+                "x": 3562,
+                "y": 8161
+              },
+              {
+                "x": 1667,
+                "y": 8161
+              }
+            ],
+            "closed": true
           },
           {
             "kind": "polyline",
@@ -631,11 +655,11 @@
                 "y": 9018
               },
               {
-                "x": 9138,
+                "x": 3700,
                 "y": 9018
               },
               {
-                "x": 9138,
+                "x": 3700,
                 "y": 9258
               },
               {
@@ -647,16 +671,65 @@
           },
           {
             "kind": "polyline",
+            "id": "wall-north-t-2",
+            "layerId": "walls",
+            "points": [
+              {
+                "x": 4600,
+                "y": 9018
+              },
+              {
+                "x": 6466,
+                "y": 9018
+              },
+              {
+                "x": 6466,
+                "y": 9258
+              },
+              {
+                "x": 4600,
+                "y": 9258
+              }
+            ],
+            "closed": true
+          },
+          {
+            "kind": "line",
+            "id": "wall-north-t-kitchen-leaf",
+            "layerId": "doors",
+            "a": {
+              "x": 3700,
+              "y": 9138
+            },
+            "b": {
+              "x": 3700,
+              "y": 10038
+            }
+          },
+          {
+            "kind": "arc",
+            "id": "wall-north-t-kitchen-swing",
+            "layerId": "doors",
+            "center": {
+              "x": 3700,
+              "y": 9138
+            },
+            "radius": 900,
+            "startAngle": 0,
+            "endAngle": 1.5707963267948966
+          },
+          {
+            "kind": "polyline",
             "id": "wall-kitchen-w-1",
             "layerId": "walls",
             "points": [
               {
                 "x": 3442,
-                "y": 9138
+                "y": 8041
               },
               {
                 "x": 3682,
-                "y": 9138
+                "y": 8041
               },
               {
                 "x": 3682,
@@ -1485,79 +1558,6 @@
           },
           {
             "kind": "polyline",
-            "id": "wall-kitchen-1",
-            "layerId": "walls",
-            "points": [
-              {
-                "x": 3562,
-                "y": 9078
-              },
-              {
-                "x": 3700,
-                "y": 9078
-              },
-              {
-                "x": 3700,
-                "y": 9198
-              },
-              {
-                "x": 3562,
-                "y": 9198
-              }
-            ],
-            "closed": true
-          },
-          {
-            "kind": "polyline",
-            "id": "wall-kitchen-2",
-            "layerId": "walls",
-            "points": [
-              {
-                "x": 4600,
-                "y": 9078
-              },
-              {
-                "x": 6466,
-                "y": 9078
-              },
-              {
-                "x": 6466,
-                "y": 9198
-              },
-              {
-                "x": 4600,
-                "y": 9198
-              }
-            ],
-            "closed": true
-          },
-          {
-            "kind": "line",
-            "id": "wall-kitchen-door-leaf",
-            "layerId": "doors",
-            "a": {
-              "x": 3700,
-              "y": 9138
-            },
-            "b": {
-              "x": 3700,
-              "y": 10038
-            }
-          },
-          {
-            "kind": "arc",
-            "id": "wall-kitchen-door-swing",
-            "layerId": "doors",
-            "center": {
-              "x": 3700,
-              "y": 9138
-            },
-            "radius": 900,
-            "startAngle": 0,
-            "endAngle": 1.5707963267948966
-          },
-          {
-            "kind": "polyline",
             "id": "column-1",
             "layerId": "columns",
             "points": [
@@ -2042,7 +2042,7 @@
             "layerId": "labels",
             "position": {
               "x": 4600,
-              "y": 900
+              "y": 700
             },
             "textKey": "cad.room.balcony",
             "height": 220,

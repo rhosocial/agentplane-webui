@@ -35,17 +35,23 @@
 
 <header class="chat-topbar">
   <span class="chat-brand">Tessera</span>
-  <nav class="segmented mode-switcher" data-i18n-aria-label="chatdemo.mode.label">
-    <a href="chat-console.html" data-i18n="chatdemo.mode.console"></a>
-    <button type="button" data-menu aria-controls="copilot-menu" aria-expanded="false" aria-current="page" data-i18n="chatdemo.mode.copilot"></button>
-    <div class="menu" id="copilot-menu" role="menu" hidden>
+  <div class="mode-switcher">
+    <button class="mode-trigger" type="button" data-menu aria-controls="mode-menu" aria-expanded="false">
+      <span class="mode-trigger__label" data-i18n="chatdemo.mode.copilot"></span>
+      <span class="mode-trigger__value" data-i18n="chatdemo.scenario.cad"></span>
+      <span class="mode-trigger__caret" aria-hidden="true">▾</span>
+    </button>
+    <div class="menu" id="mode-menu" role="menu" hidden>
+      <a role="menuitem" href="chat-console.html" data-i18n="chatdemo.mode.console"></a>
+      <div class="menu__separator" role="separator"></div>
+      <div class="menu__label" data-i18n="chatdemo.mode.copilot"></div>
       <a role="menuitem" href="chat-copilot.html" data-i18n="chatdemo.scenario.nlq"></a>
-      <a role="menuitem" href="chat-copilot-article.html"><span data-i18n="chatdemo.scenario.article"></span></a>
-      <a role="menuitem" href="chat-copilot-cad.html" aria-current="page"><span data-i18n="chatdemo.scenario.cad"></span></a>
-      <a role="menuitem" href="chat-copilot-three.html"><span data-i18n="chatdemo.scenario.three"></span></a>
-      <a role="menuitem" href="chat-copilot-slides.html"><span data-i18n="chatdemo.scenario.slides"></span></a>
+      <a role="menuitem" href="chat-copilot-article.html" data-i18n="chatdemo.scenario.article"></a>
+      <a role="menuitem" href="chat-copilot-cad.html" aria-current="page" data-i18n="chatdemo.scenario.cad"></a>
+      <a role="menuitem" href="chat-copilot-three.html" data-i18n="chatdemo.scenario.three"></a>
+      <a role="menuitem" href="chat-copilot-slides.html" data-i18n="chatdemo.scenario.slides"></a>
     </div>
-  </nav>
+  </div>
   <label class="project-picker">
     <span class="project-picker__label" data-i18n="cad.project.label"></span>
     <select id="project-select" class="select select--sm"></select>
@@ -200,6 +206,8 @@
   </section>
 </main>
 
+<script type="module" src="chat/presentation.js"></script>
+<script type="module" src="chat/scheme-toggle.js"></script>
 <script type="module" src="chat/scenarios/cad/cad.js"></script>
 </body>
 </html>
