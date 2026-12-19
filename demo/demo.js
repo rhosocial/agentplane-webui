@@ -31,7 +31,10 @@ import { WebUiI18n } from "../src/rhosocial/webui/static/js/i18n.js";
 
   // ---- language catalogs --------------------------------------------------
   const i18n = new WebUiI18n({
-    languages: ["zh-CN", "en", "ar", "fr", "ru", "es"],
+    languages: [
+      "zh-CN", "en", "ja", "de", "fr", "ko", "pt", "nl", "it", "ru", "es", "tr",
+      "el", "ar", "hi", "id", "vi", "pl", "th", "uk", "fa", "bn", "ro", "cs",
+    ],
     defaultLanguage: "zh-CN",
   });
   i18n.collect();
