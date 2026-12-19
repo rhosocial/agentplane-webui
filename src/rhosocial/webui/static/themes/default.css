@@ -13,6 +13,8 @@
   --danger: #c0392b;
   --ok: #1e6b3a;
   --warn: #9a6700;
+  --on-accent: #ffffff;
+  --on-danger: #ffffff;
 }
 
 :root[data-scheme="dark"] {
@@ -26,4 +28,6 @@
   --danger: #ff8a80;
   --ok: #7bd39a;
   --warn: #e0b341;
+  --on-accent: #000000;
+  --on-danger: #000000;
 }

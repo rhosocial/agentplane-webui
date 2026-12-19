@@ -13,6 +13,8 @@
   --danger: #9d0006;
   --ok: #79740e;
   --warn: #b57614;
+  --on-accent: #ffffff;
+  --on-danger: #ffffff;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -27,7 +29,9 @@
     --danger: #fb4934;
     --ok: #b8bb26;
     --warn: #fabd2f;
-  }
+  --on-accent: #000000;
+  --on-danger: #000000;
+}
 }
 
 :root[data-theme="gruvbox"][data-scheme="light"] {
@@ -41,6 +45,8 @@
   --danger: #9d0006;
   --ok: #79740e;
   --warn: #b57614;
+  --on-accent: #ffffff;
+  --on-danger: #ffffff;
 }
 
 :root[data-theme="gruvbox"][data-scheme="dark"] {
@@ -54,4 +60,6 @@
   --danger: #fb4934;
   --ok: #b8bb26;
   --warn: #fabd2f;
+  --on-accent: #000000;
+  --on-danger: #000000;
 }

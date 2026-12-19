@@ -13,4 +13,6 @@
   --danger: #bf616a;
   --ok: #a3be8c;
   --warn: #ebcb8b;
+  --on-accent: #000000;
+  --on-danger: #000000;
 }

@@ -13,6 +13,8 @@
   --danger: #cf222e;
   --ok: #1a7f37;
   --warn: #9a6700;
+  --on-accent: #ffffff;
+  --on-danger: #ffffff;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -27,7 +29,9 @@
     --danger: #f85149;
     --ok: #3fb950;
     --warn: #d29922;
-  }
+  --on-accent: #000000;
+  --on-danger: #000000;
+}
 }
 
 :root[data-theme="github"][data-scheme="light"] {
@@ -41,6 +45,8 @@
   --danger: #cf222e;
   --ok: #1a7f37;
   --warn: #9a6700;
+  --on-accent: #ffffff;
+  --on-danger: #ffffff;
 }
 
 :root[data-theme="github"][data-scheme="dark"] {
@@ -54,4 +60,6 @@
   --danger: #f85149;
   --ok: #3fb950;
   --warn: #d29922;
+  --on-accent: #000000;
+  --on-danger: #000000;
 }

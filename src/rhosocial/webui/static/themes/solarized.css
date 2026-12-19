@@ -13,6 +13,8 @@
   --danger: #dc322f;
   --ok: #859900;
   --warn: #b58900;
+  --on-accent: #000000;
+  --on-danger: #ffffff;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -27,7 +29,9 @@
     --danger: #dc322f;
     --ok: #859900;
     --warn: #b58900;
-  }
+  --on-accent: #000000;
+  --on-danger: #ffffff;
+}
 }
 
 :root[data-theme="solarized"][data-scheme="light"] {
@@ -41,6 +45,8 @@
   --danger: #dc322f;
   --ok: #859900;
   --warn: #b58900;
+  --on-accent: #000000;
+  --on-danger: #ffffff;
 }
 
 :root[data-theme="solarized"][data-scheme="dark"] {
@@ -54,4 +60,6 @@
   --danger: #dc322f;
   --ok: #859900;
   --warn: #b58900;
+  --on-accent: #000000;
+  --on-danger: #ffffff;
 }

@@ -14,4 +14,6 @@
   --ok: #35d07f;
   --warn: #e0b341;
   --font-sans: var(--font-mono);
+  --on-accent: #000000;
+  --on-danger: #000000;
 }

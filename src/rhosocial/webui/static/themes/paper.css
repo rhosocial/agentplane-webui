@@ -13,4 +13,6 @@
   --ok: #2f6b3a;
   --warn: #8a6d1f;
   --font-sans: Georgia, "Times New Roman", "Noto Serif", serif;
+  --on-accent: #ffffff;
+  --on-danger: #ffffff;
 }
