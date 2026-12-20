@@ -102,7 +102,7 @@ export class WebUIMessageMetrics {
 
   label(tag, className, key) {
     const node = document.createElement(tag);
-    node.className = className;
+    if (className) node.className = className;
     if (this.i18n) node.textContent = this.i18n.t(key);
     else node.dataset.i18n = key;
     return node;

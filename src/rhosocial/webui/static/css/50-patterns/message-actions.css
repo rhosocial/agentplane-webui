@@ -12,6 +12,10 @@
   color: var(--muted);
 }
 
+.message-actions[hidden] {
+  display: none;
+}
+
 .message-actions__feedback {
   display: inline-flex;
   gap: var(--space-1);

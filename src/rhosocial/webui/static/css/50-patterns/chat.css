@@ -35,6 +35,9 @@
   margin: 0;
 }
 
+/* The side identifies the speaker: no author label, no bubble. Assistant
+   content sits at the inline-start edge, user content at the inline-end
+   edge, and the reading direction mirrors both through logical alignment. */
 .message {
   display: flex;
   flex-direction: column;
@@ -43,48 +46,54 @@
   min-inline-size: 0;
 }
 
-.message__meta {
-  display: flex;
-  gap: var(--space-2);
-  align-items: center;
-  color: var(--muted);
-  font-size: 0.8rem;
-  font-weight: 600;
-}
-
-.message__body {
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
+.message--assistant,
+.message--tool,
+.message--system {
+  align-items: flex-start;
 }
 
 .message--user {
   align-items: flex-end;
 }
 
+.message__meta {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  color: var(--muted);
+  font-size: 0.7rem;
+  font-weight: 400;
+}
+
+.message__meta:empty {
+  display: none;
+}
+
+.message__body {
+  inline-size: 100%;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* The prompt is the only tinted surface: a hairline frame that reads apart
+   from the page without becoming a heavy bubble. */
 .message--user .message__body {
-  max-inline-size: 85%;
-  padding: var(--space-3) var(--space-4);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
+  inline-size: auto;
+  max-inline-size: min(85%, 44rem);
+  padding: var(--space-2) var(--space-3);
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius-control);
   background: var(--surface);
 }
 
-.message--assistant .message__body {
-  padding-inline: var(--space-1);
-}
-
-.message--tool .message__body {
-  padding: var(--space-2) var(--space-3);
-  border: 1px dashed var(--border);
-  border-radius: var(--radius-sm);
-  color: var(--muted);
-  font-family: var(--font-mono);
-  font-size: 0.85rem;
-}
-
+.message--tool .message__body,
 .message--system .message__body {
   color: var(--muted);
   font-size: 0.85rem;
+}
+
+.message--tool .message__body {
+  font-family: var(--font-mono);
 }
 
 @media (max-width: 40rem) {

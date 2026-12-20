@@ -131,6 +131,46 @@
   white-space: pre-wrap;
 }
 
+/* ---- plain variant -------------------------------------------------------
+   A step inside a transcript rather than a standalone card: no box at all.
+   The summary is one quiet line and the body is indented under it, so the
+   hierarchy comes from type and space instead of a border. */
+.process-card[data-variant="plain"] {
+  overflow: visible;
+  margin-block: var(--space-1);
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+
+.process-card[data-variant="plain"] > .process-card__summary {
+  gap: var(--space-1) var(--space-2);
+  padding: 0;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.process-card[data-variant="plain"] .process-card__icon {
+  inline-size: 0.4rem;
+  block-size: 0.4rem;
+}
+
+.process-card[data-variant="plain"] .process-card__kind {
+  color: var(--text);
+  font-size: inherit;
+  font-weight: 500;
+}
+
+.process-card[data-variant="plain"] .process-card__status {
+  margin-inline-start: 0;
+  color: var(--muted);
+  font-size: 0.7rem;
+}
+
+.process-card[data-variant="plain"] .process-card__body {
+  padding: var(--space-1) 0 0 var(--space-4);
+}
+
 @keyframes webui-process-pulse {
   50% { opacity: 0.35; }
 }

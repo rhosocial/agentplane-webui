@@ -113,8 +113,9 @@ sealed around a template), with `canEditPrompt`, `canSelectTools`,
 `{ id, name, version }` and data sources. `apply(root)` reflects it on
 affordances marked `data-agent-affordance`.
 
-Around a message, `WebUIProcessCard` (a collapsible thinking/tool/result card
-with a running/ok/error status and a result preview), `WebUIMessageMetrics`
+Around a message, `WebUIProcessCard` (a collapsible thinking/tool/result card,
+`boxed` by default or `plain` as a quiet transcript line, with a
+running/ok/error status and a result preview), `WebUIMessageMetrics`
 (first-token latency, output speed, tokens and cost), `WebUIMessageActions`
 (copy, retry, feedback with an optional reason, share) and `WebUIFollowUps`
 (candidate replies that fill the composer without sending) are separate

@@ -2709,10 +2709,199 @@ kbd {
   margin-block-end: 0;
 }
 
+/* ---- tool call -----------------------------------------------------------
+   Two tiers of text instead of a card: the call line (tool name, argument
+   summary, state marker) and the output indented under it. The output is
+   monospace and muted, and its height is bounded by --tool-output-max. */
+.tool-call {
+  margin-block: var(--space-2);
+  min-inline-size: 0;
+  font-size: 0.85rem;
+}
+
+.tool-call__details > summary {
+  list-style: none;
+}
+
+.tool-call__details > summary::-webkit-details-marker {
+  display: none;
+}
+
+.tool-call__line {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-2);
+  align-items: baseline;
+  min-inline-size: 0;
+  cursor: pointer;
+}
+
+.tool-call__name {
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-weight: 600;
+}
+
+.tool-call__args {
+  flex: 1;
+  min-inline-size: 4rem;
+  overflow: hidden;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  unicode-bidi: isolate;
+}
+
+.tool-call__state {
+  padding-inline: 0.35em;
+  border-radius: var(--radius-pill);
+  color: var(--muted);
+  font-size: 0.7rem;
+}
+
+.tool-call__state[data-tone="danger"] {
+  background: color-mix(in srgb, var(--danger) 12%, transparent);
+  color: var(--danger);
+}
+
+.tool-call__state[data-tone="warn"] {
+  background: color-mix(in srgb, var(--warn) 12%, transparent);
+  color: var(--warn);
+}
+
+/* While a call runs, a thin sweep under its line shows the activity; the
+   latency label next to it counts up and settles on the final value. */
+.tool-call__sweep {
+  display: block;
+  block-size: 2px;
+  margin-block-start: 2px;
+  background-image: linear-gradient(90deg, transparent, var(--accent), transparent);
+  background-repeat: no-repeat;
+  background-size: 40% 100%;
+  animation: webui-tool-sweep 1.2s ease-in-out infinite;
+}
+
+@keyframes webui-tool-sweep {
+  from { background-position: -40% 0; }
+  to { background-position: 140% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tool-call__sweep {
+    animation: none;
+    background: var(--accent);
+    background-size: 100% 100%;
+    opacity: 0.5;
+  }
+}
+
+.tool-call__latency {
+  color: var(--muted);
+  font-size: 0.7rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.tool-call__output {
+  margin-block-start: var(--space-1);
+  margin-inline-start: var(--space-3);
+}
+
+.tool-call__result {
+  max-block-size: var(--tool-output-max, 12rem);
+  margin: 0;
+  overflow: auto;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.tool-call__result[data-expanded="true"] {
+  max-block-size: none;
+}
+
+.tool-call__more {
+  margin-block-start: var(--space-1);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.7rem;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.tool-call__more[hidden] {
+  display: none;
+}
+
+.tool-call__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-block-start: var(--space-1);
+}
+
+/* ---- working placeholder -------------------------------------------------
+   The assistant slot between the submit and the first token: one muted line
+   with three quiet dots. It disappears as soon as a real part arrives. */
+.part--working {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.working__indicator {
+  display: inline-flex;
+  gap: 3px;
+  align-items: center;
+}
+
+.working__dot {
+  inline-size: 0.3rem;
+  block-size: 0.3rem;
+  border-radius: var(--radius-pill);
+  background: currentColor;
+  animation: webui-working 1.2s ease-in-out infinite;
+}
+
+.working__dot:nth-child(2) {
+  animation-delay: 150ms;
+}
+
+.working__dot:nth-child(3) {
+  animation-delay: 300ms;
+}
+
+@keyframes webui-working {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: translateY(0);
+  }
+
+  50% {
+    opacity: 1;
+    transform: translateY(-0.15em);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .working__dot {
+    animation: none;
+    opacity: 0.6;
+  }
+}
+
 /* ---- thinking ------------------------------------------------------------ */
 .part--thinking {
   padding-inline-start: var(--space-3);
-  border-inline-start: 2px solid var(--border);
   color: var(--muted);
   font-size: 0.85rem;
 }
@@ -2786,15 +2975,13 @@ kbd {
 }
 
 /* ---- artifact card ------------------------------------------------------- */
+/* Informational parts are rows in the stream, not cards: one surface, no
+   secondary borders, no rounding. Only interactive parts keep a frame. */
 .artifact-card {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-2);
   align-items: center;
-  padding: var(--space-2) var(--space-3);
-  border: var(--border-width) solid var(--border);
-  border-radius: var(--radius-card);
-  background: var(--surface);
   margin-block: var(--space-2);
 }
 
@@ -2818,9 +3005,6 @@ kbd {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
   gap: var(--space-2);
-  padding: var(--space-2) var(--space-3);
-  border: var(--border-width) solid var(--border);
-  border-radius: var(--radius-card);
   margin-block: var(--space-2);
   font-size: 0.8rem;
 }
@@ -2836,11 +3020,14 @@ kbd {
 
 /* ---- delegated link ------------------------------------------------------ */
 .delegated {
-  padding: var(--space-3);
-  border: var(--border-width) solid var(--border);
-  border-inline-start: 4px solid var(--accent);
-  border-radius: var(--radius-card);
   margin-block: var(--space-2);
+  padding-inline-start: var(--space-3);
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.delegated strong {
+  color: var(--text);
 }
 
 .delegated__origin {
@@ -2859,22 +3046,18 @@ kbd {
 }
 
 /* ---- permission and error ------------------------------------------------ */
-.permission-card {
-  padding: var(--space-2) var(--space-3);
-  border: var(--border-width) solid var(--danger);
-  border-radius: var(--radius-card);
-  background: color-mix(in srgb, var(--danger) 8%, transparent);
+.permission-card,
+.error-card {
   margin-block: var(--space-2);
   font-size: 0.85rem;
 }
 
-.error-card {
-  padding: var(--space-2) var(--space-3);
-  border: var(--border-width) solid var(--danger);
-  border-radius: var(--radius-card);
-  background: color-mix(in srgb, var(--danger) 8%, transparent);
-  margin-block: var(--space-2);
-  font-size: 0.85rem;
+.permission-card strong {
+  color: var(--warn);
+}
+
+.error-card strong {
+  color: var(--danger);
 }
 
 .error-card__code {
@@ -2940,6 +3123,9 @@ kbd {
   margin: 0;
 }
 
+/* The side identifies the speaker: no author label, no bubble. Assistant
+   content sits at the inline-start edge, user content at the inline-end
+   edge, and the reading direction mirrors both through logical alignment. */
 .message {
   display: flex;
   flex-direction: column;
@@ -2948,48 +3134,54 @@ kbd {
   min-inline-size: 0;
 }
 
-.message__meta {
-  display: flex;
-  gap: var(--space-2);
-  align-items: center;
-  color: var(--muted);
-  font-size: 0.8rem;
-  font-weight: 600;
-}
-
-.message__body {
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
+.message--assistant,
+.message--tool,
+.message--system {
+  align-items: flex-start;
 }
 
 .message--user {
   align-items: flex-end;
 }
 
+.message__meta {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  color: var(--muted);
+  font-size: 0.7rem;
+  font-weight: 400;
+}
+
+.message__meta:empty {
+  display: none;
+}
+
+.message__body {
+  inline-size: 100%;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* The prompt is the only tinted surface: a hairline frame that reads apart
+   from the page without becoming a heavy bubble. */
 .message--user .message__body {
-  max-inline-size: 85%;
-  padding: var(--space-3) var(--space-4);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
+  inline-size: auto;
+  max-inline-size: min(85%, 44rem);
+  padding: var(--space-2) var(--space-3);
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius-control);
   background: var(--surface);
 }
 
-.message--assistant .message__body {
-  padding-inline: var(--space-1);
-}
-
-.message--tool .message__body {
-  padding: var(--space-2) var(--space-3);
-  border: 1px dashed var(--border);
-  border-radius: var(--radius-sm);
-  color: var(--muted);
-  font-family: var(--font-mono);
-  font-size: 0.85rem;
-}
-
+.message--tool .message__body,
 .message--system .message__body {
   color: var(--muted);
   font-size: 0.85rem;
+}
+
+.message--tool .message__body {
+  font-family: var(--font-mono);
 }
 
 @media (max-width: 40rem) {
@@ -3172,6 +3364,10 @@ kbd {
   align-items: center;
   margin-block-start: var(--space-1);
   color: var(--muted);
+}
+
+.message-actions[hidden] {
+  display: none;
 }
 
 .message-actions__feedback {
@@ -3512,6 +3708,46 @@ kbd {
   font-size: 0.85rem;
   overflow-wrap: anywhere;
   white-space: pre-wrap;
+}
+
+/* ---- plain variant -------------------------------------------------------
+   A step inside a transcript rather than a standalone card: no box at all.
+   The summary is one quiet line and the body is indented under it, so the
+   hierarchy comes from type and space instead of a border. */
+.process-card[data-variant="plain"] {
+  overflow: visible;
+  margin-block: var(--space-1);
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+
+.process-card[data-variant="plain"] > .process-card__summary {
+  gap: var(--space-1) var(--space-2);
+  padding: 0;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.process-card[data-variant="plain"] .process-card__icon {
+  inline-size: 0.4rem;
+  block-size: 0.4rem;
+}
+
+.process-card[data-variant="plain"] .process-card__kind {
+  color: var(--text);
+  font-size: inherit;
+  font-weight: 500;
+}
+
+.process-card[data-variant="plain"] .process-card__status {
+  margin-inline-start: 0;
+  color: var(--muted);
+  font-size: 0.7rem;
+}
+
+.process-card[data-variant="plain"] .process-card__body {
+  padding: var(--space-1) 0 0 var(--space-4);
 }
 
 @keyframes webui-process-pulse {

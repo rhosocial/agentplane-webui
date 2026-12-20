@@ -6,18 +6,21 @@
 //
 // Usage:
 //   const card = new WebUIProcessCard(element, { i18n, status: "ok" });
+//   const line = new WebUIProcessCard(element, { i18n, variant: "plain" });
 //   card.setStatus("error", { preview: "Export refused" });
 //   WebUIProcessCard.enhanceAll(root, { i18n });
 
 /**
  * @typedef {"thinking" | "tool" | "result"} ProcessKind
  * @typedef {"running" | "ok" | "error"} ProcessStatus
+ * @typedef {"boxed" | "plain"} ProcessVariant
  * @typedef {{
  *   i18n?: object | null,
  *   kind?: ProcessKind,
  *   status?: ProcessStatus,
  *   preview?: string | null,
  *   open?: boolean | null,
+ *   variant?: ProcessVariant,
  * }} ProcessCardOptions
  */
 
@@ -27,6 +30,9 @@ export class WebUIProcessCard {
   static KINDS = Object.freeze(["thinking", "tool", "result"]);
 
   static STATUSES = Object.freeze(["running", "ok", "error"]);
+
+  //: "boxed" is the standalone card; "plain" is a quiet line in a transcript.
+  static VARIANTS = Object.freeze(["boxed", "plain"]);
 
   static MESSAGES = Object.freeze({
     kind: "agent.process.kind",
@@ -40,7 +46,10 @@ export class WebUIProcessCard {
   }
 
   /** @param {HTMLElement} root @param {ProcessCardOptions} options */
-  constructor(root, { i18n = null, kind = null, status = null, preview = null, open = null } = {}) {
+  constructor(
+    root,
+    { i18n = null, kind = null, status = null, preview = null, open = null, variant = null } = {}
+  ) {
     if (!root) throw new Error("WebUIProcessCard: a root element is required");
     if (root.tagName !== "DETAILS") {
       throw new Error("WebUIProcessCard: the root must be a details element");
@@ -56,6 +65,11 @@ export class WebUIProcessCard {
       WebUIProcessCard.STATUSES,
       status ?? root.dataset.status ?? "running",
       "status"
+    );
+    this.variant = WebUIProcessCard.oneOf(
+      WebUIProcessCard.VARIANTS,
+      variant ?? root.dataset.variant ?? "boxed",
+      "variant"
     );
     this.preview = preview;
     this.summary = root.querySelector("[data-process-summary]") || root.querySelector("summary");
@@ -84,7 +98,7 @@ export class WebUIProcessCard {
 
   label(className, key) {
     const node = document.createElement("span");
-    node.className = className;
+    if (className) node.className = className;
     if (this.i18n) node.textContent = this.message(key);
     else node.dataset.i18n = key;
     return node;
@@ -109,6 +123,7 @@ export class WebUIProcessCard {
   render() {
     this.root.dataset.kind = this.kind;
     this.root.dataset.status = this.status;
+    this.root.dataset.variant = this.variant;
     this.root.setAttribute("aria-busy", String(this.status === "running"));
     this.summary.replaceChildren();
     const icon = document.createElement("span");
