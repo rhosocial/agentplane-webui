@@ -38,6 +38,11 @@ export class WebUIComposer {
     this.onKeyDown = this.onKeyDown.bind(this);
     textarea.addEventListener("input", this.onInput);
     textarea.addEventListener("keydown", this.onKeyDown);
+    if (stopButton) {
+      stopButton.addEventListener("click", () => {
+        if (this.onStop) this.onStop();
+      });
+    }
     if (form) {
       form.addEventListener("submit", (event) => {
         event.preventDefault();

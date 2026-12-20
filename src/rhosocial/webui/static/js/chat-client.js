@@ -120,7 +120,7 @@ export class WebUIChatClient {
     return this.request(`/sessions/${this.sessionId}/language`, { payload: { lang } });
   }
 
-  async reset() {
-    return this.request(`/sessions/${this.sessionId}/reset`, { payload: {} });
+  async reset(payload = {}) {
+    return this.request(`/sessions/${this.sessionId}/reset`, { payload });
   }
 }
