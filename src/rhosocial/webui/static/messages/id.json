@@ -15,5 +15,8 @@
   "toast.close": "Tutup",
   "artifact.version": "Versi {version}",
   "artifact.empty": "Artefak kosong.",
-  "reference.remove": "Hapus referensi"
+  "reference.remove": "Hapus referensi",
+  "scheme.system": "Sistem",
+  "scheme.light": "Terang",
+  "scheme.dark": "Gelap"
 }

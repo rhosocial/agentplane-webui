@@ -15,5 +15,8 @@
   "toast.close": "إغلاق",
   "artifact.version": "الإصدار {version}",
   "artifact.empty": "المخرَج فارغ.",
-  "reference.remove": "إزالة المرجع"
+  "reference.remove": "إزالة المرجع",
+  "scheme.system": "النظام",
+  "scheme.light": "فاتح",
+  "scheme.dark": "داكن"
 }

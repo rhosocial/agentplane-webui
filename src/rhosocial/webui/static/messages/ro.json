@@ -15,5 +15,8 @@
   "toast.close": "Închide",
   "artifact.version": "Versiunea {version}",
   "artifact.empty": "Artefactul este gol.",
-  "reference.remove": "Elimină referința"
+  "reference.remove": "Elimină referința",
+  "scheme.system": "Sistem",
+  "scheme.light": "Luminoasă",
+  "scheme.dark": "Întunecată"
 }

@@ -15,5 +15,8 @@
   "toast.close": "Κλείσιμο",
   "artifact.version": "Έκδοση {version}",
   "artifact.empty": "Το τεχνούργημα είναι κενό.",
-  "reference.remove": "Αφαίρεση αναφοράς"
+  "reference.remove": "Αφαίρεση αναφοράς",
+  "scheme.system": "Σύστημα",
+  "scheme.light": "Φωτεινό",
+  "scheme.dark": "Σκοτεινό"
 }

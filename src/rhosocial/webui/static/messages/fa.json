@@ -15,5 +15,8 @@
   "toast.close": "بستن",
   "artifact.version": "نسخه {version}",
   "artifact.empty": "مصنوع خالی است.",
-  "reference.remove": "حذف ارجاع"
+  "reference.remove": "حذف ارجاع",
+  "scheme.system": "سیستم",
+  "scheme.light": "روشن",
+  "scheme.dark": "تیره"
 }

@@ -15,5 +15,8 @@
   "toast.close": "Закрыть",
   "artifact.version": "Версия {version}",
   "artifact.empty": "Артефакт пуст.",
-  "reference.remove": "Удалить ссылку"
+  "reference.remove": "Удалить ссылку",
+  "scheme.system": "Системная",
+  "scheme.light": "Светлая",
+  "scheme.dark": "Тёмная"
 }

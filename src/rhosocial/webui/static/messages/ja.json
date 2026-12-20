@@ -15,5 +15,8 @@
   "toast.close": "閉じる",
   "artifact.version": "バージョン {version}",
   "artifact.empty": "成果物は空です。",
-  "reference.remove": "参照を削除"
+  "reference.remove": "参照を削除",
+  "scheme.system": "システム",
+  "scheme.light": "ライト",
+  "scheme.dark": "ダーク"
 }

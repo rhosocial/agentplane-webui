@@ -4,15 +4,24 @@
 // the select's value and dispatches its change event, and unsupported values
 // (a dark-only theme disables them) are skipped.
 //
+// The button's label is owned here: the option value (auto/light/dark) picks a
+// message key, never the option text. Without an i18n instance the option text
+// is used instead, so existing consumers keep their current behaviour.
+//
 // Usage:
 //   new WebUiSchemeToggle(document.getElementById("scheme-select"));
+//   new WebUiSchemeToggle(document.getElementById("scheme-select"), { i18n });
 
 export class WebUiSchemeToggle {
   static ICONS = { auto: "◐", light: "☀", dark: "☾" };
 
-  constructor(select) {
+  //: The message key of each option value.
+  static LABELS = { auto: "scheme.system", light: "scheme.light", dark: "scheme.dark" };
+
+  constructor(select, { i18n = null } = {}) {
     if (!select) throw new Error("WebUiSchemeToggle: a select element is required");
     this.select = select;
+    this.i18n = i18n;
     this.button = document.createElement("button");
     this.button.type = "button";
     this.button.className = "scheme-toggle";
@@ -51,10 +60,19 @@ export class WebUiSchemeToggle {
     this.select.dispatchEvent(new Event("change", { bubbles: true }));
   }
 
+  labelFor(value, option) {
+    const key = WebUiSchemeToggle.LABELS[value];
+    if (this.i18n && key) {
+      const text = this.i18n.t(key);
+      if (text !== key) return text;
+    }
+    return option && option.textContent.trim() ? option.textContent.trim() : value;
+  }
+
   render() {
     const value = this.select.value;
     const option = this.select.selectedOptions[0];
-    const text = option && option.textContent.trim() ? option.textContent.trim() : value;
+    const text = this.labelFor(value, option);
     this.icon.textContent = WebUiSchemeToggle.ICONS[value] || WebUiSchemeToggle.ICONS.auto;
     this.label.textContent = text;
     this.button.dataset.scheme = value;

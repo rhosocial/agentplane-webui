@@ -15,5 +15,8 @@
   "toast.close": "বন্ধ করুন",
   "artifact.version": "সংস্করণ {version}",
   "artifact.empty": "আর্টিফ্যাক্ট খালি।",
-  "reference.remove": "রেফারেন্স সরান"
+  "reference.remove": "রেফারেন্স সরান",
+  "scheme.system": "সিস্টেম",
+  "scheme.light": "হালকা",
+  "scheme.dark": "গাঢ়"
 }

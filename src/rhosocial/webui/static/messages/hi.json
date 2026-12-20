@@ -15,5 +15,8 @@
   "toast.close": "बंद करें",
   "artifact.version": "संस्करण {version}",
   "artifact.empty": "आर्टिफ़ैक्ट खाली है।",
-  "reference.remove": "संदर्भ हटाएँ"
+  "reference.remove": "संदर्भ हटाएँ",
+  "scheme.system": "सिस्टम",
+  "scheme.light": "हल्का",
+  "scheme.dark": "गहरा"
 }

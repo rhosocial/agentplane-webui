@@ -15,5 +15,8 @@
   "toast.close": "Fechar",
   "artifact.version": "Versão {version}",
   "artifact.empty": "O artefato está vazio.",
-  "reference.remove": "Remover referência"
+  "reference.remove": "Remover referência",
+  "scheme.system": "Sistema",
+  "scheme.light": "Claro",
+  "scheme.dark": "Escuro"
 }

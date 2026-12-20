@@ -99,6 +99,59 @@
     .agent-surface .message__body {
       white-space: normal;
     }
+
+    /* A font entry is its own specimen: the sample sits beside the name. */
+    .font-specimen {
+      margin-inline-start: var(--space-2);
+      color: var(--muted);
+      font-size: 0.8em;
+      white-space: nowrap;
+    }
+
+    /* A theme entry previews its own palette under the name: swatches plus a
+       bordered sample, so border width and radius are visible as shape too. */
+    .select-menu__option--preview {
+      flex-wrap: wrap;
+    }
+
+    .theme-preview {
+      display: flex;
+      flex-basis: 100%;
+      order: 1;
+      gap: var(--space-2);
+      align-items: center;
+      margin-block-start: var(--space-1);
+    }
+
+    .theme-preview__swatches {
+      display: flex;
+      gap: var(--space-1);
+    }
+
+    .theme-preview__swatch {
+      inline-size: 0.75rem;
+      block-size: 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+    }
+
+    .theme-preview__sample {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-inline-size: 1.75rem;
+      padding-block: 0.05rem;
+      padding-inline: 0.35rem;
+      border-style: solid;
+      font-size: 0.7rem;
+      line-height: 1.2;
+    }
+
+    /* The selected checkmark is decoration: keep it visible but out of the
+       option's accessible name, which stays the theme name. */
+    .select-menu__option--preview[aria-selected="true"]::after {
+      content: "✓" / "";
+    }
   </style>
 </head>
 <body>
@@ -108,7 +161,6 @@
     <button role="tab" id="tab-dashboard" aria-controls="panel-dashboard" aria-selected="true" data-i18n="tab.dashboard"></button>
     <button role="tab" id="tab-forms" aria-controls="panel-forms" aria-selected="false" data-i18n="tab.forms"></button>
     <button role="tab" id="tab-marketing" aria-controls="panel-marketing" aria-selected="false" data-i18n="tab.marketing"></button>
-    <button role="tab" id="tab-chat" aria-controls="panel-chat" aria-selected="false" data-i18n="tab.chat"></button>
     <button role="tab" id="tab-states" aria-controls="panel-states" aria-selected="false" data-i18n="tab.states"></button>
     <button role="tab" id="tab-components" aria-controls="panel-components" aria-selected="false" data-i18n="tab.components"></button>
   </nav>
@@ -161,9 +213,9 @@
       <span class="picker__icon" aria-hidden="true">◐</span>
       <span class="sr-only" data-i18n="demo.controls.scheme"></span>
       <select id="scheme-select">
-        <option value="auto" data-i18n="scheme.auto"></option>
-        <option value="light" data-i18n="scheme.light"></option>
-        <option value="dark" data-i18n="scheme.dark"></option>
+        <option value="auto" data-i18n="scheme.auto">System</option>
+        <option value="light" data-i18n="scheme.light">Light</option>
+        <option value="dark" data-i18n="scheme.dark">Dark</option>
       </select>
     </label>
     <label class="picker">
@@ -337,402 +389,6 @@
           <button class="button" type="button" disabled data-i18n="forms.unavailable"></button>
         </div>
       </form>
-    </div>
-  </section>
-
-  <!-- Scenario 3: marketing
-       ═══════════════════════════════════════════════════════════════════ -->
-  <section id="panel-marketing" role="tabpanel" aria-labelledby="tab-marketing" hidden>
-    <div class="marketing">
-      <div class="ticker" aria-hidden="true">
-        <div class="ticker__inner">
-          <span data-i18n="marketing.ticker.typed"></span><span data-i18n="marketing.ticker.parity"></span><span data-i18n="marketing.ticker.backends"></span><span data-i18n="marketing.ticker.stateless"></span>
-          <span data-i18n="marketing.ticker.typed"></span><span data-i18n="marketing.ticker.parity"></span><span data-i18n="marketing.ticker.backends"></span><span data-i18n="marketing.ticker.stateless"></span>
-        </div>
-      </div>
-      <section class="hero">
-        <p class="eyebrow" data-i18n="marketing.eyebrow"></p>
-        <h1 data-i18n="marketing.hero.title"></h1>
-        <p class="lead" data-i18n="marketing.hero.lead"></p>
-        <div class="hero__actions">
-          <button class="button button--primary" type="button" data-i18n="marketing.cta.start"></button>
-          <button class="button button--ghost" type="button" data-i18n="marketing.cta.docs"></button>
-        </div>
-      </section>
-
-      <div class="pricing-grid">
-        <article class="pricing">
-          <h2 data-i18n="marketing.plan.dev"></h2>
-          <p class="pricing__price">¥0<span data-i18n="marketing.perMonth"></span></p>
-          <ul>
-            <li data-i18n="marketing.plan.dev.feature1"></li>
-            <li data-i18n="marketing.plan.dev.feature2"></li>
-            <li data-i18n="marketing.plan.dev.feature3"></li>
-          </ul>
-          <button class="button button--ghost" type="button" data-i18n="marketing.choose"></button>
-        </article>
-        <article class="pricing pricing--featured">
-          <span class="badge badge--ok" data-i18n="marketing.recommended"></span>
-          <h2 data-i18n="marketing.plan.team"></h2>
-          <p class="pricing__price">¥299<span data-i18n="marketing.perMonth"></span></p>
-          <ul>
-            <li data-i18n="marketing.plan.team.feature1"></li>
-            <li data-i18n="marketing.plan.team.feature2"></li>
-            <li data-i18n="marketing.plan.team.feature3"></li>
-          </ul>
-          <button class="button button--primary" type="button" data-i18n="marketing.choose"></button>
-        </article>
-        <article class="pricing">
-          <h2 data-i18n="marketing.plan.enterprise"></h2>
-          <p class="pricing__price" data-i18n="marketing.contactUs"></p>
-          <ul>
-            <li data-i18n="marketing.plan.enterprise.feature1"></li>
-            <li data-i18n="marketing.plan.enterprise.feature2"></li>
-            <li data-i18n="marketing.plan.enterprise.feature3"></li>
-          </ul>
-          <button class="button button--ghost" type="button" data-i18n="marketing.contactSales"></button>
-        </article>
-      </div>
-
-      <blockquote class="quote">
-        <span data-i18n="marketing.quote"></span>
-        <footer>— <strong data-i18n="marketing.quote.author"></strong></footer>
-      </blockquote>
-
-      <form class="card lead-form">
-        <h2 data-i18n="marketing.lead.title"></h2>
-        <div class="field-row">
-          <div class="field"><label for="lead-name" data-i18n="marketing.lead.name"></label><input class="input" id="lead-name"></div>
-          <div class="field"><label for="lead-email" data-i18n="marketing.lead.email"></label><input class="input" id="lead-email" type="email"></div>
-        </div>
-        <div class="field">
-          <label for="lead-intent" data-i18n="marketing.lead.intent"></label>
-          <select class="select" id="lead-intent">
-            <option data-i18n="marketing.lead.intent.admin"></option>
-            <option data-i18n="marketing.lead.intent.dev"></option>
-            <option data-i18n="marketing.lead.intent.site"></option>
-          </select>
-        </div>
-        <label class="check"><input type="checkbox"> <span data-i18n="marketing.lead.consent"></span></label>
-        <button class="button button--primary" type="submit" data-i18n="marketing.lead.submit"></button>
-      </form>
-    </div>
-  </section>
-
-  <!-- Scenario 4: chat and artifacts (simulated streaming)
-       ═══════════════════════════════════════════════════════════════════ -->
-  <section id="panel-chat" role="tabpanel" aria-labelledby="tab-chat" hidden>
-    <div class="chat-layout">
-      <div class="chat">
-        <div class="chat__messages" id="chat-messages" aria-live="polite">
-          <article class="message message--user">
-            <div class="message__meta" data-i18n="chat.you"></div>
-            <div class="message__body" data-i18n="chat.userMessage"></div>
-          </article>
-          <article class="message message--assistant" id="assistant-message">
-            <div class="message__meta"><span class="dot" aria-hidden="true"></span>Tessera<span class="cursor" aria-hidden="true"></span></div>
-            <div class="message__body" id="assistant-text"></div>
-          </article>
-        </div>
-        <p class="chat__status small muted" id="chat-status" role="status"></p>
-        <form class="composer" onsubmit="return false">
-          <label class="sr-only" for="composer-input" data-i18n="chat.composer.input"></label>
-          <textarea class="composer__input" id="composer-input" rows="2" data-i18n-placeholder="chat.composer.placeholder"></textarea>
-          <div class="composer__bar">
-            <div class="composer__group">
-              <button class="icon-button" type="button" data-i18n-aria-label="chat.composer.attach" data-i18n-title="chat.composer.attach">
-                <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-              </button>
-              <span class="chip">Tessera 1.5</span>
-            </div>
-            <div class="composer__group">
-              <button class="icon-button" type="button" id="stop-button" data-i18n-aria-label="chat.composer.stop" data-i18n-title="chat.composer.stop" hidden>
-                <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="1.5" fill="currentColor"/></svg>
-              </button>
-              <button class="icon-button icon-button--primary" type="button" id="send-button" data-i18n-aria-label="chat.composer.send" data-i18n-title="chat.composer.send">
-                <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              </button>
-            </div>
-          </div>
-        </form>
-      </div>
-      <aside class="artifact" id="artifact" data-i18n-aria-label="chat.artifact.label" role="complementary">
-        <header class="artifact__head">
-          <div class="artifact__tabs" role="tablist" data-i18n-aria-label="chat.artifact.tabs" data-tabs>
-            <button role="tab" id="artifact-tab-code" aria-controls="artifact-code" aria-selected="true">merge_intervals.py</button>
-            <button role="tab" id="artifact-tab-notes" aria-controls="artifact-notes" aria-selected="false" tabindex="-1">notes.md</button>
-          </div>
-          <div class="artifact__actions">
-            <select class="select select--sm" id="artifact-version" data-i18n-aria-label="chat.artifact.version"></select>
-            <button class="icon-button" type="button" data-i18n-aria-label="chat.artifact.copy" data-i18n-title="chat.artifact.copy">
-              <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9" fill="none" stroke="currentColor" stroke-width="2"/></svg>
-            </button>
-            <button class="icon-button" type="button" data-i18n-aria-label="chat.artifact.download" data-i18n-title="chat.artifact.download">
-              <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 4v10M7 10l5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </button>
-            <button class="icon-button" type="button" id="artifact-close" data-i18n-aria-label="chat.artifact.close" data-i18n-title="chat.artifact.close">
-              <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-            </button>
-          </div>
-        </header>
-        <pre class="artifact__body" id="artifact-code" role="tabpanel" aria-labelledby="artifact-tab-code" tabindex="0"><code id="artifact-body"></code></pre>
-        <pre class="artifact__body" id="artifact-notes" role="tabpanel" aria-labelledby="artifact-tab-notes" tabindex="0" hidden data-i18n="chat.artifact.notesBody"></pre>
-      </aside>
-    </div>
-
-    <!-- Agent surface: the same conversation under two policies
-         ═══════════════════════════════════════════════════════════════ -->
-    <section class="agent-showcase" id="agent-showcase" aria-labelledby="agent-showcase-title">
-      <div class="agent-showcase__intro">
-        <h2 id="agent-showcase-title" data-i18n="agent.showcase.title"></h2>
-        <p class="muted" data-i18n="agent.showcase.lead"></p>
-      </div>
-      <div class="agent-showcase__grid">
-        <article class="agent-surface" data-agent-surface="console" aria-labelledby="agent-console-title">
-          <header class="agent-surface__head">
-            <h3 id="agent-console-title" data-i18n="agent.showcase.console"></h3>
-            <span class="badge badge--info" data-agent-template hidden>
-              <span data-i18n="agent.template.label"></span>
-              <span data-agent-template-name></span>
-              <span data-agent-template-version></span>
-            </span>
-          </header>
-          <p class="agent-surface__sealed" data-agent-sealed hidden data-i18n="agent.query.sealed"></p>
-          <div class="agent-sources" data-agent-sources hidden>
-            <span data-i18n="agent.sources.label"></span>
-            <span class="agent-sources__list" data-agent-sources-list></span>
-          </div>
-          <ol class="agent-surface__messages" data-agent-conversation></ol>
-          <form class="composer">
-            <textarea class="composer__input" rows="2" data-agent-affordance="prompt"
-                      data-i18n-placeholder="chat.composer.placeholder"
-                      data-i18n-aria-label="chat.composer.input"></textarea>
-            <div class="composer__bar">
-              <div class="composer__group">
-                <button class="chip" type="button" data-agent-affordance="tools" data-i18n="agent.composer.tools"></button>
-                <button class="chip" type="button" data-agent-affordance="model">Tessera 1.5</button>
-                <button class="chip" type="button" data-agent-affordance="slash" data-i18n-aria-label="agent.composer.slash">/</button>
-              </div>
-              <div class="composer__group">
-                <button class="icon-button icon-button--primary" type="button" data-agent-affordance="send"
-                        data-i18n-aria-label="chat.composer.send" data-i18n-title="chat.composer.send">↑</button>
-              </div>
-            </div>
-          </form>
-        </article>
-
-        <article class="agent-surface" data-agent-surface="query" aria-labelledby="agent-query-title">
-          <header class="agent-surface__head">
-            <h3 id="agent-query-title" data-i18n="agent.showcase.query"></h3>
-            <span class="badge badge--info" data-agent-template hidden>
-              <span data-i18n="agent.template.label"></span>
-              <span data-agent-template-name></span>
-              <span data-agent-template-version></span>
-            </span>
-          </header>
-          <p class="agent-surface__sealed" data-agent-sealed hidden data-i18n="agent.query.sealed"></p>
-          <div class="agent-sources" data-agent-sources hidden>
-            <span data-i18n="agent.sources.label"></span>
-            <span class="agent-sources__list" data-agent-sources-list></span>
-          </div>
-          <section class="agent-run" data-agent-run aria-labelledby="agent-run-title">
-            <header class="agent-run__head">
-              <h4 id="agent-run-title" data-i18n="agent.run.title"></h4>
-              <code class="agent-run__id">run_7f3a</code>
-              <a class="agent-run__link" href="https://console.example.com/runs/run_7f3a" data-i18n="agent.run.open"></a>
-            </header>
-            <div class="agent-run__pending" data-agent-forwarded></div>
-            <output class="agent-run__result" data-elicitation-result aria-live="polite"></output>
-          </section>
-          <ol class="agent-surface__messages" data-agent-conversation></ol>
-          <form class="composer">
-            <textarea class="composer__input" rows="2" data-agent-affordance="prompt"
-                      data-i18n-placeholder="chat.composer.placeholder"
-                      data-i18n-aria-label="chat.composer.input"></textarea>
-            <div class="composer__bar">
-              <div class="composer__group">
-                <button class="chip" type="button" data-agent-affordance="tools" data-i18n="agent.composer.tools"></button>
-                <button class="chip" type="button" data-agent-affordance="model">Tessera 1.5</button>
-                <button class="chip" type="button" data-agent-affordance="slash" data-i18n-aria-label="agent.composer.slash">/</button>
-              </div>
-              <div class="composer__group">
-                <button class="icon-button icon-button--primary" type="button" data-agent-affordance="send"
-                        data-i18n-aria-label="chat.composer.send" data-i18n-title="chat.composer.send">↑</button>
-              </div>
-            </div>
-          </form>
-        </article>
-      </div>
-
-      <template id="agent-conversation-template">
-        <li class="message message--user">
-          <div class="message__meta" data-i18n="chat.you"></div>
-          <div class="message__body" data-i18n="agent.demo.user"></div>
-        </li>
-        <li class="message message--assistant">
-          <div class="message__meta"><span class="dot" aria-hidden="true"></span><span>Tessera</span></div>
-          <div class="message__body">
-            <details class="process-card" data-process-card data-kind="thinking" data-status="ok" data-meta-key="agent.metrics.milliseconds" data-meta-value="2400" open>
-              <summary class="process-card__summary" data-process-summary></summary>
-              <div class="process-card__body">
-                <p class="process-card__text" data-i18n="agent.demo.thinking.body"></p>
-              </div>
-            </details>
-            <details class="process-card" data-process-card data-kind="tool" data-status="ok"
-                     data-title="run_named_query" data-preview-key="agent.demo.tool.preview" data-meta-key="agent.metrics.milliseconds" data-meta-value="1400">
-              <summary class="process-card__summary" data-process-summary></summary>
-              <div class="process-card__body">
-                <p class="process-card__label" data-i18n="agent.process.args"></p>
-                <pre class="process-card__text">{"query": "quarterly-failures", "window": "30d"}</pre>
-                <p class="process-card__label" data-i18n="agent.process.kind.result"></p>
-                <p class="process-card__text" data-i18n="agent.demo.tool.result"></p>
-              </div>
-            </details>
-            <details class="process-card" data-process-card data-kind="tool" data-status="error"
-                     data-title="export_results" data-preview-key="agent.demo.export" data-meta-key="agent.metrics.milliseconds" data-meta-value="300">
-              <summary class="process-card__summary" data-process-summary></summary>
-              <div class="process-card__body">
-                <p class="process-card__text" data-i18n="agent.demo.export"></p>
-              </div>
-            </details>
-            <div class="elicitation-host" data-elicitation-host="form"></div>
-            <div class="elicitation-host" data-elicitation-host="url"></div>
-            <p class="part" data-i18n="agent.demo.answer"></p>
-          </div>
-          <div class="message-metrics" data-message-metrics data-first-token-ms="420"
-               data-output-tokens="356" data-duration-ms="8400" data-cost="0.0042"></div>
-          <div class="message-actions" data-message-actions></div>
-          <div class="follow-ups" data-follow-ups></div>
-        </li>
-      </template>
-    </section>
-  </section>
-
-  <!-- Scenario 5: states
-       ═══════════════════════════════════════════════════════════════════ -->
-  <section id="panel-states" role="tabpanel" aria-labelledby="tab-states" hidden>
-    <div class="app-shell">
-      <h1 data-i18n="states.title"></h1>
-      <div class="state-row">
-        <span class="badge">muted</span><span class="badge badge--ok">ok</span><span class="badge badge--warn">warn</span><span class="badge badge--error">error</span>
-      </div>
-      <div class="alert alert--info" role="status" data-i18n="states.info"></div>
-      <div class="alert alert--ok" role="status" data-i18n="states.success"></div>
-      <div class="alert alert--warn" role="status" data-i18n="states.warning"></div>
-      <div class="alert alert--error" role="alert" data-i18n="states.error"></div>
-      <div class="empty">
-        <p data-i18n="states.empty"></p>
-        <button class="button button--primary" type="button" data-i18n="states.register"></button>
-      </div>
-      <div class="skeleton" aria-hidden="true"><span></span><span></span><span></span></div>
-      <div class="spinner" role="status" data-i18n-aria-label="states.loading"></div>
-    </div>
-  </section>
-
-  <!-- Scenario 6: component vocabulary (T2-T4)
-       ═══════════════════════════════════════════════════════════════════ -->
-  <section id="panel-components" role="tabpanel" aria-labelledby="tab-components" hidden>
-    <div class="app-shell stack">
-      <h1 data-i18n="components.title"></h1>
-
-      <section class="card">
-        <div class="card__head"><h2 data-i18n="components.layout.title"></h2><span class="badge">T2</span></div>
-        <div class="grid" style="--grid-min: 9rem">
-          <div class="card stack" style="margin: 0"><strong>Stack</strong><span class="muted" data-i18n="components.layout.stack"></span></div>
-          <div class="card stack" style="margin: 0"><strong>Grid</strong><span class="muted" data-i18n="components.layout.grid"></span></div>
-          <div class="card stack" style="margin: 0"><strong>Center</strong><span class="muted" data-i18n="components.layout.center"></span></div>
-        </div>
-        <div class="cluster" style="margin-block: var(--space-3)">
-          <span class="chip">Cluster</span><span class="chip" data-i18n="components.layout.cluster"></span><span class="chip" data-i18n="components.layout.gap"></span>
-        </div>
-        <div class="sidebar" style="--sidebar-width: 12rem">
-          <div class="card" style="margin: 0" data-i18n="components.layout.sidebar"></div>
-          <div class="card" style="margin: 0" data-i18n="components.layout.sidebarBody"></div>
-        </div>
-        <div class="switcher" style="margin-block-start: var(--space-3)">
-          <div class="card" style="margin: 0">Switcher A</div>
-          <div class="card" style="margin: 0">Switcher B</div>
-          <div class="card" style="margin: 0">Switcher C</div>
-        </div>
-        <div class="h-scroll" tabindex="0" role="region" style="margin-block-start: var(--space-3)" data-i18n-aria-label="components.layout.scrollLabel">
-          <div class="cluster" style="flex-wrap: nowrap">
-            <span class="chip" data-i18n="components.layout.scroll"></span>
-            <span class="chip" data-i18n="components.layout.scroll.focus"></span>
-            <span class="chip" data-i18n="components.layout.scroll.snap"></span>
-            <span class="chip" data-i18n="components.layout.scroll.gutter"></span>
-            <span class="chip" data-i18n="components.layout.scroll.rtl"></span>
-            <span class="chip" data-i18n="components.layout.scroll.touch"></span>
-          </div>
-        </div>
-      </section>
-
-      <section class="card">
-        <div class="card__head"><h2>Workspace shell</h2><span class="badge">T4 + JS</span></div>
-        <p class="small muted">rail | main | resizer | artifact；窄屏堆叠为单列。</p>
-        <div class="workspace-shell" data-workspace-shell style="--workspace-shell-block: 22rem; --workspace-rail-width: 11rem; --artifact-width: 15rem">
-          <aside class="workspace-shell__rail" aria-label="Rail">
-            <div class="stack">
-              <input class="input" type="search" data-i18n-placeholder="components.formControls.searchPlaceholder" data-i18n-aria-label="components.formControls.search">
-              <ul class="conversation-list">
-                <li><button class="conversation-item is-active" type="button" aria-current="true">
-                  <span class="conversation-item__title" data-i18n="tab.chat"></span>
-                  <span class="conversation-item__meta" data-i18n="components.layout.sidebar"></span>
-                </button></li>
-              </ul>
-            </div>
-          </aside>
-          <section class="workspace-shell__main" aria-label="Main">
-            <div class="workspace-panel">
-              <header class="workspace-panel__head">
-                <h3 data-i18n="tab.chat"></h3>
-                <span class="badge badge--ok">T4</span>
-              </header>
-              <div class="workspace-panel__body">
-                <article class="message message--user">
-                  <div class="message__meta" data-i18n="chat.you"></div>
-                  <div class="message__body" data-i18n="chat.userMessage"></div>
-                </article>
-              </div>
-            </div>
-          </section>
-          <div class="workspace-shell__resizer" data-workspace-resizer role="separator" aria-orientation="vertical" aria-label="Resize artifact panel" tabindex="0"></div>
-          <aside class="workspace-shell__artifact" data-workspace-artifact aria-label="Artifact">
-            <header class="artifact__head">
-              <h3 class="artifact__title" data-i18n="chat.artifact.label"></h3>
-              <button class="icon-button" type="button" data-i18n-aria-label="chat.artifact.close">✕</button>
-            </header>
-            <pre class="artifact__body" tabindex="0" data-i18n="chat.artifact.notesBody"></pre>
-          </aside>
-        </div>
-      </section>
-
-      <section class="card">
-        <div class="card__head"><h2 data-i18n="components.buttons.title"></h2><span class="badge">T2</span></div>
-        <div class="cluster">
-          <button class="button button--primary" type="button" data-i18n="components.buttons.primary"></button>
-          <button class="button" type="button" data-i18n="components.buttons.secondary"></button>
-          <button class="button button--ghost" type="button" data-i18n="components.buttons.ghost"></button>
-          <button class="button button--danger" type="button" data-i18n="components.buttons.danger"></button>
-          <button class="button button--primary" type="button" disabled data-i18n="components.buttons.disabled"></button>
-          <button class="button button--primary is-busy" type="button" aria-busy="true" data-i18n="components.buttons.busy"></button>
-        </div>
-        <div class="cluster" style="margin-block-start: var(--space-3)">
-          <button class="button button--sm" type="button" data-i18n="components.buttons.small"></button>
-          <button class="button" type="button" data-i18n="components.buttons.medium"></button>
-          <button class="button button--lg" type="button" data-i18n="components.buttons.large"></button>
-        </div>
-        <div class="cluster" style="margin-block-start: var(--space-3)">
-          <span class="badge">muted</span>
-          <span class="badge badge--ok badge--dot">ok</span>
-          <span class="badge badge--warn badge--dot">warn</span>
-          <span class="badge badge--error badge--dot">error</span>
-          <span class="badge badge--info">info</span>
-        </div>
-        <p class="cluster small muted" style="margin-block-start: var(--space-3)">
-          <span data-i18n="components.shortcut.label"></span>
-          <span data-shortcut="Mod+K"></span>
-        </p>
-      </section>
 
       <section class="card form">
         <div class="card__head"><h2 data-i18n="components.formControls.title"></h2><span class="badge">T2</span></div>
@@ -883,6 +539,213 @@
           </div>
         </fieldset>
       </section>
+    </div>
+  </section>
+
+  <!-- Scenario 3: marketing
+       ═══════════════════════════════════════════════════════════════════ -->
+  <section id="panel-marketing" role="tabpanel" aria-labelledby="tab-marketing" hidden>
+    <div class="marketing">
+      <div class="ticker" aria-hidden="true">
+        <div class="ticker__inner">
+          <span data-i18n="marketing.ticker.typed"></span><span data-i18n="marketing.ticker.parity"></span><span data-i18n="marketing.ticker.backends"></span><span data-i18n="marketing.ticker.stateless"></span>
+          <span data-i18n="marketing.ticker.typed"></span><span data-i18n="marketing.ticker.parity"></span><span data-i18n="marketing.ticker.backends"></span><span data-i18n="marketing.ticker.stateless"></span>
+        </div>
+      </div>
+      <section class="hero">
+        <p class="eyebrow" data-i18n="marketing.eyebrow"></p>
+        <h1 data-i18n="marketing.hero.title"></h1>
+        <p class="lead" data-i18n="marketing.hero.lead"></p>
+        <div class="hero__actions">
+          <button class="button button--primary" type="button" data-i18n="marketing.cta.start"></button>
+          <button class="button button--ghost" type="button" data-i18n="marketing.cta.docs"></button>
+        </div>
+      </section>
+
+      <div class="pricing-grid">
+        <article class="pricing">
+          <h2 data-i18n="marketing.plan.dev"></h2>
+          <p class="pricing__price">¥0<span data-i18n="marketing.perMonth"></span></p>
+          <ul>
+            <li data-i18n="marketing.plan.dev.feature1"></li>
+            <li data-i18n="marketing.plan.dev.feature2"></li>
+            <li data-i18n="marketing.plan.dev.feature3"></li>
+          </ul>
+          <button class="button button--ghost" type="button" data-i18n="marketing.choose"></button>
+        </article>
+        <article class="pricing pricing--featured">
+          <span class="badge badge--ok" data-i18n="marketing.recommended"></span>
+          <h2 data-i18n="marketing.plan.team"></h2>
+          <p class="pricing__price">¥299<span data-i18n="marketing.perMonth"></span></p>
+          <ul>
+            <li data-i18n="marketing.plan.team.feature1"></li>
+            <li data-i18n="marketing.plan.team.feature2"></li>
+            <li data-i18n="marketing.plan.team.feature3"></li>
+          </ul>
+          <button class="button button--primary" type="button" data-i18n="marketing.choose"></button>
+        </article>
+        <article class="pricing">
+          <h2 data-i18n="marketing.plan.enterprise"></h2>
+          <p class="pricing__price" data-i18n="marketing.contactUs"></p>
+          <ul>
+            <li data-i18n="marketing.plan.enterprise.feature1"></li>
+            <li data-i18n="marketing.plan.enterprise.feature2"></li>
+            <li data-i18n="marketing.plan.enterprise.feature3"></li>
+          </ul>
+          <button class="button button--ghost" type="button" data-i18n="marketing.contactSales"></button>
+        </article>
+      </div>
+
+      <blockquote class="quote">
+        <span data-i18n="marketing.quote"></span>
+        <footer>— <strong data-i18n="marketing.quote.author"></strong></footer>
+      </blockquote>
+
+      <form class="card lead-form">
+        <h2 data-i18n="marketing.lead.title"></h2>
+        <div class="field-row">
+          <div class="field"><label for="lead-name" data-i18n="marketing.lead.name"></label><input class="input" id="lead-name"></div>
+          <div class="field"><label for="lead-email" data-i18n="marketing.lead.email"></label><input class="input" id="lead-email" type="email"></div>
+        </div>
+        <div class="field">
+          <label for="lead-intent" data-i18n="marketing.lead.intent"></label>
+          <select class="select" id="lead-intent">
+            <option data-i18n="marketing.lead.intent.admin"></option>
+            <option data-i18n="marketing.lead.intent.dev"></option>
+            <option data-i18n="marketing.lead.intent.site"></option>
+          </select>
+        </div>
+        <label class="check"><input type="checkbox"> <span data-i18n="marketing.lead.consent"></span></label>
+        <button class="button button--primary" type="submit" data-i18n="marketing.lead.submit"></button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Scenario 5: states
+       ═══════════════════════════════════════════════════════════════════ -->
+  <section id="panel-states" role="tabpanel" aria-labelledby="tab-states" hidden>
+    <div class="app-shell">
+      <h1 data-i18n="states.title"></h1>
+      <div class="state-row">
+        <span class="badge">muted</span><span class="badge badge--ok">ok</span><span class="badge badge--warn">warn</span><span class="badge badge--error">error</span>
+      </div>
+      <div class="alert alert--info" role="status" data-i18n="states.info"></div>
+      <div class="alert alert--ok" role="status" data-i18n="states.success"></div>
+      <div class="alert alert--warn" role="status" data-i18n="states.warning"></div>
+      <div class="alert alert--error" role="alert" data-i18n="states.error"></div>
+      <div class="empty">
+        <p data-i18n="states.empty"></p>
+        <button class="button button--primary" type="button" data-i18n="states.register"></button>
+      </div>
+      <div class="skeleton" aria-hidden="true"><span></span><span></span><span></span></div>
+      <div class="spinner" role="status" data-i18n-aria-label="states.loading"></div>
+    </div>
+  </section>
+
+  <!-- Scenario 6: component vocabulary (T2-T4)
+       ═══════════════════════════════════════════════════════════════════ -->
+  <section id="panel-components" role="tabpanel" aria-labelledby="tab-components" hidden>
+    <div class="app-shell stack">
+      <h1 data-i18n="components.title"></h1>
+
+      <section class="card">
+        <div class="card__head"><h2 data-i18n="components.layout.title"></h2><span class="badge">T2</span></div>
+        <div class="grid" style="--grid-min: 9rem">
+          <div class="card stack" style="margin: 0"><strong>Stack</strong><span class="muted" data-i18n="components.layout.stack"></span></div>
+          <div class="card stack" style="margin: 0"><strong>Grid</strong><span class="muted" data-i18n="components.layout.grid"></span></div>
+          <div class="card stack" style="margin: 0"><strong>Center</strong><span class="muted" data-i18n="components.layout.center"></span></div>
+        </div>
+        <div class="cluster" style="margin-block: var(--space-3)">
+          <span class="chip">Cluster</span><span class="chip" data-i18n="components.layout.cluster"></span><span class="chip" data-i18n="components.layout.gap"></span>
+        </div>
+        <div class="sidebar" style="--sidebar-width: 12rem">
+          <div class="card" style="margin: 0" data-i18n="components.layout.sidebar"></div>
+          <div class="card" style="margin: 0" data-i18n="components.layout.sidebarBody"></div>
+        </div>
+        <div class="switcher" style="margin-block-start: var(--space-3)">
+          <div class="card" style="margin: 0">Switcher A</div>
+          <div class="card" style="margin: 0">Switcher B</div>
+          <div class="card" style="margin: 0">Switcher C</div>
+        </div>
+        <div class="h-scroll" tabindex="0" role="region" style="margin-block-start: var(--space-3)" data-i18n-aria-label="components.layout.scrollLabel">
+          <div class="cluster" style="flex-wrap: nowrap">
+            <span class="chip" data-i18n="components.layout.scroll"></span>
+            <span class="chip" data-i18n="components.layout.scroll.focus"></span>
+            <span class="chip" data-i18n="components.layout.scroll.snap"></span>
+            <span class="chip" data-i18n="components.layout.scroll.gutter"></span>
+            <span class="chip" data-i18n="components.layout.scroll.rtl"></span>
+            <span class="chip" data-i18n="components.layout.scroll.touch"></span>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card__head"><h2>Workspace shell</h2><span class="badge">T4 + JS</span></div>
+        <p class="small muted">rail | main | resizer | artifact；窄屏堆叠为单列。</p>
+        <div class="workspace-shell" data-workspace-shell style="--workspace-shell-block: 22rem; --workspace-rail-width: 11rem; --artifact-width: 15rem">
+          <aside class="workspace-shell__rail" aria-label="Rail">
+            <div class="stack">
+              <input class="input" type="search" data-i18n-placeholder="components.formControls.searchPlaceholder" data-i18n-aria-label="components.formControls.search">
+              <ul class="conversation-list">
+                <li><button class="conversation-item is-active" type="button" aria-current="true">
+                  <span class="conversation-item__title" data-i18n="tab.chat"></span>
+                  <span class="conversation-item__meta" data-i18n="components.layout.sidebar"></span>
+                </button></li>
+              </ul>
+            </div>
+          </aside>
+          <section class="workspace-shell__main" aria-label="Main">
+            <div class="workspace-panel">
+              <header class="workspace-panel__head">
+                <h3 data-i18n="tab.chat"></h3>
+                <span class="badge badge--ok">T4</span>
+              </header>
+              <div class="workspace-panel__body">
+                <article class="message message--user">
+                  <div class="message__meta" data-i18n="chat.you"></div>
+                  <div class="message__body" data-i18n="chat.userMessage"></div>
+                </article>
+              </div>
+            </div>
+          </section>
+          <div class="workspace-shell__resizer" data-workspace-resizer role="separator" aria-orientation="vertical" aria-label="Resize artifact panel" tabindex="0"></div>
+          <aside class="workspace-shell__artifact" data-workspace-artifact aria-label="Artifact">
+            <header class="artifact__head">
+              <h3 class="artifact__title" data-i18n="chat.artifact.label"></h3>
+              <button class="icon-button" type="button" data-i18n-aria-label="chat.artifact.close">✕</button>
+            </header>
+            <pre class="artifact__body" tabindex="0" data-i18n="chat.artifact.notesBody"></pre>
+          </aside>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card__head"><h2 data-i18n="components.buttons.title"></h2><span class="badge">T2</span></div>
+        <div class="cluster">
+          <button class="button button--primary" type="button" data-i18n="components.buttons.primary"></button>
+          <button class="button" type="button" data-i18n="components.buttons.secondary"></button>
+          <button class="button button--ghost" type="button" data-i18n="components.buttons.ghost"></button>
+          <button class="button button--danger" type="button" data-i18n="components.buttons.danger"></button>
+          <button class="button button--primary" type="button" disabled data-i18n="components.buttons.disabled"></button>
+          <button class="button button--primary is-busy" type="button" aria-busy="true" data-i18n="components.buttons.busy"></button>
+        </div>
+        <div class="cluster" style="margin-block-start: var(--space-3)">
+          <button class="button button--sm" type="button" data-i18n="components.buttons.small"></button>
+          <button class="button" type="button" data-i18n="components.buttons.medium"></button>
+          <button class="button button--lg" type="button" data-i18n="components.buttons.large"></button>
+        </div>
+        <div class="cluster" style="margin-block-start: var(--space-3)">
+          <span class="badge">muted</span>
+          <span class="badge badge--ok badge--dot">ok</span>
+          <span class="badge badge--warn badge--dot">warn</span>
+          <span class="badge badge--error badge--dot">error</span>
+          <span class="badge badge--info">info</span>
+        </div>
+        <p class="cluster small muted" style="margin-block-start: var(--space-3)">
+          <span data-i18n="components.shortcut.label"></span>
+          <span data-shortcut="Mod+K"></span>
+        </p>
+      </section>
 
       <section class="card">
         <div class="card__head"><h2 data-i18n="components.plural.title"></h2><span class="badge">Intl</span></div>
@@ -1023,7 +886,41 @@ resolved = preferences.resolve(font=cookie_font)</code></pre>
   </section>
 </main>
 <script type="module" src="chat/presentation.js"></script>
-<script type="module" src="chat/scheme-toggle.js"></script>
+<script type="module">
+  import { WebUiI18n } from "../src/rhosocial/webui/static/js/i18n.js";
+  import { WebUiSchemeToggle } from "../src/rhosocial/webui/static/js/scheme-toggle.js";
+
+  // WebUiSchemeToggle owns the scheme labels through scheme.* keys in the
+  // shared webui catalogues; this demo keeps them in step with the page.
+  class SchemeToggleDemo {
+    constructor(select) {
+      this.select = select;
+      this.i18n = new WebUiI18n();
+      this.toggle = new WebUiSchemeToggle(select, { i18n: this.i18n });
+    }
+
+    async sync() {
+      const language = document.documentElement.lang || "en";
+      if (!this.i18n.hasCatalog(language)) {
+        const url = `../src/rhosocial/webui/static/messages/${language}.json`;
+        await this.i18n.load(language, url);
+      }
+      if (language !== document.documentElement.lang) return;
+      this.i18n.current = language;
+      this.toggle.render();
+    }
+  }
+
+  const select = document.getElementById("scheme-select");
+  if (select) {
+    const demo = new SchemeToggleDemo(select);
+    void demo.sync();
+    new MutationObserver(() => void demo.sync()).observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["lang"],
+    });
+  }
+</script>
 <script type="module" src="demo.js"></script>
 <script type="module">
   import { WebUiWorkspaceShell } from "../src/rhosocial/webui/static/js/workspace-shell.js";
@@ -1234,6 +1131,398 @@ resolved = preferences.resolve(font=cookie_font)</code></pre>
   }
 
   await new AgentShowcase(document.getElementById("agent-showcase")).start();
+</script>
+<script type="module">
+  // The native #font-select and #theme-select stay the source of truth; the
+  // listboxes that demo/chat/presentation.js builds from them are the visual
+  // layer, and each entry is a specimen: a font entry renders in its own font
+  // pack, a theme entry previews its own palette and border shape.
+  class CssValues {
+    static DECLARATION = /(--[a-z0-9-]+)\s*:\s*([^;]+);/gi;
+
+    static parse(text) {
+      const values = new Map();
+      for (const match of text.matchAll(CssValues.DECLARATION)) {
+        values.set(match[1], match[2].replace(/\s+/g, " ").trim());
+      }
+      return values;
+    }
+
+    static resolve(name, scopes, seen = new Set()) {
+      if (seen.has(name)) return "";
+      const scope = scopes.find((values) => values.has(name));
+      if (!scope) return "";
+      const next = new Set(seen).add(name);
+      return scope
+        .get(name)
+        .replace(/var\(\s*(--[a-z0-9-]+)\s*\)/gi, (_, reference) =>
+          CssValues.resolve(reference, scopes, next)
+        );
+    }
+  }
+
+  class FontStack {
+    //: Generic families every browser resolves, so a stack ending in one is safe.
+    static GENERICS = new Set([
+      "serif", "sans-serif", "monospace", "cursive", "fantasy", "system-ui",
+      "ui-serif", "ui-sans-serif", "ui-monospace", "ui-rounded", "emoji", "math",
+      "fangsong",
+    ]);
+
+    constructor(value) {
+      this.families = FontStack.split(value);
+    }
+
+    get usable() {
+      const last = this.families[this.families.length - 1] || "";
+      return this.families.length > 0 && FontStack.GENERICS.has(last.toLowerCase());
+    }
+
+    toString() {
+      return this.families.join(", ");
+    }
+
+    static split(value) {
+      const families = [];
+      let current = "";
+      let quote = "";
+      for (const character of value) {
+        if (quote) {
+          current += character;
+          if (character === quote) quote = "";
+        } else if (character === '"' || character === "'") {
+          quote = character;
+          current += character;
+        } else if (character === ",") {
+          families.push(current.trim());
+          current = "";
+        } else {
+          current += character;
+        }
+      }
+      if (current.trim()) families.push(current.trim());
+      return families.filter(Boolean);
+    }
+  }
+
+  class FontFamilies {
+    constructor(select) {
+      this.select = select;
+      this.byId = new Map();
+      this.base = new Map();
+    }
+
+    async load() {
+      this.base = CssValues.parse(await this.text("../src/rhosocial/webui/static/tokens.css"));
+      await Promise.all(
+        Array.from(this.select.options, async (option) => {
+          const link = document.getElementById(`font-${option.value}`);
+          const declarations = link
+            ? CssValues.parse(await this.text(link.getAttribute("href")))
+            : new Map();
+          const stack = new FontStack(
+            CssValues.resolve("--font-sans", [declarations, this.base])
+          );
+          if (stack.usable) this.byId.set(option.value, stack.toString());
+        })
+      );
+      return this;
+    }
+
+    family(value) {
+      return this.byId.get(value) || "";
+    }
+
+    async text(path) {
+      for (let attempt = 1; attempt <= 3; attempt += 1) {
+        const response = await fetch(path).catch(() => null);
+        if (response && response.ok) return response.text();
+        await new Promise((resolve) => setTimeout(resolve, 100 * attempt));
+      }
+      console.warn("FontFamilies: could not load", path);
+      return "";
+    }
+  }
+
+  class FontPicker {
+    constructor(select) {
+      this.select = select;
+      this.families = new FontFamilies(select);
+      const holder = select.closest("label");
+      this.wrapper = holder ? holder.nextElementSibling : select.nextElementSibling;
+      if (!this.wrapper || !this.wrapper.classList.contains("select-menu")) {
+        throw new Error("FontPicker: the select-menu enhancement is missing");
+      }
+      this.menu = this.wrapper.querySelector(".select-menu__menu");
+      this.value = this.wrapper.querySelector(".select-menu__value");
+      this.observer = new MutationObserver(() => this.decorate());
+      this.observer.observe(this.menu, { childList: true });
+      select.addEventListener("change", () => this.paintValue());
+    }
+
+    async start() {
+      await this.families.load();
+      this.decorate();
+    }
+
+    decorate() {
+      for (const item of this.menu.querySelectorAll(".select-menu__option")) {
+        if (item.dataset.specimen) continue;
+        const family = this.families.family(item.dataset.value);
+        if (!family) continue;
+        item.dataset.specimen = "true";
+        item.style.fontFamily = family;
+        const sample = document.createElement("span");
+        sample.className = "font-specimen";
+        sample.setAttribute("aria-hidden", "true");
+        sample.textContent = "Aa 0123";
+        item.append(sample);
+      }
+      this.paintValue();
+    }
+
+    paintValue() {
+      this.value.style.fontFamily = this.families.family(this.select.value);
+    }
+  }
+
+  // A theme stylesheet is a list of rules; each rule keeps the at-rules it sits
+  // in, so a prefers-color-scheme block only applies to that scheme.
+  class CssRule {
+    constructor(selector, context, body) {
+      this.selector = selector;
+      this.context = context;
+      this.declarations = CssValues.parse(body);
+    }
+
+    attribute(name) {
+      const match = this.selector.match(new RegExp(`\\[data-${name}="([^"]+)"\\]`));
+      return match ? match[1] : "";
+    }
+
+    matchesScheme(scheme) {
+      const declared = this.attribute("scheme");
+      if (declared && declared !== scheme) return false;
+      return this.context.every((condition) => CssRule.mediaMatches(condition, scheme));
+    }
+
+    static mediaMatches(condition, scheme) {
+      if (!condition.includes("prefers-color-scheme")) return true;
+      return condition.includes(scheme);
+    }
+  }
+
+  class CssSheet {
+    constructor(rules) {
+      this.rules = rules;
+    }
+
+    static parse(text) {
+      const source = text.replace(/\/\*[\s\S]*?\*\//g, "");
+      const rules = [];
+      const stack = [];
+      let buffer = "";
+      for (const character of source) {
+        if (character === "{") {
+          stack.push(buffer.trim());
+          buffer = "";
+        } else if (character === "}") {
+          const selector = stack.pop();
+          if (selector && !selector.startsWith("@")) {
+            rules.push(new CssRule(selector, stack.slice(), buffer));
+          }
+          buffer = "";
+        } else {
+          buffer += character;
+        }
+      }
+      return new CssSheet(rules);
+    }
+  }
+
+  class ThemeSource {
+    constructor(id, sheet) {
+      this.id = id;
+      this.sheet = sheet;
+    }
+
+    matches(rule) {
+      const theme = rule.attribute("theme");
+      if (theme) return theme === this.id;
+      // Without a theme selector a rule belongs to the base tokens or to the
+      // default theme, the only theme whose stylesheet is loaded with them.
+      return this.id === null || this.id === "default";
+    }
+  }
+
+  class ThemePalette {
+    //: Everything a preview draws: colours, border width and control radius.
+    static TOKENS = [
+      "--bg",
+      "--surface",
+      "--text",
+      "--accent",
+      "--border",
+      "--border-width",
+      "--radius-control",
+    ];
+
+    constructor(sources) {
+      this.sources = sources;
+    }
+
+    scope(scheme) {
+      const values = new Map();
+      for (const source of this.sources) {
+        for (const rule of source.sheet.rules) {
+          if (!source.matches(rule) || !rule.matchesScheme(scheme)) continue;
+          rule.declarations.forEach((value, name) => values.set(name, value));
+        }
+      }
+      return values;
+    }
+
+    values(scheme) {
+      const scope = this.scope(scheme);
+      const resolved = new Map();
+      for (const name of ThemePalette.TOKENS) {
+        resolved.set(name, CssValues.resolve(name, [scope]));
+      }
+      return resolved;
+    }
+  }
+
+  class ThemeSources {
+    static TOKENS = "../src/rhosocial/webui/static/tokens.css";
+
+    constructor(select) {
+      this.select = select;
+      this.base = new ThemeSource(null, new CssSheet([]));
+      this.byId = new Map();
+      this.ready = false;
+    }
+
+    async load() {
+      this.base = new ThemeSource(null, CssSheet.parse(await this.text(ThemeSources.TOKENS)));
+      await Promise.all(
+        Array.from(this.select.options, async (option) => {
+          const link = document.getElementById(`theme-${option.value}`);
+          const text = link ? await this.text(link.getAttribute("href")) : "";
+          this.byId.set(option.value, new ThemeSource(option.value, CssSheet.parse(text)));
+        })
+      );
+      this.ready = true;
+      return this;
+    }
+
+    palette(id) {
+      const source = this.byId.get(id);
+      return source ? new ThemePalette([this.base, source]) : null;
+    }
+
+    async text(path) {
+      for (let attempt = 1; attempt <= 3; attempt += 1) {
+        const response = await fetch(path).catch(() => null);
+        if (response && response.ok) return response.text();
+        await new Promise((resolve) => setTimeout(resolve, 100 * attempt));
+      }
+      console.warn("ThemeSources: could not load", path);
+      return "";
+    }
+  }
+
+  class ThemePicker {
+    static DARK = "(prefers-color-scheme: dark)";
+
+    constructor(select) {
+      this.select = select;
+      this.sources = new ThemeSources(select);
+      this.darkQuery = window.matchMedia(ThemePicker.DARK);
+      const holder = select.closest("label");
+      this.wrapper = holder ? holder.nextElementSibling : select.nextElementSibling;
+      if (!this.wrapper || !this.wrapper.classList.contains("select-menu")) {
+        throw new Error("ThemePicker: the select-menu enhancement is missing");
+      }
+      this.menu = this.wrapper.querySelector(".select-menu__menu");
+      this.observer = new MutationObserver(() => this.decorate());
+      this.observer.observe(this.menu, { childList: true });
+      this.darkQuery.addEventListener("change", () => this.redecorate());
+    }
+
+    get scheme() {
+      const explicit = document.documentElement.dataset.scheme;
+      if (explicit === "light" || explicit === "dark") return explicit;
+      return this.darkQuery.matches ? "dark" : "light";
+    }
+
+    async start() {
+      await this.sources.load();
+      this.decorate();
+    }
+
+    redecorate() {
+      for (const item of this.menu.querySelectorAll("[data-theme-preview]")) {
+        delete item.dataset.themePreview;
+        item.classList.remove("select-menu__option--preview");
+        const preview = item.querySelector(".theme-preview");
+        if (preview) preview.remove();
+      }
+      this.decorate();
+    }
+
+    decorate() {
+      if (!this.sources.ready) return;
+      const scheme = this.scheme;
+      for (const item of this.menu.querySelectorAll(".select-menu__option")) {
+        if (item.dataset.themePreview) continue;
+        const preview = this.preview(item.dataset.value, scheme);
+        if (!preview) continue;
+        item.dataset.themePreview = "true";
+        item.classList.add("select-menu__option--preview");
+        item.append(preview);
+      }
+    }
+
+    preview(id, scheme) {
+      const palette = this.sources.palette(id);
+      if (!palette) return null;
+      const values = palette.values(scheme);
+      const token = (name) => values.get(name) || this.fallback(name);
+      const preview = document.createElement("span");
+      preview.className = "theme-preview";
+      preview.setAttribute("aria-hidden", "true");
+      const swatches = document.createElement("span");
+      swatches.className = "theme-preview__swatches";
+      for (const name of ["--bg", "--surface", "--text", "--accent", "--border"]) {
+        const swatch = document.createElement("span");
+        swatch.className = "theme-preview__swatch";
+        swatch.style.backgroundColor = token(name);
+        swatches.append(swatch);
+      }
+      const sample = document.createElement("span");
+      sample.className = "theme-preview__sample";
+      sample.textContent = "Aa";
+      sample.style.color = token("--text");
+      sample.style.backgroundColor = token("--surface");
+      sample.style.borderColor = token("--border");
+      sample.style.borderWidth = token("--border-width");
+      sample.style.borderRadius = token("--radius-control");
+      preview.append(swatches, sample);
+      return preview;
+    }
+
+    fallback(name) {
+      const value = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+      if (value) return value;
+      return name === "--border-width" ? "1px" : "currentColor";
+    }
+  }
+
+  const fontSelect = document.getElementById("font-select");
+  if (fontSelect) void new FontPicker(fontSelect).start();
+
+  const themeSelect = document.getElementById("theme-select");
+  if (themeSelect) void new ThemePicker(themeSelect).start();
 </script>
 </body>
 </html>

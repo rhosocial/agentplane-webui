@@ -15,5 +15,8 @@
   "toast.close": "Đóng",
   "artifact.version": "Phiên bản {version}",
   "artifact.empty": "Tạo tác trống.",
-  "reference.remove": "Xóa tham chiếu"
+  "reference.remove": "Xóa tham chiếu",
+  "scheme.system": "Hệ thống",
+  "scheme.light": "Sáng",
+  "scheme.dark": "Tối"
 }

@@ -15,5 +15,8 @@
   "toast.close": "닫기",
   "artifact.version": "버전 {version}",
   "artifact.empty": "아티팩트가 비어 있습니다.",
-  "reference.remove": "참조 제거"
+  "reference.remove": "참조 제거",
+  "scheme.system": "시스템",
+  "scheme.light": "라이트",
+  "scheme.dark": "다크"
 }

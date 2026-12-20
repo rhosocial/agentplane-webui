@@ -15,5 +15,8 @@
   "toast.close": "Sluiten",
   "artifact.version": "Versie {version}",
   "artifact.empty": "Het artefact is leeg.",
-  "reference.remove": "Verwijzing verwijderen"
+  "reference.remove": "Verwijzing verwijderen",
+  "scheme.system": "Systeem",
+  "scheme.light": "Licht",
+  "scheme.dark": "Donker"
 }

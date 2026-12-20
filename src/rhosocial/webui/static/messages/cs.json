@@ -15,5 +15,8 @@
   "toast.close": "Zavřít",
   "artifact.version": "Verze {version}",
   "artifact.empty": "Artefakt je prázdný.",
-  "reference.remove": "Odebrat odkaz"
+  "reference.remove": "Odebrat odkaz",
+  "scheme.system": "Systém",
+  "scheme.light": "Světlý",
+  "scheme.dark": "Tmavý"
 }

@@ -15,5 +15,8 @@
   "toast.close": "Kapat",
   "artifact.version": "Sürüm {version}",
   "artifact.empty": "Eser boş.",
-  "reference.remove": "Başvuruyu kaldır"
+  "reference.remove": "Başvuruyu kaldır",
+  "scheme.system": "Sistem",
+  "scheme.light": "Açık",
+  "scheme.dark": "Koyu"
 }

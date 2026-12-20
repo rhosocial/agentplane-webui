@@ -15,5 +15,8 @@
   "toast.close": "关闭",
   "artifact.version": "版本 {version}",
   "artifact.empty": "工件为空。",
-  "reference.remove": "移除引用"
+  "reference.remove": "移除引用",
+  "scheme.system": "跟随系统",
+  "scheme.light": "浅色",
+  "scheme.dark": "深色"
 }
