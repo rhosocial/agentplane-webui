@@ -1,20 +1,51 @@
 // src/rhosocial/webui/static/js/elicitation.js
 // Renders a server's structured question and resolves it through a callback.
-// Two modes, following MCP elicitation: a form built from a flat JSON schema
-// (accept/decline/cancel), and a URL consent card (open only on a user
-// gesture, never automatically). The server owns the message and field text.
+// Two kinds, following MCP elicitation: a form built from a flat JSON schema
+// (accept/decline/cancel), and a URL card - a delegated link the user opens,
+// where only the URL and a label are ever shown, never the page content.
+//
+// Placement says where the card is observed, not who answers it:
+//   inline     inside the conversation loop (console mode)
+//   forwarded  outside a sealed loop: the run view / observable web link
+// The pending state itself (WebUiPendingElicitation) carries both delivery
+// paths; the MCP caller answers through request(), never through this card.
 //
 // Usage:
-//   const card = new WebUiElicitation(part, { i18n, onAnswer });
+//   const card = new WebUiElicitation(pending, { i18n, onAnswer });
 //   element.append(card.render());
+//   new WebUiElicitation(pending, { i18n, placement: "forwarded", onAnswer });
+
+import { WebUiPendingElicitation } from "./pending-elicitation.js";
+
+/**
+ * @typedef {"inline" | "forwarded"} ElicitationPlacement
+ * @typedef {{
+ *   i18n?: object | null,
+ *   placement?: ElicitationPlacement,
+ *   onAnswer?: ((
+ *     id: string,
+ *     action: string,
+ *     content: object,
+ *     outcome: object,
+ *   ) => void) | null,
+ * }} ElicitationOptions
+ */
 
 export class WebUiElicitation {
-  constructor(part, { i18n, onAnswer = null } = {}) {
-    this.part = part;
+  static PLACEMENTS = Object.freeze(["inline", "forwarded"]);
+
+  /** @param {object} part @param {ElicitationOptions} options */
+  constructor(part, { i18n = null, placement = "inline", onAnswer = null } = {}) {
+    if (!WebUiElicitation.PLACEMENTS.includes(placement)) {
+      throw new Error(`WebUiElicitation: unknown placement "${placement}"`);
+    }
     this.i18n = i18n;
+    this.placement = placement;
     this.onAnswer = onAnswer;
+    this.pending = WebUiPendingElicitation.fromPart(part);
     this.controls = new Map();
     this.errors = [];
+    this.card = null;
   }
 
   t(key, params = {}) {
@@ -22,22 +53,48 @@ export class WebUiElicitation {
   }
 
   render() {
+    const pending = this.pending;
     const card = document.createElement("section");
-    card.className = "elicitation";
-    card.dataset.state = this.part.action || "open";
-    card.dataset.mode = this.part.mode;
-    card.setAttribute("aria-label", this.part.mode === "url" ? this.t("elicitation.url.title") : this.t("elicitation.form.title"));
+    card.className =
+      this.placement === "forwarded" ? "elicitation elicitation--forwarded" : "elicitation";
+    card.dataset.placement = this.placement;
+    card.dataset.kind = pending.kind;
+    card.dataset.state = "open";
+    card.setAttribute(
+      "aria-label",
+      pending.kind === "url"
+        ? this.t("elicitation.url.title")
+        : this.t("elicitation.form.title")
+    );
+    card.append(this.head());
     const message = document.createElement("p");
     message.className = "elicitation__message";
-    message.textContent = this.part.message;
+    message.textContent = pending.message;
     card.append(message);
-    if (this.part.mode === "url") this.renderUrl(card);
+    if (pending.kind === "url") this.renderUrl(card);
     else this.renderForm(card);
+    this.card = card;
     return card;
   }
 
+  head() {
+    const head = document.createElement("header");
+    head.className = "elicitation__head";
+    if (this.placement === "forwarded") {
+      const forwarded = document.createElement("span");
+      forwarded.className = "badge badge--warn";
+      forwarded.textContent = this.t("elicitation.forwarded");
+      head.append(forwarded);
+    }
+    const kind = document.createElement("span");
+    kind.className = "badge";
+    kind.textContent = this.t(`elicitation.kind.${this.pending.kind}`);
+    head.append(kind);
+    return head;
+  }
+
   renderForm(card) {
-    const schema = this.part.schema || { properties: {} };
+    const schema = this.pending.schema || { properties: {} };
     const required = new Set(schema.required || []);
     const form = document.createElement("form");
     form.className = "elicitation__form";
@@ -55,7 +112,7 @@ export class WebUiElicitation {
   field(name, spec, isRequired) {
     const wrapper = document.createElement("div");
     wrapper.className = "elicitation__field";
-    const id = `${this.part.elicitationId}-${name}`;
+    const id = `${this.pending.id}-${this.placement}-${name}`;
     const label = document.createElement("label");
     label.htmlFor = id;
     label.textContent = spec.title || name;
@@ -108,17 +165,24 @@ export class WebUiElicitation {
   }
 
   renderUrl(card) {
-    const origin = document.createElement("p");
-    origin.className = "elicitation__origin";
-    origin.textContent = this.part.origin || new URL(this.part.url).host;
-    card.append(origin);
+    if (this.pending.label) {
+      const label = document.createElement("p");
+      label.className = "elicitation__label";
+      label.textContent = this.pending.label;
+      card.append(label);
+    }
+    // Only the URL travels: nothing is fetched, embedded or read.
+    const url = document.createElement("p");
+    url.className = "elicitation__origin";
+    url.textContent = this.pending.url;
+    card.append(url);
     const warning = document.createElement("p");
     warning.className = "elicitation__hint";
     warning.textContent = this.t("elicitation.url.warning");
     card.append(warning);
     const link = document.createElement("a");
     link.className = "button button--primary button--sm";
-    link.href = this.part.url;
+    link.href = this.pending.url;
     link.target = "_blank";
     link.rel = "noopener noreferrer";
     link.textContent = this.t("elicitation.url.open");
@@ -132,7 +196,10 @@ export class WebUiElicitation {
     names.forEach((name) => {
       const button = document.createElement("button");
       button.type = "button";
-      button.className = name === "accept" ? "button button--primary button--sm" : "button button--ghost button--sm";
+      button.className =
+        name === "accept"
+          ? "button button--primary button--sm"
+          : "button button--ghost button--sm";
       button.textContent = this.t(`elicitation.action.${name}`);
       button.addEventListener("click", () => this.submit(name));
       group.append(button);
@@ -166,7 +233,22 @@ export class WebUiElicitation {
   }
 
   submit(action) {
-    if (action === "accept" && this.part.mode !== "url" && !this.validate()) return;
-    if (this.onAnswer) this.onAnswer(this.part.elicitationId, action, action === "accept" ? this.values() : {});
+    if (action === "accept" && this.pending.kind !== "url" && !this.validate()) return;
+    const content =
+      action === "accept" && this.pending.kind !== "url" ? this.values() : {};
+    const outcome = this.pending.outcome(action, content);
+    if (this.card) {
+      this.card.dataset.state = outcome.status;
+      this.card.querySelectorAll(".elicitation__actions").forEach((node) => {
+        node.hidden = true;
+      });
+      const note = document.createElement("p");
+      note.className = "elicitation__outcome";
+      note.textContent = `${this.t("elicitation.outcome")}: ${this.t(
+        `elicitation.status.${outcome.status}`
+      )}`;
+      this.card.append(note);
+    }
+    if (this.onAnswer) this.onAnswer(this.pending.id, action, content, outcome);
   }
 }

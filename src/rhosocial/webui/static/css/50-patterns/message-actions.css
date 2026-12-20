@@ -1,0 +1,50 @@
+/* src/rhosocial/webui/static/css/50-patterns/message-actions.css
+   The action row under one message: copy, retry, feedback and share. The
+   buttons are icon buttons; every name lives in aria-label. Feedback toggles
+   with aria-pressed and its optional reason sits on its own line. */
+
+.message-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  align-items: center;
+  margin-block-start: var(--space-1);
+  color: var(--muted);
+}
+
+.message-actions__feedback {
+  display: inline-flex;
+  gap: var(--space-1);
+  align-items: center;
+}
+
+.message-actions__feedback [aria-pressed="true"] {
+  border-color: var(--border);
+  background: var(--bg);
+  color: var(--text);
+}
+
+.message-actions [data-action="copy"][data-copied="true"] {
+  color: var(--ok);
+}
+
+.message-actions__reason {
+  display: flex;
+  flex-basis: 100%;
+  gap: var(--space-2);
+  align-items: center;
+}
+
+.message-actions__reason[hidden] {
+  display: none;
+}
+
+.message-actions__reason .input {
+  flex: 1;
+  min-inline-size: 8rem;
+}
+
+.message-actions__note {
+  color: var(--muted);
+  font-size: 0.75rem;
+}

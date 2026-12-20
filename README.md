@@ -20,7 +20,8 @@ This package is the shared design system of the RhoSocial web surfaces:
 - `themes/` and `fonts/` -- one stylesheet per registry id;
 - `js/` -- framework-free ES modules for the interactive components
   (`WebUiTabs`, `WebUiDisclosure`, `WebUiDialog`, `WebUiTooltip`, `WebUiMenu`,
-  `WebUiCopy`) and the browser i18n helper (`WebUiI18n`).
+  `WebUiCopy`, the agent-surface pieces below) and the browser i18n helper
+  (`WebUiI18n`).
 
 Applications decide which pieces they serve; an isolated network is enough,
 because nothing here loads from a CDN.
@@ -102,6 +103,29 @@ Components own their own strings: `WebUiPagination` declares
 `pagination.status`, `pagination.previous` and friends, `WebUiToast` declares
 `toast.close`, and every component that renders text accepts an `i18n`
 instance instead of hardcoding a language.
+
+## Agent surface
+
+`WebUiAgentPolicy` is one typed value for the capabilities of an agent
+surface: `mode` is `console` (the user drives the loop) or `query` (the loop is
+sealed around a template), with `canEditPrompt`, `canSelectTools`,
+`canSwitchModel` and `canUseSlashCommands`, plus an optional template
+`{ id, name, version }` and data sources. `apply(root)` reflects it on
+affordances marked `data-agent-affordance`.
+
+Around a message, `WebUiProcessCard` (a collapsible thinking/tool/result card
+with a running/ok/error status and a result preview), `WebUiMessageMetrics`
+(first-token latency, output speed, tokens and cost), `WebUiMessageActions`
+(copy, retry, feedback with an optional reason, share) and `WebUiFollowUps`
+(candidate replies that fill the composer without sending) are separate
+components.
+
+`WebUiElicitation` renders MCP form and URL elicitations. A URL elicitation
+shows only the URL and a label; its content is never read. A sealed run does
+not render it inside its loop: `WebUiPendingElicitation` is the typed state
+with two delivery paths (`deliveries()`) -- the MCP request to the caller
+(`request()`) and the run view / observable web link. A headless run returns
+`needsInput()`, and a decline or cancel ends it with a typed reason.
 
 ## Usage
 

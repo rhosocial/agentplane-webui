@@ -54,6 +54,49 @@
   margin-block-start: var(--space-2);
 }
 
+.elicitation__head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  align-items: center;
+  margin-block-end: var(--space-2);
+}
+
+.elicitation__label {
+  margin: 0;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.elicitation__outcome {
+  margin-block: var(--space-2) 0;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+}
+
+/* Forwarded is observed outside a sealed loop: the run view and its web
+   link read the same pending state the MCP caller answers. */
+.elicitation--forwarded {
+  border-inline-start-color: var(--warn);
+  background: color-mix(in srgb, var(--warn) 6%, var(--surface));
+}
+
+.elicitation--forwarded .elicitation__origin {
+  color: var(--text);
+}
+
+.elicitation[data-state="answered"] {
+  border-inline-start-color: var(--ok);
+}
+
+.elicitation[data-state="declined"],
+.elicitation[data-state="cancelled"] {
+  border-inline-start-color: var(--muted);
+  opacity: 0.8;
+}
+
+
 .elicitation__origin {
   font-family: var(--font-mono);
   font-size: 0.85rem;

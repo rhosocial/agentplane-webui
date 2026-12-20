@@ -74,6 +74,32 @@
   <link rel="stylesheet" href="../src/rhosocial/webui/static/fonts/outfit.css" id="font-outfit" disabled>
   <link rel="stylesheet" href="../src/rhosocial/webui/static/fonts/literata.css" id="font-literata" disabled>
   <link rel="stylesheet" href="demo.css">
+  <style>
+    /* Showcase only: the two policies side by side, stacking when narrow. */
+    .agent-showcase {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+      margin-block-start: var(--space-5);
+    }
+
+    .agent-showcase__intro h2 {
+      margin-block: 0 var(--space-1);
+    }
+
+    .agent-showcase__grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(24rem, 1fr));
+      gap: var(--space-3);
+      align-items: start;
+    }
+
+    /* The showcase message body holds structured blocks, not plain text;
+       only the process text keeps its whitespace. */
+    .agent-surface .message__body {
+      white-space: normal;
+    }
+  </style>
 </head>
 <body>
 <header class="demo-bar">
@@ -453,6 +479,133 @@
         <pre class="artifact__body" id="artifact-notes" role="tabpanel" aria-labelledby="artifact-tab-notes" tabindex="0" hidden data-i18n="chat.artifact.notesBody"></pre>
       </aside>
     </div>
+
+    <!-- Agent surface: the same conversation under two policies
+         ═══════════════════════════════════════════════════════════════ -->
+    <section class="agent-showcase" id="agent-showcase" aria-labelledby="agent-showcase-title">
+      <div class="agent-showcase__intro">
+        <h2 id="agent-showcase-title" data-i18n="agent.showcase.title"></h2>
+        <p class="muted" data-i18n="agent.showcase.lead"></p>
+      </div>
+      <div class="agent-showcase__grid">
+        <article class="agent-surface" data-agent-surface="console" aria-labelledby="agent-console-title">
+          <header class="agent-surface__head">
+            <h3 id="agent-console-title" data-i18n="agent.showcase.console"></h3>
+            <span class="badge badge--info" data-agent-template hidden>
+              <span data-i18n="agent.template.label"></span>
+              <span data-agent-template-name></span>
+              <span data-agent-template-version></span>
+            </span>
+          </header>
+          <p class="agent-surface__sealed" data-agent-sealed hidden data-i18n="agent.query.sealed"></p>
+          <div class="agent-sources" data-agent-sources hidden>
+            <span data-i18n="agent.sources.label"></span>
+            <span class="agent-sources__list" data-agent-sources-list></span>
+          </div>
+          <ol class="agent-surface__messages" data-agent-conversation></ol>
+          <form class="composer">
+            <textarea class="composer__input" rows="2" data-agent-affordance="prompt"
+                      data-i18n-placeholder="chat.composer.placeholder"
+                      data-i18n-aria-label="chat.composer.input"></textarea>
+            <div class="composer__bar">
+              <div class="composer__group">
+                <button class="chip" type="button" data-agent-affordance="tools" data-i18n="agent.composer.tools"></button>
+                <button class="chip" type="button" data-agent-affordance="model">Tessera 1.5</button>
+                <button class="chip" type="button" data-agent-affordance="slash" data-i18n-aria-label="agent.composer.slash">/</button>
+              </div>
+              <div class="composer__group">
+                <button class="icon-button icon-button--primary" type="button" data-agent-affordance="send"
+                        data-i18n-aria-label="chat.composer.send" data-i18n-title="chat.composer.send">↑</button>
+              </div>
+            </div>
+          </form>
+        </article>
+
+        <article class="agent-surface" data-agent-surface="query" aria-labelledby="agent-query-title">
+          <header class="agent-surface__head">
+            <h3 id="agent-query-title" data-i18n="agent.showcase.query"></h3>
+            <span class="badge badge--info" data-agent-template hidden>
+              <span data-i18n="agent.template.label"></span>
+              <span data-agent-template-name></span>
+              <span data-agent-template-version></span>
+            </span>
+          </header>
+          <p class="agent-surface__sealed" data-agent-sealed hidden data-i18n="agent.query.sealed"></p>
+          <div class="agent-sources" data-agent-sources hidden>
+            <span data-i18n="agent.sources.label"></span>
+            <span class="agent-sources__list" data-agent-sources-list></span>
+          </div>
+          <section class="agent-run" data-agent-run aria-labelledby="agent-run-title">
+            <header class="agent-run__head">
+              <h4 id="agent-run-title" data-i18n="agent.run.title"></h4>
+              <code class="agent-run__id">run_7f3a</code>
+              <a class="agent-run__link" href="https://console.example.com/runs/run_7f3a" data-i18n="agent.run.open"></a>
+            </header>
+            <div class="agent-run__pending" data-agent-forwarded></div>
+            <output class="agent-run__result" data-elicitation-result aria-live="polite"></output>
+          </section>
+          <ol class="agent-surface__messages" data-agent-conversation></ol>
+          <form class="composer">
+            <textarea class="composer__input" rows="2" data-agent-affordance="prompt"
+                      data-i18n-placeholder="chat.composer.placeholder"
+                      data-i18n-aria-label="chat.composer.input"></textarea>
+            <div class="composer__bar">
+              <div class="composer__group">
+                <button class="chip" type="button" data-agent-affordance="tools" data-i18n="agent.composer.tools"></button>
+                <button class="chip" type="button" data-agent-affordance="model">Tessera 1.5</button>
+                <button class="chip" type="button" data-agent-affordance="slash" data-i18n-aria-label="agent.composer.slash">/</button>
+              </div>
+              <div class="composer__group">
+                <button class="icon-button icon-button--primary" type="button" data-agent-affordance="send"
+                        data-i18n-aria-label="chat.composer.send" data-i18n-title="chat.composer.send">↑</button>
+              </div>
+            </div>
+          </form>
+        </article>
+      </div>
+
+      <template id="agent-conversation-template">
+        <li class="message message--user">
+          <div class="message__meta" data-i18n="chat.you"></div>
+          <div class="message__body" data-i18n="agent.demo.user"></div>
+        </li>
+        <li class="message message--assistant">
+          <div class="message__meta"><span class="dot" aria-hidden="true"></span><span>Tessera</span></div>
+          <div class="message__body">
+            <details class="process-card" data-process-card data-kind="thinking" data-status="ok" data-meta-key="agent.metrics.milliseconds" data-meta-value="2400" open>
+              <summary class="process-card__summary" data-process-summary></summary>
+              <div class="process-card__body">
+                <p class="process-card__text" data-i18n="agent.demo.thinking.body"></p>
+              </div>
+            </details>
+            <details class="process-card" data-process-card data-kind="tool" data-status="ok"
+                     data-title="run_named_query" data-preview-key="agent.demo.tool.preview" data-meta-key="agent.metrics.milliseconds" data-meta-value="1400">
+              <summary class="process-card__summary" data-process-summary></summary>
+              <div class="process-card__body">
+                <p class="process-card__label" data-i18n="agent.process.args"></p>
+                <pre class="process-card__text">{"query": "quarterly-failures", "window": "30d"}</pre>
+                <p class="process-card__label" data-i18n="agent.process.kind.result"></p>
+                <p class="process-card__text" data-i18n="agent.demo.tool.result"></p>
+              </div>
+            </details>
+            <details class="process-card" data-process-card data-kind="tool" data-status="error"
+                     data-title="export_results" data-preview-key="agent.demo.export" data-meta-key="agent.metrics.milliseconds" data-meta-value="300">
+              <summary class="process-card__summary" data-process-summary></summary>
+              <div class="process-card__body">
+                <p class="process-card__text" data-i18n="agent.demo.export"></p>
+              </div>
+            </details>
+            <div class="elicitation-host" data-elicitation-host="form"></div>
+            <div class="elicitation-host" data-elicitation-host="url"></div>
+            <p class="part" data-i18n="agent.demo.answer"></p>
+          </div>
+          <div class="message-metrics" data-message-metrics data-first-token-ms="420"
+               data-output-tokens="356" data-duration-ms="8400" data-cost="0.0042"></div>
+          <div class="message-actions" data-message-actions></div>
+          <div class="follow-ups" data-follow-ups></div>
+        </li>
+      </template>
+    </section>
   </section>
 
   <!-- Scenario 5: states
@@ -904,6 +1057,183 @@ resolved = preferences.resolve(font=cookie_font)</code></pre>
     attributes: true,
     attributeFilter: ["lang"],
   });
+</script>
+<script type="module">
+  import { WebUiAgentPolicy } from "../src/rhosocial/webui/static/js/agent-policy.js";
+  import { WebUiElicitation } from "../src/rhosocial/webui/static/js/elicitation.js";
+  import { WebUiFollowUps } from "../src/rhosocial/webui/static/js/follow-ups.js";
+  import { WebUiI18n } from "../src/rhosocial/webui/static/js/i18n.js";
+  import { WebUiMessageActions } from "../src/rhosocial/webui/static/js/message-actions.js";
+  import { WebUiMessageMetrics } from "../src/rhosocial/webui/static/js/message-metrics.js";
+  import { WebUiPendingElicitation } from "../src/rhosocial/webui/static/js/pending-elicitation.js";
+  import { WebUiProcessCard } from "../src/rhosocial/webui/static/js/process-card.js";
+
+  // One conversation template, two policies: this class clones the template
+  // into each surface, enhances the extracted components inside it, and routes
+  // each elicitation either inline (console) or to the run view (query).
+  class AgentShowcase {
+    constructor(root) {
+      this.root = root;
+      this.i18n = new WebUiI18n();
+      this.template = document.getElementById("agent-conversation-template");
+      this.applied = null;
+      this.surfaces = new Map();
+      this.policies = new Map([
+        ["console", new WebUiAgentPolicy({ mode: "console" })],
+        [
+          "query",
+          new WebUiAgentPolicy({
+            mode: "query",
+            template: { id: "quarterly-report", name: "Quarterly report", version: 3 },
+            dataSources: [
+              { id: "analytics", name: "analytics-prod", kind: "postgres" },
+              { id: "billing", name: "billing-prod", kind: "postgres" },
+            ],
+          }),
+        ],
+      ]);
+      this.run = { runId: "run_7f3a", webUrl: "https://console.example.com/runs/run_7f3a" };
+      this.suggestionKeys = [
+        "agent.demo.suggestion.1",
+        "agent.demo.suggestion.2",
+        "agent.demo.suggestion.3",
+      ];
+    }
+
+    get language() {
+      return document.documentElement.lang || "en";
+    }
+
+    async load(language = this.language) {
+      if (!this.i18n.hasCatalog("en")) await this.i18n.load("en", "locales/en.json");
+      if (!this.i18n.hasCatalog(language)) {
+        await this.i18n.load(language, `locales/${language}.json`);
+      }
+    }
+
+    async start() {
+      const language = this.language;
+      await this.load(language);
+      this.i18n.current = language;
+      this.build();
+      this.applied = language;
+      this.i18n.apply(language, { scope: this.root });
+      new MutationObserver(() => void this.sync()).observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ["lang"],
+      });
+    }
+
+    async sync() {
+      if (this.language === this.applied) return;
+      await this.load();
+      this.applied = this.language;
+      this.i18n.apply(this.applied, { scope: this.root });
+      this.surfaces.forEach((policy, surface) => this.refresh(surface, policy));
+    }
+
+    build() {
+      this.root.querySelectorAll("[data-agent-surface]").forEach((surface) => {
+        const policy = this.policies.get(surface.dataset.agentSurface);
+        if (!policy) throw new Error(`Unknown agent policy: ${surface.dataset.agentSurface}`);
+        this.surfaces.set(surface, policy);
+        policy.apply(surface);
+        const conversation = surface.querySelector("[data-agent-conversation]");
+        conversation.append(this.template.content.cloneNode(true));
+        WebUiProcessCard.enhanceAll(conversation, { i18n: this.i18n });
+        WebUiMessageMetrics.enhanceAll(conversation, { i18n: this.i18n });
+        conversation.querySelectorAll("[data-message-actions]").forEach((element) => {
+          new WebUiMessageActions(element, {
+            i18n: this.i18n,
+            message: element.closest(".message"),
+          });
+        });
+        this.refresh(surface, policy);
+      });
+    }
+
+    refresh(surface, policy) {
+      this.renderFollowUps(surface, policy);
+      this.renderElicitations(surface, policy);
+    }
+
+    renderFollowUps(surface, policy) {
+      surface.querySelectorAll("[data-follow-ups]").forEach((root) => {
+        if (!policy.allows("canEditPrompt")) {
+          root.hidden = true;
+          root.replaceChildren();
+          return;
+        }
+        new WebUiFollowUps(root, {
+          i18n: this.i18n,
+          suggestions: this.suggestionKeys.map((key) => this.i18n.t(key)),
+          onSelect: (text) => {
+            const input = surface.querySelector('[data-agent-affordance="prompt"]');
+            if (!input) return;
+            input.value = text;
+            input.focus();
+          },
+        });
+      });
+    }
+
+    pending(name) {
+      if (name === "url") {
+        return new WebUiPendingElicitation({
+          id: "el_url_1",
+          kind: "url",
+          message: this.i18n.t("agent.demo.elicitation.url.message"),
+          label: this.i18n.t("agent.demo.elicitation.url.label"),
+          url: "https://login.example.com/device",
+          origin: "login.example.com",
+          ...this.run,
+        });
+      }
+      return new WebUiPendingElicitation({
+        id: "el_form_1",
+        kind: "form",
+        message: this.i18n.t("agent.demo.elicitation.form.message"),
+        schema: {
+          type: "object",
+          properties: {
+            connection: {
+              type: "string",
+              title: this.i18n.t("agent.demo.elicitation.form.connection"),
+              enum: ["analytics-prod", "billing-prod"],
+            },
+            window: {
+              type: "string",
+              title: this.i18n.t("agent.demo.elicitation.form.window"),
+              enum: ["7d", "30d", "90d"],
+            },
+          },
+          required: ["connection", "window"],
+        },
+        ...this.run,
+      });
+    }
+
+    renderElicitations(surface, policy) {
+      const forwarded = surface.querySelector("[data-agent-forwarded]");
+      surface.querySelectorAll("[data-elicitation-host]").forEach((host) => {
+        if (policy.sealed && forwarded && host.parentElement !== forwarded) {
+          forwarded.append(host);
+        }
+        host.replaceChildren(
+          new WebUiElicitation(this.pending(host.dataset.elicitationHost), {
+            i18n: this.i18n,
+            placement: policy.sealed ? "forwarded" : "inline",
+            onAnswer: (id, action, content, outcome) => {
+              const result = surface.querySelector("[data-elicitation-result]");
+              if (result) result.textContent = JSON.stringify(outcome.toJSON());
+            },
+          }).render()
+        );
+      });
+    }
+  }
+
+  await new AgentShowcase(document.getElementById("agent-showcase")).start();
 </script>
 </body>
 </html>

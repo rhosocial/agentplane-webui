@@ -1,0 +1,76 @@
+/* src/rhosocial/webui/static/css/50-patterns/message-metrics.css
+   The collapsible metrics footer of an assistant message: first-token
+   latency, output speed, tokens and cost. The summary keeps the headline
+   figures; the grid lists every measure with its label. */
+
+.message-metrics {
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+.message-metrics__summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  align-items: center;
+  list-style: none;
+  cursor: pointer;
+}
+
+.message-metrics__summary::-webkit-details-marker {
+  display: none;
+}
+
+.message-metrics__summary::after {
+  content: "▾";
+  font-size: 0.65rem;
+  transition: transform 120ms ease;
+}
+
+.message-metrics[open] > .message-metrics__summary::after,
+.message-metrics__details[open] > .message-metrics__summary::after {
+  transform: rotate(180deg);
+}
+
+.message-metrics__title {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.message-metrics__value {
+  font-variant-numeric: tabular-nums;
+}
+
+.message-metrics__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
+  gap: var(--space-2);
+  margin: var(--space-2) 0 0;
+  padding: var(--space-2) var(--space-3);
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+}
+
+.message-metrics__grid > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.message-metrics__grid dt {
+  color: var(--muted);
+}
+
+.message-metrics__grid dd {
+  margin: 0;
+  color: var(--text);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .message-metrics__summary::after {
+    transition: none;
+  }
+}

@@ -1,0 +1,40 @@
+/* src/rhosocial/webui/static/css/50-patterns/follow-ups.css
+   Candidate replies after an assistant turn: a wrapping group of chips that
+   fill the composer, plus a dismiss control. The group is labelled for
+   assistive technology; the chips are ordinary buttons in the Tab order. */
+
+.follow-ups {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  align-items: center;
+  margin-block-start: var(--space-2);
+}
+
+.follow-ups[hidden] {
+  display: none;
+}
+
+.follow-ups__group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  align-items: center;
+}
+
+.follow-ups__item {
+  color: var(--text);
+  text-align: start;
+  cursor: pointer;
+}
+
+.follow-ups__item:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.follow-ups__dismiss {
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+  font-size: 0.7rem;
+}

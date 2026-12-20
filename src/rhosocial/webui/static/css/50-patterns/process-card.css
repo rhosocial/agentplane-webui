@@ -1,0 +1,146 @@
+/* src/rhosocial/webui/static/css/50-patterns/process-card.css
+   One step of an agent process: a collapsible card for thinking, a tool call
+   or a result. The status is running, ok or error and is never colour-only:
+   the summary always carries its status word. */
+
+.process-card {
+  overflow: hidden;
+  margin-block: var(--space-2);
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+}
+
+.process-card[data-status="running"] {
+  border-color: var(--accent);
+}
+
+.process-card[data-status="error"] {
+  border-color: var(--danger);
+}
+
+.process-card__summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  align-items: center;
+  padding: var(--space-2) var(--space-3);
+  list-style: none;
+  cursor: pointer;
+}
+
+.process-card__summary::-webkit-details-marker {
+  display: none;
+}
+
+.process-card__summary::after {
+  color: var(--muted);
+  content: "▾";
+  font-size: 0.7rem;
+  transition: transform 120ms ease;
+}
+
+.process-card[open] > .process-card__summary::after {
+  transform: rotate(180deg);
+}
+
+.process-card__icon {
+  inline-size: 0.6rem;
+  block-size: 0.6rem;
+  border-radius: var(--radius-pill);
+  background: var(--muted);
+}
+
+.process-card[data-status="running"] .process-card__icon {
+  background: var(--accent);
+  animation: webui-process-pulse 1.2s ease-in-out infinite;
+}
+
+.process-card[data-status="ok"] .process-card__icon {
+  background: var(--ok);
+}
+
+.process-card[data-status="error"] .process-card__icon {
+  background: var(--danger);
+}
+
+.process-card__kind {
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.process-card__title {
+  overflow: hidden;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.process-card__preview {
+  flex: 1;
+  min-inline-size: 4rem;
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 0.8rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.process-card__status {
+  margin-inline-start: auto;
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+.process-card[data-status="ok"] .process-card__status {
+  color: var(--ok);
+}
+
+.process-card[data-status="error"] .process-card__status {
+  color: var(--danger);
+}
+
+.process-card__meta {
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.process-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: 0 var(--space-3) var(--space-3);
+}
+
+.process-card__label {
+  margin: var(--space-2) 0 0;
+  color: var(--muted);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.process-card__text {
+  margin: 0;
+  font-size: 0.85rem;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+@keyframes webui-process-pulse {
+  50% { opacity: 0.35; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .process-card__summary::after {
+    transition: none;
+  }
+
+  .process-card[data-status="running"] .process-card__icon {
+    animation: none;
+  }
+}

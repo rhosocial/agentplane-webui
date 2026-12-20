@@ -1703,6 +1703,49 @@ kbd {
   margin-block-start: var(--space-2);
 }
 
+.elicitation__head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  align-items: center;
+  margin-block-end: var(--space-2);
+}
+
+.elicitation__label {
+  margin: 0;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.elicitation__outcome {
+  margin-block: var(--space-2) 0;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+}
+
+/* Forwarded is observed outside a sealed loop: the run view and its web
+   link read the same pending state the MCP caller answers. */
+.elicitation--forwarded {
+  border-inline-start-color: var(--warn);
+  background: color-mix(in srgb, var(--warn) 6%, var(--surface));
+}
+
+.elicitation--forwarded .elicitation__origin {
+  color: var(--text);
+}
+
+.elicitation[data-state="answered"] {
+  border-inline-start-color: var(--ok);
+}
+
+.elicitation[data-state="declined"],
+.elicitation[data-state="cancelled"] {
+  border-inline-start-color: var(--muted);
+  opacity: 0.8;
+}
+
+
 .elicitation__origin {
   font-family: var(--font-mono);
   font-size: 0.85rem;
@@ -2377,6 +2420,158 @@ kbd {
 }
 @layer patterns {
 
+/* ---- css/50-patterns/agent-surface.css ---- */
+/* src/rhosocial/webui/static/css/50-patterns/agent-surface.css
+   The agent surface: one policy reflected on the chat chrome. The console
+   keeps every editing affordance; the query mode disables them and shows the
+   template badge plus the data sources the template runs against. */
+
+.agent-surface {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-inline-size: 0;
+  padding: var(--space-3);
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+}
+
+.agent-surface__head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  align-items: center;
+}
+
+.agent-surface__head h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.agent-surface__messages {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.agent-surface .composer {
+  margin: 0;
+}
+
+.agent-surface [data-agent-template][hidden],
+.agent-surface [data-agent-sources][hidden],
+.agent-surface [data-agent-sealed][hidden] {
+  display: none;
+}
+
+.agent-surface [data-agent-template] {
+  font-variant-numeric: tabular-nums;
+}
+
+.agent-surface [data-agent-template-name] {
+  font-weight: 600;
+}
+
+.agent-surface [data-agent-template-version]::before {
+  content: "v";
+}
+
+.agent-surface [data-agent-affordance][data-agent-disabled] {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.agent-surface [data-agent-affordance][data-agent-disabled]:hover {
+  background: none;
+}
+
+.agent-surface__sealed {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.agent-sources {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-2);
+  align-items: center;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.agent-sources__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+
+.agent-sources__item {
+  padding: 0.1rem var(--space-2);
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius-badge);
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+}
+
+/* The run view sits outside a sealed loop. It shows the pending state the MCP
+   caller answers and the observable web link for whoever watches the run. */
+.agent-run {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border: var(--border-width) dashed var(--border);
+  border-radius: var(--radius-card);
+  background: var(--bg);
+}
+
+.agent-run__head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  align-items: center;
+}
+
+.agent-run__head h4 {
+  margin: 0;
+  font-size: 0.85rem;
+}
+
+.agent-run__id {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+}
+
+.agent-run__link {
+  margin-inline-start: auto;
+  font-size: 0.75rem;
+}
+
+.agent-run__pending {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.agent-run__result {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  overflow-wrap: anywhere;
+}
+
+.elicitation-host:empty {
+  display: none;
+}
+
 /* ---- css/50-patterns/app-shell.css ---- */
 /* src/rhosocial/webui/static/css/50-patterns/app-shell.css
    The top bar every application repeats: brand, primary navigation and the
@@ -2922,6 +3117,178 @@ kbd {
   color: var(--ok);
 }
 
+/* ---- css/50-patterns/follow-ups.css ---- */
+/* src/rhosocial/webui/static/css/50-patterns/follow-ups.css
+   Candidate replies after an assistant turn: a wrapping group of chips that
+   fill the composer, plus a dismiss control. The group is labelled for
+   assistive technology; the chips are ordinary buttons in the Tab order. */
+
+.follow-ups {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  align-items: center;
+  margin-block-start: var(--space-2);
+}
+
+.follow-ups[hidden] {
+  display: none;
+}
+
+.follow-ups__group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  align-items: center;
+}
+
+.follow-ups__item {
+  color: var(--text);
+  text-align: start;
+  cursor: pointer;
+}
+
+.follow-ups__item:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.follow-ups__dismiss {
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+  font-size: 0.7rem;
+}
+
+/* ---- css/50-patterns/message-actions.css ---- */
+/* src/rhosocial/webui/static/css/50-patterns/message-actions.css
+   The action row under one message: copy, retry, feedback and share. The
+   buttons are icon buttons; every name lives in aria-label. Feedback toggles
+   with aria-pressed and its optional reason sits on its own line. */
+
+.message-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  align-items: center;
+  margin-block-start: var(--space-1);
+  color: var(--muted);
+}
+
+.message-actions__feedback {
+  display: inline-flex;
+  gap: var(--space-1);
+  align-items: center;
+}
+
+.message-actions__feedback [aria-pressed="true"] {
+  border-color: var(--border);
+  background: var(--bg);
+  color: var(--text);
+}
+
+.message-actions [data-action="copy"][data-copied="true"] {
+  color: var(--ok);
+}
+
+.message-actions__reason {
+  display: flex;
+  flex-basis: 100%;
+  gap: var(--space-2);
+  align-items: center;
+}
+
+.message-actions__reason[hidden] {
+  display: none;
+}
+
+.message-actions__reason .input {
+  flex: 1;
+  min-inline-size: 8rem;
+}
+
+.message-actions__note {
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+/* ---- css/50-patterns/message-metrics.css ---- */
+/* src/rhosocial/webui/static/css/50-patterns/message-metrics.css
+   The collapsible metrics footer of an assistant message: first-token
+   latency, output speed, tokens and cost. The summary keeps the headline
+   figures; the grid lists every measure with its label. */
+
+.message-metrics {
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+.message-metrics__summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  align-items: center;
+  list-style: none;
+  cursor: pointer;
+}
+
+.message-metrics__summary::-webkit-details-marker {
+  display: none;
+}
+
+.message-metrics__summary::after {
+  content: "▾";
+  font-size: 0.65rem;
+  transition: transform 120ms ease;
+}
+
+.message-metrics[open] > .message-metrics__summary::after,
+.message-metrics__details[open] > .message-metrics__summary::after {
+  transform: rotate(180deg);
+}
+
+.message-metrics__title {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.message-metrics__value {
+  font-variant-numeric: tabular-nums;
+}
+
+.message-metrics__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
+  gap: var(--space-2);
+  margin: var(--space-2) 0 0;
+  padding: var(--space-2) var(--space-3);
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+}
+
+.message-metrics__grid > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.message-metrics__grid dt {
+  color: var(--muted);
+}
+
+.message-metrics__grid dd {
+  margin: 0;
+  color: var(--text);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .message-metrics__summary::after {
+    transition: none;
+  }
+}
+
 /* ---- css/50-patterns/preview.css ---- */
 /* src/rhosocial/webui/static/css/50-patterns/preview.css
    In-conversation previews: markdown, diff, image, video and audio. Every
@@ -3011,6 +3378,154 @@ kbd {
   inline-size: 2.5rem;
   color: var(--muted);
   user-select: none;
+}
+
+/* ---- css/50-patterns/process-card.css ---- */
+/* src/rhosocial/webui/static/css/50-patterns/process-card.css
+   One step of an agent process: a collapsible card for thinking, a tool call
+   or a result. The status is running, ok or error and is never colour-only:
+   the summary always carries its status word. */
+
+.process-card {
+  overflow: hidden;
+  margin-block: var(--space-2);
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+}
+
+.process-card[data-status="running"] {
+  border-color: var(--accent);
+}
+
+.process-card[data-status="error"] {
+  border-color: var(--danger);
+}
+
+.process-card__summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  align-items: center;
+  padding: var(--space-2) var(--space-3);
+  list-style: none;
+  cursor: pointer;
+}
+
+.process-card__summary::-webkit-details-marker {
+  display: none;
+}
+
+.process-card__summary::after {
+  color: var(--muted);
+  content: "▾";
+  font-size: 0.7rem;
+  transition: transform 120ms ease;
+}
+
+.process-card[open] > .process-card__summary::after {
+  transform: rotate(180deg);
+}
+
+.process-card__icon {
+  inline-size: 0.6rem;
+  block-size: 0.6rem;
+  border-radius: var(--radius-pill);
+  background: var(--muted);
+}
+
+.process-card[data-status="running"] .process-card__icon {
+  background: var(--accent);
+  animation: webui-process-pulse 1.2s ease-in-out infinite;
+}
+
+.process-card[data-status="ok"] .process-card__icon {
+  background: var(--ok);
+}
+
+.process-card[data-status="error"] .process-card__icon {
+  background: var(--danger);
+}
+
+.process-card__kind {
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.process-card__title {
+  overflow: hidden;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.process-card__preview {
+  flex: 1;
+  min-inline-size: 4rem;
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 0.8rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.process-card__status {
+  margin-inline-start: auto;
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+.process-card[data-status="ok"] .process-card__status {
+  color: var(--ok);
+}
+
+.process-card[data-status="error"] .process-card__status {
+  color: var(--danger);
+}
+
+.process-card__meta {
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.process-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: 0 var(--space-3) var(--space-3);
+}
+
+.process-card__label {
+  margin: var(--space-2) 0 0;
+  color: var(--muted);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.process-card__text {
+  margin: 0;
+  font-size: 0.85rem;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+@keyframes webui-process-pulse {
+  50% { opacity: 0.35; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .process-card__summary::after {
+    transition: none;
+  }
+
+  .process-card[data-status="running"] .process-card__icon {
+    animation: none;
+  }
 }
 
 /* ---- css/50-patterns/tool-card.css ---- */
