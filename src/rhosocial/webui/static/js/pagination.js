@@ -4,14 +4,14 @@
 // the language changes. Every message it uses is declared in MESSAGES.
 //
 // Usage:
-//   const pagination = new WebUiPagination({
+//   const pagination = new WebUIPagination({
 //     root: document.getElementById("executions-pagination"),
 //     i18n,
 //     total: 42,
 //     pageSize: 3,
 //   });
 
-export class WebUiPagination {
+export class WebUIPagination {
   static MESSAGES = {
     status: "pagination.status",
     loading: "pagination.loading",
@@ -21,7 +21,7 @@ export class WebUiPagination {
   };
 
   constructor({ root, i18n = null, total = 0, pageSize = 10, page = 1, pages = null, onChange = null, beforeChange = null } = {}) {
-    if (!root) throw new Error("WebUiPagination: a root element is required");
+    if (!root) throw new Error("WebUIPagination: a root element is required");
     this.root = root;
     this.i18n = i18n;
     this.total = total;
@@ -59,8 +59,8 @@ export class WebUiPagination {
     const { start, end } = this.range;
     if (this.status) {
       this.status.textContent = this.busy
-        ? this.message(WebUiPagination.MESSAGES.loading)
-        : this.message(WebUiPagination.MESSAGES.status, {
+        ? this.message(WebUIPagination.MESSAGES.loading)
+        : this.message(WebUIPagination.MESSAGES.status, {
             start: this.value(start),
             end: this.value(end),
             total: this.value(this.total),
@@ -68,11 +68,11 @@ export class WebUiPagination {
     }
     if (this.previous) {
       this.previous.disabled = this.busy || this.page <= 1;
-      this.previous.setAttribute("aria-label", this.message(WebUiPagination.MESSAGES.previous));
+      this.previous.setAttribute("aria-label", this.message(WebUIPagination.MESSAGES.previous));
     }
     if (this.next) {
       this.next.disabled = this.busy || this.page >= this.pages;
-      this.next.setAttribute("aria-label", this.message(WebUiPagination.MESSAGES.next));
+      this.next.setAttribute("aria-label", this.message(WebUIPagination.MESSAGES.next));
     }
     this.root.querySelectorAll("[data-pagination-page]").forEach((button) => {
       const number = Number(button.getAttribute("data-pagination-page"));
@@ -80,7 +80,7 @@ export class WebUiPagination {
       else button.removeAttribute("aria-current");
       button.setAttribute(
         "aria-label",
-        this.message(WebUiPagination.MESSAGES.page, { page: this.value(number) })
+        this.message(WebUIPagination.MESSAGES.page, { page: this.value(number) })
       );
     });
     return this;

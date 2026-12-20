@@ -1,5 +1,5 @@
 /* src/rhosocial/webui/static/css/40-composites/tag-input.css
-   Editable tag group: chips and a text field on one line. WebUiTagInput
+   Editable tag group: chips and a text field on one line. WebUITagInput
    (js/tag-input.js) owns the values, the hidden form input and the keyboard
    model: Enter or comma adds, Backspace on the empty field removes the last
    tag. The list is display: contents, so the field flows after the chips. */

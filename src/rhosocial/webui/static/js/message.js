@@ -9,7 +9,7 @@
 // the caller may pass formatters (number, date, currency) used by typed
 // placeholders such as {amount, number}.
 
-export class WebUiMessage {
+export class WebUIMessage {
   constructor(template) {
     this.template = String(template);
   }

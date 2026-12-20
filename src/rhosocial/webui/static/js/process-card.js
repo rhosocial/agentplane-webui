@@ -5,9 +5,9 @@
 // 50-patterns/process-card.css.
 //
 // Usage:
-//   const card = new WebUiProcessCard(element, { i18n, status: "ok" });
+//   const card = new WebUIProcessCard(element, { i18n, status: "ok" });
 //   card.setStatus("error", { preview: "Export refused" });
-//   WebUiProcessCard.enhanceAll(root, { i18n });
+//   WebUIProcessCard.enhanceAll(root, { i18n });
 
 /**
  * @typedef {"thinking" | "tool" | "result"} ProcessKind
@@ -21,7 +21,7 @@
  * }} ProcessCardOptions
  */
 
-export class WebUiProcessCard {
+export class WebUIProcessCard {
   static SELECTOR = "[data-process-card]";
 
   static KINDS = Object.freeze(["thinking", "tool", "result"]);
@@ -34,26 +34,26 @@ export class WebUiProcessCard {
   });
 
   static enhanceAll(root = document, options = {}) {
-    return Array.from(root.querySelectorAll(WebUiProcessCard.SELECTOR), (element) =>
-      new WebUiProcessCard(element, options)
+    return Array.from(root.querySelectorAll(WebUIProcessCard.SELECTOR), (element) =>
+      new WebUIProcessCard(element, options)
     );
   }
 
   /** @param {HTMLElement} root @param {ProcessCardOptions} options */
   constructor(root, { i18n = null, kind = null, status = null, preview = null, open = null } = {}) {
-    if (!root) throw new Error("WebUiProcessCard: a root element is required");
+    if (!root) throw new Error("WebUIProcessCard: a root element is required");
     if (root.tagName !== "DETAILS") {
-      throw new Error("WebUiProcessCard: the root must be a details element");
+      throw new Error("WebUIProcessCard: the root must be a details element");
     }
     this.root = root;
     this.i18n = i18n;
-    this.kind = WebUiProcessCard.oneOf(
-      WebUiProcessCard.KINDS,
+    this.kind = WebUIProcessCard.oneOf(
+      WebUIProcessCard.KINDS,
       kind ?? root.dataset.kind ?? "thinking",
       "kind"
     );
-    this.status = WebUiProcessCard.oneOf(
-      WebUiProcessCard.STATUSES,
+    this.status = WebUIProcessCard.oneOf(
+      WebUIProcessCard.STATUSES,
       status ?? root.dataset.status ?? "running",
       "status"
     );
@@ -73,7 +73,7 @@ export class WebUiProcessCard {
 
   static oneOf(allowed, value, field) {
     if (!allowed.includes(value)) {
-      throw new Error(`WebUiProcessCard: unknown ${field} "${value}"`);
+      throw new Error(`WebUIProcessCard: unknown ${field} "${value}"`);
     }
     return value;
   }
@@ -116,7 +116,7 @@ export class WebUiProcessCard {
     icon.setAttribute("aria-hidden", "true");
     this.summary.append(icon);
     this.summary.append(
-      this.label("process-card__kind", `${WebUiProcessCard.MESSAGES.kind}.${this.kind}`)
+      this.label("process-card__kind", `${WebUIProcessCard.MESSAGES.kind}.${this.kind}`)
     );
     if (this.root.dataset.title) {
       const title = document.createElement("span");
@@ -136,7 +136,7 @@ export class WebUiProcessCard {
       this.summary.append(node);
     }
     this.summary.append(
-      this.label("process-card__status", `${WebUiProcessCard.MESSAGES.status}.${this.status}`)
+      this.label("process-card__status", `${WebUIProcessCard.MESSAGES.status}.${this.status}`)
     );
     if (this.root.dataset.meta || this.root.dataset.metaKey) {
       const meta = document.createElement("span");
@@ -152,7 +152,7 @@ export class WebUiProcessCard {
   }
 
   setStatus(status, { preview = null, meta = null, open = null } = {}) {
-    this.status = WebUiProcessCard.oneOf(WebUiProcessCard.STATUSES, status, "status");
+    this.status = WebUIProcessCard.oneOf(WebUIProcessCard.STATUSES, status, "status");
     if (preview !== null) this.preview = preview;
     if (meta !== null) {
       this.root.dataset.meta = meta;

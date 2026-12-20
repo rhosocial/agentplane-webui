@@ -1,12 +1,12 @@
 // src/rhosocial/webui/static/js/workspace-shell.js
 // The shell around a workspace: a rail, the main column, the resizer handle
 // and the artifact panel. It owns the artifact state (data-artifact="open" or
-// "closed") and delegates the panel width to WebUiSplit, so the resizer keeps
+// "closed") and delegates the panel width to WebUISplit, so the resizer keeps
 // its pointer, keyboard and persistence behaviour. The layout half is
 // 50-patterns/workspace-shell.css.
 //
 // Usage:
-//   const shell = new WebUiWorkspaceShell({
+//   const shell = new WebUIWorkspaceShell({
 //     root: document.querySelector("[data-workspace-shell]"),
 //     resizer: document.querySelector("[data-workspace-resizer]"),
 //     artifact: document.querySelector("[data-workspace-artifact]"),
@@ -18,11 +18,11 @@
 //   shell.setWidth(420);
 //   // root emits "workspace:artifact" with { open } in event.detail
 //
-//   WebUiWorkspaceShell.enhanceAll(document, { storageKey: "demo-width" });
+//   WebUIWorkspaceShell.enhanceAll(document, { storageKey: "demo-width" });
 
-import { WebUiSplit } from "./split.js";
+import { WebUISplit } from "./split.js";
 
-export class WebUiWorkspaceShell {
+export class WebUIWorkspaceShell {
   static SELECTOR = "[data-workspace-shell]";
 
   static RESIZER_SELECTOR = "[data-workspace-resizer]";
@@ -30,12 +30,12 @@ export class WebUiWorkspaceShell {
   static ARTIFACT_SELECTOR = "[data-workspace-artifact]";
 
   static enhanceAll(root = document, options = {}) {
-    return Array.from(root.querySelectorAll(WebUiWorkspaceShell.SELECTOR), (element) =>
-      new WebUiWorkspaceShell({
+    return Array.from(root.querySelectorAll(WebUIWorkspaceShell.SELECTOR), (element) =>
+      new WebUIWorkspaceShell({
         ...options,
         root: element,
-        resizer: element.querySelector(WebUiWorkspaceShell.RESIZER_SELECTOR),
-        artifact: element.querySelector(WebUiWorkspaceShell.ARTIFACT_SELECTOR),
+        resizer: element.querySelector(WebUIWorkspaceShell.RESIZER_SELECTOR),
+        artifact: element.querySelector(WebUIWorkspaceShell.ARTIFACT_SELECTOR),
       })
     );
   }
@@ -50,12 +50,12 @@ export class WebUiWorkspaceShell {
     initial = 360,
     onArtifactChange = null,
   } = {}) {
-    if (!root) throw new Error("WebUiWorkspaceShell: root is required");
+    if (!root) throw new Error("WebUIWorkspaceShell: root is required");
     this.root = root;
     this.artifact = artifact;
     this.onArtifactChange = onArtifactChange;
     this.split = resizer
-      ? new WebUiSplit({ root, handle: resizer, storageKey, min, max, initial })
+      ? new WebUISplit({ root, handle: resizer, storageKey, min, max, initial })
       : null;
     if (this.artifact) {
       this.root.dataset.artifact = this.artifact.hidden ? "closed" : "open";

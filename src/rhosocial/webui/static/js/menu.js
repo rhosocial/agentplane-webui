@@ -8,13 +8,13 @@
 //     <button role="menuitem">Rename</button>
 //   </div>
 
-export class WebUiMenu {
+export class WebUIMenu {
   constructor(button) {
-    if (!button) throw new Error("WebUiMenu: a button element is required");
+    if (!button) throw new Error("WebUIMenu: a button element is required");
     const controls = button.getAttribute("aria-controls");
     const menu = controls ? document.getElementById(controls) : null;
     if (!menu) {
-      throw new Error("WebUiMenu: the button needs aria-controls pointing at a menu");
+      throw new Error("WebUIMenu: the button needs aria-controls pointing at a menu");
     }
     this.button = button;
     this.menu = menu;
@@ -34,7 +34,7 @@ export class WebUiMenu {
   }
 
   static enhanceAll(root = document) {
-    return Array.from(root.querySelectorAll("[data-menu]"), (button) => new WebUiMenu(button));
+    return Array.from(root.querySelectorAll("[data-menu]"), (button) => new WebUIMenu(button));
   }
 
   get isOpen() {

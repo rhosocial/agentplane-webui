@@ -12,8 +12,8 @@ import pytest
 from rhosocial.webui import (
     FontRegistry,
     ThemeRegistry,
-    WebUiAssets,
-    WebUiPreferences,
+    WebUIAssets,
+    WebUIPreferences,
 )
 
 REQUIRED_COLOR_TOKENS = (
@@ -54,12 +54,12 @@ def test_schemes_follow_the_theme() -> None:
 
 
 def test_a_dark_only_theme_never_resolves_to_light() -> None:
-    preferences = WebUiPreferences(themes=("terminal",), default_theme="terminal")
+    preferences = WebUIPreferences(themes=("terminal",), default_theme="terminal")
     assert preferences.resolve(scheme="light").scheme == "auto"
 
 
 def test_preferences_defaults() -> None:
-    preferences = WebUiPreferences.defaults()
+    preferences = WebUIPreferences.defaults()
     assert preferences.themes == ThemeRegistry.ids()
     assert preferences.fonts == FontRegistry.ids()
     assert preferences.default_scheme == "auto"
@@ -76,19 +76,19 @@ def test_preferences_defaults() -> None:
 
 def test_preferences_reject_unknown_subsets() -> None:
     with pytest.raises(ValueError):
-        WebUiPreferences(themes=("nope",))
+        WebUIPreferences(themes=("nope",))
     with pytest.raises(ValueError):
-        WebUiPreferences(themes=("default",), default_theme="nope")
+        WebUIPreferences(themes=("default",), default_theme="nope")
     with pytest.raises(ValueError):
-        WebUiPreferences(fonts=("nope",))
+        WebUIPreferences(fonts=("nope",))
     with pytest.raises(ValueError):
-        WebUiPreferences(schemes=("auto", "auto"))
+        WebUIPreferences(schemes=("auto", "auto"))
     with pytest.raises(ValueError):
-        WebUiPreferences(schemes=("auto",), default_scheme="light")
+        WebUIPreferences(schemes=("auto",), default_scheme="light")
 
 
 def test_preferences_resolve_and_fall_back() -> None:
-    preferences = WebUiPreferences(
+    preferences = WebUIPreferences(
         schemes=("auto", "light"),
         fonts=("sans", "serif"),
     )
@@ -103,7 +103,7 @@ def test_preferences_resolve_and_fall_back() -> None:
 
 
 def test_preferences_single_options_hide_the_selectors() -> None:
-    preferences = WebUiPreferences(schemes=("light",), default_scheme="light")
+    preferences = WebUIPreferences(schemes=("light",), default_scheme="light")
     resolved = preferences.resolve()
     assert resolved.show_theme is False
     assert resolved.show_scheme is False
@@ -111,7 +111,7 @@ def test_preferences_single_options_hide_the_selectors() -> None:
 
 
 def test_preferences_stylesheets() -> None:
-    names = WebUiPreferences.defaults().stylesheets()
+    names = WebUIPreferences.defaults().stylesheets()
     assert "themes/default.css" in names
     assert "fonts/serif.css" in names
     assert "fonts/mono.css" in names
@@ -120,9 +120,9 @@ def test_preferences_stylesheets() -> None:
 
 def test_every_registry_entry_has_a_stylesheet() -> None:
     for theme in ThemeRegistry.ids():
-        assert WebUiAssets.theme_stylesheet(theme).is_file(), theme
+        assert WebUIAssets.theme_stylesheet(theme).is_file(), theme
     for font in FontRegistry.ids():
-        path = WebUiAssets.font_stylesheet(font)
+        path = WebUIAssets.font_stylesheet(font)
         if font == FontRegistry.DEFAULT:
             assert not path.exists()
         else:
@@ -131,7 +131,7 @@ def test_every_registry_entry_has_a_stylesheet() -> None:
 
 def test_theme_stylesheets_define_every_color_token() -> None:
     for entry in ThemeRegistry.THEMES:
-        text = WebUiAssets.theme_stylesheet(entry.id).read_text(encoding="utf-8")
+        text = WebUIAssets.theme_stylesheet(entry.id).read_text(encoding="utf-8")
         if entry.id == "default":
             # The default theme is implicit: it styles by scheme alone.
             assert any(f'[data-scheme="{scheme}"]' in text for scheme in entry.schemes)
@@ -143,7 +143,7 @@ def test_theme_stylesheets_define_every_color_token() -> None:
 
 def test_font_packs_only_set_font_variables() -> None:
     for font in FontRegistry.ids():
-        path = WebUiAssets.font_stylesheet(font)
+        path = WebUIAssets.font_stylesheet(font)
         if not path.exists():
             continue
         text = re.sub(r"/\*.*?\*/", "", path.read_text(encoding="utf-8"), flags=re.S)

@@ -5,9 +5,9 @@
 // the root. The layout half is 50-patterns/message-metrics.css.
 //
 // Usage:
-//   new WebUiMessageMetrics(element, { i18n, firstTokenMs: 420, outputTokens: 356,
+//   new WebUIMessageMetrics(element, { i18n, firstTokenMs: 420, outputTokens: 356,
 //     durationMs: 8400, cost: 0.0042 });
-//   WebUiMessageMetrics.enhanceAll(root, { i18n });
+//   WebUIMessageMetrics.enhanceAll(root, { i18n });
 
 /**
  * @typedef {{
@@ -21,7 +21,7 @@
  * }} MessageMetricsOptions
  */
 
-export class WebUiMessageMetrics {
+export class WebUIMessageMetrics {
   static SELECTOR = "[data-message-metrics]";
 
   static MESSAGES = Object.freeze({
@@ -36,8 +36,8 @@ export class WebUiMessageMetrics {
   });
 
   static enhanceAll(root = document, options = {}) {
-    return Array.from(root.querySelectorAll(WebUiMessageMetrics.SELECTOR), (element) =>
-      new WebUiMessageMetrics(element, options)
+    return Array.from(root.querySelectorAll(WebUIMessageMetrics.SELECTOR), (element) =>
+      new WebUIMessageMetrics(element, options)
     );
   }
 
@@ -54,7 +54,7 @@ export class WebUiMessageMetrics {
       open = false,
     } = {}
   ) {
-    if (!root) throw new Error("WebUiMessageMetrics: a root element is required");
+    if (!root) throw new Error("WebUIMessageMetrics: a root element is required");
     this.root = root;
     this.root.classList.add("message-metrics");
     this.i18n = i18n;
@@ -72,7 +72,7 @@ export class WebUiMessageMetrics {
     if (value === null || value === undefined || value === "") return null;
     const number = Number(value);
     if (!Number.isFinite(number) || number < 0) {
-      throw new Error(`WebUiMessageMetrics: ${field} must be a non-negative number`);
+      throw new Error(`WebUIMessageMetrics: ${field} must be a non-negative number`);
     }
     return number;
   }
@@ -111,13 +111,13 @@ export class WebUiMessageMetrics {
   summary() {
     const node = document.createElement("summary");
     node.className = "message-metrics__summary";
-    node.append(this.label("span", "message-metrics__title", WebUiMessageMetrics.MESSAGES.title));
+    node.append(this.label("span", "message-metrics__title", WebUIMessageMetrics.MESSAGES.title));
     if (this.outputTokens !== null) {
       const value = this.number(this.outputTokens);
       const item = document.createElement("span");
       item.className = "message-metrics__value";
       item.textContent = this.message(
-        WebUiMessageMetrics.MESSAGES.tokensShort,
+        WebUIMessageMetrics.MESSAGES.tokensShort,
         { count: this.outputTokens },
         value
       );
@@ -128,7 +128,7 @@ export class WebUiMessageMetrics {
       const item = document.createElement("span");
       item.className = "message-metrics__value";
       item.textContent = this.message(
-        WebUiMessageMetrics.MESSAGES.tokensPerSecond,
+        WebUIMessageMetrics.MESSAGES.tokensPerSecond,
         { value },
         `${value} tok/s`
       );
@@ -148,30 +148,30 @@ export class WebUiMessageMetrics {
     list.className = "message-metrics__grid";
     const rows = [
       [
-        WebUiMessageMetrics.MESSAGES.firstToken,
+        WebUIMessageMetrics.MESSAGES.firstToken,
         this.firstTokenMs === null
           ? null
           : this.message(
-              WebUiMessageMetrics.MESSAGES.milliseconds,
+              WebUIMessageMetrics.MESSAGES.milliseconds,
               { value: this.number(this.firstTokenMs) },
               `${this.number(this.firstTokenMs)} ms`
             ),
       ],
       [
-        WebUiMessageMetrics.MESSAGES.speed,
+        WebUIMessageMetrics.MESSAGES.speed,
         this.speed === null
           ? null
           : this.message(
-              WebUiMessageMetrics.MESSAGES.tokensPerSecond,
+              WebUIMessageMetrics.MESSAGES.tokensPerSecond,
               { value: this.number(this.speed, { maximumFractionDigits: 1 }) },
               `${this.number(this.speed, { maximumFractionDigits: 1 })} tok/s`
             ),
       ],
       [
-        WebUiMessageMetrics.MESSAGES.tokens,
+        WebUIMessageMetrics.MESSAGES.tokens,
         this.outputTokens === null ? null : this.number(this.outputTokens),
       ],
-      [WebUiMessageMetrics.MESSAGES.cost, this.cost === null ? null : this.money(this.cost)],
+      [WebUIMessageMetrics.MESSAGES.cost, this.cost === null ? null : this.money(this.cost)],
     ];
     rows.forEach(([key, value]) => {
       if (value === null) return;

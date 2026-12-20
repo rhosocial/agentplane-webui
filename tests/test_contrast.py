@@ -12,7 +12,7 @@ from __future__ import annotations
 import re
 from pathlib import Path
 
-from rhosocial.webui import WebUiAssets
+from rhosocial.webui import WebUIAssets
 
 BLOCK = re.compile(r"\{(?P<body>[^{}]*)\}", re.S)
 TOKEN = re.compile(r"--(?P<name>[a-z0-9-]+):\s*(?P<value>#[0-9a-fA-F]{6}|var\(--[a-z0-9-]+\))")
@@ -55,7 +55,7 @@ class Contrast:
 
 
 def stylesheets() -> list[Path]:
-    static = WebUiAssets.static_directory()
+    static = WebUIAssets.static_directory()
     return [static / "tokens.css", *sorted((static / "themes").glob("*.css"))]
 
 

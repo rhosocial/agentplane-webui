@@ -1,16 +1,16 @@
 // src/rhosocial/webui/static/js/artifact-panel.js
 // The side panel that holds generated artifacts: tabs, version selection,
 // read/edit modes, a sandboxed HTML preview and references back into the
-// prompt. It renders from a WebUiChatStore and saves through a client with a
+// prompt. It renders from a WebUIChatStore and saves through a client with a
 // base version, so a concurrent change surfaces as a conflict instead of a
 // silent overwrite.
 //
 // Usage:
-//   new WebUiArtifactPanel({ panel, tabs, version, view, store, i18n, client,
+//   new WebUIArtifactPanel({ panel, tabs, version, view, store, i18n, client,
 //     editor, editArea, saveButton, cancelButton, editButton,
 //     referenceButton, closeButton, onReference, onClose });
 
-export class WebUiArtifactPanel {
+export class WebUIArtifactPanel {
   constructor({
     panel,
     tabs,

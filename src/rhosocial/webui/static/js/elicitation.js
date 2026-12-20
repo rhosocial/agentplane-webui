@@ -7,15 +7,15 @@
 // Placement says where the card is observed, not who answers it:
 //   inline     inside the conversation loop (console mode)
 //   forwarded  outside a sealed loop: the run view / observable web link
-// The pending state itself (WebUiPendingElicitation) carries both delivery
+// The pending state itself (WebUIPendingElicitation) carries both delivery
 // paths; the MCP caller answers through request(), never through this card.
 //
 // Usage:
-//   const card = new WebUiElicitation(pending, { i18n, onAnswer });
+//   const card = new WebUIElicitation(pending, { i18n, onAnswer });
 //   element.append(card.render());
-//   new WebUiElicitation(pending, { i18n, placement: "forwarded", onAnswer });
+//   new WebUIElicitation(pending, { i18n, placement: "forwarded", onAnswer });
 
-import { WebUiPendingElicitation } from "./pending-elicitation.js";
+import { WebUIPendingElicitation } from "./pending-elicitation.js";
 
 /**
  * @typedef {"inline" | "forwarded"} ElicitationPlacement
@@ -31,18 +31,18 @@ import { WebUiPendingElicitation } from "./pending-elicitation.js";
  * }} ElicitationOptions
  */
 
-export class WebUiElicitation {
+export class WebUIElicitation {
   static PLACEMENTS = Object.freeze(["inline", "forwarded"]);
 
   /** @param {object} part @param {ElicitationOptions} options */
   constructor(part, { i18n = null, placement = "inline", onAnswer = null } = {}) {
-    if (!WebUiElicitation.PLACEMENTS.includes(placement)) {
-      throw new Error(`WebUiElicitation: unknown placement "${placement}"`);
+    if (!WebUIElicitation.PLACEMENTS.includes(placement)) {
+      throw new Error(`WebUIElicitation: unknown placement "${placement}"`);
     }
     this.i18n = i18n;
     this.placement = placement;
     this.onAnswer = onAnswer;
-    this.pending = WebUiPendingElicitation.fromPart(part);
+    this.pending = WebUIPendingElicitation.fromPart(part);
     this.controls = new Map();
     this.errors = [];
     this.card = null;

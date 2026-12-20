@@ -6,12 +6,12 @@
 // 50-patterns/follow-ups.css.
 //
 // Usage:
-//   new WebUiFollowUps(element, {
+//   new WebUIFollowUps(element, {
 //     i18n,
 //     suggestions: ["Break it down by subject", "Show the last 7 days"],
 //     onSelect: (text) => { composer.value = text; composer.focus(); },
 //   });
-//   WebUiFollowUps.enhanceAll(root, { i18n, onSelect });
+//   WebUIFollowUps.enhanceAll(root, { i18n, onSelect });
 
 /**
  * @typedef {{
@@ -23,7 +23,7 @@
  * }} FollowUpsOptions
  */
 
-export class WebUiFollowUps {
+export class WebUIFollowUps {
   static SELECTOR = "[data-follow-ups]";
 
   static MIN = 2;
@@ -36,8 +36,8 @@ export class WebUiFollowUps {
   });
 
   static enhanceAll(root = document, options = {}) {
-    return Array.from(root.querySelectorAll(WebUiFollowUps.SELECTOR), (element) =>
-      new WebUiFollowUps(element, options)
+    return Array.from(root.querySelectorAll(WebUIFollowUps.SELECTOR), (element) =>
+      new WebUIFollowUps(element, options)
     );
   }
 
@@ -47,12 +47,12 @@ export class WebUiFollowUps {
     {
       i18n = null,
       suggestions = [],
-      max = WebUiFollowUps.MAX,
+      max = WebUIFollowUps.MAX,
       dismissible = true,
       onSelect = null,
     } = {}
   ) {
-    if (!root) throw new Error("WebUiFollowUps: a root element is required");
+    if (!root) throw new Error("WebUIFollowUps: a root element is required");
     this.root = root;
     this.i18n = i18n;
     this.max = max;
@@ -98,8 +98,8 @@ export class WebUiFollowUps {
     button.type = "button";
     button.className = "icon-button follow-ups__dismiss";
     button.textContent = "✕";
-    if (this.i18n) button.setAttribute("aria-label", this.t(WebUiFollowUps.MESSAGES.dismiss));
-    else button.dataset.i18nAriaLabel = WebUiFollowUps.MESSAGES.dismiss;
+    if (this.i18n) button.setAttribute("aria-label", this.t(WebUIFollowUps.MESSAGES.dismiss));
+    else button.dataset.i18nAriaLabel = WebUIFollowUps.MESSAGES.dismiss;
     button.addEventListener("click", () => this.dismiss());
     return button;
   }
@@ -113,8 +113,8 @@ export class WebUiFollowUps {
     const group = document.createElement("div");
     group.className = "follow-ups__group";
     group.setAttribute("role", "group");
-    if (this.i18n) group.setAttribute("aria-label", this.t(WebUiFollowUps.MESSAGES.label));
-    else group.dataset.i18nAriaLabel = WebUiFollowUps.MESSAGES.label;
+    if (this.i18n) group.setAttribute("aria-label", this.t(WebUIFollowUps.MESSAGES.label));
+    else group.dataset.i18nAriaLabel = WebUIFollowUps.MESSAGES.label;
     group.append(...this.suggestions.map((text) => this.chip(text)));
     this.root.replaceChildren(group);
     if (this.dismissible) this.root.append(this.dismissButton());

@@ -1,5 +1,5 @@
 /* src/rhosocial/webui/static/css/40-composites/tooltip.css
-   A non-interactive description. WebUiTooltip (js/tooltip.js) creates the
+   A non-interactive description. WebUITooltip (js/tooltip.js) creates the
    element, points aria-describedby at it and positions it; hover and focus
    both open it, Escape closes it. Never put actions inside a tooltip. */
 

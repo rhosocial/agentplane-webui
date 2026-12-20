@@ -1,5 +1,5 @@
 /* src/rhosocial/webui/static/css/40-composites/tabs.css
-   APG tabs. The markup owns the roles; WebUiTabs (js/tabs.js) owns the
+   APG tabs. The markup owns the roles; WebUITabs (js/tabs.js) owns the
    keyboard model: one tab in the tab sequence, arrows move, Home/End jump. */
 
 .tabs {

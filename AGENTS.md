@@ -12,7 +12,7 @@ surfaces. Distribution `rhosocial-webui`, import package `rhosocial.webui`.
 ## Boundaries
 
 - No application, web framework, authentication library or template engine is
-  imported by this package. Assets are located with `WebUiAssets` and served by
+  imported by this package. Assets are located with `WebUIAssets` and served by
   the consuming application.
 - Style rules use logical properties (`margin-inline-start`, `border-block-end`)
   so right-to-left languages mirror without overrides.

@@ -14,7 +14,7 @@ from __future__ import annotations
 import re
 from pathlib import Path
 
-from .assets import WebUiAssets
+from .assets import WebUIAssets
 
 
 class CssLayers:
@@ -59,11 +59,11 @@ class CssBundle:
     @classmethod
     def sources(cls) -> tuple[tuple[str, Path], ...]:
         """Every source file paired with its layer, in load order."""
-        static = WebUiAssets.static_directory()
+        static = WebUIAssets.static_directory()
         collected: dict[str, list[Path]] = {layer: [] for layer in CssLayers.ORDER}
         for layer, filename in CssLayers.ROOT_FILES:
             collected[layer].append(static / filename)
-        components = WebUiAssets.component_css_directory()
+        components = WebUIAssets.component_css_directory()
         if components.is_dir():
             for directory in sorted(path for path in components.iterdir() if path.is_dir()):
                 layer_name = CssLayers.layer_for_directory(directory.name)
@@ -75,7 +75,7 @@ class CssBundle:
     @classmethod
     def render(cls) -> str:
         """The full bundle as text, with LF line endings."""
-        static = WebUiAssets.static_directory()
+        static = WebUIAssets.static_directory()
         parts: list[str] = [*cls.HEADER, "", f"@layer {', '.join(CssLayers.ORDER)};", ""]
         current: str | None = None
         for layer, path in cls.sources():
@@ -94,7 +94,7 @@ class CssBundle:
     @classmethod
     def output_path(cls) -> Path:
         """Where the bundle lives inside the package."""
-        return WebUiAssets.bundle_stylesheet()
+        return WebUIAssets.bundle_stylesheet()
 
     @classmethod
     def is_fresh(cls) -> bool:

@@ -1,6 +1,6 @@
 /* src/rhosocial/webui/static/css/40-composites/dialog.css
    A modal on top of the native <dialog> element, so Escape, the top layer
-   and the inert background come from the platform. WebUiDialog
+   and the inert background come from the platform. WebUIDialog
    (js/dialog.js) adds focus return and the close button wiring. */
 
 .dialog {

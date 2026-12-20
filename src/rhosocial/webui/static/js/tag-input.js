@@ -6,7 +6,7 @@
 // 40-composites/tag-input.css.
 //
 // Usage:
-//   const tags = new WebUiTagInput(document.querySelector("[data-tag-input]"));
+//   const tags = new WebUITagInput(document.querySelector("[data-tag-input]"));
 //   tags.add("css");
 //   tags.remove("css");
 //   tags.values;                        // ["html", "css"]
@@ -14,9 +14,9 @@
 //   tags.clear();
 //   // the root emits "tag:add" / "tag:remove" with { value, values }
 //
-//   WebUiTagInput.enhanceAll(document);
+//   WebUITagInput.enhanceAll(document);
 
-export class WebUiTagInput {
+export class WebUITagInput {
   static SELECTOR = "[data-tag-input]";
 
   static LIST_SELECTOR = "[data-tag-input-list]";
@@ -30,8 +30,8 @@ export class WebUiTagInput {
   };
 
   static enhanceAll(root = document, options = {}) {
-    return Array.from(root.querySelectorAll(WebUiTagInput.SELECTOR), (element) =>
-      new WebUiTagInput(element, options)
+    return Array.from(root.querySelectorAll(WebUITagInput.SELECTOR), (element) =>
+      new WebUITagInput(element, options)
     );
   }
 
@@ -47,13 +47,13 @@ export class WebUiTagInput {
       removeLabel = null,
     } = {}
   ) {
-    if (!root) throw new Error("WebUiTagInput: a root element is required");
+    if (!root) throw new Error("WebUITagInput: a root element is required");
     this.root = root;
-    this.field = root.querySelector(WebUiTagInput.FIELD_SELECTOR);
+    this.field = root.querySelector(WebUITagInput.FIELD_SELECTOR);
     if (!this.field) {
-      throw new Error("WebUiTagInput: the root needs [data-tag-input-field]");
+      throw new Error("WebUITagInput: the root needs [data-tag-input-field]");
     }
-    this.list = root.querySelector(WebUiTagInput.LIST_SELECTOR);
+    this.list = root.querySelector(WebUITagInput.LIST_SELECTOR);
     if (!this.list) {
       this.list = document.createElement("ul");
       this.list.className = "tag-input__list";
@@ -61,7 +61,7 @@ export class WebUiTagInput {
       this.field.before(this.list);
     }
     this.hidden =
-      root.querySelector(WebUiTagInput.VALUE_SELECTOR) ||
+      root.querySelector(WebUITagInput.VALUE_SELECTOR) ||
       root.querySelector("input[type='hidden']");
     if (!this.hidden) {
       this.hidden = document.createElement("input");
@@ -171,7 +171,7 @@ export class WebUiTagInput {
   // ---- rendering ----------------------------------------------------------
   label(value) {
     if (this.removeLabel) return this.removeLabel(value);
-    const key = WebUiTagInput.MESSAGES.remove;
+    const key = WebUITagInput.MESSAGES.remove;
     if (this.i18n) {
       const translated = this.i18n.t(key, { tag: value });
       if (translated !== key) return translated;

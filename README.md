@@ -19,9 +19,9 @@ This package is the shared design system of the RhoSocial web surfaces:
   Sidebar, Switcher, Cover, Grid, Frame, H-Scroll);
 - `themes/` and `fonts/` -- one stylesheet per registry id;
 - `js/` -- framework-free ES modules for the interactive components
-  (`WebUiTabs`, `WebUiDisclosure`, `WebUiDialog`, `WebUiTooltip`, `WebUiMenu`,
-  `WebUiCopy`, the agent-surface pieces below) and the browser i18n helper
-  (`WebUiI18n`).
+  (`WebUITabs`, `WebUIDisclosure`, `WebUIDialog`, `WebUITooltip`, `WebUIMenu`,
+  `WebUICopy`, the agent-surface pieces below) and the browser i18n helper
+  (`WebUII18n`).
 
 Applications decide which pieces they serve; an isolated network is enough,
 because nothing here loads from a CDN.
@@ -30,10 +30,10 @@ because nothing here loads from a CDN.
 
 ```
 src/rhosocial/webui/
-├── assets.py          WebUiAssets: where the stylesheets and modules live
+├── assets.py          WebUIAssets: where the stylesheets and modules live
 ├── bundle.py          CssBundle: deterministic webui.css roll-up
 ├── registries.py      ThemeRegistry, FontRegistry: the shipped ids
-├── preferences.py     WebUiPreferences: an application's allowed subset
+├── preferences.py     WebUIPreferences: an application's allowed subset
 └── static/
     ├── tokens.css     design tokens (light + dark)
     ├── base.css       element-level styles
@@ -55,7 +55,7 @@ Regenerate the bundle after editing a component:
 ## Themes, schemes, fonts and languages
 
 Four orthogonal axes, decided by each application and validated by
-`WebUiPreferences`:
+`WebUIPreferences`:
 
 | Axis | HTML | Registry |
 |---|---|---|
@@ -65,9 +65,9 @@ Four orthogonal axes, decided by each application and validated by
 | language / direction | `lang`, `dir` | the application's own locale policy |
 
 ```python
-from rhosocial.webui import WebUiPreferences
+from rhosocial.webui import WebUIPreferences
 
-preferences = WebUiPreferences(fonts=("sans", "serif"))
+preferences = WebUIPreferences(fonts=("sans", "serif"))
 resolved = preferences.resolve(scheme=cookie_scheme, font=cookie_font)
 # Unknown cookie values fall back to the defaults; resolved.attributes() is
 # {"data-theme": ..., "data-scheme": ..., "data-font": ...}
@@ -92,37 +92,37 @@ metrics (`--font-display-weight/tracking/leading`).
 
 The markup names text, it never contains it: a string is a key
 (`data-i18n="tab.dashboard"`, `data-i18n-placeholder="chat.composer.placeholder"`)
-and per-language catalogues map keys to messages. `WebUiI18n` supports
+and per-language catalogues map keys to messages. `WebUII18n` supports
 `{name}` placeholders, `{count, plural, ...}` (via `Intl.PluralRules`) and
 `{gender, select, ...}`, plus `Intl` number, date, currency, list and
 relative-time formatting. Catalogues are one file per language and keep the
 source catalogue's key order, so they can be merged later without conflicts.
-`WebUiMessage` is the formatter behind both.
+`WebUIMessage` is the formatter behind both.
 
-Components own their own strings: `WebUiPagination` declares
-`pagination.status`, `pagination.previous` and friends, `WebUiToast` declares
+Components own their own strings: `WebUIPagination` declares
+`pagination.status`, `pagination.previous` and friends, `WebUIToast` declares
 `toast.close`, and every component that renders text accepts an `i18n`
 instance instead of hardcoding a language.
 
 ## Agent surface
 
-`WebUiAgentPolicy` is one typed value for the capabilities of an agent
+`WebUIAgentPolicy` is one typed value for the capabilities of an agent
 surface: `mode` is `console` (the user drives the loop) or `query` (the loop is
 sealed around a template), with `canEditPrompt`, `canSelectTools`,
 `canSwitchModel` and `canUseSlashCommands`, plus an optional template
 `{ id, name, version }` and data sources. `apply(root)` reflects it on
 affordances marked `data-agent-affordance`.
 
-Around a message, `WebUiProcessCard` (a collapsible thinking/tool/result card
-with a running/ok/error status and a result preview), `WebUiMessageMetrics`
-(first-token latency, output speed, tokens and cost), `WebUiMessageActions`
-(copy, retry, feedback with an optional reason, share) and `WebUiFollowUps`
+Around a message, `WebUIProcessCard` (a collapsible thinking/tool/result card
+with a running/ok/error status and a result preview), `WebUIMessageMetrics`
+(first-token latency, output speed, tokens and cost), `WebUIMessageActions`
+(copy, retry, feedback with an optional reason, share) and `WebUIFollowUps`
 (candidate replies that fill the composer without sending) are separate
 components.
 
-`WebUiElicitation` renders MCP form and URL elicitations. A URL elicitation
+`WebUIElicitation` renders MCP form and URL elicitations. A URL elicitation
 shows only the URL and a label; its content is never read. A sealed run does
-not render it inside its loop: `WebUiPendingElicitation` is the typed state
+not render it inside its loop: `WebUIPendingElicitation` is the typed state
 with two delivery paths (`deliveries()`) -- the MCP request to the caller
 (`request()`) and the run view / observable web link. A headless run returns
 `needsInput()`, and a decline or cancel ends it with a typed reason.
@@ -131,11 +131,11 @@ with two delivery paths (`deliveries()`) -- the MCP request to the caller
 
 ```python
 from fastapi.staticfiles import StaticFiles
-from rhosocial.webui import WebUiAssets
+from rhosocial.webui import WebUIAssets
 
 app.mount(
     "/static/webui",
-    StaticFiles(directory=WebUiAssets.static_directory()),
+    StaticFiles(directory=WebUIAssets.static_directory()),
     name="webui",
 )
 # then link /static/webui/webui.css (or tokens.css + base.css + the

@@ -1,5 +1,5 @@
 /* src/rhosocial/webui/static/css/40-composites/disclosure.css
-   A show/hide region. With JS, WebUiDisclosure (js/disclosure.js) drives a
+   A show/hide region. With JS, WebUIDisclosure (js/disclosure.js) drives a
    button[aria-expanded] + region; without JS the same look applies to a
    native details/summary, which stays the no-script baseline. */
 

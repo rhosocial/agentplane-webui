@@ -4,10 +4,10 @@
 // spec is data (data-shortcut="Mod+K"), the rendering is localized here.
 //
 // Usage:
-//   WebUiShortcut.format("Mod+K");
-//   WebUiShortcut.enhanceAll();          // every [data-shortcut]
+//   WebUIShortcut.format("Mod+K");
+//   WebUIShortcut.enhanceAll();          // every [data-shortcut]
 
-export class WebUiShortcut {
+export class WebUIShortcut {
   static isApple() {
     const platform =
       (navigator.userAgentData && navigator.userAgentData.platform) ||
@@ -18,7 +18,7 @@ export class WebUiShortcut {
   }
 
   static tokens(spec) {
-    const apple = WebUiShortcut.isApple();
+    const apple = WebUIShortcut.isApple();
     return String(spec)
       .split("+")
       .map((part) => part.trim())
@@ -34,13 +34,13 @@ export class WebUiShortcut {
   }
 
   static format(spec) {
-    const tokens = WebUiShortcut.tokens(spec);
-    return WebUiShortcut.isApple() ? tokens.join("") : tokens.join(" + ");
+    const tokens = WebUIShortcut.tokens(spec);
+    return WebUIShortcut.isApple() ? tokens.join("") : tokens.join(" + ");
   }
 
   static render(element, spec = element.dataset.shortcut) {
-    const tokens = WebUiShortcut.tokens(spec);
-    const apple = WebUiShortcut.isApple();
+    const tokens = WebUIShortcut.tokens(spec);
+    const apple = WebUIShortcut.isApple();
     const children = [];
     tokens.forEach((token, index) => {
       if (index > 0) children.push(document.createTextNode(apple ? "" : " + "));
@@ -53,7 +53,7 @@ export class WebUiShortcut {
 
   static enhanceAll(root = document) {
     root.querySelectorAll("[data-shortcut]").forEach((element) => {
-      WebUiShortcut.render(element);
+      WebUIShortcut.render(element);
     });
   }
 }

@@ -1,15 +1,15 @@
 // src/rhosocial/webui/static/js/chat-client.js
 // The browser half of the chat protocol: POST the user's actions, consume the
-// SSE stream, and feed each event into a WebUiChatStore. EventSource handles
+// SSE stream, and feed each event into a WebUIChatStore. EventSource handles
 // reconnection and Last-Event-ID; the store makes the replay idempotent.
 //
 // Usage:
-//   const client = new WebUiChatClient({ store });
+//   const client = new WebUIChatClient({ store });
 //   await client.createSession({ scenario: "console", lang: "en" });
 //   client.connect();
 //   await client.send("Hello", []);
 
-export class WebUiChatClient {
+export class WebUIChatClient {
   static EVENTS = [
     "message.started",
     "part.added",
@@ -29,7 +29,7 @@ export class WebUiChatClient {
   ];
 
   constructor({ store, base = "/chat/api", onEvent = null } = {}) {
-    if (!store) throw new Error("WebUiChatClient: a store is required");
+    if (!store) throw new Error("WebUIChatClient: a store is required");
     this.store = store;
     this.base = base;
     this.onEvent = onEvent;
@@ -52,16 +52,16 @@ export class WebUiChatClient {
     const { ok, data } = await this.request("/sessions", {
       payload: { scenario, lang, role },
     });
-    if (!ok) throw new Error("WebUiChatClient: could not create a session");
+    if (!ok) throw new Error("WebUIChatClient: could not create a session");
     this.sessionId = data.sessionId;
     return data;
   }
 
   connect() {
-    if (!this.sessionId) throw new Error("WebUiChatClient: create a session first");
+    if (!this.sessionId) throw new Error("WebUIChatClient: create a session first");
     if (this.source) this.source.close();
     this.source = new EventSource(`${this.base}/sessions/${this.sessionId}/events`);
-    WebUiChatClient.EVENTS.forEach((name) => {
+    WebUIChatClient.EVENTS.forEach((name) => {
       this.source.addEventListener(name, (event) => this.receive(name, event));
     });
     return this.source;

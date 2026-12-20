@@ -8,21 +8,21 @@ from pathlib import Path
 
 import pytest
 
-from rhosocial.webui import WebUiAssets
+from rhosocial.webui import WebUIAssets
 
 PACKAGE_ROOT = Path(__file__).resolve().parents[1] / "src" / "rhosocial" / "webui"
 
 
 def test_stylesheets_exist_in_load_order() -> None:
-    names = WebUiAssets.stylesheet_names()
+    names = WebUIAssets.stylesheet_names()
     assert names == ("tokens.css", "base.css")
-    for path in WebUiAssets.stylesheets():
+    for path in WebUIAssets.stylesheets():
         assert path.is_file()
         assert path.stat().st_size > 0
 
 
 def test_tokens_define_the_shared_vocabulary() -> None:
-    text = (WebUiAssets.static_directory() / "tokens.css").read_text(encoding="utf-8")
+    text = (WebUIAssets.static_directory() / "tokens.css").read_text(encoding="utf-8")
     assert ":root" in text
     assert "prefers-color-scheme: dark" in text
     for token in (
@@ -40,7 +40,7 @@ def test_tokens_define_the_shared_vocabulary() -> None:
 
 
 def test_base_uses_tokens_and_logical_properties() -> None:
-    text = (WebUiAssets.static_directory() / "base.css").read_text(encoding="utf-8")
+    text = (WebUIAssets.static_directory() / "base.css").read_text(encoding="utf-8")
     assert "var(--text)" in text
     assert "var(--border)" in text
     assert "select" in text
@@ -73,29 +73,29 @@ def test_package_imports_no_web_framework() -> None:
 
 
 def test_assets_are_inside_the_package() -> None:
-    root = WebUiAssets.root()
-    assert WebUiAssets.static_directory() == root / "static"
-    for path in WebUiAssets.stylesheets():
-        assert path.parent == WebUiAssets.static_directory()
+    root = WebUIAssets.root()
+    assert WebUIAssets.static_directory() == root / "static"
+    for path in WebUIAssets.stylesheets():
+        assert path.parent == WebUIAssets.static_directory()
 
 
 def test_static_directory_has_no_unexpected_files() -> None:
-    names = {path.name for path in WebUiAssets.static_directory().iterdir() if path.is_file()}
-    assert names == {*WebUiAssets.stylesheet_names(), WebUiAssets.bundle_stylesheet().name}
+    names = {path.name for path in WebUIAssets.static_directory().iterdir() if path.is_file()}
+    assert names == {*WebUIAssets.stylesheet_names(), WebUIAssets.bundle_stylesheet().name}
 
 
 @pytest.mark.parametrize("name", ["tokens.css", "base.css", "webui.css"])
 def test_stylesheets_end_with_lf(name: str) -> None:
-    data = (WebUiAssets.static_directory() / name).read_bytes()
+    data = (WebUIAssets.static_directory() / name).read_bytes()
     assert b"\r\n" not in data
     assert data.endswith(b"\n")
 
 
 def test_i18n_module_ships_and_is_framework_free() -> None:
-    path = WebUiAssets.i18n_script()
+    path = WebUIAssets.i18n_script()
     assert path.is_file()
     text = path.read_text(encoding="utf-8")
-    assert "export class WebUiI18n" in text
+    assert "export class WebUII18n" in text
     for line in text.splitlines():
         if line.startswith("import "):
             assert 'from "./' in line, line
@@ -103,7 +103,7 @@ def test_i18n_module_ships_and_is_framework_free() -> None:
 
 
 def test_javascript_modules_are_framework_free() -> None:
-    names = [path.name for path in WebUiAssets.javascript_modules()]
+    names = [path.name for path in WebUIAssets.javascript_modules()]
     for expected in (
         "copy.js",
         "dialog.js",
@@ -118,7 +118,7 @@ def test_javascript_modules_are_framework_free() -> None:
         "tooltip.js",
     ):
         assert expected in names
-    for path in WebUiAssets.javascript_modules():
+    for path in WebUIAssets.javascript_modules():
         text = path.read_text(encoding="utf-8")
         assert text.startswith(f"// src/rhosocial/webui/static/js/{path.name}")
         # Only sibling modules may be imported: no package, no CDN, no build.

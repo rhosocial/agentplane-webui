@@ -6,7 +6,7 @@
 // and touches only elements marked with data-agent-affordance.
 //
 // Usage:
-//   const policy = new WebUiAgentPolicy({
+//   const policy = new WebUIAgentPolicy({
 //     mode: "query",
 //     template: { id: "quarterly-report", name: "Quarterly report", version: 3 },
 //     dataSources: [{ id: "analytics", name: "analytics-prod", kind: "postgres" }],
@@ -28,7 +28,7 @@
  * }} AgentPolicyOptions
  */
 
-export class WebUiAgentPolicy {
+export class WebUIAgentPolicy {
   static MODES = Object.freeze(["console", "query"]);
 
   static CAPABILITIES = Object.freeze([
@@ -49,32 +49,32 @@ export class WebUiAgentPolicy {
 
   /** @param {AgentPolicyOptions} options */
   constructor({ mode = "console", capabilities = {}, template = null, dataSources = [] } = {}) {
-    if (!WebUiAgentPolicy.MODES.includes(mode)) {
-      throw new Error(`WebUiAgentPolicy: unknown mode "${mode}"`);
+    if (!WebUIAgentPolicy.MODES.includes(mode)) {
+      throw new Error(`WebUIAgentPolicy: unknown mode "${mode}"`);
     }
     this.mode = mode;
-    const defaults = WebUiAgentPolicy.defaults(mode);
+    const defaults = WebUIAgentPolicy.defaults(mode);
     this.capabilities = Object.freeze(
       Object.fromEntries(
-        WebUiAgentPolicy.CAPABILITIES.map((name) => {
+        WebUIAgentPolicy.CAPABILITIES.map((name) => {
           const value = capabilities[name];
           if (value !== undefined && typeof value !== "boolean") {
-            throw new Error(`WebUiAgentPolicy: ${name} must be a boolean`);
+            throw new Error(`WebUIAgentPolicy: ${name} must be a boolean`);
           }
           return [name, value ?? defaults[name]];
         })
       )
     );
-    this.template = template === null ? null : WebUiAgentPolicy.template(template);
+    this.template = template === null ? null : WebUIAgentPolicy.template(template);
     this.dataSources = Object.freeze(
-      Array.from(dataSources, (source) => WebUiAgentPolicy.dataSource(source))
+      Array.from(dataSources, (source) => WebUIAgentPolicy.dataSource(source))
     );
   }
 
   /** The capabilities of a mode before explicit overrides. */
   static defaults(mode) {
-    if (!WebUiAgentPolicy.MODES.includes(mode)) {
-      throw new Error(`WebUiAgentPolicy: unknown mode "${mode}"`);
+    if (!WebUIAgentPolicy.MODES.includes(mode)) {
+      throw new Error(`WebUIAgentPolicy: unknown mode "${mode}"`);
     }
     const open = mode === "console";
     return Object.freeze({
@@ -87,30 +87,30 @@ export class WebUiAgentPolicy {
 
   static template(value) {
     if (typeof value !== "object") {
-      throw new Error("WebUiAgentPolicy: template must be an object");
+      throw new Error("WebUIAgentPolicy: template must be an object");
     }
     const id = String(value.id ?? "").trim();
     const name = String(value.name ?? "").trim();
     if (!id || !name) {
-      throw new Error("WebUiAgentPolicy: template needs an id and a name");
+      throw new Error("WebUIAgentPolicy: template needs an id and a name");
     }
     const version = value.version;
     const versioned =
       typeof version === "string" || (typeof version === "number" && Number.isFinite(version));
     if (!versioned) {
-      throw new Error("WebUiAgentPolicy: template version must be a string or a number");
+      throw new Error("WebUIAgentPolicy: template version must be a string or a number");
     }
     return Object.freeze({ id, name, version });
   }
 
   static dataSource(value) {
     if (typeof value !== "object") {
-      throw new Error("WebUiAgentPolicy: a data source must be an object");
+      throw new Error("WebUIAgentPolicy: a data source must be an object");
     }
     const id = String(value.id ?? "").trim();
     const name = String(value.name ?? "").trim();
     if (!id || !name) {
-      throw new Error("WebUiAgentPolicy: a data source needs an id and a name");
+      throw new Error("WebUIAgentPolicy: a data source needs an id and a name");
     }
     const kind = value.kind === undefined ? undefined : String(value.kind);
     return Object.freeze(kind === undefined ? { id, name } : { id, name, kind });
@@ -122,20 +122,20 @@ export class WebUiAgentPolicy {
   }
 
   allows(capability) {
-    if (!WebUiAgentPolicy.CAPABILITIES.includes(capability)) {
-      throw new Error(`WebUiAgentPolicy: unknown capability "${capability}"`);
+    if (!WebUIAgentPolicy.CAPABILITIES.includes(capability)) {
+      throw new Error(`WebUIAgentPolicy: unknown capability "${capability}"`);
     }
     return this.capabilities[capability];
   }
 
   apply(root) {
     if (!root || typeof root.querySelectorAll !== "function") {
-      throw new Error("WebUiAgentPolicy: a surface root element is required");
+      throw new Error("WebUIAgentPolicy: a surface root element is required");
     }
     root.dataset.agentMode = this.mode;
     root.querySelectorAll("[data-agent-affordance]").forEach((element) => {
       const name = element.dataset.agentAffordance;
-      const capability = WebUiAgentPolicy.AFFORDANCES[name];
+      const capability = WebUIAgentPolicy.AFFORDANCES[name];
       const enabled = capability ? this.allows(capability) : true;
       element.toggleAttribute("data-agent-disabled", !enabled);
       element.setAttribute("aria-disabled", String(!enabled));

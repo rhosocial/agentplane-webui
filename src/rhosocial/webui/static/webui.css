@@ -1547,7 +1547,7 @@ kbd {
 /* ---- css/40-composites/dialog.css ---- */
 /* src/rhosocial/webui/static/css/40-composites/dialog.css
    A modal on top of the native <dialog> element, so Escape, the top layer
-   and the inert background come from the platform. WebUiDialog
+   and the inert background come from the platform. WebUIDialog
    (js/dialog.js) adds focus return and the close button wiring. */
 
 .dialog {
@@ -1586,7 +1586,7 @@ kbd {
 
 /* ---- css/40-composites/disclosure.css ---- */
 /* src/rhosocial/webui/static/css/40-composites/disclosure.css
-   A show/hide region. With JS, WebUiDisclosure (js/disclosure.js) drives a
+   A show/hide region. With JS, WebUIDisclosure (js/disclosure.js) drives a
    button[aria-expanded] + region; without JS the same look applies to a
    native details/summary, which stays the no-script baseline. */
 
@@ -1910,7 +1910,7 @@ kbd {
 
 /* ---- css/40-composites/menu.css ---- */
 /* src/rhosocial/webui/static/css/40-composites/menu.css
-   APG menu button. WebUiMenu (js/menu.js) wires aria-expanded, arrow keys,
+   APG menu button. WebUIMenu (js/menu.js) wires aria-expanded, arrow keys,
    Home/End, Escape and focus return; the markup supplies role="menu" and
    role="menuitem" children. */
 
@@ -2202,7 +2202,7 @@ kbd {
 
 /* ---- css/40-composites/tabs.css ---- */
 /* src/rhosocial/webui/static/css/40-composites/tabs.css
-   APG tabs. The markup owns the roles; WebUiTabs (js/tabs.js) owns the
+   APG tabs. The markup owns the roles; WebUITabs (js/tabs.js) owns the
    keyboard model: one tab in the tab sequence, arrows move, Home/End jump. */
 
 .tabs {
@@ -2254,7 +2254,7 @@ kbd {
 
 /* ---- css/40-composites/tag-input.css ---- */
 /* src/rhosocial/webui/static/css/40-composites/tag-input.css
-   Editable tag group: chips and a text field on one line. WebUiTagInput
+   Editable tag group: chips and a text field on one line. WebUITagInput
    (js/tag-input.js) owns the values, the hidden form input and the keyboard
    model: Enter or comma adds, Backspace on the empty field removes the last
    tag. The list is display: contents, so the field flows after the chips. */
@@ -2387,7 +2387,7 @@ kbd {
 
 /* ---- css/40-composites/tooltip.css ---- */
 /* src/rhosocial/webui/static/css/40-composites/tooltip.css
-   A non-interactive description. WebUiTooltip (js/tooltip.js) creates the
+   A non-interactive description. WebUITooltip (js/tooltip.js) creates the
    element, points aria-describedby at it and positions it; hover and focus
    both open it, Escape closes it. Never put actions inside a tooltip. */
 
@@ -3633,7 +3633,7 @@ kbd {
    The workspace shell: a rail, the main column, a resizer handle and the
    artifact panel in one grid. It arranges regions only; the rail content, the
    conversation and the artifact chrome are separate components. The artifact
-   column reads --artifact-width, the property WebUiSplit writes when the
+   column reads --artifact-width, the property WebUISplit writes when the
    consumer wires the resizer. */
 
 .workspace-shell {

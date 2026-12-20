@@ -6,13 +6,13 @@
 // 50-patterns/message-actions.css.
 //
 // Usage:
-//   new WebUiMessageActions(element, {
+//   new WebUIMessageActions(element, {
 //     i18n,
 //     message,
 //     onRetry: () => retry(message),
 //     onFeedback: (direction, reason) => record(direction, reason),
 //   });
-//   WebUiMessageActions.enhanceAll(root, { i18n });
+//   WebUIMessageActions.enhanceAll(root, { i18n });
 
 /**
  * @typedef {"up" | "down"} FeedbackDirection
@@ -30,7 +30,7 @@
  * }} MessageActionsOptions
  */
 
-export class WebUiMessageActions {
+export class WebUIMessageActions {
   static SELECTOR = "[data-message-actions]";
 
   static MESSAGES = Object.freeze({
@@ -46,8 +46,8 @@ export class WebUiMessageActions {
   });
 
   static enhanceAll(root = document, options = {}) {
-    return Array.from(root.querySelectorAll(WebUiMessageActions.SELECTOR), (element) =>
-      new WebUiMessageActions(element, options)
+    return Array.from(root.querySelectorAll(WebUIMessageActions.SELECTOR), (element) =>
+      new WebUIMessageActions(element, options)
     );
   }
 
@@ -67,7 +67,7 @@ export class WebUiMessageActions {
       onShare = null,
     } = {}
   ) {
-    if (!root) throw new Error("WebUiMessageActions: a root element is required");
+    if (!root) throw new Error("WebUIMessageActions: a root element is required");
     this.root = root;
     this.i18n = i18n;
     this.message = message;
@@ -123,20 +123,20 @@ export class WebUiMessageActions {
     label.className = "message-actions__reason-label";
     const text = document.createElement("span");
     text.className = "sr-only";
-    if (this.i18n) text.textContent = this.t(WebUiMessageActions.MESSAGES.reason);
-    else text.dataset.i18n = WebUiMessageActions.MESSAGES.reason;
+    if (this.i18n) text.textContent = this.t(WebUIMessageActions.MESSAGES.reason);
+    else text.dataset.i18n = WebUIMessageActions.MESSAGES.reason;
     const input = document.createElement("input");
     input.className = "input";
     input.type = "text";
     input.name = "reason";
-    if (this.i18n) input.placeholder = this.t(WebUiMessageActions.MESSAGES.reason);
-    else input.dataset.i18nPlaceholder = WebUiMessageActions.MESSAGES.reason;
+    if (this.i18n) input.placeholder = this.t(WebUIMessageActions.MESSAGES.reason);
+    else input.dataset.i18nPlaceholder = WebUIMessageActions.MESSAGES.reason;
     label.append(text, input);
     const submit = document.createElement("button");
     submit.type = "submit";
     submit.className = "button button--sm";
-    if (this.i18n) submit.textContent = this.t(WebUiMessageActions.MESSAGES.submit);
-    else submit.dataset.i18n = WebUiMessageActions.MESSAGES.submit;
+    if (this.i18n) submit.textContent = this.t(WebUIMessageActions.MESSAGES.submit);
+    else submit.dataset.i18n = WebUIMessageActions.MESSAGES.submit;
     form.append(label, submit);
     form.addEventListener("submit", (event) => {
       event.preventDefault();
@@ -157,28 +157,28 @@ export class WebUiMessageActions {
   render() {
     this.root.replaceChildren();
     this.root.append(
-      this.button("copy", WebUiMessageActions.MESSAGES.copy, "⧉", () => void this.copy())
+      this.button("copy", WebUIMessageActions.MESSAGES.copy, "⧉", () => void this.copy())
     );
     if (this.canRetry) {
       this.root.append(
-        this.button("retry", WebUiMessageActions.MESSAGES.retry, "↻", () => this.retry())
+        this.button("retry", WebUIMessageActions.MESSAGES.retry, "↻", () => this.retry())
       );
     }
     const feedback = document.createElement("span");
     feedback.className = "message-actions__feedback";
     feedback.append(
-      this.button("up", WebUiMessageActions.MESSAGES.up, "👍", () => this.feedback("up")),
-      this.button("down", WebUiMessageActions.MESSAGES.down, "👎", () => this.feedback("down"))
+      this.button("up", WebUIMessageActions.MESSAGES.up, "👍", () => this.feedback("up")),
+      this.button("down", WebUIMessageActions.MESSAGES.down, "👎", () => this.feedback("down"))
     );
     this.root.append(feedback);
     if (this.canShare) {
       this.root.append(
-        this.button("share", WebUiMessageActions.MESSAGES.share, "↗", () => void this.share())
+        this.button("share", WebUIMessageActions.MESSAGES.share, "↗", () => void this.share())
       );
     }
     if (this.direction === "down") this.root.append(this.reason());
     if (this.noteKey) this.root.append(this.note());
-    if (this.noteKey === WebUiMessageActions.MESSAGES.copied) {
+    if (this.noteKey === WebUIMessageActions.MESSAGES.copied) {
       const copy = this.root.querySelector('[data-action="copy"]');
       if (copy) copy.dataset.copied = "true";
     }
@@ -219,7 +219,7 @@ export class WebUiMessageActions {
     }
     if (this.onCopy) this.onCopy(text);
     else this.emit("copy", { text });
-    this.showNote(WebUiMessageActions.MESSAGES.copied);
+    this.showNote(WebUIMessageActions.MESSAGES.copied);
   }
 
   retry() {
@@ -259,7 +259,7 @@ export class WebUiMessageActions {
       return;
     }
     this.emit("share", { url });
-    this.showNote(WebUiMessageActions.MESSAGES.shared);
+    this.showNote(WebUIMessageActions.MESSAGES.shared);
   }
 
   showNote(key) {

@@ -862,9 +862,9 @@
               <button class="icon-button" type="button" data-copy="#demo-code" data-i18n-aria-label="components.code.copy">⧉</button>
             </div>
           </div>
-          <pre><code id="demo-code">from rhosocial.webui import WebUiPreferences
+          <pre><code id="demo-code">from rhosocial.webui import WebUIPreferences
 
-preferences = WebUiPreferences(fonts=("sans", "serif"))
+preferences = WebUIPreferences(fonts=("sans", "serif"))
 resolved = preferences.resolve(font=cookie_font)</code></pre>
         </div>
         <div class="progress" role="progressbar" data-i18n-aria-label="components.progress.label" aria-valuenow="64" aria-valuemin="0" aria-valuemax="100">
@@ -887,16 +887,16 @@ resolved = preferences.resolve(font=cookie_font)</code></pre>
 </main>
 <script type="module" src="chat/presentation.js"></script>
 <script type="module">
-  import { WebUiI18n } from "../src/rhosocial/webui/static/js/i18n.js";
-  import { WebUiSchemeToggle } from "../src/rhosocial/webui/static/js/scheme-toggle.js";
+  import { WebUII18n } from "../src/rhosocial/webui/static/js/i18n.js";
+  import { WebUISchemeToggle } from "../src/rhosocial/webui/static/js/scheme-toggle.js";
 
-  // WebUiSchemeToggle owns the scheme labels through scheme.* keys in the
+  // WebUISchemeToggle owns the scheme labels through scheme.* keys in the
   // shared webui catalogues; this demo keeps them in step with the page.
   class SchemeToggleDemo {
     constructor(select) {
       this.select = select;
-      this.i18n = new WebUiI18n();
-      this.toggle = new WebUiSchemeToggle(select, { i18n: this.i18n });
+      this.i18n = new WebUII18n();
+      this.toggle = new WebUISchemeToggle(select, { i18n: this.i18n });
     }
 
     async sync() {
@@ -923,19 +923,19 @@ resolved = preferences.resolve(font=cookie_font)</code></pre>
 </script>
 <script type="module" src="demo.js"></script>
 <script type="module">
-  import { WebUiWorkspaceShell } from "../src/rhosocial/webui/static/js/workspace-shell.js";
-  WebUiWorkspaceShell.enhanceAll(document, { storageKey: "webui-demo-artifact-width" });
+  import { WebUIWorkspaceShell } from "../src/rhosocial/webui/static/js/workspace-shell.js";
+  WebUIWorkspaceShell.enhanceAll(document, { storageKey: "webui-demo-artifact-width" });
 </script>
 <script type="module">
-  import { WebUiI18n } from "../src/rhosocial/webui/static/js/i18n.js";
-  import { WebUiTagInput } from "../src/rhosocial/webui/static/js/tag-input.js";
+  import { WebUII18n } from "../src/rhosocial/webui/static/js/i18n.js";
+  import { WebUITagInput } from "../src/rhosocial/webui/static/js/tag-input.js";
 
   // demo.js keeps its i18n instance private; the tag showcase loads the same
   // catalogues into a small instance and re-renders when the page language
   // changes, so the generated remove labels follow the selected language.
   const root = document.querySelector("[data-tag-input]");
-  const i18n = new WebUiI18n();
-  const tags = new WebUiTagInput(root, { i18n });
+  const i18n = new WebUII18n();
+  const tags = new WebUITagInput(root, { i18n });
   const output = document.getElementById("demo-tags-output");
   const show = () => { output.textContent = tags.values.join(" · "); };
   root.addEventListener("tag:add", show);
@@ -956,14 +956,14 @@ resolved = preferences.resolve(font=cookie_font)</code></pre>
   });
 </script>
 <script type="module">
-  import { WebUiAgentPolicy } from "../src/rhosocial/webui/static/js/agent-policy.js";
-  import { WebUiElicitation } from "../src/rhosocial/webui/static/js/elicitation.js";
-  import { WebUiFollowUps } from "../src/rhosocial/webui/static/js/follow-ups.js";
-  import { WebUiI18n } from "../src/rhosocial/webui/static/js/i18n.js";
-  import { WebUiMessageActions } from "../src/rhosocial/webui/static/js/message-actions.js";
-  import { WebUiMessageMetrics } from "../src/rhosocial/webui/static/js/message-metrics.js";
-  import { WebUiPendingElicitation } from "../src/rhosocial/webui/static/js/pending-elicitation.js";
-  import { WebUiProcessCard } from "../src/rhosocial/webui/static/js/process-card.js";
+  import { WebUIAgentPolicy } from "../src/rhosocial/webui/static/js/agent-policy.js";
+  import { WebUIElicitation } from "../src/rhosocial/webui/static/js/elicitation.js";
+  import { WebUIFollowUps } from "../src/rhosocial/webui/static/js/follow-ups.js";
+  import { WebUII18n } from "../src/rhosocial/webui/static/js/i18n.js";
+  import { WebUIMessageActions } from "../src/rhosocial/webui/static/js/message-actions.js";
+  import { WebUIMessageMetrics } from "../src/rhosocial/webui/static/js/message-metrics.js";
+  import { WebUIPendingElicitation } from "../src/rhosocial/webui/static/js/pending-elicitation.js";
+  import { WebUIProcessCard } from "../src/rhosocial/webui/static/js/process-card.js";
 
   // One conversation template, two policies: this class clones the template
   // into each surface, enhances the extracted components inside it, and routes
@@ -971,15 +971,15 @@ resolved = preferences.resolve(font=cookie_font)</code></pre>
   class AgentShowcase {
     constructor(root) {
       this.root = root;
-      this.i18n = new WebUiI18n();
+      this.i18n = new WebUII18n();
       this.template = document.getElementById("agent-conversation-template");
       this.applied = null;
       this.surfaces = new Map();
       this.policies = new Map([
-        ["console", new WebUiAgentPolicy({ mode: "console" })],
+        ["console", new WebUIAgentPolicy({ mode: "console" })],
         [
           "query",
-          new WebUiAgentPolicy({
+          new WebUIAgentPolicy({
             mode: "query",
             template: { id: "quarterly-report", name: "Quarterly report", version: 3 },
             dataSources: [
@@ -1037,10 +1037,10 @@ resolved = preferences.resolve(font=cookie_font)</code></pre>
         policy.apply(surface);
         const conversation = surface.querySelector("[data-agent-conversation]");
         conversation.append(this.template.content.cloneNode(true));
-        WebUiProcessCard.enhanceAll(conversation, { i18n: this.i18n });
-        WebUiMessageMetrics.enhanceAll(conversation, { i18n: this.i18n });
+        WebUIProcessCard.enhanceAll(conversation, { i18n: this.i18n });
+        WebUIMessageMetrics.enhanceAll(conversation, { i18n: this.i18n });
         conversation.querySelectorAll("[data-message-actions]").forEach((element) => {
-          new WebUiMessageActions(element, {
+          new WebUIMessageActions(element, {
             i18n: this.i18n,
             message: element.closest(".message"),
           });
@@ -1061,7 +1061,7 @@ resolved = preferences.resolve(font=cookie_font)</code></pre>
           root.replaceChildren();
           return;
         }
-        new WebUiFollowUps(root, {
+        new WebUIFollowUps(root, {
           i18n: this.i18n,
           suggestions: this.suggestionKeys.map((key) => this.i18n.t(key)),
           onSelect: (text) => {
@@ -1076,7 +1076,7 @@ resolved = preferences.resolve(font=cookie_font)</code></pre>
 
     pending(name) {
       if (name === "url") {
-        return new WebUiPendingElicitation({
+        return new WebUIPendingElicitation({
           id: "el_url_1",
           kind: "url",
           message: this.i18n.t("agent.demo.elicitation.url.message"),
@@ -1086,7 +1086,7 @@ resolved = preferences.resolve(font=cookie_font)</code></pre>
           ...this.run,
         });
       }
-      return new WebUiPendingElicitation({
+      return new WebUIPendingElicitation({
         id: "el_form_1",
         kind: "form",
         message: this.i18n.t("agent.demo.elicitation.form.message"),
@@ -1117,7 +1117,7 @@ resolved = preferences.resolve(font=cookie_font)</code></pre>
           forwarded.append(host);
         }
         host.replaceChildren(
-          new WebUiElicitation(this.pending(host.dataset.elicitationHost), {
+          new WebUIElicitation(this.pending(host.dataset.elicitationHost), {
             i18n: this.i18n,
             placement: policy.sealed ? "forwarded" : "inline",
             onAnswer: (id, action, content, outcome) => {

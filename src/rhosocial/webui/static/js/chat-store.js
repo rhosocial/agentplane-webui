@@ -4,11 +4,11 @@
 // harmless. Rendering is a subscriber's business; this class owns no DOM.
 //
 // Usage:
-//   const store = new WebUiChatStore();
+//   const store = new WebUIChatStore();
 //   store.subscribe(() => render(store));
 //   store.apply({ seq, name, data });
 
-export class WebUiChatStore {
+export class WebUIChatStore {
   constructor() {
     this.listeners = new Set();
     this.reset();

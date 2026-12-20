@@ -2,16 +2,16 @@
 // APG disclosure: a button with aria-expanded controls a region by id.
 //
 // Usage:
-//   const disclosure = new WebUiDisclosure(trigger);
-//   WebUiDisclosure.enhanceAll();        // every [data-disclosure] trigger
+//   const disclosure = new WebUIDisclosure(trigger);
+//   WebUIDisclosure.enhanceAll();        // every [data-disclosure] trigger
 
-export class WebUiDisclosure {
+export class WebUIDisclosure {
   constructor(trigger, { open = null } = {}) {
-    if (!trigger) throw new Error("WebUiDisclosure: a trigger element is required");
+    if (!trigger) throw new Error("WebUIDisclosure: a trigger element is required");
     const controls = trigger.getAttribute("aria-controls");
     const panel = controls ? document.getElementById(controls) : null;
     if (!panel) {
-      throw new Error("WebUiDisclosure: the trigger needs aria-controls pointing at a panel");
+      throw new Error("WebUIDisclosure: the trigger needs aria-controls pointing at a panel");
     }
     this.trigger = trigger;
     this.panel = panel;
@@ -23,7 +23,7 @@ export class WebUiDisclosure {
 
   static enhanceAll(root = document) {
     return Array.from(root.querySelectorAll("[data-disclosure]"), (trigger) =>
-      new WebUiDisclosure(trigger)
+      new WebUIDisclosure(trigger)
     );
   }
 

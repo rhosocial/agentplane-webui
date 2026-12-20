@@ -10,9 +10,9 @@ Importing this package pulls in no web framework.
 
 from __future__ import annotations
 
-from .assets import WebUiAssets
+from .assets import WebUIAssets
 from .bundle import CssBundle, CssLayers
-from .preferences import ResolvedPreferences, WebUiPreferences
+from .preferences import ResolvedPreferences, WebUIPreferences
 from .registries import FontPack, FontRegistry, Scheme, Theme, ThemeRegistry
 
 __all__ = [
@@ -24,6 +24,6 @@ __all__ = [
     "Scheme",
     "Theme",
     "ThemeRegistry",
-    "WebUiAssets",
-    "WebUiPreferences",
+    "WebUIAssets",
+    "WebUIPreferences",
 ]

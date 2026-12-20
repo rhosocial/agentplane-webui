@@ -36,7 +36,7 @@ class ResolvedPreferences(BaseModel):
         }
 
 
-class WebUiPreferences(BaseModel):
+class WebUIPreferences(BaseModel):
     """One application's allowed subset of each presentation axis."""
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -52,7 +52,7 @@ class WebUiPreferences(BaseModel):
     selectable_font: bool = True
 
     @model_validator(mode="after")
-    def validate_subsets(self) -> WebUiPreferences:
+    def validate_subsets(self) -> WebUIPreferences:
         known_themes = set(ThemeRegistry.ids())
         unknown = [theme for theme in self.themes if theme not in known_themes]
         if unknown:
@@ -76,7 +76,7 @@ class WebUiPreferences(BaseModel):
         return self
 
     @classmethod
-    def defaults(cls) -> WebUiPreferences:
+    def defaults(cls) -> WebUIPreferences:
         """Every built-in theme and font, following the operating system."""
         return cls(
             themes=ThemeRegistry.ids(),

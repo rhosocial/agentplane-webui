@@ -4,7 +4,7 @@
 
 from __future__ import annotations
 
-from rhosocial.webui import CssBundle, CssLayers, WebUiAssets
+from rhosocial.webui import CssBundle, CssLayers, WebUIAssets
 
 
 def test_bundle_is_fresh() -> None:
@@ -27,7 +27,7 @@ def test_bundle_contains_every_source() -> None:
 
 
 def test_bundle_covers_every_component_file() -> None:
-    component = WebUiAssets.component_css_directory()
+    component = WebUIAssets.component_css_directory()
     files = {path.resolve() for path in component.rglob("*.css")}
     bundled = {path.resolve() for _, path in CssBundle.sources() if component in path.parents}
     assert files == bundled
@@ -41,4 +41,4 @@ def test_bundle_is_lf_and_deterministic() -> None:
 
 
 def test_generated_stylesheet_is_the_rendered_bundle() -> None:
-    assert WebUiAssets.bundle_stylesheet().read_text(encoding="utf-8") == CssBundle.render()
+    assert WebUIAssets.bundle_stylesheet().read_text(encoding="utf-8") == CssBundle.render()

@@ -1,5 +1,5 @@
 /* src/rhosocial/webui/static/css/40-composites/menu.css
-   APG menu button. WebUiMenu (js/menu.js) wires aria-expanded, arrow keys,
+   APG menu button. WebUIMenu (js/menu.js) wires aria-expanded, arrow keys,
    Home/End, Escape and focus return; the markup supplies role="menu" and
    role="menuitem" children. */
 

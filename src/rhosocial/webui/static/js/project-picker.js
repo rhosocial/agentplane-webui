@@ -4,14 +4,14 @@
 // stays a plain select for keyboard and form semantics.
 //
 // Usage:
-//   const picker = new WebUiProjectPicker(select, {
+//   const picker = new WebUIProjectPicker(select, {
 //     projects: [{ id: "plan-a", label: "Plan A", meta: "12 rooms" }],
 //     onChange: (project) => load(project.id),
 //   });
 
-export class WebUiProjectPicker {
+export class WebUIProjectPicker {
   constructor(select, { projects = [], onChange = null, badge = null } = {}) {
-    if (!select) throw new Error("WebUiProjectPicker: a select element is required");
+    if (!select) throw new Error("WebUIProjectPicker: a select element is required");
     this.select = select;
     this.badge = badge;
     this.onChange = onChange;

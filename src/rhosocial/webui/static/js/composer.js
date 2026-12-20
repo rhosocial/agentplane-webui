@@ -4,13 +4,13 @@
 // mention menu itself is the application's (it decides what can be mentioned).
 //
 // Usage:
-//   const composer = new WebUiComposer(textarea, {
+//   const composer = new WebUIComposer(textarea, {
 //     sendButton, stopButton, references, i18n,
 //     onSend: (text, references) => send(text, references),
 //     onStop: () => cancel(),
 //   });
 
-export class WebUiComposer {
+export class WebUIComposer {
   constructor(textarea, {
     form = null,
     sendButton = null,

@@ -2,7 +2,7 @@
    The workspace shell: a rail, the main column, a resizer handle and the
    artifact panel in one grid. It arranges regions only; the rail content, the
    conversation and the artifact chrome are separate components. The artifact
-   column reads --artifact-width, the property WebUiSplit writes when the
+   column reads --artifact-width, the property WebUISplit writes when the
    consumer wires the resizer. */
 
 .workspace-shell {

@@ -4,12 +4,12 @@
 // hidden from assistive technology when closed. Escape dismisses it.
 //
 // Usage:
-//   new WebUiTooltip(button);           // text from data-tooltip or title
-//   WebUiTooltip.enhanceAll();          // every [data-tooltip]
+//   new WebUITooltip(button);           // text from data-tooltip or title
+//   WebUITooltip.enhanceAll();          // every [data-tooltip]
 
-export class WebUiTooltip {
+export class WebUITooltip {
   constructor(target, { text = null, placement = "block-start", i18n = null } = {}) {
-    if (!target) throw new Error("WebUiTooltip: a target element is required");
+    if (!target) throw new Error("WebUITooltip: a target element is required");
     this.target = target;
     this.i18n = i18n;
     this.key = target.getAttribute("data-tooltip-key");
@@ -43,7 +43,7 @@ export class WebUiTooltip {
 
   static enhanceAll(root = document, options = {}) {
     return Array.from(root.querySelectorAll("[data-tooltip]"), (target) =>
-      new WebUiTooltip(target, options)
+      new WebUITooltip(target, options)
     );
   }
 

@@ -4,12 +4,12 @@
 // bounds, and the width is persisted when a storage key is given.
 //
 // Usage:
-//   new WebUiSplit({ root, handle, storageKey: "demo-artifact-width" });
+//   new WebUISplit({ root, handle, storageKey: "demo-artifact-width" });
 //   // root { --artifact-width: ... } drives the grid-template-columns.
 
-export class WebUiSplit {
+export class WebUISplit {
   constructor({ root, handle, storageKey = null, min = 260, max = 720, initial = 360 } = {}) {
-    if (!root || !handle) throw new Error("WebUiSplit: root and handle are required");
+    if (!root || !handle) throw new Error("WebUISplit: root and handle are required");
     this.root = root;
     this.handle = handle;
     this.storageKey = storageKey;

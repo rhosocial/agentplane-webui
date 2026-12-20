@@ -14,7 +14,7 @@
 // headless run has no shell to answer, so it returns needsInput() instead.
 //
 // Usage:
-//   const pending = WebUiPendingElicitation.fromPart(part);
+//   const pending = WebUIPendingElicitation.fromPart(part);
 //   pending.deliveries();               // { mcp: { method, params }, web: {...} }
 //   pending.needsInput("headless");     // typed result, not a rendered card
 //   pending.outcome("accept", values);  // { status: "answered", ... }
@@ -45,7 +45,7 @@
  * }} ElicitationOutcomeOptions
  */
 
-export class WebUiPendingElicitation {
+export class WebUIPendingElicitation {
   static KINDS = Object.freeze(["form", "url"]);
 
   static ACTIONS = Object.freeze(["accept", "decline", "cancel"]);
@@ -65,24 +65,24 @@ export class WebUiPendingElicitation {
     webUrl = null,
   } = {}) {
     const identifier = String(id ?? "").trim();
-    if (!identifier) throw new Error("WebUiPendingElicitation: an id is required");
+    if (!identifier) throw new Error("WebUIPendingElicitation: an id is required");
     const text = String(message ?? "").trim();
-    if (!text) throw new Error("WebUiPendingElicitation: a message is required");
-    if (!WebUiPendingElicitation.KINDS.includes(kind)) {
-      throw new Error(`WebUiPendingElicitation: unknown kind "${kind}"`);
+    if (!text) throw new Error("WebUIPendingElicitation: a message is required");
+    if (!WebUIPendingElicitation.KINDS.includes(kind)) {
+      throw new Error(`WebUIPendingElicitation: unknown kind "${kind}"`);
     }
     this.id = identifier;
     this.kind = kind;
     this.message = text;
-    this.url = url === null ? null : WebUiPendingElicitation.link(url);
+    this.url = url === null ? null : WebUIPendingElicitation.link(url);
     if (kind === "url" && this.url === null) {
-      throw new Error("WebUiPendingElicitation: a url elicitation needs a url");
+      throw new Error("WebUIPendingElicitation: a url elicitation needs a url");
     }
     this.label = label === null ? null : String(label);
     this.origin = origin === null ? null : String(origin);
     this.schema = kind === "form" ? schema || { type: "object", properties: {} } : null;
     this.runId = runId === null ? null : String(runId);
-    this.webUrl = webUrl === null ? null : WebUiPendingElicitation.link(webUrl);
+    this.webUrl = webUrl === null ? null : WebUIPendingElicitation.link(webUrl);
     Object.freeze(this);
   }
 
@@ -93,19 +93,19 @@ export class WebUiPendingElicitation {
     try {
       parsed = new URL(text);
     } catch {
-      throw new Error(`WebUiPendingElicitation: not a URL: ${text}`);
+      throw new Error(`WebUIPendingElicitation: not a URL: ${text}`);
     }
     if (parsed.protocol !== "https:" && parsed.protocol !== "http:") {
-      throw new Error(`WebUiPendingElicitation: unsupported scheme: ${parsed.protocol}`);
+      throw new Error(`WebUIPendingElicitation: unsupported scheme: ${parsed.protocol}`);
     }
     return parsed.href;
   }
 
   /** Accept the store's part shape (elicitationId/mode) as well as this one. */
   static fromPart(part) {
-    if (part instanceof WebUiPendingElicitation) return part;
+    if (part instanceof WebUIPendingElicitation) return part;
     const value = part || {};
-    return new WebUiPendingElicitation({
+    return new WebUIPendingElicitation({
       id: value.id ?? value.elicitationId,
       kind: value.kind ?? value.mode ?? "form",
       message: value.message,
@@ -148,7 +148,7 @@ export class WebUiPendingElicitation {
 
   /** A headless run (or a timeout) cannot wait for a shell: return the state. */
   needsInput(reason = "headless") {
-    return new WebUiElicitationOutcome({
+    return new WebUIElicitationOutcome({
       status: "needs-input",
       id: this.id,
       reason,
@@ -158,17 +158,17 @@ export class WebUiPendingElicitation {
 
   /** The run's typed end: answered, or ended by a decline/cancel reason. */
   outcome(action, content = {}) {
-    if (!WebUiPendingElicitation.ACTIONS.includes(action)) {
-      throw new Error(`WebUiPendingElicitation: unknown action "${action}"`);
+    if (!WebUIPendingElicitation.ACTIONS.includes(action)) {
+      throw new Error(`WebUIPendingElicitation: unknown action "${action}"`);
     }
     if (action === "accept") {
-      return new WebUiElicitationOutcome({
+      return new WebUIElicitationOutcome({
         status: "answered",
         id: this.id,
         content,
       });
     }
-    return new WebUiElicitationOutcome({
+    return new WebUIElicitationOutcome({
       status: action === "decline" ? "declined" : "cancelled",
       id: this.id,
       reason: action === "decline" ? "user-declined" : "user-cancelled",
@@ -176,20 +176,20 @@ export class WebUiPendingElicitation {
   }
 }
 
-export class WebUiElicitationOutcome {
+export class WebUIElicitationOutcome {
   static STATUSES = Object.freeze(["answered", "declined", "cancelled", "needs-input"]);
 
   static REASONS = Object.freeze(["headless", "timeout", "user-declined", "user-cancelled"]);
 
   /** @param {ElicitationOutcomeOptions} options */
   constructor({ status, id, content = {}, reason = null, elicitation = null } = {}) {
-    if (!WebUiElicitationOutcome.STATUSES.includes(status)) {
-      throw new Error(`WebUiElicitationOutcome: unknown status "${status}"`);
+    if (!WebUIElicitationOutcome.STATUSES.includes(status)) {
+      throw new Error(`WebUIElicitationOutcome: unknown status "${status}"`);
     }
     const identifier = String(id ?? "").trim();
-    if (!identifier) throw new Error("WebUiElicitationOutcome: an id is required");
-    if (reason !== null && !WebUiElicitationOutcome.REASONS.includes(reason)) {
-      throw new Error(`WebUiElicitationOutcome: unknown reason "${reason}"`);
+    if (!identifier) throw new Error("WebUIElicitationOutcome: an id is required");
+    if (reason !== null && !WebUIElicitationOutcome.REASONS.includes(reason)) {
+      throw new Error(`WebUIElicitationOutcome: unknown reason "${reason}"`);
     }
     this.status = status;
     this.id = identifier;

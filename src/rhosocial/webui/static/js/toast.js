@@ -3,10 +3,10 @@
 // the region is polite, and an error is also reported where it happened.
 //
 // Usage:
-//   const toasts = new WebUiToast();     // creates the region
+//   const toasts = new WebUIToast();     // creates the region
 //   toasts.show("Saved.", { variant: "ok" });
 
-export class WebUiToast {
+export class WebUIToast {
   static MESSAGES = {
     close: "toast.close",
   };
@@ -35,7 +35,7 @@ export class WebUiToast {
       const close = document.createElement("button");
       close.type = "button";
       close.className = "icon-button toast__close";
-      close.setAttribute("aria-label", this.i18n.t(WebUiToast.MESSAGES.close));
+      close.setAttribute("aria-label", this.i18n.t(WebUIToast.MESSAGES.close));
       close.textContent = "✕";
       close.addEventListener("click", () => this.dismiss(toast));
       toast.append(close);

@@ -7,21 +7,21 @@
 //   { "table.items": "{count, plural, one {# item} other {# items}}" }
 //
 // Usage:
-//   const i18n = new WebUiI18n({ languages: ["en", "zh-CN"], defaultLanguage: "en" });
+//   const i18n = new WebUII18n({ languages: ["en", "zh-CN"], defaultLanguage: "en" });
 //   await i18n.load("zh-CN", "locales/zh-CN.json");
 //   i18n.apply("zh-CN");
 //
 // Locale-aware values (numbers, dates, currency, lists, relative time) go
 // through Intl with the active language, so each surface formats the same way.
 
-import { WebUiMessage } from "./message.js";
+import { WebUIMessage } from "./message.js";
 
 export const RTL_LANGUAGES = ["ar", "fa", "he", "ur"];
 
 //: Near languages mapped onto a language we actually ship.
 const NEIGHBOURS = { pt: "es", gl: "es", ca: "es", uk: "ru", be: "ru", fa: "ar", ur: "ar" };
 
-export class WebUiI18n {
+export class WebUII18n {
   static TRANSLATABLE_ATTRIBUTES = ["placeholder", "title", "aria-label", "alt"];
 
   constructor({
@@ -114,7 +114,7 @@ export class WebUiI18n {
   t(key, params = {}, language = this.current) {
     const template = this.raw(key, language);
     if (template === undefined) return key;
-    return new WebUiMessage(template).format(params, this.formatters(language));
+    return new WebUIMessage(template).format(params, this.formatters(language));
   }
 
   formatters(language) {
@@ -178,7 +178,7 @@ export class WebUiI18n {
     root.querySelectorAll("[data-i18n]").forEach((element) => {
       element.textContent = this.t(element.getAttribute("data-i18n"), this.params(element), language);
     });
-    WebUiI18n.TRANSLATABLE_ATTRIBUTES.forEach((attribute) => {
+    WebUII18n.TRANSLATABLE_ATTRIBUTES.forEach((attribute) => {
       root.querySelectorAll(`[data-i18n-${attribute}]`).forEach((element) => {
         element.setAttribute(
           attribute,
@@ -222,7 +222,7 @@ export class WebUiI18n {
     const source = String(text);
     const mapped = source.replace(/[A-Za-z]/g, (letter) => {
       const lower = letter.toLowerCase();
-      const accent = WebUiI18n.PSEUDO_ACCENTS[lower] || letter;
+      const accent = WebUII18n.PSEUDO_ACCENTS[lower] || letter;
       return letter === lower ? accent : accent.toUpperCase();
     });
     const padding = Math.max(0, Math.round(source.length * (expansion - 1)));

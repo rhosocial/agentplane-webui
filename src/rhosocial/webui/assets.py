@@ -12,7 +12,7 @@ from __future__ import annotations
 from pathlib import Path
 
 
-class WebUiAssets:
+class WebUIAssets:
     """Asset locations of the shared design system."""
 
     PACKAGE = "rhosocial.webui"

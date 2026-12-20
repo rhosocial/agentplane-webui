@@ -5,16 +5,16 @@
 // the select never changes.
 //
 // Usage:
-//   new WebUiSelectMenu(document.getElementById("theme-select"));
-//   WebUiSelectMenu.enhanceAll(document, "#theme-select, #font-select");
+//   new WebUISelectMenu(document.getElementById("theme-select"));
+//   WebUISelectMenu.enhanceAll(document, "#theme-select, #font-select");
 
-export class WebUiSelectMenu {
+export class WebUISelectMenu {
   static enhanceAll(root = document, selector = "select[data-select-menu]") {
-    return Array.from(root.querySelectorAll(selector), (select) => new WebUiSelectMenu(select));
+    return Array.from(root.querySelectorAll(selector), (select) => new WebUISelectMenu(select));
   }
 
   constructor(select) {
-    if (!select) throw new Error("WebUiSelectMenu: a select element is required");
+    if (!select) throw new Error("WebUISelectMenu: a select element is required");
     this.select = select;
     this.wrapper = document.createElement("span");
     this.wrapper.className = "select-menu";

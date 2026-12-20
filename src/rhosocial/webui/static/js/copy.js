@@ -4,12 +4,12 @@
 // explicitly. The button keeps its accessible name; feedback is visual only.
 //
 // Usage:
-//   new WebUiCopy(button);              // button[data-copy="#snippet"]
-//   WebUiCopy.enhanceAll();             // every [data-copy]
+//   new WebUICopy(button);              // button[data-copy="#snippet"]
+//   WebUICopy.enhanceAll();             // every [data-copy]
 
-export class WebUiCopy {
+export class WebUICopy {
   constructor(button, { target = null, feedback = 1500 } = {}) {
-    if (!button) throw new Error("WebUiCopy: a button element is required");
+    if (!button) throw new Error("WebUICopy: a button element is required");
     this.button = button;
     this.target =
       target || (button.dataset.copy ? document.querySelector(button.dataset.copy) : null);
@@ -19,7 +19,7 @@ export class WebUiCopy {
   }
 
   static enhanceAll(root = document) {
-    return Array.from(root.querySelectorAll("[data-copy]"), (button) => new WebUiCopy(button));
+    return Array.from(root.querySelectorAll("[data-copy]"), (button) => new WebUICopy(button));
   }
 
   get text() {

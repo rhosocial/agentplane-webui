@@ -4,13 +4,13 @@
 // come from the platform, so no key handling is duplicated here.
 //
 // Usage:
-//   const dialog = new WebUiDialog(document.querySelector("#confirm"));
+//   const dialog = new WebUIDialog(document.querySelector("#confirm"));
 //   dialog.open();                     // from a button's click handler
-//   WebUiDialog.enhanceAll();           // every dialog[data-dialog]
+//   WebUIDialog.enhanceAll();           // every dialog[data-dialog]
 
-export class WebUiDialog {
+export class WebUIDialog {
   constructor(dialog) {
-    if (!dialog) throw new Error("WebUiDialog: a dialog element is required");
+    if (!dialog) throw new Error("WebUIDialog: a dialog element is required");
     this.dialog = dialog;
     this.opener = null;
     this.onClose = this.onClose.bind(this);
@@ -22,7 +22,7 @@ export class WebUiDialog {
 
   static enhanceAll(root = document) {
     return Array.from(root.querySelectorAll("dialog[data-dialog]"), (element) => {
-      const instance = new WebUiDialog(element);
+      const instance = new WebUIDialog(element);
       root.querySelectorAll(`[data-dialog-open="${element.id}"]`).forEach((opener) => {
         opener.addEventListener("click", () => instance.open(opener));
       });

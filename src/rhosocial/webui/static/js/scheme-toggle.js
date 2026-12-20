@@ -9,17 +9,17 @@
 // is used instead, so existing consumers keep their current behaviour.
 //
 // Usage:
-//   new WebUiSchemeToggle(document.getElementById("scheme-select"));
-//   new WebUiSchemeToggle(document.getElementById("scheme-select"), { i18n });
+//   new WebUISchemeToggle(document.getElementById("scheme-select"));
+//   new WebUISchemeToggle(document.getElementById("scheme-select"), { i18n });
 
-export class WebUiSchemeToggle {
+export class WebUISchemeToggle {
   static ICONS = { auto: "◐", light: "☀", dark: "☾" };
 
   //: The message key of each option value.
   static LABELS = { auto: "scheme.system", light: "scheme.light", dark: "scheme.dark" };
 
   constructor(select, { i18n = null } = {}) {
-    if (!select) throw new Error("WebUiSchemeToggle: a select element is required");
+    if (!select) throw new Error("WebUISchemeToggle: a select element is required");
     this.select = select;
     this.i18n = i18n;
     this.button = document.createElement("button");
@@ -61,7 +61,7 @@ export class WebUiSchemeToggle {
   }
 
   labelFor(value, option) {
-    const key = WebUiSchemeToggle.LABELS[value];
+    const key = WebUISchemeToggle.LABELS[value];
     if (this.i18n && key) {
       const text = this.i18n.t(key);
       if (text !== key) return text;
@@ -73,7 +73,7 @@ export class WebUiSchemeToggle {
     const value = this.select.value;
     const option = this.select.selectedOptions[0];
     const text = this.labelFor(value, option);
-    this.icon.textContent = WebUiSchemeToggle.ICONS[value] || WebUiSchemeToggle.ICONS.auto;
+    this.icon.textContent = WebUISchemeToggle.ICONS[value] || WebUISchemeToggle.ICONS.auto;
     this.label.textContent = text;
     this.button.dataset.scheme = value;
     this.button.setAttribute("aria-label", text);

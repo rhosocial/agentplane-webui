@@ -4,12 +4,12 @@
 // follow the visual direction, so they swap under dir="rtl".
 //
 // Usage:
-//   new WebUiTabs(document.querySelector("#settings-tabs"));
-//   WebUiTabs.enhanceAll();             // every [data-tabs] tablist
+//   new WebUITabs(document.querySelector("#settings-tabs"));
+//   WebUITabs.enhanceAll();             // every [data-tabs] tablist
 
-export class WebUiTabs {
+export class WebUITabs {
   constructor(tablist, { onActivate = null } = {}) {
-    if (!tablist) throw new Error("WebUiTabs: a tablist element is required");
+    if (!tablist) throw new Error("WebUITabs: a tablist element is required");
     this.tablist = tablist;
     this.onActivate = onActivate;
     this.tabs = Array.from(tablist.querySelectorAll('[role="tab"]'));
@@ -27,7 +27,7 @@ export class WebUiTabs {
   }
 
   static enhanceAll(root = document) {
-    return Array.from(root.querySelectorAll("[data-tabs]"), (tablist) => new WebUiTabs(tablist));
+    return Array.from(root.querySelectorAll("[data-tabs]"), (tablist) => new WebUITabs(tablist));
   }
 
   get enabled() {

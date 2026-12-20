@@ -5,9 +5,9 @@
 // so there is no raw-HTML path here at all.
 //
 // Usage:
-//   element.append(WebUiMarkdown.render(text));
+//   element.append(WebUIMarkdown.render(text));
 
-export class WebUiMarkdown {
+export class WebUIMarkdown {
   static FENCE = /```(?<language>[\w-]*)\n(?<code>[\s\S]*?)```/g;
   static INLINE = /`(?<code>[^`]+)`|\*\*(?<strong>[^*]+)\*\*|\[(?<label>[^\]]+)\]\((?<href>https?:\/\/[^)\s]+)\)/g;
 
@@ -15,12 +15,12 @@ export class WebUiMarkdown {
     const fragment = document.createDocumentFragment();
     const source = String(text ?? "");
     let index = 0;
-    for (const match of source.matchAll(WebUiMarkdown.FENCE)) {
-      WebUiMarkdown.blocks(source.slice(index, match.index), fragment);
-      fragment.append(WebUiMarkdown.code(match.groups.language, match.groups.code));
+    for (const match of source.matchAll(WebUIMarkdown.FENCE)) {
+      WebUIMarkdown.blocks(source.slice(index, match.index), fragment);
+      fragment.append(WebUIMarkdown.code(match.groups.language, match.groups.code));
       index = match.index + match[0].length;
     }
-    WebUiMarkdown.blocks(source.slice(index), fragment);
+    WebUIMarkdown.blocks(source.slice(index), fragment);
     return fragment;
   }
 
@@ -29,14 +29,14 @@ export class WebUiMarkdown {
       const trimmed = block.trim();
       if (!trimmed) continue;
       const paragraph = document.createElement("p");
-      WebUiMarkdown.inline(trimmed, paragraph);
+      WebUIMarkdown.inline(trimmed, paragraph);
       parent.append(paragraph);
     }
   }
 
   static inline(text, parent) {
     let index = 0;
-    for (const match of text.matchAll(WebUiMarkdown.INLINE)) {
+    for (const match of text.matchAll(WebUIMarkdown.INLINE)) {
       parent.append(document.createTextNode(text.slice(index, match.index)));
       const { code, strong, label, href } = match.groups;
       if (code !== undefined) {
