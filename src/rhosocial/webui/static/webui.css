@@ -747,7 +747,7 @@ th {
   align-items: center;
   padding: 0.1rem 0.5rem;
   border: 1px solid var(--border);
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-badge);
   color: var(--muted);
   font-size: 0.8rem;
   white-space: nowrap;
@@ -765,7 +765,7 @@ th {
   block-size: 1rem;
   padding: 0;
   border: 0;
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-control);
   background: none;
   color: inherit;
   cursor: pointer;
@@ -926,7 +926,7 @@ input[type="search"]::-webkit-search-cancel-button {
   inline-size: 2rem;
   block-size: 2rem;
   border: 1px solid transparent;
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-control);
   background: none;
   color: var(--muted);
   cursor: pointer;
@@ -1887,7 +1887,7 @@ kbd {
 .textarea {
   padding: var(--space-1) 0.5rem;
   border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-control);
   background: var(--surface);
   color: var(--text);
 }
@@ -2026,7 +2026,7 @@ kbd {
   max-inline-size: 100%;
   padding: 0.1rem 0.3rem 0.1rem 0.5rem;
   border: 1px solid var(--border);
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-badge);
   background: var(--bg);
   font-size: 0.8rem;
 }
@@ -2058,7 +2058,7 @@ kbd {
   block-size: 1rem;
   padding: 0;
   border: 0;
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-control);
   background: none;
   color: inherit;
   cursor: pointer;
@@ -2756,7 +2756,7 @@ kbd {
 
 .tool-call__state {
   padding-inline: 0.35em;
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-badge);
   color: var(--muted);
   font-size: 0.7rem;
 }
@@ -2963,7 +2963,7 @@ kbd {
 .feedback button {
   padding: 0 0.3rem;
   border: 1px solid transparent;
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-control);
   background: none;
   color: var(--muted);
   cursor: pointer;
@@ -3170,7 +3170,7 @@ kbd {
   max-inline-size: min(85%, 44rem);
   padding: var(--space-2) var(--space-3);
   border: var(--border-width) solid var(--border);
-  border-radius: var(--radius-control);
+  border-radius: var(--radius-card);
   background: var(--surface);
 }
 
@@ -3211,7 +3211,7 @@ kbd {
   display: flex;
   flex-direction: column;
   border: 1px solid var(--border);
-  border-radius: var(--radius);
+  border-radius: var(--radius-card);
   background: var(--surface);
   box-shadow: var(--shadow-sm);
 }

@@ -62,7 +62,7 @@
 
 .tool-call__state {
   padding-inline: 0.35em;
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-badge);
   color: var(--muted);
   font-size: 0.7rem;
 }
@@ -269,7 +269,7 @@
 .feedback button {
   padding: 0 0.3rem;
   border: 1px solid transparent;
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-control);
   background: none;
   color: var(--muted);
   cursor: pointer;
