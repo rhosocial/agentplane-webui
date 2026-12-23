@@ -1,0 +1,172 @@
+{# src/rhosocial/webui/templates/macros/ui_parts.html
+   Renders the assist UI part family (rhosocial.agentplane.assist): text,
+   markdown, form, confirm, choice, diff, table, media and error.
+
+   ``part`` is a UIPart object, never raw model output: decode wire JSON with
+   ``MessagePart.from_json`` first, so every field is typed and validated. The
+   macros only emit markup; model-supplied text is escaped by Jinja, and
+   markdown / media / action behaviour is handed to the consuming application
+   through data hooks (``data-markdown``, ``data-media-id``, ``data-action``).
+
+   Labels: labels carried by the part are content and render verbatim (the
+   producing application localises them). The chrome labels the part does not
+   carry use ``data-i18n`` keys from ``static/messages/en.json``, which the
+   browser i18n module replaces; the English text is the no-JS fallback.
+#}
+
+{% macro ui_part(part) -%}
+  {%- if part.kind == "ui_text" -%}
+    {{ ui_text(part) }}
+  {%- elif part.kind == "ui_markdown" -%}
+    {{ ui_markdown(part) }}
+  {%- elif part.kind == "ui_form" -%}
+    {{ ui_form(part) }}
+  {%- elif part.kind == "ui_confirm" -%}
+    {{ ui_confirm(part) }}
+  {%- elif part.kind == "ui_choice" -%}
+    {{ ui_choice(part) }}
+  {%- elif part.kind == "ui_diff" -%}
+    {{ ui_diff(part) }}
+  {%- elif part.kind == "ui_table" -%}
+    {{ ui_table(part) }}
+  {%- elif part.kind == "ui_media" -%}
+    {{ ui_media(part) }}
+  {%- elif part.kind == "ui_error" -%}
+    {{ ui_error(part) }}
+  {%- endif -%}
+{%- endmacro %}
+
+
+{% macro ui_text(part) -%}
+<p class="ui-part ui-part--text ui-text" data-tone="{{ part.tone }}">{{ part.text }}</p>
+{%- endmacro %}
+
+
+{% macro ui_markdown(part) -%}
+<div class="ui-part ui-part--markdown ui-markdown" data-markdown>{{ part.markdown }}</div>
+{%- endmacro %}
+
+
+{% macro ui_form(part) -%}
+<form class="ui-part ui-part--form ui-form" method="post" action="{{ part.action }}">
+  <fieldset class="ui-form__fields">
+    <legend class="ui-form__title">{{ part.title }}</legend>
+    {%- for field in part.fields %}
+    {%- set field_id = part.id ~ "-" ~ field.name %}
+    <div class="field ui-form__field">
+      <label for="{{ field_id }}">{{ field.label }}</label>
+      {%- if field.field_type == "textarea" %}
+      <textarea class="textarea" id="{{ field_id }}" name="{{ field.name }}" rows="4"></textarea>
+      {%- elif field.field_type == "select" %}
+      {# A select's options belong to the application: it fills them in. #}
+      <select class="select" id="{{ field_id }}" name="{{ field.name }}"></select>
+      {%- elif field.field_type == "checkbox" %}
+      <input class="ui-form__check" type="checkbox" id="{{ field_id }}" name="{{ field.name }}" value="on">
+      {%- elif field.field_type == "number" %}
+      <input class="input" type="number" id="{{ field_id }}" name="{{ field.name }}">
+      {%- elif field.field_type == "date" %}
+      <input class="input" type="date" id="{{ field_id }}" name="{{ field.name }}">
+      {%- else %}
+      <input class="input" type="text" id="{{ field_id }}" name="{{ field.name }}">
+      {%- endif %}
+    </div>
+    {%- endfor %}
+  </fieldset>
+  <div class="form-actions ui-form__actions">
+    <button type="submit" class="button button--primary">{{ part.submit_label }}</button>
+  </div>
+</form>
+{%- endmacro %}
+
+
+{% macro ui_confirm(part) -%}
+<form class="ui-part ui-part--confirm ui-confirm" method="post" action="{{ part.action }}">
+  <p class="ui-confirm__prompt">{{ part.prompt }}</p>
+  {%- for name, value in part.values.items() %}
+  <input type="hidden" name="{{ name }}" value="{{ value }}">
+  {%- endfor %}
+  <div class="form-actions ui-confirm__actions">
+    <button type="submit" class="button button--primary" name="decision" value="confirm">{{ part.confirm_label }}</button>
+    <button type="submit" class="button button--ghost" name="decision" value="cancel">{{ part.cancel_label }}</button>
+  </div>
+</form>
+{%- endmacro %}
+
+
+{% macro ui_choice(part) -%}
+<form class="ui-part ui-part--choice ui-choice" method="post" action="{{ part.action }}">
+  <fieldset class="ui-choice__options">
+    <legend class="ui-choice__prompt">{{ part.prompt }}</legend>
+    {%- for option in part.options %}
+    <label class="check ui-choice__option">
+      <input type="radio" name="choice" value="{{ option.value }}"{% if loop.first %} checked{% endif %}>
+      <span>{{ option.label }}</span>
+    </label>
+    {%- endfor %}
+  </fieldset>
+  <div class="form-actions ui-choice__actions">
+    <button type="submit" class="button button--primary" data-i18n="ui.submit">Submit</button>
+  </div>
+</form>
+{%- endmacro %}
+
+
+{% macro ui_diff(part) -%}
+<div class="ui-part ui-part--diff ui-diff">
+  {%- if part.label %}
+  <p class="ui-diff__label">{{ part.label }}</p>
+  {%- endif %}
+  <div class="ui-diff__pair">
+    <pre class="ui-diff__side" data-side="before"><code>{{ part.before }}</code></pre>
+    <pre class="ui-diff__side" data-side="after"><code>{{ part.after }}</code></pre>
+  </div>
+</div>
+{%- endmacro %}
+
+
+{% macro ui_table(part) -%}
+<div class="table-scroll ui-part ui-part--table ui-table" role="region" tabindex="0"
+     aria-label="Table" data-i18n-aria-label="ui.table">
+  <table class="table">
+    <thead>
+      <tr>{% for column in part.columns %}<th scope="col">{{ column }}</th>{% endfor %}</tr>
+    </thead>
+    <tbody>
+      {%- for row in part.rows %}
+      <tr>{% for cell in row %}<td>{{ cell }}</td>{% endfor %}</tr>
+      {%- endfor %}
+    </tbody>
+  </table>
+</div>
+{%- endmacro %}
+
+
+{% macro ui_media(part, media_src=None) -%}
+{# ``media_src`` is the application's id-to-URL resolver; without it the part
+   shows its reference, because a media id is not a URL. #}
+<figure class="ui-part ui-part--media ui-media" data-media-id="{{ part.media_id }}">
+  {%- if media_src %}
+  <img class="ui-media__image" src="{{ media_src(part.media_id) }}" alt="{{ part.alt }}">
+  {%- else %}
+  <span class="ui-media__reference" role="img" aria-label="{{ part.alt or part.media_id }}">{{ part.media_id }}</span>
+  {%- endif %}
+  {%- if part.caption %}
+  <figcaption class="ui-media__caption">{{ part.caption }}</figcaption>
+  {%- endif %}
+</figure>
+{%- endmacro %}
+
+
+{% macro ui_error(part) -%}
+<div class="ui-part ui-part--error ui-error" role="alert">
+  <p class="ui-error__message">
+    <strong class="ui-error__code">{{ part.code }}</strong>
+    <span class="ui-error__text">{{ part.message }}</span>
+  </p>
+  {%- if part.retryable %}
+  <div class="form-actions ui-error__actions">
+    <button type="button" class="button button--sm" data-action="retry" data-i18n="ui.retry">Retry</button>
+  </div>
+  {%- endif %}
+</div>
+{%- endmacro %}

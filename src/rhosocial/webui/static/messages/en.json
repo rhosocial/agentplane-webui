@@ -18,5 +18,8 @@
   "reference.remove": "Remove reference",
   "scheme.system": "System",
   "scheme.light": "Light",
-  "scheme.dark": "Dark"
+  "scheme.dark": "Dark",
+  "ui.submit": "Submit",
+  "ui.retry": "Retry",
+  "ui.table": "Table"
 }
