@@ -51,7 +51,7 @@ where = ["src"]
 namespaces = true
 
 [tool.setuptools.package-data]
-"rhosocial.webui" = ["py.typed", "static/*.css", "static/*/*.css", "static/*/*.js", "static/*/*/*.css", "templates/*.html"]
+"rhosocial.webui" = ["py.typed", "static/*.css", "static/*/*.css", "static/*/*.js", "static/*/*/*.css", "templates/*.html", "templates/*/*.html"]
 
 [tool.ruff]
 line-length = 100

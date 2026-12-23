@@ -1,0 +1,211 @@
+/* src/rhosocial/webui/static/css/50-patterns/ui-parts.css
+   The assist UI parts (text, markdown, form, confirm, choice, diff, table,
+   media, error). Presentation only: data hooks (data-markdown,
+   data-media-id, data-action) hand enhancement and behaviour to the
+   application. Every rule uses logical properties, so RTL mirrors without
+   [dir="rtl"] overrides. */
+
+.ui-part {
+  margin-block: var(--space-2);
+  min-inline-size: 0;
+}
+
+.ui-part:first-child {
+  margin-block-start: 0;
+}
+
+.ui-part:last-child {
+  margin-block-end: 0;
+}
+
+/* ---- text ---- */
+.ui-text {
+  margin-block: var(--space-2);
+  font-size: 0.9rem;
+}
+
+.ui-text[data-tone="notice"] {
+  padding-inline-start: var(--space-3);
+  border-inline-start: 3px solid var(--warn);
+}
+
+.ui-text[data-tone="muted"] {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+/* ---- markdown ---- */
+.ui-markdown {
+  font-size: 0.95rem;
+}
+
+.ui-markdown > :first-child {
+  margin-block-start: 0;
+}
+
+.ui-markdown > :last-child {
+  margin-block-end: 0;
+}
+
+/* ---- form ---- */
+.ui-form__fields {
+  margin: 0;
+  padding: var(--space-4);
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+}
+
+.ui-form__title {
+  padding-inline: var(--space-2);
+  font-weight: 700;
+}
+
+.ui-form__field:last-of-type {
+  margin-block-end: 0;
+}
+
+.ui-form__check {
+  inline-size: auto;
+}
+
+.ui-form__actions {
+  margin-block-start: var(--space-3);
+}
+
+/* ---- confirm ---- */
+.ui-confirm {
+  padding: var(--space-3) var(--space-4);
+  border: var(--border-width) solid var(--border);
+  border-inline-start: 4px solid var(--warn);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+}
+
+.ui-confirm__prompt {
+  margin-block: 0 var(--space-2);
+  font-weight: 600;
+}
+
+.ui-confirm__actions {
+  margin-block-start: var(--space-2);
+}
+
+/* ---- choice ---- */
+.ui-choice__options {
+  margin: 0;
+  padding: var(--space-3) var(--space-4);
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+}
+
+.ui-choice__prompt {
+  padding-inline: var(--space-2);
+  font-weight: 700;
+}
+
+.ui-choice__option {
+  margin-block-end: var(--space-1);
+}
+
+.ui-choice__option:last-child {
+  margin-block-end: 0;
+}
+
+.ui-choice__actions {
+  margin-block-start: var(--space-3);
+}
+
+/* ---- diff ---- */
+.ui-diff__label {
+  margin-block: 0 var(--space-1);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.ui-diff__pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: var(--space-2);
+}
+
+.ui-diff__side {
+  margin: 0;
+  padding: var(--space-3);
+  overflow: auto;
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  unicode-bidi: isolate;
+}
+
+.ui-diff__side[data-side="before"] {
+  border-inline-start: 4px solid var(--danger);
+}
+
+.ui-diff__side[data-side="after"] {
+  border-inline-start: 4px solid var(--ok);
+}
+
+/* ---- table ---- */
+.ui-table {
+  margin-block: var(--space-2);
+}
+
+/* ---- media ---- */
+.ui-media__image {
+  max-inline-size: 100%;
+  border-radius: var(--radius-card);
+}
+
+.ui-media__reference {
+  display: inline-block;
+  padding: var(--space-1) var(--space-2);
+  border: var(--border-width) dashed var(--border);
+  border-radius: var(--radius-control);
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  overflow-wrap: anywhere;
+}
+
+.ui-media__caption {
+  margin-block-start: var(--space-1);
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+/* ---- error ---- */
+.ui-error {
+  padding: var(--space-3) var(--space-4);
+  border: var(--border-width) solid color-mix(in srgb, var(--danger) 40%, var(--border));
+  border-inline-start: 4px solid var(--danger);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+}
+
+.ui-error__message {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-2);
+  margin: 0;
+}
+
+.ui-error__code {
+  color: var(--danger);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+}
+
+.ui-error__text {
+  font-size: 0.9rem;
+}
+
+.ui-error__actions {
+  margin-block-start: var(--space-2);
+}

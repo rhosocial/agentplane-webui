@@ -76,6 +76,21 @@ class WebUIAssets:
         return cls.js_directory() / "i18n.js"
 
     @classmethod
+    def templates_directory(cls) -> Path:
+        """The directory holding the optional Jinja templates."""
+        return cls.root() / "templates"
+
+    @classmethod
+    def macros_directory(cls) -> Path:
+        """The directory holding the reusable Jinja macros."""
+        return cls.templates_directory() / "macros"
+
+    @classmethod
+    def ui_parts_template(cls) -> Path:
+        """The macros rendering the assist UI parts."""
+        return cls.macros_directory() / "ui_parts.html"
+
+    @classmethod
     def theme_stylesheet(cls, name: str) -> Path:
         """The stylesheet of one theme id (``default`` ships built in)."""
         return cls.themes_directory() / f"{name}.css"
