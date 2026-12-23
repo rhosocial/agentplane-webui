@@ -165,3 +165,26 @@ def test_shared_css_uses_logical_properties_and_lf() -> None:
             "text-align: right",
         ):
             assert physical not in text, (path.name, physical)
+
+
+def test_composer_bar_keeps_one_structure_in_every_language() -> None:
+    """The actions keep their row and side; only the hint may wrap."""
+    path = PACKAGE_ROOT / "static" / "css" / "50-patterns" / "chat.css"
+    text = re.sub(r"/\*.*?\*/", "", path.read_text(encoding="utf-8"), flags=re.S)
+
+    bar = text[text.index(".composer__bar {") :]
+    bar = bar[: bar.index("}")]
+    assert "display: grid" in bar
+    assert "grid-template-columns: minmax(0, 1fr) auto" in bar
+    assert '"model actions"' in bar
+    assert '"hint hint"' in bar
+    assert "flex-wrap: wrap" not in bar
+
+    actions = text[text.index(".composer__actions {") :]
+    actions = actions[: actions.index("}")]
+    assert "flex: none" in actions
+
+    hint = text[text.index(".composer__hint {") :]
+    hint = hint[: hint.index("}")]
+    assert "min-inline-size: 0" in hint
+    assert "overflow-wrap: anywhere" in hint

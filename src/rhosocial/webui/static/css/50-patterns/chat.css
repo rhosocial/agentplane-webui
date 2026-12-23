@@ -145,12 +145,18 @@
   outline: none;
 }
 
+/* The stable bar: two explicit rows in every language. The model chip and the
+   actions keep the first row; the hint owns the second and is the only item
+   allowed to wrap. A longer translation changes the hint's height, never the
+   send button's row or side. Logical properties keep it mirrored in RTL. */
 .composer__bar {
-  display: flex;
-  gap: var(--space-2);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "model actions"
+    "hint hint";
   align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-2);
   padding: var(--space-2) var(--space-3);
 }
 
@@ -158,8 +164,31 @@
   display: flex;
   gap: var(--space-2);
   align-items: center;
-  flex-wrap: wrap;
-  min-width: 0;
+  flex-wrap: nowrap;
+  min-inline-size: 0;
+}
+
+.composer__model {
+  grid-area: model;
+  justify-self: start;
+  max-inline-size: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.composer__actions {
+  grid-area: actions;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.composer__hint {
+  grid-area: hint;
+  margin: 0;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
 }
 
 @keyframes webui-blink {
