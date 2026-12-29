@@ -1,0 +1,231 @@
+/* src/rhosocial/webui/static/css/50-patterns/assist-context.css
+   Context accounting for one copilot session: a stacked bar of where the
+   prompt goes, the source legend with token counts and percentages, and the
+   per-turn increment chart. Every number and label is the application's (the
+   server's typed view model); this file only lays the views out.
+
+   <section class="assist-context" data-context-meter aria-labelledby="ctx-title">
+     <header class="assist-context__head">
+       <h3 class="assist-context__title" id="ctx-title">Context</h3>
+       <span class="assist-context__total">12,480 / 32,000</span>
+       <span class="assist-context__cache">68% cached</span>
+     </header>
+     <div class="assist-context__bar" role="img" aria-label="...">
+       <span class="assist-context__segment" data-source="system"
+             data-tone="muted" style="--share: 1240"></span>
+       ...
+     </div>
+     <ul class="assist-context__sources">
+       <li class="assist-context__source" data-context-source data-source="system"
+           data-tone="muted" tabindex="0">
+         <span class="assist-context__swatch" aria-hidden="true"></span>
+         <span class="assist-context__name">System</span>
+         <span class="assist-context__tokens">1,240</span>
+         <span class="assist-context__percent">10%</span>
+       </li>
+     </ul>
+     <div class="assist-context__chart" role="img" aria-label="...">
+       <div class="assist-context__turn" style="--total: 42">
+         <span class="assist-context__tick" data-source="system"
+               data-tone="muted" style="--share: 12"></span>
+         ...
+       </div>
+     </div>
+   </section>
+
+   Sizing is data, not style: --share is a relative weight (tokens or any
+   non-negative number) and --total is a percentage of the chart height.
+   Colours come from data-tone, which maps a small semantic set onto the
+   existing tokens; an application that needs more distinctions sets
+   --assist-tone inline from its own token mix instead of inventing a palette
+   here. The source rows are matched to their segment and ticks by data-source;
+   WebUIContextMeter (js/context-meter.js) adds the cross-highlighting, while
+   hovering the bar or the chart already dims the other pieces on its own. */
+
+.assist-context {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-inline-size: 0;
+  padding: var(--space-3);
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  font-size: 0.8rem;
+}
+
+.assist-context__head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  align-items: baseline;
+}
+
+.assist-context__title {
+  margin: 0;
+  font-size: 0.85rem;
+}
+
+.assist-context__total,
+.assist-context__cache {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.assist-context__cache {
+  margin-inline-start: auto;
+}
+
+/* ---- tones ---------------------------------------------------------------
+   One semantic set, each entry a token. [data-tone] sets --assist-tone on the
+   element; children (the swatch) inherit it. */
+.assist-context [data-tone="accent"] {
+  --assist-tone: var(--accent);
+}
+
+.assist-context [data-tone="ok"] {
+  --assist-tone: var(--ok);
+}
+
+.assist-context [data-tone="warn"] {
+  --assist-tone: var(--warn);
+}
+
+.assist-context [data-tone="danger"] {
+  --assist-tone: var(--danger);
+}
+
+.assist-context [data-tone="muted"] {
+  --assist-tone: var(--muted);
+}
+
+.assist-context [data-tone="text"] {
+  --assist-tone: var(--text);
+}
+
+/* ---- stacked bar --------------------------------------------------------- */
+.assist-context__bar {
+  display: flex;
+  overflow: hidden;
+  block-size: 0.5rem;
+  border-radius: var(--radius-pill);
+  background: var(--border);
+}
+
+.assist-context__segment {
+  flex-grow: var(--share, 1);
+  flex-shrink: 1;
+  flex-basis: 0;
+  min-inline-size: 2px;
+  background: var(--assist-tone, var(--muted));
+}
+
+/* ---- source legend ------------------------------------------------------- */
+.assist-context__sources {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.assist-context__source {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  padding: 2px var(--space-2);
+  border-radius: var(--radius-control);
+}
+
+.assist-context__source:hover,
+.assist-context__source:focus-visible,
+.assist-context__source.is-active {
+  background: var(--bg);
+}
+
+.assist-context__source:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+.assist-context__swatch {
+  inline-size: 0.6rem;
+  block-size: 0.6rem;
+  border-radius: 2px;
+  background: var(--assist-tone, var(--muted));
+}
+
+.assist-context__name {
+  flex: 1;
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.assist-context__tokens,
+.assist-context__percent {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.assist-context__percent {
+  min-inline-size: 4ch;
+  text-align: end;
+}
+
+/* ---- per-turn chart ------------------------------------------------------ */
+.assist-context__chart {
+  display: flex;
+  gap: 2px;
+  align-items: flex-end;
+  block-size: 3.5rem;
+  padding-block-start: var(--space-1);
+  border-block-end: var(--border-width) solid var(--border);
+}
+
+.assist-context__turn {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  justify-content: flex-end;
+  block-size: var(--total, 100%);
+  min-inline-size: 2px;
+}
+
+.assist-context__tick {
+  flex-grow: var(--share, 1);
+  flex-shrink: 1;
+  flex-basis: 0;
+  min-block-size: 1px;
+  background: var(--assist-tone, var(--muted));
+}
+
+/* ---- highlight -----------------------------------------------------------
+   Local highlight needs no script: hovering one piece of the bar or the chart
+   keeps it at full strength and dims its siblings. The script extends the
+   same idea across the three views by matching data-source. */
+.assist-context__bar:hover .assist-context__segment,
+.assist-context__chart:hover .assist-context__tick {
+  opacity: 0.45;
+}
+
+.assist-context__bar .assist-context__segment:hover,
+.assist-context__chart .assist-context__tick:hover {
+  opacity: 1;
+}
+
+.assist-context [data-source] {
+  transition: opacity 120ms ease, background-color 120ms ease;
+}
+
+.assist-context [data-source].is-dimmed {
+  opacity: 0.3;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .assist-context [data-source] {
+    transition: none;
+  }
+}

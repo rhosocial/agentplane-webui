@@ -1403,6 +1403,138 @@ kbd {
 }
 @layer composites {
 
+/* ---- css/40-composites/assist-caption.css ---- */
+/* src/rhosocial/webui/static/css/40-composites/assist-caption.css
+   A caption window: a fixed-height scroll box of lines where exactly one line
+   is current. The height is the component's contract, so a long transcript
+   never pushes the page around; the current line is emphasized by weight,
+   colour and a tint, never by colour alone.
+
+   <div class="assist-caption" data-caption-window style="--caption-height: 8rem">
+     <ol class="assist-caption__lines">
+       <li class="assist-caption__line" data-caption-line>...</li>
+       <li class="assist-caption__line" data-caption-line aria-current="true">...</li>
+       <li class="assist-caption__line" data-caption-line>...</li>
+     </ol>
+   </div>
+
+   Without script every line is readable by scrolling; WebUICaption
+   (js/caption.js) only marks the current line and scrolls it into view. The
+   line text is the application's, and smooth scrolling follows scroll-behavior,
+   so prefers-reduced-motion is handled here rather than in the script. */
+
+.assist-caption {
+  block-size: var(--caption-height, 8rem);
+  padding: var(--space-2);
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  overflow-y: auto;
+  overscroll-behavior-block: contain;
+  scroll-behavior: smooth;
+  scroll-snap-type: y proximity;
+  scrollbar-width: thin;
+}
+
+.assist-caption__lines {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.assist-caption__line {
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-control);
+  color: var(--muted);
+  font-size: 0.85rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+  scroll-snap-align: start;
+  transition: color 120ms ease, background-color 120ms ease;
+}
+
+.assist-caption__line[aria-current="true"] {
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+  color: var(--text);
+  font-weight: 600;
+}
+
+.assist-caption__line[data-state="interim"] {
+  font-style: italic;
+}
+
+.assist-caption__line[hidden] {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .assist-caption {
+    scroll-behavior: auto;
+  }
+
+  .assist-caption__line {
+    transition: none;
+  }
+}
+
+/* ---- css/40-composites/assist-change.css ---- */
+/* src/rhosocial/webui/static/css/40-composites/assist-change.css
+   A change card: what changed, how much, and an optional way to open the diff.
+   The card references a diff the application already renders; it never embeds
+   one. The link target is the caller's (a suggestion review, a version pair),
+   so the component only positions it.
+
+   <div class="assist-part assist-change" data-part="change">
+     <span class="assist-change__label">src/rhosocial/webui/registries.py</span>
+     <span class="assist-change__stat assist-change__stat--added">+12</span>
+     <span class="assist-change__stat assist-change__stat--removed">-3</span>
+     <a class="assist-change__action" href="...">Open</a>
+   </div>
+
+   The action is optional and may be an <a> or a <button>; the counts are plain
+   text the application localizes, and the label is a file path or block number
+   supplied by the server. */
+
+.assist-change {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-2);
+  align-items: center;
+  padding: var(--space-1) var(--space-2);
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  font-size: 0.8rem;
+}
+
+.assist-change__label {
+  min-inline-size: 0;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.assist-change__stat {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.assist-change__stat--added {
+  color: var(--ok);
+}
+
+.assist-change__stat--removed {
+  color: var(--danger);
+}
+
+.assist-change__action {
+  margin-inline-start: auto;
+  font-size: 0.75rem;
+}
+
 /* ---- css/40-composites/breadcrumb.css ---- */
 /* src/rhosocial/webui/static/css/40-composites/breadcrumb.css
    A hierarchical trail. The separator is decorative (aria-hidden on the
@@ -2689,6 +2821,670 @@ kbd {
   padding: var(--space-3);
   overflow: auto;
   font-size: 0.85rem;
+}
+
+/* ---- css/50-patterns/assist-context.css ---- */
+/* src/rhosocial/webui/static/css/50-patterns/assist-context.css
+   Context accounting for one copilot session: a stacked bar of where the
+   prompt goes, the source legend with token counts and percentages, and the
+   per-turn increment chart. Every number and label is the application's (the
+   server's typed view model); this file only lays the views out.
+
+   <section class="assist-context" data-context-meter aria-labelledby="ctx-title">
+     <header class="assist-context__head">
+       <h3 class="assist-context__title" id="ctx-title">Context</h3>
+       <span class="assist-context__total">12,480 / 32,000</span>
+       <span class="assist-context__cache">68% cached</span>
+     </header>
+     <div class="assist-context__bar" role="img" aria-label="...">
+       <span class="assist-context__segment" data-source="system"
+             data-tone="muted" style="--share: 1240"></span>
+       ...
+     </div>
+     <ul class="assist-context__sources">
+       <li class="assist-context__source" data-context-source data-source="system"
+           data-tone="muted" tabindex="0">
+         <span class="assist-context__swatch" aria-hidden="true"></span>
+         <span class="assist-context__name">System</span>
+         <span class="assist-context__tokens">1,240</span>
+         <span class="assist-context__percent">10%</span>
+       </li>
+     </ul>
+     <div class="assist-context__chart" role="img" aria-label="...">
+       <div class="assist-context__turn" style="--total: 42">
+         <span class="assist-context__tick" data-source="system"
+               data-tone="muted" style="--share: 12"></span>
+         ...
+       </div>
+     </div>
+   </section>
+
+   Sizing is data, not style: --share is a relative weight (tokens or any
+   non-negative number) and --total is a percentage of the chart height.
+   Colours come from data-tone, which maps a small semantic set onto the
+   existing tokens; an application that needs more distinctions sets
+   --assist-tone inline from its own token mix instead of inventing a palette
+   here. The source rows are matched to their segment and ticks by data-source;
+   WebUIContextMeter (js/context-meter.js) adds the cross-highlighting, while
+   hovering the bar or the chart already dims the other pieces on its own. */
+
+.assist-context {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-inline-size: 0;
+  padding: var(--space-3);
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  font-size: 0.8rem;
+}
+
+.assist-context__head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  align-items: baseline;
+}
+
+.assist-context__title {
+  margin: 0;
+  font-size: 0.85rem;
+}
+
+.assist-context__total,
+.assist-context__cache {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.assist-context__cache {
+  margin-inline-start: auto;
+}
+
+/* ---- tones ---------------------------------------------------------------
+   One semantic set, each entry a token. [data-tone] sets --assist-tone on the
+   element; children (the swatch) inherit it. */
+.assist-context [data-tone="accent"] {
+  --assist-tone: var(--accent);
+}
+
+.assist-context [data-tone="ok"] {
+  --assist-tone: var(--ok);
+}
+
+.assist-context [data-tone="warn"] {
+  --assist-tone: var(--warn);
+}
+
+.assist-context [data-tone="danger"] {
+  --assist-tone: var(--danger);
+}
+
+.assist-context [data-tone="muted"] {
+  --assist-tone: var(--muted);
+}
+
+.assist-context [data-tone="text"] {
+  --assist-tone: var(--text);
+}
+
+/* ---- stacked bar --------------------------------------------------------- */
+.assist-context__bar {
+  display: flex;
+  overflow: hidden;
+  block-size: 0.5rem;
+  border-radius: var(--radius-pill);
+  background: var(--border);
+}
+
+.assist-context__segment {
+  flex-grow: var(--share, 1);
+  flex-shrink: 1;
+  flex-basis: 0;
+  min-inline-size: 2px;
+  background: var(--assist-tone, var(--muted));
+}
+
+/* ---- source legend ------------------------------------------------------- */
+.assist-context__sources {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.assist-context__source {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  padding: 2px var(--space-2);
+  border-radius: var(--radius-control);
+}
+
+.assist-context__source:hover,
+.assist-context__source:focus-visible,
+.assist-context__source.is-active {
+  background: var(--bg);
+}
+
+.assist-context__source:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+.assist-context__swatch {
+  inline-size: 0.6rem;
+  block-size: 0.6rem;
+  border-radius: 2px;
+  background: var(--assist-tone, var(--muted));
+}
+
+.assist-context__name {
+  flex: 1;
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.assist-context__tokens,
+.assist-context__percent {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.assist-context__percent {
+  min-inline-size: 4ch;
+  text-align: end;
+}
+
+/* ---- per-turn chart ------------------------------------------------------ */
+.assist-context__chart {
+  display: flex;
+  gap: 2px;
+  align-items: flex-end;
+  block-size: 3.5rem;
+  padding-block-start: var(--space-1);
+  border-block-end: var(--border-width) solid var(--border);
+}
+
+.assist-context__turn {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  justify-content: flex-end;
+  block-size: var(--total, 100%);
+  min-inline-size: 2px;
+}
+
+.assist-context__tick {
+  flex-grow: var(--share, 1);
+  flex-shrink: 1;
+  flex-basis: 0;
+  min-block-size: 1px;
+  background: var(--assist-tone, var(--muted));
+}
+
+/* ---- highlight -----------------------------------------------------------
+   Local highlight needs no script: hovering one piece of the bar or the chart
+   keeps it at full strength and dims its siblings. The script extends the
+   same idea across the three views by matching data-source. */
+.assist-context__bar:hover .assist-context__segment,
+.assist-context__chart:hover .assist-context__tick {
+  opacity: 0.45;
+}
+
+.assist-context__bar .assist-context__segment:hover,
+.assist-context__chart .assist-context__tick:hover {
+  opacity: 1;
+}
+
+.assist-context [data-source] {
+  transition: opacity 120ms ease, background-color 120ms ease;
+}
+
+.assist-context [data-source].is-dimmed {
+  opacity: 0.3;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .assist-context [data-source] {
+    transition: none;
+  }
+}
+
+/* ---- css/50-patterns/assist-thread.css ---- */
+/* src/rhosocial/webui/static/css/50-patterns/assist-thread.css
+   A copilot transcript. One <li class="assist-message"> per message, the role
+   as a modifier (user, assistant, tool, summary), and one .assist-part per
+   typed part: text, reasoning (a native details, collapsed), tool_call,
+   tool_result, change, summary and step. The markup mirrors the serializable
+   reply contract; this file only styles it.
+
+   <ol class="assist-thread" role="log" aria-live="polite">
+     <li class="assist-message assist-message--assistant">
+       <p class="assist-message__meta">...</p>
+       <div class="assist-message__parts">
+         <div class="assist-part assist-part--text" data-part="text">
+           <div class="assist-part__body">...</div>
+         </div>
+         <details class="assist-part assist-part--reasoning" data-part="reasoning">
+           <summary class="assist-part__summary">Reasoning</summary>
+           <div class="assist-part__body">...</div>
+         </details>
+         <details class="assist-part assist-tool" data-part="tool_call" data-state="running">...</details>
+         <div class="assist-part assist-part--tool-result" data-part="tool_result">
+           <pre class="assist-part__output">...</pre>
+         </div>
+         <div class="assist-part assist-change" data-part="change">...</div>
+         <div class="assist-part assist-part--summary" data-part="summary">...</div>
+         <div class="assist-part assist-part--step" data-part="step">
+           <span class="assist-part__label">Step</span>
+         </div>
+       </div>
+     </li>
+   </ol>
+
+   Model output is untrusted: the application renders sanitized Markdown into
+   .assist-part__body and never raw HTML. The thread's role="log" and
+   aria-live are the application's, as is every label. */
+
+.assist-thread {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.assist-message {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  max-inline-size: 100%;
+  min-inline-size: 0;
+}
+
+.assist-message--assistant,
+.assist-message--tool,
+.assist-message--summary {
+  align-items: flex-start;
+}
+
+.assist-message--user {
+  align-items: flex-end;
+}
+
+.assist-message__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  align-items: center;
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.7rem;
+}
+
+.assist-message__meta:empty {
+  display: none;
+}
+
+.assist-message__parts {
+  inline-size: 100%;
+  min-inline-size: 0;
+}
+
+.assist-message--tool .assist-message__parts {
+  color: var(--muted);
+}
+
+.assist-message--summary .assist-message__parts {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* ---- parts ---------------------------------------------------------------
+   One spacing rule for every part, so specialized blocks (assist-tool,
+   assist-change) compose with the thread by adding their own class next to
+   .assist-part instead of duplicating margins. */
+.assist-part {
+  margin-block: var(--space-2);
+  min-inline-size: 0;
+}
+
+.assist-part:first-child {
+  margin-block-start: 0;
+}
+
+.assist-part:last-child {
+  margin-block-end: 0;
+}
+
+.assist-part__body {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.assist-part--text .assist-part__body {
+  line-height: 1.55;
+}
+
+/* The prompt is the only tinted surface: the reader's own words read apart
+   from the answer without becoming a heavy bubble. */
+.assist-message--user .assist-part--text .assist-part__body {
+  inline-size: fit-content;
+  max-inline-size: min(85%, 44rem);
+  margin-inline-start: auto;
+  padding: var(--space-2) var(--space-3);
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+}
+
+@media (max-width: 40rem) {
+  .assist-message--user .assist-part--text .assist-part__body {
+    max-inline-size: 100%;
+  }
+}
+
+/* Reasoning is the model's thinking: secondary, collapsed by default through
+   the native details, and never the only place a conclusion lives. */
+.assist-part--reasoning {
+  padding-inline-start: var(--space-3);
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.assist-part--reasoning > .assist-part__summary {
+  color: var(--muted);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.assist-part--reasoning > .assist-part__summary::marker {
+  color: var(--muted);
+}
+
+.assist-part--reasoning[open] > .assist-part__summary {
+  margin-block-end: var(--space-1);
+}
+
+/* A summary part is compressed older turns: a quiet inset note, not a reply. */
+.assist-part--summary {
+  padding-inline-start: var(--space-3);
+  border-inline-start: var(--border-width) dashed var(--border);
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.assist-part--summary .assist-part__label {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* A step part is a boundary between model and tool round trips: a labelled
+   rule, derived by the application and never stored as prose. */
+.assist-part--step {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  color: var(--muted);
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.assist-part--step::before,
+.assist-part--step::after {
+  content: "";
+  flex: 1;
+  block-size: var(--border-width);
+  background: var(--border);
+}
+
+/* Tool output is hostile data: plain monospace text, bounded in height, never
+   interpreted as markup. The full text stays reachable by scrolling. */
+.assist-part--tool-result {
+  padding-inline-start: var(--space-3);
+}
+
+.assist-part--tool-result[data-state="error"] .assist-part__output {
+  color: var(--danger);
+}
+
+.assist-part--tool-result[data-state="refused"] .assist-part__output {
+  color: var(--warn);
+}
+
+.assist-part__output {
+  max-block-size: var(--tool-output-max, 12rem);
+  margin: 0;
+  overflow: auto;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+/* ---- css/50-patterns/assist-tool.css ---- */
+/* src/rhosocial/webui/static/css/50-patterns/assist-tool.css
+   One tool call of a copilot turn: a collapsed row with the title, an optional
+   one-line argument hint and the state badge, expanding to the full command
+   preview and the result. The state is the typed ToolState of the contract
+   (pending, running, completed, error, refused) and is always carried by the
+   badge text, never by colour alone.
+
+   <details class="assist-part assist-tool" data-part="tool_call" data-state="running">
+     <summary class="assist-tool__summary">
+       <span class="assist-tool__icon" aria-hidden="true"></span>
+       <span class="assist-tool__title">Read blocks</span>
+       <span class="assist-tool__hint">b1, b2</span>
+       <span class="assist-tool__state">Running</span>
+     </summary>
+     <div class="assist-tool__body">
+       <code class="assist-tool__preview">read_blocks --ids b1 b2</code>
+       <pre class="assist-tool__output">...</pre>
+       <div class="assist-tool__actions">...</div>
+     </div>
+   </details>
+
+   The summary collapses by default (no open attribute). While a call runs the
+   application sets aria-busy="true" on the details; the badge text is its own
+   label. The preview is one line of monospace text that scrolls horizontally
+   instead of wrapping, so a long command never widens the transcript. */
+
+.assist-tool {
+  overflow: hidden;
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+}
+
+.assist-tool[data-state="pending"] {
+  border-style: dashed;
+}
+
+.assist-tool[data-state="running"] {
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
+}
+
+.assist-tool[data-state="error"] {
+  border-color: color-mix(in srgb, var(--danger) 45%, var(--border));
+}
+
+.assist-tool[data-state="refused"] {
+  border-color: color-mix(in srgb, var(--warn) 45%, var(--border));
+}
+
+.assist-tool__summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-2);
+  align-items: center;
+  padding: var(--space-2) var(--space-3);
+  list-style: none;
+  cursor: pointer;
+}
+
+.assist-tool__summary::-webkit-details-marker {
+  display: none;
+}
+
+.assist-tool__summary::after {
+  content: "▾";
+  color: var(--muted);
+  font-size: 0.7rem;
+  transition: transform 120ms ease;
+}
+
+.assist-tool[open] > .assist-tool__summary::after {
+  transform: rotate(180deg);
+}
+
+.assist-tool__icon {
+  inline-size: 0.5rem;
+  block-size: 0.5rem;
+  border-radius: var(--radius-pill);
+  background: var(--muted);
+}
+
+.assist-tool__title {
+  min-inline-size: 0;
+  overflow: hidden;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.assist-tool__hint {
+  flex: 1;
+  min-inline-size: 4rem;
+  overflow: hidden;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.assist-tool__state {
+  margin-inline-start: auto;
+  padding: 0.05rem 0.5rem;
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius-badge);
+  color: var(--muted);
+  font-size: 0.7rem;
+  white-space: nowrap;
+}
+
+.assist-tool[data-state="pending"] .assist-tool__icon {
+  background: var(--muted);
+}
+
+.assist-tool[data-state="running"] .assist-tool__icon {
+  background: var(--accent);
+  animation: webui-assist-tool-pulse 1.2s ease-in-out infinite;
+}
+
+.assist-tool[data-state="running"] .assist-tool__state {
+  border-color: color-mix(in srgb, var(--accent) 40%, transparent);
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+  color: var(--accent);
+}
+
+.assist-tool[data-state="completed"] .assist-tool__icon {
+  background: var(--ok);
+}
+
+.assist-tool[data-state="completed"] .assist-tool__state {
+  border-color: color-mix(in srgb, var(--ok) 40%, transparent);
+  background: color-mix(in srgb, var(--ok) 10%, transparent);
+  color: var(--ok);
+}
+
+.assist-tool[data-state="error"] .assist-tool__icon {
+  background: var(--danger);
+}
+
+.assist-tool[data-state="error"] .assist-tool__state {
+  border-color: color-mix(in srgb, var(--danger) 40%, transparent);
+  background: color-mix(in srgb, var(--danger) 10%, transparent);
+  color: var(--danger);
+}
+
+.assist-tool[data-state="refused"] .assist-tool__icon {
+  background: var(--warn);
+}
+
+.assist-tool[data-state="refused"] .assist-tool__state {
+  border-color: color-mix(in srgb, var(--warn) 40%, transparent);
+  background: color-mix(in srgb, var(--warn) 10%, transparent);
+  color: var(--warn);
+}
+
+.assist-tool__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: 0 var(--space-3) var(--space-3);
+}
+
+/* One line, monospace, horizontally scrollable: the command or the serialized
+   arguments, never wrapped and never rendered as markup. */
+.assist-tool__preview {
+  display: block;
+  max-inline-size: 100%;
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-control);
+  background: var(--bg);
+  color: var(--muted);
+  direction: ltr;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  line-height: 1.4;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  unicode-bidi: isolate;
+  white-space: pre;
+}
+
+.assist-tool__output {
+  max-block-size: var(--tool-output-max, 12rem);
+  margin: 0;
+  overflow: auto;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.assist-tool__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+@keyframes webui-assist-tool-pulse {
+  50% { opacity: 0.35; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .assist-tool__summary::after {
+    transition: none;
+  }
+
+  .assist-tool[data-state="running"] .assist-tool__icon {
+    animation: none;
+  }
 }
 
 /* ---- css/50-patterns/chat-parts.css ---- */

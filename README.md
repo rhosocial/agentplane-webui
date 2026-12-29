@@ -121,6 +121,18 @@ running/ok/error status and a result preview), `WebUIMessageMetrics`
 (candidate replies that fill the composer without sending) are separate
 components.
 
+A copilot transcript is a set of display pieces rather than one monolith:
+`assist-thread` (role-typed messages and typed parts -- text, a collapsible
+reasoning block, tool calls, tool results, changes, summaries and step
+dividers), `assist-tool` (a state-badged tool call that stays collapsed, with
+a single-line monospace preview that scrolls instead of wrapping),
+`assist-change` (a label, added/removed counts and an optional
+caller-supplied link), `assist-context` (a stacked context bar, the source
+legend and a per-turn chart; `WebUIContextMeter` adds cross-highlighting as
+progressive enhancement) and `assist-caption` (a fixed-height caption window
+driven by `WebUICaption`). They hold no state and make no requests: an
+application projects its typed data onto their data attributes.
+
 `WebUIElicitation` renders MCP form and URL elicitations. A URL elicitation
 shows only the URL and a label; its content is never read. A sealed run does
 not render it inside its loop: `WebUIPendingElicitation` is the typed state

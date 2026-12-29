@@ -1,0 +1,75 @@
+/* src/rhosocial/webui/static/css/40-composites/assist-caption.css
+   A caption window: a fixed-height scroll box of lines where exactly one line
+   is current. The height is the component's contract, so a long transcript
+   never pushes the page around; the current line is emphasized by weight,
+   colour and a tint, never by colour alone.
+
+   <div class="assist-caption" data-caption-window style="--caption-height: 8rem">
+     <ol class="assist-caption__lines">
+       <li class="assist-caption__line" data-caption-line>...</li>
+       <li class="assist-caption__line" data-caption-line aria-current="true">...</li>
+       <li class="assist-caption__line" data-caption-line>...</li>
+     </ol>
+   </div>
+
+   Without script every line is readable by scrolling; WebUICaption
+   (js/caption.js) only marks the current line and scrolls it into view. The
+   line text is the application's, and smooth scrolling follows scroll-behavior,
+   so prefers-reduced-motion is handled here rather than in the script. */
+
+.assist-caption {
+  block-size: var(--caption-height, 8rem);
+  padding: var(--space-2);
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  overflow-y: auto;
+  overscroll-behavior-block: contain;
+  scroll-behavior: smooth;
+  scroll-snap-type: y proximity;
+  scrollbar-width: thin;
+}
+
+.assist-caption__lines {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.assist-caption__line {
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-control);
+  color: var(--muted);
+  font-size: 0.85rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+  scroll-snap-align: start;
+  transition: color 120ms ease, background-color 120ms ease;
+}
+
+.assist-caption__line[aria-current="true"] {
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+  color: var(--text);
+  font-weight: 600;
+}
+
+.assist-caption__line[data-state="interim"] {
+  font-style: italic;
+}
+
+.assist-caption__line[hidden] {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .assist-caption {
+    scroll-behavior: auto;
+  }
+
+  .assist-caption__line {
+    transition: none;
+  }
+}

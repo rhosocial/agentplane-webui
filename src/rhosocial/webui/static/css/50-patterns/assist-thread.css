@@ -1,0 +1,216 @@
+/* src/rhosocial/webui/static/css/50-patterns/assist-thread.css
+   A copilot transcript. One <li class="assist-message"> per message, the role
+   as a modifier (user, assistant, tool, summary), and one .assist-part per
+   typed part: text, reasoning (a native details, collapsed), tool_call,
+   tool_result, change, summary and step. The markup mirrors the serializable
+   reply contract; this file only styles it.
+
+   <ol class="assist-thread" role="log" aria-live="polite">
+     <li class="assist-message assist-message--assistant">
+       <p class="assist-message__meta">...</p>
+       <div class="assist-message__parts">
+         <div class="assist-part assist-part--text" data-part="text">
+           <div class="assist-part__body">...</div>
+         </div>
+         <details class="assist-part assist-part--reasoning" data-part="reasoning">
+           <summary class="assist-part__summary">Reasoning</summary>
+           <div class="assist-part__body">...</div>
+         </details>
+         <details class="assist-part assist-tool" data-part="tool_call" data-state="running">...</details>
+         <div class="assist-part assist-part--tool-result" data-part="tool_result">
+           <pre class="assist-part__output">...</pre>
+         </div>
+         <div class="assist-part assist-change" data-part="change">...</div>
+         <div class="assist-part assist-part--summary" data-part="summary">...</div>
+         <div class="assist-part assist-part--step" data-part="step">
+           <span class="assist-part__label">Step</span>
+         </div>
+       </div>
+     </li>
+   </ol>
+
+   Model output is untrusted: the application renders sanitized Markdown into
+   .assist-part__body and never raw HTML. The thread's role="log" and
+   aria-live are the application's, as is every label. */
+
+.assist-thread {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.assist-message {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  max-inline-size: 100%;
+  min-inline-size: 0;
+}
+
+.assist-message--assistant,
+.assist-message--tool,
+.assist-message--summary {
+  align-items: flex-start;
+}
+
+.assist-message--user {
+  align-items: flex-end;
+}
+
+.assist-message__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  align-items: center;
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.7rem;
+}
+
+.assist-message__meta:empty {
+  display: none;
+}
+
+.assist-message__parts {
+  inline-size: 100%;
+  min-inline-size: 0;
+}
+
+.assist-message--tool .assist-message__parts {
+  color: var(--muted);
+}
+
+.assist-message--summary .assist-message__parts {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* ---- parts ---------------------------------------------------------------
+   One spacing rule for every part, so specialized blocks (assist-tool,
+   assist-change) compose with the thread by adding their own class next to
+   .assist-part instead of duplicating margins. */
+.assist-part {
+  margin-block: var(--space-2);
+  min-inline-size: 0;
+}
+
+.assist-part:first-child {
+  margin-block-start: 0;
+}
+
+.assist-part:last-child {
+  margin-block-end: 0;
+}
+
+.assist-part__body {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.assist-part--text .assist-part__body {
+  line-height: 1.55;
+}
+
+/* The prompt is the only tinted surface: the reader's own words read apart
+   from the answer without becoming a heavy bubble. */
+.assist-message--user .assist-part--text .assist-part__body {
+  inline-size: fit-content;
+  max-inline-size: min(85%, 44rem);
+  margin-inline-start: auto;
+  padding: var(--space-2) var(--space-3);
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+}
+
+@media (max-width: 40rem) {
+  .assist-message--user .assist-part--text .assist-part__body {
+    max-inline-size: 100%;
+  }
+}
+
+/* Reasoning is the model's thinking: secondary, collapsed by default through
+   the native details, and never the only place a conclusion lives. */
+.assist-part--reasoning {
+  padding-inline-start: var(--space-3);
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.assist-part--reasoning > .assist-part__summary {
+  color: var(--muted);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.assist-part--reasoning > .assist-part__summary::marker {
+  color: var(--muted);
+}
+
+.assist-part--reasoning[open] > .assist-part__summary {
+  margin-block-end: var(--space-1);
+}
+
+/* A summary part is compressed older turns: a quiet inset note, not a reply. */
+.assist-part--summary {
+  padding-inline-start: var(--space-3);
+  border-inline-start: var(--border-width) dashed var(--border);
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.assist-part--summary .assist-part__label {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* A step part is a boundary between model and tool round trips: a labelled
+   rule, derived by the application and never stored as prose. */
+.assist-part--step {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  color: var(--muted);
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.assist-part--step::before,
+.assist-part--step::after {
+  content: "";
+  flex: 1;
+  block-size: var(--border-width);
+  background: var(--border);
+}
+
+/* Tool output is hostile data: plain monospace text, bounded in height, never
+   interpreted as markup. The full text stays reachable by scrolling. */
+.assist-part--tool-result {
+  padding-inline-start: var(--space-3);
+}
+
+.assist-part--tool-result[data-state="error"] .assist-part__output {
+  color: var(--danger);
+}
+
+.assist-part--tool-result[data-state="refused"] .assist-part__output {
+  color: var(--warn);
+}
+
+.assist-part__output {
+  max-block-size: var(--tool-output-max, 12rem);
+  margin: 0;
+  overflow: auto;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}

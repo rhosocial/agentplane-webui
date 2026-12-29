@@ -1,0 +1,211 @@
+/* src/rhosocial/webui/static/css/50-patterns/assist-tool.css
+   One tool call of a copilot turn: a collapsed row with the title, an optional
+   one-line argument hint and the state badge, expanding to the full command
+   preview and the result. The state is the typed ToolState of the contract
+   (pending, running, completed, error, refused) and is always carried by the
+   badge text, never by colour alone.
+
+   <details class="assist-part assist-tool" data-part="tool_call" data-state="running">
+     <summary class="assist-tool__summary">
+       <span class="assist-tool__icon" aria-hidden="true"></span>
+       <span class="assist-tool__title">Read blocks</span>
+       <span class="assist-tool__hint">b1, b2</span>
+       <span class="assist-tool__state">Running</span>
+     </summary>
+     <div class="assist-tool__body">
+       <code class="assist-tool__preview">read_blocks --ids b1 b2</code>
+       <pre class="assist-tool__output">...</pre>
+       <div class="assist-tool__actions">...</div>
+     </div>
+   </details>
+
+   The summary collapses by default (no open attribute). While a call runs the
+   application sets aria-busy="true" on the details; the badge text is its own
+   label. The preview is one line of monospace text that scrolls horizontally
+   instead of wrapping, so a long command never widens the transcript. */
+
+.assist-tool {
+  overflow: hidden;
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+}
+
+.assist-tool[data-state="pending"] {
+  border-style: dashed;
+}
+
+.assist-tool[data-state="running"] {
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
+}
+
+.assist-tool[data-state="error"] {
+  border-color: color-mix(in srgb, var(--danger) 45%, var(--border));
+}
+
+.assist-tool[data-state="refused"] {
+  border-color: color-mix(in srgb, var(--warn) 45%, var(--border));
+}
+
+.assist-tool__summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-2);
+  align-items: center;
+  padding: var(--space-2) var(--space-3);
+  list-style: none;
+  cursor: pointer;
+}
+
+.assist-tool__summary::-webkit-details-marker {
+  display: none;
+}
+
+.assist-tool__summary::after {
+  content: "▾";
+  color: var(--muted);
+  font-size: 0.7rem;
+  transition: transform 120ms ease;
+}
+
+.assist-tool[open] > .assist-tool__summary::after {
+  transform: rotate(180deg);
+}
+
+.assist-tool__icon {
+  inline-size: 0.5rem;
+  block-size: 0.5rem;
+  border-radius: var(--radius-pill);
+  background: var(--muted);
+}
+
+.assist-tool__title {
+  min-inline-size: 0;
+  overflow: hidden;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.assist-tool__hint {
+  flex: 1;
+  min-inline-size: 4rem;
+  overflow: hidden;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.assist-tool__state {
+  margin-inline-start: auto;
+  padding: 0.05rem 0.5rem;
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius-badge);
+  color: var(--muted);
+  font-size: 0.7rem;
+  white-space: nowrap;
+}
+
+.assist-tool[data-state="pending"] .assist-tool__icon {
+  background: var(--muted);
+}
+
+.assist-tool[data-state="running"] .assist-tool__icon {
+  background: var(--accent);
+  animation: webui-assist-tool-pulse 1.2s ease-in-out infinite;
+}
+
+.assist-tool[data-state="running"] .assist-tool__state {
+  border-color: color-mix(in srgb, var(--accent) 40%, transparent);
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+  color: var(--accent);
+}
+
+.assist-tool[data-state="completed"] .assist-tool__icon {
+  background: var(--ok);
+}
+
+.assist-tool[data-state="completed"] .assist-tool__state {
+  border-color: color-mix(in srgb, var(--ok) 40%, transparent);
+  background: color-mix(in srgb, var(--ok) 10%, transparent);
+  color: var(--ok);
+}
+
+.assist-tool[data-state="error"] .assist-tool__icon {
+  background: var(--danger);
+}
+
+.assist-tool[data-state="error"] .assist-tool__state {
+  border-color: color-mix(in srgb, var(--danger) 40%, transparent);
+  background: color-mix(in srgb, var(--danger) 10%, transparent);
+  color: var(--danger);
+}
+
+.assist-tool[data-state="refused"] .assist-tool__icon {
+  background: var(--warn);
+}
+
+.assist-tool[data-state="refused"] .assist-tool__state {
+  border-color: color-mix(in srgb, var(--warn) 40%, transparent);
+  background: color-mix(in srgb, var(--warn) 10%, transparent);
+  color: var(--warn);
+}
+
+.assist-tool__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: 0 var(--space-3) var(--space-3);
+}
+
+/* One line, monospace, horizontally scrollable: the command or the serialized
+   arguments, never wrapped and never rendered as markup. */
+.assist-tool__preview {
+  display: block;
+  max-inline-size: 100%;
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-control);
+  background: var(--bg);
+  color: var(--muted);
+  direction: ltr;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  line-height: 1.4;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  unicode-bidi: isolate;
+  white-space: pre;
+}
+
+.assist-tool__output {
+  max-block-size: var(--tool-output-max, 12rem);
+  margin: 0;
+  overflow: auto;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.assist-tool__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+@keyframes webui-assist-tool-pulse {
+  50% { opacity: 0.35; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .assist-tool__summary::after {
+    transition: none;
+  }
+
+  .assist-tool[data-state="running"] .assist-tool__icon {
+    animation: none;
+  }
+}

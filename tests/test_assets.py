@@ -4,6 +4,7 @@
 
 from __future__ import annotations
 
+import re
 from pathlib import Path
 
 import pytest
@@ -105,6 +106,8 @@ def test_i18n_module_ships_and_is_framework_free() -> None:
 def test_javascript_modules_are_framework_free() -> None:
     names = [path.name for path in WebUIAssets.javascript_modules()]
     for expected in (
+        "caption.js",
+        "context-meter.js",
         "copy.js",
         "dialog.js",
         "disclosure.js",
@@ -126,3 +129,24 @@ def test_javascript_modules_are_framework_free() -> None:
             if line.startswith("import "):
                 assert 'from "./' in line, (path.name, line)
         assert "\r\n" not in text
+
+
+def test_assist_components_ship_in_their_layers() -> None:
+    component = WebUIAssets.component_css_directory()
+    located = {path.name: path.parent.name for path in component.rglob("*.css")}
+    expected = {
+        "assist-caption.css": "40-composites",
+        "assist-change.css": "40-composites",
+        "assist-context.css": "50-patterns",
+        "assist-thread.css": "50-patterns",
+        "assist-tool.css": "50-patterns",
+    }
+    for name, layer in expected.items():
+        assert located.get(name) == layer, name
+
+
+def test_component_css_uses_tokens_not_literal_colours() -> None:
+    for path in WebUIAssets.component_css_directory().rglob("*.css"):
+        text = path.read_text(encoding="utf-8")
+        assert not re.search(r"#[0-9a-fA-F]{3,8}\b", text), path
+        assert not re.search(r"\b(?:rgb|rgba|hsl|hsla)\(", text), path

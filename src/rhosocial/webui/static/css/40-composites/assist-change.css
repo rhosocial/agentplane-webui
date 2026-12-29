@@ -1,0 +1,53 @@
+/* src/rhosocial/webui/static/css/40-composites/assist-change.css
+   A change card: what changed, how much, and an optional way to open the diff.
+   The card references a diff the application already renders; it never embeds
+   one. The link target is the caller's (a suggestion review, a version pair),
+   so the component only positions it.
+
+   <div class="assist-part assist-change" data-part="change">
+     <span class="assist-change__label">src/rhosocial/webui/registries.py</span>
+     <span class="assist-change__stat assist-change__stat--added">+12</span>
+     <span class="assist-change__stat assist-change__stat--removed">-3</span>
+     <a class="assist-change__action" href="...">Open</a>
+   </div>
+
+   The action is optional and may be an <a> or a <button>; the counts are plain
+   text the application localizes, and the label is a file path or block number
+   supplied by the server. */
+
+.assist-change {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-2);
+  align-items: center;
+  padding: var(--space-1) var(--space-2);
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  font-size: 0.8rem;
+}
+
+.assist-change__label {
+  min-inline-size: 0;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.assist-change__stat {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.assist-change__stat--added {
+  color: var(--ok);
+}
+
+.assist-change__stat--removed {
+  color: var(--danger);
+}
+
+.assist-change__action {
+  margin-inline-start: auto;
+  font-size: 0.75rem;
+}
