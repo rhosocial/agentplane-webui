@@ -137,7 +137,7 @@ export class BoardView {
   }
 
   onStoreEvent(event, detail) {
-    if (event === "topic" || event === "org") {
+    if (event === "topic" || event === "org" || event === "artifact") {
       this.resetEphemeral();
     }
     if (event === "focus" && detail && detail.taskId !== undefined) {
@@ -225,20 +225,12 @@ export class BoardView {
     if (!elements.boardGroups) return;
     const scope = this.store.scope;
     const visible = this.store.scopedTasks(topic, scope);
-    const counts = this.store.counts(topic, scope);
-    if (elements.boardTitle) elements.boardTitle.textContent = topicTitle(topic, this.i18n);
-    if (elements.boardMeta) {
-      elements.boardMeta.textContent =
-        scope === "all"
-          ? this.t("board.board.meta", { count: counts.total, done: counts.done })
-          : this.t("board.board.metaScoped", {
-              count: counts.total,
-              done: counts.done,
-              scope: this.t(`board.scope.${scope}`),
-            });
-    }
     if (elements.selectHint) {
-      elements.selectHint.hidden = this.mode !== "b" || this.store.selectedTaskId === null;
+      const boardActive =
+        this.mode === "b" &&
+        this.store.activeArtifact &&
+        this.store.activeArtifact.type === "board";
+      elements.selectHint.hidden = !boardActive || this.store.selectedTaskId === null;
     }
     const empty = visible.length === 0;
     elements.boardGroups.hidden = empty;

@@ -49,46 +49,20 @@
     </label>
 
     <div class="board-rail__actions">
-      <button class="button button--primary button--block" id="new-topic" type="button" data-i18n="board.newTopic"></button>
+      <button class="button button--primary button--block" id="new-artifact" type="button" data-i18n="board.newArtifact"></button>
       <button class="search-trigger" id="topic-search-trigger" type="button"
               aria-haspopup="dialog" aria-controls="topic-search-dialog"
               aria-keyshortcuts="Control+K Meta+K"
-              data-i18n-aria-label="board.search.label">
+              data-i18n-aria-label="board.search.artifacts.label">
         <span class="search-trigger__glyph" aria-hidden="true">🔍</span>
-        <span class="search-trigger__label" data-i18n="board.search.label"></span>
+        <span class="search-trigger__label" data-i18n="board.search.artifacts.label"></span>
         <span class="search-trigger__keys" data-shortcut="Mod+K" aria-hidden="true" dir="ltr"></span>
       </button>
     </div>
 
-    <nav class="board-scope" aria-labelledby="scope-title">
-      <h3 class="board-rail__heading" id="scope-title" data-i18n="board.scope.label"></h3>
-      <button class="scope-button" type="button" data-scope="all" aria-pressed="true">
-        <span class="scope-button__icon" aria-hidden="true">◈</span>
-        <span class="scope-button__label" data-i18n="board.scope.all"></span>
-        <span class="scope-button__count">0</span>
-      </button>
-      <button class="scope-button" type="button" data-scope="mine" aria-pressed="false">
-        <span class="scope-button__icon" aria-hidden="true">◉</span>
-        <span class="scope-button__label" data-i18n="board.scope.mine"></span>
-        <span class="scope-button__count">0</span>
-      </button>
-      <button class="scope-button" type="button" data-scope="inbox" aria-pressed="false">
-        <span class="scope-button__icon" aria-hidden="true">◫</span>
-        <span class="scope-button__label" data-i18n="board.scope.inbox"></span>
-        <span class="scope-button__count">0</span>
-      </button>
-    </nav>
-
-    <div class="board-topics" aria-labelledby="topics-title">
-      <h3 class="sr-only" id="topics-title" data-i18n="board.topics.label"></h3>
-      <section class="board-topic-section" id="pinned-section" aria-labelledby="pinned-title">
-        <h4 class="board-rail__heading" id="pinned-title" data-i18n="board.pinned"></h4>
-        <ul class="topic-list" id="topic-list-pinned"></ul>
-      </section>
-      <section class="board-topic-section" id="recent-section" aria-labelledby="recent-title">
-        <h4 class="board-rail__heading" id="recent-title" data-i18n="board.topics"></h4>
-        <ul class="topic-list" id="topic-list-recent"></ul>
-      </section>
+    <div class="board-topics board-artifacts" aria-labelledby="artifacts-title">
+      <h3 class="board-rail__heading" id="artifacts-title" data-i18n="board.artifacts.heading"></h3>
+      <div class="artifact-tree" id="artifact-tree"></div>
     </div>
 
     <footer class="board-rail__foot" data-i18n-aria-label="board.rail.tools" role="group">
@@ -180,36 +154,44 @@
       <section class="board-panel" id="board-panel" aria-labelledby="board-title">
         <header class="board-panel__head">
           <div class="board-panel__titles">
-            <p class="board-panel__eyebrow" data-i18n="board.board.eyebrow"></p>
+            <p class="board-panel__eyebrow" id="board-eyebrow" data-i18n="board.artifact.eyebrow.default"></p>
             <h2 id="board-title"></h2>
             <p class="board-panel__meta" id="board-meta"></p>
           </div>
           <div class="board-panel__actions">
+            <button class="button button--sm button--ghost" id="delete-artifact" type="button"
+                    data-i18n="board.artifact.delete"></button>
             <button class="button button--sm button--primary" id="add-task-toggle" type="button"
                     aria-expanded="false" aria-controls="add-task-form"
                     data-i18n="board.board.addTask"></button>
           </div>
         </header>
-        <form class="board-add" id="add-task-form" hidden>
-          <label class="sr-only" for="add-task-input" data-i18n="board.board.add.label"></label>
-          <input class="input" id="add-task-input" type="text" autocomplete="off"
-                 data-i18n-placeholder="board.board.add.placeholder">
-          <button class="button button--sm button--primary" type="submit"
-                  data-i18n="board.board.add.submit"></button>
-          <button class="button button--sm button--ghost" type="button" id="add-task-cancel"
-                  data-i18n="board.board.add.cancel"></button>
-        </form>
-        <p class="board-select-hint" id="board-select-hint" data-i18n="board.board.selectHint" hidden></p>
-        <div class="board-groups" id="board-groups" role="region" aria-labelledby="board-title"></div>
-        <p class="board-panel__empty" id="board-empty" hidden data-i18n="board.board.empty"></p>
+        <div class="artifact-workspace" id="board-workspace">
+          <form class="board-add" id="add-task-form" hidden>
+            <label class="sr-only" for="add-task-input" data-i18n="board.board.add.label"></label>
+            <input class="input" id="add-task-input" type="text" autocomplete="off"
+                   data-i18n-placeholder="board.board.add.placeholder">
+            <button class="button button--sm button--primary" type="submit"
+                    data-i18n="board.board.add.submit"></button>
+            <button class="button button--sm button--ghost" type="button" id="add-task-cancel"
+                    data-i18n="board.board.add.cancel"></button>
+          </form>
+          <p class="board-select-hint" id="board-select-hint" data-i18n="board.board.selectHint" hidden></p>
+          <div class="board-groups" id="board-groups" role="region" aria-labelledby="board-title"></div>
+          <p class="board-panel__empty" id="board-empty" hidden data-i18n="board.board.empty"></p>
+        </div>
+        <div class="artifact-workspace artifact-surface" id="artifact-surface" hidden></div>
       </section>
 
       <div class="chat-resizer board-resizer" id="board-resizer"
            data-i18n-aria-label="board.resizer.label"></div>
 
       <section class="chat-panel board-chat" id="chat-panel" aria-labelledby="conversation-title">
-        <header class="chat-panel__head">
-          <h1 id="conversation-title"></h1>
+        <header class="chat-panel__head board-chat__head">
+          <div class="board-chat__titles">
+            <h1 id="conversation-title"></h1>
+            <p class="board-chat__context" id="chat-context"></p>
+          </div>
           <div class="chat-panel__tools">
             <span class="badge" id="run-status" role="status"></span>
           </div>
@@ -238,8 +220,8 @@
                       data-i18n-aria-label="chat.composer.send" data-i18n-title="chat.composer.send">↑</button>
             </div>
           </div>
-          <p class="composer__hint" data-i18n="chat.composer.disclaimer"></p>
         </form>
+        <p class="composer__hint" data-i18n="chat.composer.disclaimer"></p>
       </section>
     </main>
   </div>
@@ -247,19 +229,19 @@
 
 <dialog class="dialog search-dialog" id="topic-search-dialog" role="dialog" aria-modal="true"
         aria-labelledby="topic-search-title">
-  <h2 class="sr-only" id="topic-search-title" data-i18n="board.search.label"></h2>
+  <h2 class="sr-only" id="topic-search-title" data-i18n="board.search.artifacts.label"></h2>
   <div class="search-dialog__field">
     <span class="search-dialog__glyph" aria-hidden="true">🔍</span>
     <input class="search-dialog__input" id="topic-search-input" type="text"
            role="combobox" aria-expanded="false" aria-controls="topic-search-list"
-           data-i18n-aria-label="board.search.label"
+           data-i18n-aria-label="board.search.artifacts.label"
            aria-autocomplete="list" aria-labelledby="topic-search-title"
            aria-describedby="topic-search-hints" autocomplete="off" spellcheck="false"
-           autofocus data-i18n-placeholder="board.search.placeholder">
+           autofocus data-i18n-placeholder="board.search.artifacts.placeholder">
   </div>
-  <p class="search-dialog__heading" data-i18n="board.search.heading"></p>
+  <p class="search-dialog__heading" data-i18n="board.search.artifacts.heading"></p>
   <ul class="search-dialog__list" id="topic-search-list" role="listbox"
-      data-i18n-aria-label="board.search.label"></ul>
+      data-i18n-aria-label="board.search.artifacts.label"></ul>
   <p class="search-dialog__empty" id="topic-search-empty" role="status" hidden></p>
   <footer class="search-dialog__hints" id="topic-search-hints">
     <span class="search-dialog__hint">

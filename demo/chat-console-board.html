@@ -208,8 +208,8 @@
                       data-i18n-aria-label="chat.composer.send" data-i18n-title="chat.composer.send">↑</button>
             </div>
           </div>
-          <p class="composer__hint" data-i18n="chat.composer.disclaimer"></p>
         </form>
+        <p class="composer__hint" data-i18n="chat.composer.disclaimer"></p>
       </section>
 
       <div class="chat-resizer board-resizer" id="board-resizer"
@@ -218,7 +218,7 @@
       <section class="board-panel" id="board-panel" aria-labelledby="board-title">
         <header class="board-panel__head">
           <div class="board-panel__titles">
-            <p class="board-panel__eyebrow" data-i18n="board.board.eyebrow"></p>
+            <p class="board-panel__eyebrow" id="board-eyebrow" data-i18n="board.surface.eyebrow"></p>
             <h2 id="board-title"></h2>
             <p class="board-panel__meta" id="board-meta"></p>
           </div>
@@ -228,18 +228,29 @@
                     data-i18n="board.board.addTask"></button>
           </div>
         </header>
-        <form class="board-add" id="add-task-form" hidden>
-          <label class="sr-only" for="add-task-input" data-i18n="board.board.add.label"></label>
-          <input class="input" id="add-task-input" type="text" autocomplete="off"
-                 data-i18n-placeholder="board.board.add.placeholder">
-          <button class="button button--sm button--primary" type="submit"
-                  data-i18n="board.board.add.submit"></button>
-          <button class="button button--sm button--ghost" type="button" id="add-task-cancel"
-                  data-i18n="board.board.add.cancel"></button>
-        </form>
-        <p class="board-select-hint" id="board-select-hint" data-i18n="board.board.selectHint" hidden></p>
-        <div class="board-groups" id="board-groups" role="region" aria-labelledby="board-title"></div>
-        <p class="board-panel__empty" id="board-empty" hidden data-i18n="board.board.empty"></p>
+        <div class="surface-tabs" id="surface-tabs" role="tablist"
+             data-i18n-aria-label="board.surface.tabs.label"></div>
+        <div class="surface-panel" id="surface-board" role="tabpanel"
+             aria-labelledby="surface-tab-board">
+          <form class="board-add" id="add-task-form" hidden>
+            <label class="sr-only" for="add-task-input" data-i18n="board.board.add.label"></label>
+            <input class="input" id="add-task-input" type="text" autocomplete="off"
+                   data-i18n-placeholder="board.board.add.placeholder">
+            <button class="button button--sm button--primary" type="submit"
+                    data-i18n="board.board.add.submit"></button>
+            <button class="button button--sm button--ghost" type="button" id="add-task-cancel"
+                    data-i18n="board.board.add.cancel"></button>
+          </form>
+          <p class="board-select-hint" id="board-select-hint" data-i18n="board.board.selectHint" hidden></p>
+          <div class="board-groups" id="board-groups" role="region" aria-labelledby="board-title"></div>
+          <p class="board-panel__empty" id="board-empty" hidden data-i18n="board.board.empty"></p>
+        </div>
+        <div class="surface-panel" id="surface-diff" role="tabpanel"
+             aria-labelledby="surface-tab-diff" hidden></div>
+        <div class="surface-panel" id="surface-chart" role="tabpanel"
+             aria-labelledby="surface-tab-chart" hidden></div>
+        <div class="surface-panel" id="surface-preview" role="tabpanel"
+             aria-labelledby="surface-tab-preview" hidden></div>
       </section>
     </main>
   </div>

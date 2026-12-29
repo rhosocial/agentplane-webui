@@ -15,6 +15,13 @@ import { enhanceSchemeToggle } from "../../scheme-toggle.js";
 import { BoardStore } from "./board-store.js";
 import { BoardChat } from "./board-chat.js";
 import { BoardView, taskTitle, topicTitle } from "./board-view.js";
+import {
+  ArtifactEditor,
+  ArtifactTree,
+  artifactTitle,
+  artifactType,
+} from "./board-artifacts.js";
+import { ContentSurfaces } from "./board-surfaces.js";
 
 class BoardDemo {
   static BOARD_LANGUAGES = ["en", "zh-CN"];
@@ -37,6 +44,9 @@ class BoardDemo {
     this.store = null;
     this.view = null;
     this.chat = null;
+    this.surfaces = null;
+    this.artifactTree = null;
+    this.artifactEditor = null;
     this.search = null;
     this.searchIndex = 0;
     this.searchEntries = [];
@@ -106,6 +116,9 @@ class BoardDemo {
     if (select) select.value = language;
     if (persist) window.localStorage.setItem("chatdemo-lang", language);
     if (this.view) this.view.refresh();
+    if (this.surfaces) this.surfaces.refresh();
+    if (this.artifactTree) this.artifactTree.refresh();
+    if (this.artifactEditor) this.artifactEditor.refresh();
     if (this.chat) this.chat.refresh();
     if (this.railToggle) this.updateRailToggle();
     if (this.search && this.search.isOpen) this.renderSearch();
@@ -185,8 +198,6 @@ class BoardDemo {
         topicsRecent: byId("topic-list-recent"),
         pinnedSection: byId("pinned-section"),
         recentSection: byId("recent-section"),
-        boardTitle: byId("board-title"),
-        boardMeta: byId("board-meta"),
         boardGroups: byId("board-groups"),
         boardEmpty: byId("board-empty"),
         selectHint: byId("board-select-hint"),
@@ -198,6 +209,47 @@ class BoardDemo {
         statusLive: this.statusLive,
       },
     });
+    if (this.mode === "a") {
+      this.surfaces = new ContentSurfaces({
+        store: this.store,
+        i18n: this.i18n,
+        elements: {
+          tabs: byId("surface-tabs"),
+          title: byId("board-title"),
+          meta: byId("board-meta"),
+          eyebrow: byId("board-eyebrow"),
+          addTaskToggle: byId("add-task-toggle"),
+          panels: {
+            board: byId("surface-board"),
+            diff: byId("surface-diff"),
+            chart: byId("surface-chart"),
+            preview: byId("surface-preview"),
+          },
+        },
+      });
+    } else {
+      this.artifactTree = new ArtifactTree({
+        store: this.store,
+        i18n: this.i18n,
+        live: this.statusLive,
+        elements: { root: byId("artifact-tree") },
+      });
+      this.artifactEditor = new ArtifactEditor({
+        store: this.store,
+        i18n: this.i18n,
+        live: this.statusLive,
+        elements: {
+          panel: byId("board-panel"),
+          eyebrow: byId("board-eyebrow"),
+          title: byId("board-title"),
+          meta: byId("board-meta"),
+          workspace: byId("board-workspace"),
+          surface: byId("artifact-surface"),
+          addTaskToggle: byId("add-task-toggle"),
+          deleteButton: byId("delete-artifact"),
+        },
+      });
+    }
     this.chat = new BoardChat({
       i18n: this.i18n,
       store: this.store,
@@ -205,6 +257,7 @@ class BoardDemo {
       live: this.statusLive,
       elements: {
         title: byId("conversation-title"),
+        context: byId("chat-context"),
         messages: byId("messages"),
         empty: byId("chat-empty"),
         status: byId("run-status"),
@@ -224,7 +277,7 @@ class BoardDemo {
     WebUIShortcut.enhanceAll();
     WebUITooltip.enhanceAll(document, { i18n: this.i18n });
     WebUIDialog.enhanceAll();
-    const shell = document.getElementById("board-shell");
+    const shell = document.querySelector(".board-shell");
     const resizer = document.getElementById("board-resizer");
     if (shell && resizer) {
       new WebUISplit({
@@ -289,14 +342,25 @@ class BoardDemo {
 
   bindNewTopic() {
     const button = document.getElementById("new-topic");
-    if (!button) return;
-    button.addEventListener("click", () => {
-      const topic = this.store.addTopic({ title: null });
+    if (button) {
+      button.addEventListener("click", () => {
+        const topic = this.store.addTopic({ title: null });
+        this.announce(
+          this.i18n.t("board.announce.topic", { topic: topicTitle(topic, this.i18n) })
+        );
+        const input = document.getElementById("add-task-input");
+        if (input) input.blur();
+      });
+    }
+    const artifactButton = document.getElementById("new-artifact");
+    if (!artifactButton) return;
+    artifactButton.addEventListener("click", () => {
+      const artifact = this.store.createArticle({ source: "board" });
       this.announce(
-        this.i18n.t("board.announce.topic", { topic: topicTitle(topic, this.i18n) })
+        this.i18n.t("board.announce.artifactCreated", {
+          artifact: artifactTitle(artifact, this.i18n),
+        })
       );
-      const input = document.getElementById("add-task-input");
-      if (input) input.blur();
     });
   }
 
@@ -345,6 +409,40 @@ class BoardDemo {
   searchCandidates() {
     const query = (this.searchInput ? this.searchInput.value : "").trim().toLowerCase();
     const entries = [];
+    if (this.mode === "b") {
+      this.store.artifacts.forEach((artifact) => {
+        const title = artifactTitle(artifact, this.i18n);
+        const typeLabel = this.i18n.t(artifactType(artifact).labelKey);
+        const haystack = `${title} ${typeLabel} ${artifact.status}`.toLowerCase();
+        if (!query || haystack.includes(query)) {
+          entries.push({
+            kind: "artifact",
+            id: artifact.id,
+            title,
+            meta: `${typeLabel} · v${artifact.version}`,
+            current: artifact.id === this.store.activeArtifactId,
+          });
+        }
+        if (!query || artifact.type !== "board") return;
+        const topic = this.store.topics.find((item) => item.id === artifact.topicId);
+        if (!topic) return;
+        topic.tasks.forEach((task) => {
+          const name = taskTitle(task, this.i18n);
+          if (!name.toLowerCase().includes(query) && !`#${task.id}`.includes(query)) return;
+          entries.push({
+            kind: "task",
+            id: String(task.id),
+            artifactId: artifact.id,
+            title: `#${task.id} ${name}`,
+            meta: title,
+            current:
+              artifact.id === this.store.activeArtifactId &&
+              task.id === this.store.selectedTaskId,
+          });
+        });
+      });
+      return entries;
+    }
     this.store.topics.forEach((topic) => {
       const title = topicTitle(topic, this.i18n);
       if (!query || title.toLowerCase().includes(query)) {
@@ -409,7 +507,9 @@ class BoardDemo {
     );
     if (this.searchEmpty) {
       this.searchEmpty.hidden = this.searchEntries.length > 0;
-      this.searchEmpty.textContent = this.i18n.t("board.search.empty");
+      this.searchEmpty.textContent = this.i18n.t(
+        this.mode === "b" ? "board.search.artifacts.empty" : "board.search.empty"
+      );
     }
     if (this.searchInput) {
       const active = this.searchList.querySelector('[aria-selected="true"]');
@@ -436,7 +536,15 @@ class BoardDemo {
       this.announce(
         this.i18n.t("board.announce.topic", { topic: topicTitle(this.store.activeTopic, this.i18n) })
       );
+    } else if (entry.kind === "artifact") {
+      this.store.setArtifact(entry.id);
+      this.announce(
+        this.i18n.t("board.announce.artifact", {
+          artifact: artifactTitle(this.store.activeArtifact, this.i18n),
+        })
+      );
     } else {
+      if (this.mode === "b" && entry.artifactId) this.store.setArtifact(entry.artifactId);
       this.store.focusTask(Number(entry.id));
     }
     if (this.search) this.search.close();
