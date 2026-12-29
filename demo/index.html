@@ -73,6 +73,7 @@
   <link rel="stylesheet" href="../src/rhosocial/webui/static/fonts/dm.css" id="font-dm" disabled>
   <link rel="stylesheet" href="../src/rhosocial/webui/static/fonts/outfit.css" id="font-outfit" disabled>
   <link rel="stylesheet" href="../src/rhosocial/webui/static/fonts/literata.css" id="font-literata" disabled>
+  <link rel="stylesheet" href="vendor/katex/katex.min.css">
   <link rel="stylesheet" href="demo.css">
   <style>
     /* Showcase only: the two policies side by side, stacking when narrow. */
@@ -163,6 +164,7 @@
     <button role="tab" id="tab-marketing" aria-controls="panel-marketing" aria-selected="false" data-i18n="tab.marketing"></button>
     <button role="tab" id="tab-states" aria-controls="panel-states" aria-selected="false" data-i18n="tab.states"></button>
     <button role="tab" id="tab-components" aria-controls="panel-components" aria-selected="false" data-i18n="tab.components"></button>
+    <button role="tab" id="tab-content" aria-controls="panel-content" aria-selected="false" data-i18n="tab.contentEditing"></button>
   </nav>
   <div class="demo-controls">
     <label class="picker">
@@ -679,6 +681,20 @@
         </div>
       </section>
 
+                              <section class="card">
+        <div class="card__head"><h2 data-i18n="components.ribbon.ribbon.ribbon">Ribbon</h2><span class="badge">New</span></div>
+        <p class="small muted" data-i18n="components.ribbon.word_style_command_ribbon_tabs_grouped_commands_large_and_small_buttons">Word-style command ribbon: tabs, grouped commands, large and small buttons.</p>
+        <div class="ribbon" data-ribbon style="margin-block-start: var(--space-3)">
+          <div class="ribbon-strip" role="tablist" aria-label="Ribbon tabs" data-i18n-aria-label="components.ribbon.ribbon.ribbon_tabs">
+            <button type="button" class="ribbon-tab" id="rtab-home" role="tab" aria-selected="true" aria-controls="rpanel-home" data-i18n="components.ribbon.tabs.home">Home</button><button type="button" class="ribbon-tab" id="rtab-insert" role="tab" aria-selected="false" aria-controls="rpanel-insert" data-i18n="components.ribbon.tabs.insert">Insert</button><button type="button" class="ribbon-tab" id="rtab-design" role="tab" aria-selected="false" aria-controls="rpanel-design" data-i18n="components.ribbon.tabs.design">Design</button><button type="button" class="ribbon-tab" id="rtab-layout" role="tab" aria-selected="false" aria-controls="rpanel-layout" data-i18n="components.ribbon.tabs.layout">Layout</button><button type="button" class="ribbon-tab" id="rtab-review" role="tab" aria-selected="false" aria-controls="rpanel-review" data-i18n="components.ribbon.tabs.review">Review</button><button type="button" class="ribbon-tab" id="rtab-view" role="tab" aria-selected="false" aria-controls="rpanel-view" data-i18n="components.ribbon.tabs.view">View</button>
+          </div>
+          <div class="ribbon__body">
+            <div class="ribbon__tabpanel" id="rpanel-home" role="tabpanel" aria-labelledby="rtab-home"><div class="ribbon__group"><div class="ribbon__items"><button type="button" class="ribbon-btn ribbon-btn--large"><svg class="ribbon-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><rect x="9" y="1" width="6" height="4" rx="1"/></svg><span data-i18n="components.ribbon.clipboard.paste">Paste</span></button><div class="ribbon-stack"><button type="button" class="ribbon-btn ribbon-btn--row"><svg class="ribbon-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M7.5 16 18 4M16.5 16 6 4"/></svg><span data-i18n="components.ribbon.clipboard.cut">Cut</span></button><button type="button" class="ribbon-btn ribbon-btn--row"><svg class="ribbon-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="12" height="14" rx="2"/><path d="M8 18h10a2 2 0 0 0 2-2V8"/></svg><span data-i18n="components.ribbon.clipboard.copy">Copy</span></button><button type="button" class="ribbon-btn ribbon-btn--row"><svg class="ribbon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20c3 0 3-4 6-4"/><path d="M9 15 19 5l2 2-10 10z"/></svg><span data-i18n="components.ribbon.clipboard.format_painter">Format Painter</span></button></div></div><div class="ribbon__label" data-i18n="components.ribbon.groups.clipboard">Clipboard</div></div><div class="ribbon__group"><div class="ribbon__items"><div class="ribbon-tools"><label class="ribbon-control"><span class="ribbon-control__name" data-i18n="components.ribbon.font.font">Font</span><select class="ribbon-select" style="min-inline-size:7rem"><option>Calibri</option><option>Arial</option><option>Times New Roman</option><option>Consolas</option></select></label><label class="ribbon-control"><span class="ribbon-control__name" data-i18n="components.ribbon.font.size">Size</span><select class="ribbon-select" style="min-inline-size:3.5rem"><option>10</option><option>11</option><option>12</option><option>14</option><option>16</option><option>18</option><option>24</option></select></label></div><div class="ribbon__items"><button type="button" class="ribbon-btn ribbon-btn--icon" aria-pressed="true" aria-label="Bold" data-i18n-aria-label="components.ribbon.font.bold"><span class="ribbon-glyph" aria-hidden="true">B</span></button><button type="button" class="ribbon-btn ribbon-btn--icon" aria-pressed="false" aria-label="Italic" data-i18n-aria-label="components.ribbon.font.italic"><span class="ribbon-glyph" aria-hidden="true">I</span></button><button type="button" class="ribbon-btn ribbon-btn--icon" aria-pressed="false" aria-label="Underline" data-i18n-aria-label="components.ribbon.font.underline"><span class="ribbon-glyph" aria-hidden="true">U</span></button><button type="button" class="ribbon-btn ribbon-btn--icon" aria-pressed="false" aria-label="Strikethrough" data-i18n-aria-label="components.ribbon.font.strikethrough"><span class="ribbon-glyph" aria-hidden="true">ab</span></button><button type="button" class="ribbon-btn ribbon-btn--icon" aria-pressed="false" aria-label="Subscript" data-i18n-aria-label="components.ribbon.font.subscript"><span class="ribbon-glyph" aria-hidden="true">x₂</span></button><button type="button" class="ribbon-btn ribbon-btn--icon" aria-pressed="false" aria-label="Superscript" data-i18n-aria-label="components.ribbon.font.superscript"><span class="ribbon-glyph" aria-hidden="true">x²</span></button><button type="button" class="ribbon-swatch ribbon-swatch--bar" style="--ribbon-swatch:var(--danger)" aria-label="Font Color" data-i18n-aria-label="components.ribbon.font.font_color"><span class="ribbon-glyph" aria-hidden="true">A</span><span class="ribbon-bar" aria-hidden="true"></span></button><button type="button" class="ribbon-swatch ribbon-swatch--bar" style="--ribbon-swatch:var(--warn)" aria-label="Text Highlight" data-i18n-aria-label="components.ribbon.font.text_highlight"><span class="ribbon-glyph" aria-hidden="true">ab</span><span class="ribbon-bar" aria-hidden="true"></span></button></div></div><div class="ribbon__label" data-i18n="components.ribbon.groups.font">Font</div></div><div class="ribbon__group"><div class="ribbon__items"><div class="ribbon__items"><button type="button" class="ribbon-btn ribbon-btn--row"><svg class="ribbon-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="1"/><rect x="7" y="7" width="10" height="10" rx="1"/></svg><span data-i18n="components.ribbon.paragraph.bullets">Bullets</span></button><button type="button" class="ribbon-btn ribbon-btn--row"><svg class="ribbon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h2M5 12h2M5 19h2M10 5h11M10 12h11M10 19h11"/></svg><span data-i18n="components.ribbon.paragraph.numbering">Numbering</span></button><button type="button" class="ribbon-btn ribbon-btn--icon" aria-pressed="false" aria-label="Decrease Indent" data-i18n-aria-label="components.ribbon.paragraph.decrease_indent"><span class="ribbon-glyph" aria-hidden="true">⇤</span></button><button type="button" class="ribbon-btn ribbon-btn--icon" aria-pressed="false" aria-label="Increase Indent" data-i18n-aria-label="components.ribbon.paragraph.increase_indent"><span class="ribbon-glyph" aria-hidden="true">⇥</span></button></div><div class="ribbon__items"><button type="button" class="ribbon-btn ribbon-btn--icon" aria-pressed="true" data-radio="align" aria-label="Align Left" data-i18n-aria-label="components.ribbon.paragraph.align_left"><svg class="ribbon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16M4 9h10M4 13h16M4 17h7"/></svg></button><button type="button" class="ribbon-btn ribbon-btn--icon" aria-pressed="false" data-radio="align" aria-label="Center" data-i18n-aria-label="components.ribbon.paragraph.center"><svg class="ribbon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16M7 9h10M4 13h16M9 17h7"/></svg></button><button type="button" class="ribbon-btn ribbon-btn--icon" aria-pressed="false" data-radio="align" aria-label="Align Right" data-i18n-aria-label="components.ribbon.paragraph.align_right"><svg class="ribbon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16M10 9h10M4 13h16M13 17h6"/></svg></button><button type="button" class="ribbon-btn ribbon-btn--icon" aria-pressed="false" data-radio="align" aria-label="Justify" data-i18n-aria-label="components.ribbon.paragraph.justify"><svg class="ribbon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16M4 9h16M4 13h16M4 17h16"/></svg></button><button type="button" class="ribbon-btn ribbon-btn--icon" aria-pressed="false" aria-label="Line Spacing" data-i18n-aria-label="components.ribbon.paragraph.line_spacing"><span class="ribbon-glyph" aria-hidden="true">↕</span></button></div></div><div class="ribbon__label" data-i18n="components.ribbon.groups.paragraph">Paragraph</div></div><div class="ribbon__group"><div class="ribbon__items"><div class="ribbon-gallery" data-gallery><button type="button" class="ribbon-gallery__tile" aria-pressed="false" aria-label="Normal" data-i18n-aria-label="components.ribbon.styles.normal"><span class="ribbon-gallery__sample" style="font-size:0.75rem">AaBbCc</span><span class="ribbon-gallery__name" data-i18n="components.ribbon.styles.normal">Normal</span></button><button type="button" class="ribbon-gallery__tile" aria-pressed="false" aria-label="No Spacing" data-i18n-aria-label="components.ribbon.styles.no_spacing"><span class="ribbon-gallery__sample" style="font-size:0.7rem">AaBbCc</span><span class="ribbon-gallery__name" data-i18n="components.ribbon.styles.no_spacing">No Spacing</span></button><button type="button" class="ribbon-gallery__tile" aria-pressed="false" aria-label="Heading 1" data-i18n-aria-label="components.ribbon.styles.heading_1"><span class="ribbon-gallery__sample" style="font-size:0.75rem;font-weight:700">Heading 1</span><span class="ribbon-gallery__name" data-i18n="components.ribbon.styles.heading_1">Heading 1</span></button><button type="button" class="ribbon-gallery__tile" aria-pressed="false" aria-label="Title" data-i18n-aria-label="components.ribbon.styles.title"><span class="ribbon-gallery__sample" style="font-size:0.62rem;font-weight:700">Title</span><span class="ribbon-gallery__name" data-i18n="components.ribbon.styles.title">Title</span></button></div></div><div class="ribbon__label" data-i18n="components.ribbon.groups.styles">Styles</div></div><div class="ribbon__group"><div class="ribbon__items"><div class="ribbon-stack"><button type="button" class="ribbon-btn ribbon-btn--row"><svg class="ribbon-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M16 16l4 4"/></svg><span data-i18n="components.ribbon.editing.find">Find</span></button><button type="button" class="ribbon-btn ribbon-btn--row"><svg class="ribbon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h12l-3-3M20 16H8l3 3"/></svg><span data-i18n="components.ribbon.editing.replace">Replace</span></button><button type="button" class="ribbon-btn ribbon-btn--row"><svg class="ribbon-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="1"/><rect x="7" y="7" width="10" height="10" rx="1"/></svg><span data-i18n="components.ribbon.editing.select">Select</span></button></div></div><div class="ribbon__label" data-i18n="components.ribbon.groups.editing">Editing</div></div></div><div class="ribbon__tabpanel" id="rpanel-insert" role="tabpanel" aria-labelledby="rtab-insert" hidden><div class="ribbon__group"><div class="ribbon__items"><div class="ribbon-stack"><button type="button" class="ribbon-btn ribbon-btn--row"><svg class="ribbon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg><span data-i18n="components.ribbon.pages.cover_page">Cover Page</span></button><button type="button" class="ribbon-btn ribbon-btn--row"><svg class="ribbon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg><span data-i18n="components.ribbon.pages.blank_page">Blank Page</span></button><button type="button" class="ribbon-btn ribbon-btn--row"><svg class="ribbon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11h16"/><path d="M12 5v3M12 16v3"/></svg><span data-i18n="components.ribbon.pages.page_break">Page Break</span></button></div></div><div class="ribbon__label" data-i18n="components.ribbon.groups.pages">Pages</div></div><div class="ribbon__group"><div class="ribbon__items"><button type="button" class="ribbon-btn ribbon-btn--large"><svg class="ribbon-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="1.5"/><path d="M3 9h18M3 14h18M9 4v16M15 4v16"/></svg><span data-i18n="components.ribbon.tables.table">Table</span></button></div><div class="ribbon__label" data-i18n="components.ribbon.groups.tables">Tables</div></div><div class="ribbon__group"><div class="ribbon__items"><button type="button" class="ribbon-btn ribbon-btn--large"><svg class="ribbon-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8" cy="10" r="1.6"/><path d="M3 16l5-4 4 3 3-2 6 5"/></svg><span data-i18n="components.ribbon.illustrations.pictures">Pictures</span></button><div class="ribbon-stack"><button type="button" class="ribbon-btn ribbon-btn--row"><svg class="ribbon-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="9" height="9" rx="1"/><circle cx="16.5" cy="15.5" r="5"/></svg><span data-i18n="components.ribbon.illustrations.shapes">Shapes</span></button><button type="button" class="ribbon-btn ribbon-btn--row"><svg class="ribbon-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 17V9M13 17v-5M18 17V7"/></svg><span data-i18n="components.ribbon.illustrations.chart">Chart</span></button><button type="button" class="ribbon-btn ribbon-btn--row"><svg class="ribbon-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg><span data-i18n="components.ribbon.illustrations.icons">Icons</span></button></div></div><div class="ribbon__label" data-i18n="components.ribbon.groups.illustrations">Illustrations</div></div><div class="ribbon__group"><div class="ribbon__items"><button type="button" class="ribbon-btn ribbon-btn--large"><svg class="ribbon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 15l6-6"/><path d="M7 13l-1 1a3.5 3.5 0 0 0 5 5l2-2"/><path d="M17 11l1-1a3.5 3.5 0 0 0-5-5l-2 2"/></svg><span data-i18n="components.ribbon.links.link">Link</span></button><div class="ribbon-stack"><button type="button" class="ribbon-btn ribbon-btn--row"><svg class="ribbon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c4 6 6 8 6 11a6 6 0 0 1-12 0c0-3 2-5 6-11z"/></svg><span data-i18n="components.ribbon.links.bookmark">Bookmark</span></button><button type="button" class="ribbon-btn ribbon-btn--row"><svg class="ribbon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4L4 7l3 3M4 7h12a3 3 0 0 1 3 3"/><path d="M17 20l3-3-3-3M20 17H8a3 3 0 0 1-3-3"/></svg><span data-i18n="components.ribbon.links.cross_reference">Cross-reference</span></button></div></div><div class="ribbon__label" data-i18n="components.ribbon.groups.links">Links</div></div><div class="ribbon__group"><div class="ribbon__items"><div class="ribbon-stack"><button type="button" class="ribbon-btn ribbon-btn--row"><svg class="ribbon-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/></svg><span data-i18n="components.ribbon.headerfooter.header">Header</span></button><button type="button" class="ribbon-btn ribbon-btn--row"><svg class="ribbon-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/></svg><span data-i18n="components.ribbon.headerfooter.footer">Footer</span></button><button type="button" class="ribbon-btn ribbon-btn--row"><svg class="ribbon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h2M5 12h2M5 19h2M10 5h11M10 12h11M10 19h11"/></svg><span data-i18n="components.ribbon.headerfooter.page_number">Page Number</span></button></div></div><div class="ribbon__label" data-i18n="components.ribbon.groups.headerfooter">HeaderFooter</div></div><div class="ribbon__group"><div class="ribbon__items"><button type="button" class="ribbon-btn ribbon-btn--large"><svg class="ribbon-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="1"/><path d="M10 9h5M12.5 9v6"/></svg><span data-i18n="components.ribbon.text.text_box">Text Box</span></button><div class="ribbon-stack"><button type="button" class="ribbon-btn ribbon-btn--row"><svg class="ribbon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg><span data-i18n="components.ribbon.text.quick_parts">Quick Parts</span></button><button type="button" class="ribbon-btn ribbon-btn--row"><svg class="ribbon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4 11-11 3 3-11 11z"/></svg><span data-i18n="components.ribbon.text.wordart">WordArt</span></button><button type="button" class="ribbon-btn ribbon-btn--row"><svg class="ribbon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4 11-11 3 3-11 11z"/></svg><span data-i18n="components.ribbon.text.signature_line">Signature Line</span></button></div></div><div class="ribbon__label" data-i18n="components.ribbon.groups.text">Text</div></div><div class="ribbon__group"><div class="ribbon__items"><button type="button" class="ribbon-btn ribbon-btn--large"><svg class="ribbon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16M4 19h16M12 9v6M9.5 11.5L12 9l2.5 2.5M9.5 12.5L12 15l2.5-2.5"/></svg><span data-i18n="components.ribbon.symbols.equation">Equation</span></button><div class="ribbon-stack"><button type="button" class="ribbon-btn ribbon-btn--row"><svg class="ribbon-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="9" height="9" rx="1"/><circle cx="16.5" cy="15.5" r="5"/></svg><span data-i18n="components.ribbon.symbols.symbol">Symbol</span></button><button type="button" class="ribbon-btn ribbon-btn--row"><svg class="ribbon-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg><span data-i18n="components.ribbon.symbols.emoji">Emoji</span></button></div></div><div class="ribbon__label" data-i18n="components.ribbon.groups.symbols">Symbols</div></div></div><div class="ribbon__tabpanel" id="rpanel-design" role="tabpanel" aria-labelledby="rtab-design" hidden><div class="ribbon__group"><div class="ribbon__items"><div class="ribbon-gallery" data-gallery><button type="button" class="ribbon-gallery__tile" aria-pressed="false" aria-label="Office" data-i18n-aria-label="components.ribbon.themes.office"><span class="ribbon-gallery__sample" style="color:var(--accent)">AaBbCc</span><span class="ribbon-gallery__name" data-i18n="components.ribbon.themes.office">Office</span></button><button type="button" class="ribbon-gallery__tile" aria-pressed="false" aria-label="Facet" data-i18n-aria-label="components.ribbon.themes.facet"><span class="ribbon-gallery__sample" style="color:var(--ok)">AaBbCc</span><span class="ribbon-gallery__name" data-i18n="components.ribbon.themes.facet">Facet</span></button><button type="button" class="ribbon-gallery__tile" aria-pressed="false" aria-label="Ion" data-i18n-aria-label="components.ribbon.themes.ion"><span class="ribbon-gallery__sample" style="color:var(--warn)">AaBbCc</span><span class="ribbon-gallery__name" data-i18n="components.ribbon.themes.ion">Ion</span></button><button type="button" class="ribbon-gallery__tile" aria-pressed="false" aria-label="Slice" data-i18n-aria-label="components.ribbon.themes.slice"><span class="ribbon-gallery__sample" style="color:var(--danger)">AaBbCc</span><span class="ribbon-gallery__name" data-i18n="components.ribbon.themes.slice">Slice</span></button></div></div><div class="ribbon__label" data-i18n="components.ribbon.groups.themes">Themes</div></div><div class="ribbon__group"><div class="ribbon__items"><div class="ribbon-tools"><label class="ribbon-control"><span class="ribbon-control__name" data-i18n="components.ribbon.documentformatting.colors">Colors</span><select class="ribbon-select" style="min-inline-size:5.5rem"><option>Office</option><option>Blue</option><option>Green</option><option>Red</option></select></label><label class="ribbon-control"><span class="ribbon-control__name" data-i18n="components.ribbon.documentformatting.fonts">Fonts</span><select class="ribbon-select" style="min-inline-size:6.5rem"><option>Calibri Light</option><option>Arial</option><option>Georgia</option></select></label></div><div class="ribbon-stack"><label class="ribbon-control"><span class="ribbon-control__name" data-i18n="components.ribbon.documentformatting.paragraph_spacing">Paragraph Spacing</span><select class="ribbon-select" style="min-inline-size:6rem"><option>Tight</option><option>Normal</option><option>Loose</option></select></label><button type="button" class="ribbon-btn ribbon-btn--row"><svg class="ribbon-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg><span data-i18n="components.ribbon.documentformatting.effects">Effects</span></button><button type="button" class="ribbon-btn ribbon-btn--row"><svg class="ribbon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l4 4 9-9"/></svg><span data-i18n="components.ribbon.documentformatting.set_as_default">Set as Default</span></button></div></div><div class="ribbon__label" data-i18n="components.ribbon.groups.documentformatting">DocumentFormatting</div></div><div class="ribbon__group"><div class="ribbon__items"><div class="ribbon-stack"><button type="button" class="ribbon-btn ribbon-btn--row"><svg class="ribbon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c4 6 6 8 6 11a6 6 0 0 1-12 0c0-3 2-5 6-11z"/></svg><span data-i18n="components.ribbon.pagebackground.watermark">Watermark</span></button><button type="button" class="ribbon-btn ribbon-btn--row"><svg class="ribbon-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg><span data-i18n="components.ribbon.pagebackground.page_color">Page Color</span></button><button type="button" class="ribbon-btn ribbon-btn--row"><svg class="ribbon-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="1"/><rect x="7" y="7" width="10" height="10" rx="1"/></svg><span data-i18n="components.ribbon.pagebackground.page_borders">Page Borders</span></button></div></div><div class="ribbon__label" data-i18n="components.ribbon.groups.pagebackground">PageBackground</div></div></div><div class="ribbon__tabpanel" id="rpanel-layout" role="tabpanel" aria-labelledby="rtab-layout" hidden><div class="ribbon__group"><div class="ribbon__items"><div class="ribbon-tools"><label class="ribbon-control"><span class="ribbon-control__name" data-i18n="components.ribbon.pagesetup.margins">Margins</span><select class="ribbon-select" style="min-inline-size:5rem"><option>Normal</option><option>Narrow</option><option>Wide</option></select></label><label class="ribbon-control"><span class="ribbon-control__name" data-i18n="components.ribbon.pagesetup.orientation">Orientation</span><select class="ribbon-select" style="min-inline-size:5.5rem"><option>Portrait</option><option>Landscape</option></select></label><label class="ribbon-control"><span class="ribbon-control__name" data-i18n="components.ribbon.pagesetup.size">Size</span><select class="ribbon-select" style="min-inline-size:4.5rem"><option>A4</option><option>Letter</option><option>A5</option></select></label></div><div class="ribbon__items"><button type="button" class="ribbon-btn ribbon-btn--row"><svg class="ribbon-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16"/></svg><span data-i18n="components.ribbon.pagesetup.columns">Columns</span></button><button type="button" class="ribbon-btn ribbon-btn--row"><svg class="ribbon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11h16"/><path d="M12 5v3M12 16v3"/></svg><span data-i18n="components.ribbon.pagesetup.breaks">Breaks</span></button><button type="button" class="ribbon-btn ribbon-btn--row"><svg class="ribbon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h2M5 12h2M5 19h2M10 5h11M10 12h11M10 19h11"/></svg><span data-i18n="components.ribbon.pagesetup.line_numbers">Line Numbers</span></button><button type="button" class="ribbon-btn ribbon-btn--row"><svg class="ribbon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4L4 7l3 3M4 7h12a3 3 0 0 1 3 3"/><path d="M17 20l3-3-3-3M20 17H8a3 3 0 0 1-3-3"/></svg><span data-i18n="components.ribbon.pagesetup.hyphenation">Hyphenation</span></button></div></div><div class="ribbon__label" data-i18n="components.ribbon.groups.pagesetup">PageSetup</div></div><div class="ribbon__group"><div class="ribbon__items"><div class="ribbon-tools"><label class="ribbon-control"><span class="ribbon-control__name" data-i18n="components.ribbon.indentspacing.left">Left</span><select class="ribbon-select" style="min-inline-size:4.5rem"><option>0 cm</option><option>0.5 cm</option><option>1 cm</option></select></label><label class="ribbon-control"><span class="ribbon-control__name" data-i18n="components.ribbon.indentspacing.right">Right</span><select class="ribbon-select" style="min-inline-size:4.5rem"><option>0 cm</option><option>0.5 cm</option><option>1 cm</option></select></label><label class="ribbon-control"><span class="ribbon-control__name" data-i18n="components.ribbon.indentspacing.before">Before</span><select class="ribbon-select" style="min-inline-size:4.5rem"><option>0 pt</option><option>6 pt</option><option>12 pt</option></select></label><label class="ribbon-control"><span class="ribbon-control__name" data-i18n="components.ribbon.indentspacing.after">After</span><select class="ribbon-select" style="min-inline-size:4.5rem"><option>0 pt</option><option>6 pt</option><option>12 pt</option></select></label></div></div><div class="ribbon__label" data-i18n="components.ribbon.groups.indentspacing">IndentSpacing</div></div><div class="ribbon__group"><div class="ribbon__items"><div class="ribbon-stack"><button type="button" class="ribbon-btn ribbon-btn--row"><svg class="ribbon-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="1"/><rect x="7" y="7" width="10" height="10" rx="1"/></svg><span data-i18n="components.ribbon.arrange.position">Position</span></button><button type="button" class="ribbon-btn ribbon-btn--row"><svg class="ribbon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4L4 7l3 3M4 7h12a3 3 0 0 1 3 3"/><path d="M17 20l3-3-3-3M20 17H8a3 3 0 0 1-3-3"/></svg><span data-i18n="components.ribbon.arrange.wrap_text">Wrap Text</span></button><button type="button" class="ribbon-btn ribbon-btn--row"><svg class="ribbon-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="9" height="9" rx="1"/><circle cx="16.5" cy="15.5" r="5"/></svg><span data-i18n="components.ribbon.arrange.group">Group</span></button></div><div class="ribbon-stack"><button type="button" class="ribbon-btn ribbon-btn--icon" aria-pressed="false" aria-label="Align Objects" data-i18n-aria-label="components.ribbon.arrange.align_objects"><svg class="ribbon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16M4 9h10M4 13h16M4 17h7"/></svg></button><button type="button" class="ribbon-btn ribbon-btn--icon" aria-pressed="false" aria-label="Rotate" data-i18n-aria-label="components.ribbon.arrange.rotate"><svg class="ribbon-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="4" width="10" height="16" rx="1"/><path d="M4 9l-1 3 3 1M20 15l1-3-3-1"/></svg></button></div></div><div class="ribbon__label" data-i18n="components.ribbon.groups.arrange">Arrange</div></div></div><div class="ribbon__tabpanel" id="rpanel-review" role="tabpanel" aria-labelledby="rtab-review" hidden><div class="ribbon__group"><div class="ribbon__items"><button type="button" class="ribbon-btn ribbon-btn--large"><svg class="ribbon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l4 4 9-9"/></svg><span data-i18n="components.ribbon.proofing.spelling">Spelling</span></button><div class="ribbon-stack"><button type="button" class="ribbon-btn ribbon-btn--row"><svg class="ribbon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5c3-1 6-1 9 1v13c-3-2-6-2-9-1z"/><path d="M21 5c-3-1-6-1-9 1v13c3-2 6-2 9 1z"/></svg><span data-i18n="components.ribbon.proofing.thesaurus">Thesaurus</span></button><button type="button" class="ribbon-btn ribbon-btn--row"><svg class="ribbon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h2M5 12h2M5 19h2M10 5h11M10 12h11M10 19h11"/></svg><span data-i18n="components.ribbon.proofing.word_count">Word Count</span></button></div></div><div class="ribbon__label" data-i18n="components.ribbon.groups.proofing">Proofing</div></div><div class="ribbon__group"><div class="ribbon__items"><button type="button" class="ribbon-btn ribbon-btn--large"><svg class="ribbon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H9l-5 4V6a1 1 0 0 1 1-1z"/></svg><span data-i18n="components.ribbon.comments.new_comment">New Comment</span></button><div class="ribbon-stack"><button type="button" class="ribbon-btn ribbon-btn--row"><svg class="ribbon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span data-i18n="components.ribbon.comments.delete_comment">Delete Comment</span></button><button type="button" class="ribbon-btn ribbon-btn--row"><svg class="ribbon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-6 10-6 10 6 10 6-4 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="2.5"/></svg><span data-i18n="components.ribbon.comments.show_comments">Show Comments</span></button><button type="button" class="ribbon-btn ribbon-btn--icon" aria-pressed="false" aria-label="Markup" data-i18n-aria-label="components.ribbon.comments.markup"><svg class="ribbon-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="1"/><rect x="7" y="7" width="10" height="10" rx="1"/></svg></button></div></div><div class="ribbon__label" data-i18n="components.ribbon.groups.comments">Comments</div></div><div class="ribbon__group"><div class="ribbon__items"><button type="button" class="ribbon-btn ribbon-btn--large" aria-pressed="false"><svg class="ribbon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4 11-11 3 3-11 11z"/></svg><span data-i18n="components.ribbon.tracking.track_changes">Track Changes</span></button><div class="ribbon-stack"><button type="button" class="ribbon-btn ribbon-btn--row"><svg class="ribbon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l4 4 9-9"/></svg><span data-i18n="components.ribbon.tracking.accept">Accept</span></button><button type="button" class="ribbon-btn ribbon-btn--row"><svg class="ribbon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span data-i18n="components.ribbon.tracking.reject">Reject</span></button><button type="button" class="ribbon-btn ribbon-btn--row"><svg class="ribbon-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 4v16"/></svg><span data-i18n="components.ribbon.tracking.reviewing_pane">Reviewing Pane</span></button></div></div><div class="ribbon__label" data-i18n="components.ribbon.groups.tracking">Tracking</div></div><div class="ribbon__group"><div class="ribbon__items"><button type="button" class="ribbon-btn ribbon-btn--large"><svg class="ribbon-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="12" height="14" rx="2"/><path d="M8 18h10a2 2 0 0 0 2-2V8"/></svg><span data-i18n="components.ribbon.compare.compare">Compare</span></button><div class="ribbon-stack"><button type="button" class="ribbon-btn ribbon-btn--row"><svg class="ribbon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4L4 7l3 3M4 7h12a3 3 0 0 1 3 3"/><path d="M17 20l3-3-3-3M20 17H8a3 3 0 0 1-3-3"/></svg><span data-i18n="components.ribbon.compare.combine">Combine</span></button><button type="button" class="ribbon-btn ribbon-btn--row"><svg class="ribbon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg><span data-i18n="components.ribbon.compare.show_source">Show Source</span></button></div></div><div class="ribbon__label" data-i18n="components.ribbon.groups.compare">Compare</div></div><div class="ribbon__group"><div class="ribbon__items"><button type="button" class="ribbon-btn ribbon-btn--large"><svg class="ribbon-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span data-i18n="components.ribbon.protect.restrict_editing">Restrict Editing</span></button><div class="ribbon-stack"><button type="button" class="ribbon-btn ribbon-btn--icon" aria-pressed="false" aria-label="Read Only" data-i18n-aria-label="components.ribbon.protect.read_only"><svg class="ribbon-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></button><button type="button" class="ribbon-btn ribbon-btn--row"><svg class="ribbon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v6c0 5-3 7-7 9-7-9V6z"/></svg><span data-i18n="components.ribbon.protect.protect_document">Protect Document</span></button></div></div><div class="ribbon__label" data-i18n="components.ribbon.groups.protect">Protect</div></div></div><div class="ribbon__tabpanel" id="rpanel-view" role="tabpanel" aria-labelledby="rtab-view" hidden><div class="ribbon__group"><div class="ribbon__items"><button type="button" class="ribbon-btn ribbon-btn--large"><svg class="ribbon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5c3-1 6-1 9 1v13c-3-2-6-2-9-1z"/><path d="M21 5c-3-1-6-1-9 1v13c3-2 6-2 9 1z"/></svg><span data-i18n="components.ribbon.views.read_mode">Read Mode</span></button><div class="ribbon-stack"><button type="button" class="ribbon-btn ribbon-btn--icon" aria-pressed="true" aria-label="Print Layout" data-i18n-aria-label="components.ribbon.views.print_layout" data-radio="view"><svg class="ribbon-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/></svg></button><button type="button" class="ribbon-btn ribbon-btn--icon" aria-pressed="false" data-radio="view" aria-label="Web Layout" data-i18n-aria-label="components.ribbon.views.web_layout"><svg class="ribbon-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 8h18"/></svg></button><button type="button" class="ribbon-btn ribbon-btn--icon" aria-pressed="false" data-radio="view" aria-label="Outline" data-i18n-aria-label="components.ribbon.views.outline"><svg class="ribbon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h2M5 12h2M5 19h2M10 5h11M10 12h11M10 19h11"/></svg></button></div></div><div class="ribbon__label" data-i18n="components.ribbon.groups.views">Views</div></div><div class="ribbon__group"><div class="ribbon__items"><div class="ribbon-stack"><button type="button" class="ribbon-btn ribbon-btn--icon" aria-pressed="false" aria-label="Ruler" data-i18n-aria-label="components.ribbon.show.ruler"><svg class="ribbon-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="8" width="20" height="8" rx="1"/><path d="M6 8v3M10 8v4M14 8v3M18 8v4"/></svg></button><button type="button" class="ribbon-btn ribbon-btn--icon" aria-pressed="false" aria-label="Gridlines" data-i18n-aria-label="components.ribbon.show.gridlines"><svg class="ribbon-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/></svg></button><button type="button" class="ribbon-btn ribbon-btn--icon" aria-pressed="false" aria-label="Navigation Pane" data-i18n-aria-label="components.ribbon.show.navigation_pane"><svg class="ribbon-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 4v16"/></svg></button></div></div><div class="ribbon__label" data-i18n="components.ribbon.groups.show">Show</div></div><div class="ribbon__group"><div class="ribbon__items"><button type="button" class="ribbon-btn ribbon-btn--large"><svg class="ribbon-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M16 16l4 4M11 8v6M8 11h6"/></svg><span data-i18n="components.ribbon.zoom.zoom">Zoom</span></button><div class="ribbon-stack"><button type="button" class="ribbon-btn ribbon-btn--row"><svg class="ribbon-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="3" width="12" height="18" rx="1"/><path d="M6 9h12M6 15h12"/></svg><span data-i18n="components.ribbon.zoom.100">100%</span></button><button type="button" class="ribbon-btn ribbon-btn--row"><svg class="ribbon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg><span data-i18n="components.ribbon.zoom.one_page">One Page</span></button><button type="button" class="ribbon-btn ribbon-btn--row"><svg class="ribbon-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16"/></svg><span data-i18n="components.ribbon.zoom.page_width">Page Width</span></button></div></div><div class="ribbon__label" data-i18n="components.ribbon.groups.zoom">Zoom</div></div><div class="ribbon__group"><div class="ribbon__items"><div class="ribbon-stack"><button type="button" class="ribbon-btn ribbon-btn--row"><svg class="ribbon-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 8h18"/></svg><span data-i18n="components.ribbon.window.new_window">New Window</span></button><button type="button" class="ribbon-btn ribbon-btn--row"><svg class="ribbon-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="1.5"/><path d="M3 9h18M3 14h18M9 4v16M15 4v16"/></svg><span data-i18n="components.ribbon.window.arrange_all">Arrange All</span></button><button type="button" class="ribbon-btn ribbon-btn--row"><svg class="ribbon-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16"/></svg><span data-i18n="components.ribbon.window.split">Split</span></button></div></div><div class="ribbon__label" data-i18n="components.ribbon.groups.window">Window</div></div><div class="ribbon__group"><div class="ribbon__items"><button type="button" class="ribbon-btn ribbon-btn--large"><svg class="ribbon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4L4 7l3 3M4 7h12a3 3 0 0 1 3 3"/><path d="M17 20l3-3-3-3M20 17H8a3 3 0 0 1-3-3"/></svg><span data-i18n="components.ribbon.macros.macros">Macros</span></button></div><div class="ribbon__label" data-i18n="components.ribbon.groups.macros">Macros</div></div></div>
+          </div>
+        </div>
+        <p class="small muted" style="margin-block-start: var(--space-2)" data-i18n="components.ribbon.note">Tabs switch panels; toggles keep aria-pressed; selects stay native.</p>
+      </section>
+
       <section class="card">
         <div class="card__head"><h2>Workspace shell</h2><span class="badge">T4 + JS</span></div>
         <p class="small muted">rail | main | resizer | artifact；窄屏堆叠为单列。</p>
@@ -884,6 +900,507 @@ resolved = preferences.resolve(font=cookie_font)</code></pre>
       </section>
     </div>
   </section>
+  <section id="panel-content" role="tabpanel" aria-labelledby="tab-content" hidden>
+    <div class="app-shell stack">
+      <h1 data-i18n="content.title">Content Editing</h1>
+      <p class="muted" data-i18n="content.desc">Every block: source is the authoritative text, the rendered area is its projection.</p>
+
+      <section class="card ce-block" data-ce-kind="heading">
+        <div class="card__head">
+          <h2 data-i18n="content.heading.title">Heading</h2>
+          <div class="segmented" role="group" aria-label="mode">
+            <button type="button" data-ce-mode="view" aria-pressed="true" data-i18n="content.mode.view">View</button>
+            <button type="button" data-ce-mode="edit" aria-pressed="false" data-i18n="content.mode.edit">Edit</button>
+          </div>
+        </div>
+        <div class="ce-view" data-ce-render></div>
+        <div class="ce-edit" hidden>
+          <div class="ce-canvas" data-ce-render tabindex="0" role="group" aria-label="rendered block"></div>
+          <div class="ce-float" hidden>
+            <div class="ce-toolbar" data-ce-toolbar></div>
+            <textarea class="input ce-float__source" data-ce-source rows="6" spellcheck="false" aria-label="Source" data-i18n-aria-label="content.source">Heading with inline math $E=mc^2$</textarea>
+            <div class="ce-float__actions">
+              <button type="button" class="button button--ghost" data-ce-close data-i18n="content.close">Close</button>
+            </div>
+          </div>
+        </div>
+        <p class="small muted ce-drag-hint" data-i18n="content.hint" hidden>Click the rendered block to open its source.</p>
+      </section>
+
+      <section class="card ce-block" data-ce-kind="paragraph">
+        <div class="card__head">
+          <h2 data-i18n="content.paragraph.title">Paragraph</h2>
+          <div class="segmented" role="group" aria-label="mode">
+            <button type="button" data-ce-mode="view" aria-pressed="true" data-i18n="content.mode.view">View</button>
+            <button type="button" data-ce-mode="edit" aria-pressed="false" data-i18n="content.mode.edit">Edit</button>
+          </div>
+        </div>
+        <div class="ce-view" data-ce-render></div>
+        <div class="ce-edit" hidden>
+          <div class="ce-canvas" data-ce-render tabindex="0" role="group" aria-label="rendered block"></div>
+          <div class="ce-float" hidden>
+            <div class="ce-toolbar" data-ce-toolbar></div>
+            <textarea class="input ce-float__source" data-ce-source rows="6" spellcheck="false" aria-label="Source" data-i18n-aria-label="content.source">This is a paragraph with inline math: $f(x)=x^2+1$, plus **bold**, *italic*, and `inline code`.</textarea>
+            <div class="ce-float__actions">
+              <button type="button" class="button button--ghost" data-ce-close data-i18n="content.close">Close</button>
+            </div>
+          </div>
+        </div>
+        <p class="small muted ce-drag-hint" data-i18n="content.hint" hidden>Click the rendered block to open its source.</p>
+      </section>
+
+      <section class="card ce-block" data-ce-kind="quote">
+        <div class="card__head">
+          <h2 data-i18n="content.quote.title">Quote</h2>
+          <div class="segmented" role="group" aria-label="mode">
+            <button type="button" data-ce-mode="view" aria-pressed="true" data-i18n="content.mode.view">View</button>
+            <button type="button" data-ce-mode="edit" aria-pressed="false" data-i18n="content.mode.edit">Edit</button>
+          </div>
+        </div>
+        <div class="ce-view" data-ce-render></div>
+        <div class="ce-edit" hidden>
+          <div class="ce-canvas" data-ce-render tabindex="0" role="group" aria-label="rendered block"></div>
+          <div class="ce-float" hidden>
+            <div class="ce-toolbar" data-ce-toolbar></div>
+            <textarea class="input ce-float__source" data-ce-source rows="6" spellcheck="false" aria-label="Source" data-i18n-aria-label="content.source">A quoted block with $\alpha + \beta = \gamma$.
+Quote the source in place.</textarea>
+            <div class="ce-float__actions">
+              <button type="button" class="button button--ghost" data-ce-close data-i18n="content.close">Close</button>
+            </div>
+          </div>
+        </div>
+        <p class="small muted ce-drag-hint" data-i18n="content.hint" hidden>Click the rendered block to open its source.</p>
+      </section>
+
+      <section class="card ce-block" data-ce-kind="list">
+        <div class="card__head">
+          <h2 data-i18n="content.list.title">List</h2>
+          <div class="segmented" role="group" aria-label="mode">
+            <button type="button" data-ce-mode="view" aria-pressed="true" data-i18n="content.mode.view">View</button>
+            <button type="button" data-ce-mode="edit" aria-pressed="false" data-i18n="content.mode.edit">Edit</button>
+          </div>
+        </div>
+        <div class="ce-view" data-ce-render></div>
+        <div class="ce-edit" hidden>
+          <div class="ce-canvas" data-ce-render tabindex="0" role="group" aria-label="rendered block"></div>
+          <div class="ce-float" hidden>
+            <div class="ce-toolbar" data-ce-toolbar></div>
+            <textarea class="input ce-float__source" data-ce-source rows="6" spellcheck="false" aria-label="Source" data-i18n-aria-label="content.source">- First item with $x_1$
+- Second item with $x_2$
+- Third item</textarea>
+            <div class="ce-float__actions">
+              <button type="button" class="button button--ghost" data-ce-close data-i18n="content.close">Close</button>
+            </div>
+          </div>
+        </div>
+        <p class="small muted ce-drag-hint" data-i18n="content.hint" hidden>Click the rendered block to open its source.</p>
+      </section>
+
+      <section class="card ce-block" data-ce-kind="code">
+        <div class="card__head">
+          <h2 data-i18n="content.code.title">Code</h2>
+          <div class="segmented" role="group" aria-label="mode">
+            <button type="button" data-ce-mode="view" aria-pressed="true" data-i18n="content.mode.view">View</button>
+            <button type="button" data-ce-mode="edit" aria-pressed="false" data-i18n="content.mode.edit">Edit</button>
+          </div>
+        </div>
+        <div class="ce-view" data-ce-render></div>
+        <div class="ce-edit" hidden>
+          <div class="ce-canvas" data-ce-render tabindex="0" role="group" aria-label="rendered block"></div>
+          <div class="ce-float" hidden>
+            <div class="ce-toolbar" data-ce-toolbar></div>
+            <textarea class="input ce-float__source" data-ce-source rows="6" spellcheck="false" aria-label="Source" data-i18n-aria-label="content.source">def hello(name: str) -&gt; str:
+    return f"Hello, {name}!"</textarea>
+            <div class="ce-float__actions">
+              <button type="button" class="button button--ghost" data-ce-close data-i18n="content.close">Close</button>
+            </div>
+          </div>
+        </div>
+        <p class="small muted ce-drag-hint" data-i18n="content.hint" hidden>Click the rendered block to open its source.</p>
+      </section>
+
+      <section class="card ce-block" data-ce-kind="table">
+        <div class="card__head">
+          <h2 data-i18n="content.table.title">Table</h2>
+          <div class="segmented" role="group" aria-label="mode">
+            <button type="button" data-ce-mode="view" aria-pressed="true" data-i18n="content.mode.view">View</button>
+            <button type="button" data-ce-mode="edit" aria-pressed="false" data-i18n="content.mode.edit">Edit</button>
+          </div>
+        </div>
+        <div class="ce-view" data-ce-render></div>
+        <div class="ce-edit" hidden>
+          <div class="ce-canvas" data-ce-render tabindex="0" role="group" aria-label="rendered block"></div>
+          <div class="ce-float" hidden>
+            <div class="ce-toolbar" data-ce-toolbar></div>
+            <textarea class="input ce-float__source" data-ce-source rows="6" spellcheck="false" aria-label="Source" data-i18n-aria-label="content.source">| Name | Type | Note |
+| --- | --- | --- |
+| alpha | string | $a^2+b^2=c^2$ |
+| beta | number | second row |</textarea>
+            <div class="ce-float__actions">
+              <button type="button" class="button button--ghost" data-ce-close data-i18n="content.close">Close</button>
+            </div>
+          </div>
+        </div>
+        <p class="small muted ce-drag-hint" data-i18n="content.hint" hidden>Click the rendered block to open its source.</p>
+      </section>
+
+      <section class="card ce-block" data-ce-kind="image">
+        <div class="card__head">
+          <h2 data-i18n="content.image.title">Image</h2>
+          <div class="segmented" role="group" aria-label="mode">
+            <button type="button" data-ce-mode="view" aria-pressed="true" data-i18n="content.mode.view">View</button>
+            <button type="button" data-ce-mode="edit" aria-pressed="false" data-i18n="content.mode.edit">Edit</button>
+          </div>
+        </div>
+        <div class="ce-view" data-ce-render></div>
+        <div class="ce-edit" hidden>
+          <div class="ce-canvas" data-ce-render tabindex="0" role="group" aria-label="rendered block"></div>
+          <div class="ce-float" hidden>
+            <div class="ce-toolbar" data-ce-toolbar></div>
+            <textarea class="input ce-float__source" data-ce-source rows="6" spellcheck="false" aria-label="Source" data-i18n-aria-label="content.source">![Caption with $F=ma$](photo.png)</textarea>
+            <div class="ce-float__actions">
+              <button type="button" class="button button--ghost" data-ce-close data-i18n="content.close">Close</button>
+            </div>
+          </div>
+        </div>
+        <p class="small muted ce-drag-hint" data-i18n="content.hint" hidden>Click the rendered block to open its source.</p>
+      </section>
+
+      <section class="card ce-block" data-ce-kind="divider">
+        <div class="card__head">
+          <h2 data-i18n="content.divider.title">Divider</h2>
+          <div class="segmented" role="group" aria-label="mode">
+            <button type="button" data-ce-mode="view" aria-pressed="true" data-i18n="content.mode.view">View</button>
+            <button type="button" data-ce-mode="edit" aria-pressed="false" data-i18n="content.mode.edit">Edit</button>
+          </div>
+        </div>
+        <div class="ce-view" data-ce-render></div>
+        <div class="ce-edit" hidden>
+          <div class="ce-canvas" data-ce-render tabindex="0" role="group" aria-label="rendered block"></div>
+          <div class="ce-float" hidden>
+            <div class="ce-toolbar" data-ce-toolbar></div>
+            <textarea class="input ce-float__source" data-ce-source rows="6" spellcheck="false" aria-label="Source" data-i18n-aria-label="content.source">---</textarea>
+            <div class="ce-float__actions">
+              <button type="button" class="button button--ghost" data-ce-close data-i18n="content.close">Close</button>
+            </div>
+          </div>
+        </div>
+        <p class="small muted ce-drag-hint" data-i18n="content.hint" hidden>Click the rendered block to open its source.</p>
+      </section>
+
+      <section class="card ce-block" data-ce-kind="math">
+        <div class="card__head">
+          <h2 data-i18n="content.math.title">Math (LaTeX)</h2>
+          <div class="segmented" role="group" aria-label="mode">
+            <button type="button" data-ce-mode="view" aria-pressed="true" data-i18n="content.mode.view">View</button>
+            <button type="button" data-ce-mode="edit" aria-pressed="false" data-i18n="content.mode.edit">Edit</button>
+          </div>
+        </div>
+        <div class="ce-view" data-ce-render></div>
+        <div class="ce-edit" hidden>
+          <div class="ce-canvas" data-ce-render tabindex="0" role="group" aria-label="rendered block"></div>
+          <div class="ce-float" hidden>
+            <div class="ce-toolbar" data-ce-toolbar></div>
+            <textarea class="input ce-float__source" data-ce-source rows="6" spellcheck="false" aria-label="Source" data-i18n-aria-label="content.source">x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}</textarea>
+            <div class="ce-float__actions">
+              <button type="button" class="button button--ghost" data-ce-close data-i18n="content.close">Close</button>
+            </div>
+          </div>
+        </div>
+        <p class="small muted ce-drag-hint" data-i18n="content.hint" hidden>Click the rendered block to open its source.</p>
+      </section>
+
+      <section class="card ce-block" data-ce-kind="chemistry">
+        <div class="card__head">
+          <h2 data-i18n="content.chemistry.title">Chemistry</h2>
+          <div class="segmented" role="group" aria-label="mode">
+            <button type="button" data-ce-mode="view" aria-pressed="true" data-i18n="content.mode.view">View</button>
+            <button type="button" data-ce-mode="edit" aria-pressed="false" data-i18n="content.mode.edit">Edit</button>
+          </div>
+        </div>
+        <div class="ce-view" data-ce-render></div>
+        <div class="ce-edit" hidden>
+          <div class="ce-canvas" data-ce-render tabindex="0" role="group" aria-label="rendered block"></div>
+          <div class="ce-float" hidden>
+            <div class="ce-toolbar" data-ce-toolbar></div>
+            <textarea class="input ce-float__source" data-ce-source rows="6" spellcheck="false" aria-label="Source" data-i18n-aria-label="content.source">\ce{C6H12O6}
+\ce{2H2 + O2 -&gt; 2H2O}
+SMILES: Cn1cnc2c1c(=O)n(C)c(=O)n2C
+SMILES: CC(=O)Oc1ccccc1C(=O)O</textarea>
+            <div class="ce-float__actions">
+              <button type="button" class="button button--ghost" data-ce-close data-i18n="content.close">Close</button>
+            </div>
+          </div>
+        </div>
+        <p class="small muted ce-drag-hint" data-i18n="content.hint" hidden>Click the rendered block to open its source.</p>
+      </section>
+
+      <section class="card ce-block" data-ce-kind="mermaid">
+        <div class="card__head">
+          <h2 data-i18n="content.mermaid.title">Mermaid</h2>
+          <div class="segmented" role="group" aria-label="mode">
+            <button type="button" data-ce-mode="view" aria-pressed="true" data-i18n="content.mode.view">View</button>
+            <button type="button" data-ce-mode="edit" aria-pressed="false" data-i18n="content.mode.edit">Edit</button>
+          </div>
+        </div>
+        <div class="ce-view" data-ce-render></div>
+        <div class="ce-edit" hidden>
+          <div class="ce-canvas" data-ce-render tabindex="0" role="group" aria-label="rendered block"></div>
+          <div class="ce-float" hidden>
+            <div class="ce-toolbar" data-ce-toolbar></div>
+            <textarea class="input ce-float__source" data-ce-source rows="6" spellcheck="false" aria-label="Source" data-i18n-aria-label="content.source">graph TD
+  A[Start] --&gt; B{Working?}
+  B -- Yes --&gt; C[Great]
+  B -- No --&gt; D[Fix]
+  D --&gt; B</textarea>
+            <div class="ce-float__actions">
+              <button type="button" class="button button--ghost" data-ce-close data-i18n="content.close">Close</button>
+            </div>
+          </div>
+        </div>
+        <p class="small muted ce-drag-hint" data-i18n="content.hint" hidden>Click the rendered block to open its source.</p>
+      </section>
+
+      <section class="card ce-block" data-ce-kind="markdown">
+        <div class="card__head">
+          <h2 data-i18n="content.markdown.title">Markdown</h2>
+          <div class="segmented" role="group" aria-label="mode">
+            <button type="button" data-ce-mode="view" aria-pressed="true" data-i18n="content.mode.view">View</button>
+            <button type="button" data-ce-mode="edit" aria-pressed="false" data-i18n="content.mode.edit">Edit</button>
+          </div>
+        </div>
+        <div class="ce-view" data-ce-render></div>
+        <div class="ce-edit" hidden>
+          <div class="ce-canvas" data-ce-render tabindex="0" role="group" aria-label="rendered block"></div>
+          <div class="ce-float" hidden>
+            <div class="ce-toolbar" data-ce-toolbar></div>
+            <textarea class="input ce-float__source" data-ce-source rows="6" spellcheck="false" aria-label="Source" data-i18n-aria-label="content.source">## Title
+
+- item one
+- **bold** and $x^2$</textarea>
+            <div class="ce-float__actions">
+              <button type="button" class="button button--ghost" data-ce-close data-i18n="content.close">Close</button>
+            </div>
+          </div>
+        </div>
+        <p class="small muted ce-drag-hint" data-i18n="content.hint" hidden>Click the rendered block to open its source.</p>
+      </section>
+
+      <section class="card ce-block" data-ce-kind="embed">
+        <div class="card__head">
+          <h2 data-i18n="content.embed.title">Embed</h2>
+          <div class="segmented" role="group" aria-label="mode">
+            <button type="button" data-ce-mode="view" aria-pressed="true" data-i18n="content.mode.view">View</button>
+            <button type="button" data-ce-mode="edit" aria-pressed="false" data-i18n="content.mode.edit">Edit</button>
+          </div>
+        </div>
+        <div class="ce-view" data-ce-render></div>
+        <div class="ce-edit" hidden>
+          <div class="ce-canvas" data-ce-render tabindex="0" role="group" aria-label="rendered block"></div>
+          <div class="ce-float" hidden>
+            <div class="ce-toolbar" data-ce-toolbar></div>
+            <textarea class="input ce-float__source" data-ce-source rows="6" spellcheck="false" aria-label="Source" data-i18n-aria-label="content.source">url: https://example.com/embed</textarea>
+            <div class="ce-float__actions">
+              <button type="button" class="button button--ghost" data-ce-close data-i18n="content.close">Close</button>
+            </div>
+          </div>
+        </div>
+        <p class="small muted ce-drag-hint" data-i18n="content.hint" hidden>Click the rendered block to open its source.</p>
+      </section>
+
+      <section class="card ce-block" data-ce-kind="group">
+        <div class="card__head">
+          <h2 data-i18n="content.group.title">Group / Card</h2>
+          <div class="segmented" role="group" aria-label="mode">
+            <button type="button" data-ce-mode="view" aria-pressed="true" data-i18n="content.mode.view">View</button>
+            <button type="button" data-ce-mode="edit" aria-pressed="false" data-i18n="content.mode.edit">Edit</button>
+          </div>
+        </div>
+        <div class="ce-view" data-ce-render></div>
+        <div class="ce-edit" hidden>
+          <div class="ce-canvas" data-ce-render tabindex="0" role="group" aria-label="rendered block"></div>
+          <div class="ce-float" hidden>
+            <div class="ce-toolbar" data-ce-toolbar></div>
+            <textarea class="input ce-float__source" data-ce-source rows="6" spellcheck="false" aria-label="Source" data-i18n-aria-label="content.source">Child block content with $a+b$.</textarea>
+            <div class="ce-float__actions">
+              <button type="button" class="button button--ghost" data-ce-close data-i18n="content.close">Close</button>
+            </div>
+          </div>
+        </div>
+        <p class="small muted ce-drag-hint" data-i18n="content.hint" hidden>Click the rendered block to open its source.</p>
+      </section>
+
+      <section class="card ce-block" data-ce-kind="audio">
+        <div class="card__head">
+          <h2 data-i18n="content.audio.title">Audio</h2>
+          <div class="segmented" role="group" aria-label="mode">
+            <button type="button" data-ce-mode="view" aria-pressed="true" data-i18n="content.mode.view">View</button>
+            <button type="button" data-ce-mode="edit" aria-pressed="false" data-i18n="content.mode.edit">Edit</button>
+          </div>
+        </div>
+        <div class="ce-view" data-ce-render></div>
+        <div class="ce-edit" hidden>
+          <div class="ce-canvas" data-ce-render tabindex="0" role="group" aria-label="rendered block"></div>
+          <div class="ce-float" hidden>
+            <div class="ce-toolbar" data-ce-toolbar></div>
+            <textarea class="input ce-float__source" data-ce-source rows="6" spellcheck="false" aria-label="Source" data-i18n-aria-label="content.source">title: Counting Stars - OneRepublic
+url: media/OneRepublic - Counting Stars.mp3
+captions: lrc
+captions_url: media/OneRepublic - Counting Stars.lrc</textarea>
+            <div class="ce-float__actions">
+              <button type="button" class="button button--ghost" data-ce-close data-i18n="content.close">Close</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card ce-block" data-ce-kind="video">
+        <div class="card__head">
+          <h2 data-i18n="content.video.title">Video</h2>
+          <div class="segmented" role="group" aria-label="mode">
+            <button type="button" data-ce-mode="view" aria-pressed="true" data-i18n="content.mode.view">View</button>
+            <button type="button" data-ce-mode="edit" aria-pressed="false" data-i18n="content.mode.edit">Edit</button>
+          </div>
+        </div>
+        <div class="ce-view" data-ce-render></div>
+        <div class="ce-edit" hidden>
+          <div class="ce-canvas" data-ce-render tabindex="0" role="group" aria-label="rendered block"></div>
+          <div class="ce-float" hidden>
+            <div class="ce-toolbar" data-ce-toolbar></div>
+            <textarea class="input ce-float__source" data-ce-source rows="6" spellcheck="false" aria-label="Source" data-i18n-aria-label="content.source">title: Sample video
+url: media/sample.mp4
+captions: zh.vtt</textarea>
+            <div class="ce-float__actions">
+              <button type="button" class="button button--ghost" data-ce-close data-i18n="content.close">Close</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card ce-block" data-ce-kind="file">
+        <div class="card__head">
+          <h2 data-i18n="content.file.title">File</h2>
+          <div class="segmented" role="group" aria-label="mode">
+            <button type="button" data-ce-mode="view" aria-pressed="true" data-i18n="content.mode.view">View</button>
+            <button type="button" data-ce-mode="edit" aria-pressed="false" data-i18n="content.mode.edit">Edit</button>
+          </div>
+        </div>
+        <div class="ce-view" data-ce-render></div>
+        <div class="ce-edit" hidden>
+          <div class="ce-canvas" data-ce-render tabindex="0" role="group" aria-label="rendered block"></div>
+          <div class="ce-float" hidden>
+            <div class="ce-toolbar" data-ce-toolbar></div>
+            <textarea class="input ce-float__source" data-ce-source rows="6" spellcheck="false" aria-label="Source" data-i18n-aria-label="content.source">name: annual-report.pdf
+mime: application/pdf
+size: 1.4 MB
+description: Yearly report</textarea>
+            <div class="ce-float__actions">
+              <button type="button" class="button button--ghost" data-ce-close data-i18n="content.close">Close</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card ce-block" data-ce-kind="document">
+        <div class="card__head">
+          <h2 data-i18n="content.document.title">Document</h2>
+          <div class="segmented" role="group" aria-label="mode">
+            <button type="button" data-ce-mode="view" aria-pressed="true" data-i18n="content.mode.view">View</button>
+            <button type="button" data-ce-mode="edit" aria-pressed="false" data-i18n="content.mode.edit">Edit</button>
+          </div>
+        </div>
+        <div class="ce-view" data-ce-render></div>
+        <div class="ce-edit" hidden>
+          <div class="ce-canvas" data-ce-render tabindex="0" role="group" aria-label="rendered block"></div>
+          <div class="ce-float" hidden>
+            <div class="ce-toolbar" data-ce-toolbar></div>
+            <textarea class="input ce-float__source" data-ce-source rows="6" spellcheck="false" aria-label="Source" data-i18n-aria-label="content.source">name: sample.pdf
+url: media/sample.pdf
+pages: 1
+description: Document preview</textarea>
+            <div class="ce-float__actions">
+              <button type="button" class="button button--ghost" data-ce-close data-i18n="content.close">Close</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card ce-block" data-ce-kind="card">
+        <div class="card__head">
+          <h2 data-i18n="content.card.title">Card</h2>
+          <div class="segmented" role="group" aria-label="mode">
+            <button type="button" data-ce-mode="view" aria-pressed="true" data-i18n="content.mode.view">View</button>
+            <button type="button" data-ce-mode="edit" aria-pressed="false" data-i18n="content.mode.edit">Edit</button>
+          </div>
+        </div>
+        <div class="ce-view" data-ce-render></div>
+        <div class="ce-edit" hidden>
+          <div class="ce-canvas" data-ce-render tabindex="0" role="group" aria-label="rendered block"></div>
+          <div class="ce-float" hidden>
+            <div class="ce-toolbar" data-ce-toolbar></div>
+            <textarea class="input ce-float__source" data-ce-source rows="6" spellcheck="false" aria-label="Source" data-i18n-aria-label="content.source">eyebrow: Guide
+title: Getting started
+body: Ship your first release in five minutes.
+link: https://example.com/start
+link_label: Read the guide</textarea>
+            <div class="ce-float__actions">
+              <button type="button" class="button button--ghost" data-ce-close data-i18n="content.close">Close</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card ce-block" data-ce-kind="d3">
+        <div class="card__head">
+          <h2 data-i18n="content.d3.title">Chart (D3)</h2>
+          <div class="segmented" role="group" aria-label="mode">
+            <button type="button" data-ce-mode="view" aria-pressed="true" data-i18n="content.mode.view">View</button>
+            <button type="button" data-ce-mode="edit" aria-pressed="false" data-i18n="content.mode.edit">Edit</button>
+          </div>
+        </div>
+        <div class="ce-view" data-ce-render></div>
+        <div class="ce-edit" hidden>
+          <div class="ce-canvas" data-ce-render tabindex="0" role="group" aria-label="rendered block"></div>
+          <div class="ce-float" hidden>
+            <div class="ce-toolbar" data-ce-toolbar></div>
+            <textarea class="input ce-float__source" data-ce-source rows="6" spellcheck="false" aria-label="Source" data-i18n-aria-label="content.source">{
+  "type": "bar",
+  "labels": ["Q1", "Q2", "Q3", "Q4"],
+  "values": [32, 48, 61, 84]
+}</textarea>
+            <div class="ce-float__actions">
+              <button type="button" class="button button--ghost" data-ce-close data-i18n="content.close">Close</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card ce-block" data-ce-kind="three">
+        <div class="card__head">
+          <h2 data-i18n="content.three.title">Scene (three.js)</h2>
+          <div class="segmented" role="group" aria-label="mode">
+            <button type="button" data-ce-mode="view" aria-pressed="true" data-i18n="content.mode.view">View</button>
+            <button type="button" data-ce-mode="edit" aria-pressed="false" data-i18n="content.mode.edit">Edit</button>
+          </div>
+        </div>
+        <div class="ce-view" data-ce-render></div>
+        <div class="ce-edit" hidden>
+          <div class="ce-canvas" data-ce-render tabindex="0" role="group" aria-label="rendered block"></div>
+          <div class="ce-float" hidden>
+            <div class="ce-toolbar" data-ce-toolbar></div>
+            <textarea class="input ce-float__source" data-ce-source rows="6" spellcheck="false" aria-label="Source" data-i18n-aria-label="content.source">{
+  "shape": "box",
+  "color": "#7aa2f7"
+}</textarea>
+            <div class="ce-float__actions">
+              <button type="button" class="button button--ghost" data-ce-close data-i18n="content.close">Close</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </section>
+
 </main>
 <script type="module" src="chat/presentation.js"></script>
 <script type="module">
@@ -921,7 +1438,14 @@ resolved = preferences.resolve(font=cookie_font)</code></pre>
     });
   }
 </script>
+<script type="module">
+  import SmilesDrawer from "./vendor/smiles-drawer/smiles-drawer.min.js";
+  window.__SmilesDrawer = SmilesDrawer;
+</script>
+<script src="vendor/d3/d3.min.js"></script>
+<script type="module" src="content-editing.js"></script>
 <script type="module" src="demo.js"></script>
+<script type="module" src="ribbon.js"></script>
 <script type="module">
   import { WebUIWorkspaceShell } from "../src/rhosocial/webui/static/js/workspace-shell.js";
   WebUIWorkspaceShell.enhanceAll(document, { storageKey: "webui-demo-artifact-width" });

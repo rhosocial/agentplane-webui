@@ -1,0 +1,416 @@
+/* src/rhosocial/webui/static/css/40-composites/ribbon.css
+   A command ribbon: a tab strip above a flat body of grouped controls, the
+   shape Word and the Office suite made familiar. The ribbon owns layout,
+   grouping and density only; every control keeps its own semantics (a toggle
+   carries aria-pressed, a select stays native, a link stays a link).
+
+   Two declarations are deliberate:
+   - groups are separated by a hairline, not boxed -- boxes read as cards and
+     kill the density a ribbon exists for;
+   - every measure is logical, so an Arabic surface mirrors without overrides. */
+
+.ribbon {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding: 0;
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  color: var(--text);
+  overflow: hidden;
+}
+
+/* --- tab strip ----------------------------------------------------------- */
+
+.ribbon-strip {
+  display: flex;
+  gap: 2px;
+  padding-inline: var(--space-1);
+  border-block-end: var(--border-width) solid var(--border);
+  background: var(--surface);
+  overflow-x: auto;
+}
+
+.ribbon-tab {
+  flex: none;
+  padding: 0.4rem 0.7rem;
+  border: 0;
+  border-block-end: 2px solid transparent;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.8125rem;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.ribbon-tab:hover {
+  color: var(--text);
+}
+
+.ribbon-tab[aria-selected="true"] {
+  border-block-end-color: var(--accent);
+  color: var(--text);
+  font-weight: 600;
+}
+
+.ribbon-tab:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+/* --- body ---------------------------------------------------------------- */
+
+.ribbon__body {
+  display: flex;
+  align-items: stretch;
+  overflow-x: auto;
+}
+
+.ribbon__tabpanel {
+  display: flex;
+  flex: none;
+  align-items: stretch;
+  min-inline-size: 100%;
+  padding-block: var(--space-1);
+}
+
+.ribbon__tabpanel[hidden] {
+  display: none !important;
+}
+
+.ribbon__group {
+  position: relative;
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-1);
+  padding: var(--space-1) var(--space-2);
+  border-inline-end: var(--border-width) solid var(--border);
+}
+
+.ribbon__group:last-child {
+  border-inline-end: 0;
+}
+
+.ribbon__items {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: flex-end;
+  gap: 2px;
+  min-inline-size: 0;
+}
+
+.ribbon__label {
+  font-size: 0.6875rem;
+  line-height: 1.2;
+  color: var(--muted);
+  text-align: center;
+  white-space: nowrap;
+}
+
+.ribbon__sep {
+  align-self: stretch;
+  inline-size: 0;
+  margin-block: 2px;
+  border: 0;
+  border-inline-start: 1px solid var(--border);
+}
+
+/* --- commands ------------------------------------------------------------ */
+
+.ribbon-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  min-inline-size: 1.6rem;
+  min-block-size: 1.6rem;
+  padding: 0.2rem 0.4rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 0.8125rem;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.ribbon-btn:hover {
+  background: var(--bg);
+  border-color: var(--border);
+}
+
+.ribbon-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.ribbon-btn[aria-pressed="true"],
+.ribbon-btn.is-active {
+  background: color-mix(in srgb, var(--accent) 14%, var(--surface));
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
+  color: var(--text);
+}
+
+.ribbon-btn[disabled] {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.ribbon-btn--icon {
+  padding: 0.2rem;
+  font-size: 1rem;
+}
+
+/* Large command: icon above its label, the Word shape for Paste/Table/Chart. */
+.ribbon-btn--large {
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 0.2rem;
+  block-size: 3.9rem;
+  min-inline-size: 3.3rem;
+  border-radius: var(--radius-control);
+  font-size: 0.6875rem;
+  line-height: 1.15;
+  white-space: normal;
+  text-align: center;
+}
+
+/* Full-width row command, stacked with its siblings in one group column. */
+.ribbon-btn--row {
+  justify-content: flex-start;
+  inline-size: 100%;
+  min-block-size: 1.3rem;
+  padding: 1px 5px;
+  font-size: 0.75rem;
+  gap: 5px;
+}
+
+.ribbon-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  justify-content: flex-start;
+  min-inline-size: 0;
+}
+
+.ribbon-icon {
+  flex: none;
+  inline-size: 1rem;
+  block-size: 1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ribbon-btn--large .ribbon-icon {
+  inline-size: 1.55rem;
+  block-size: 1.55rem;
+}
+
+/* A letter glyph (B, I, U, x2, ...) where a letter is clearer than an icon. */
+.ribbon-glyph {
+  display: inline-grid;
+  place-items: center;
+  min-inline-size: 1rem;
+  font-size: 0.875rem;
+  line-height: 1;
+}
+
+/* --- labelled controls --------------------------------------------------- */
+
+.ribbon-control {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  min-inline-size: 0;
+}
+
+.ribbon-control__name {
+  font-size: 0.6875rem;
+  line-height: 1.2;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.ribbon-tools {
+  display: flex;
+  gap: 2px;
+  align-items: flex-end;
+}
+
+.ribbon-select {
+  min-inline-size: 4.4rem;
+  max-inline-size: 10rem;
+  padding: 0.15rem 0.35rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.8125rem;
+  line-height: 1.3;
+}
+
+.ribbon-select:hover {
+  border-color: color-mix(in srgb, var(--accent) 35%, var(--border));
+}
+
+.ribbon-select:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.ribbon-select:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* --- styles gallery ------------------------------------------------------ */
+
+.ribbon-gallery {
+  display: flex;
+  gap: 2px;
+  align-items: stretch;
+}
+
+.ribbon-gallery__tile {
+  display: grid;
+  flex: none;
+  align-content: center;
+  gap: 1px;
+  min-inline-size: 3rem;
+  max-inline-size: 4.8rem;
+  padding: 3px 5px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.ribbon-gallery__tile:hover {
+  border-color: var(--border);
+  background: var(--bg);
+}
+
+.ribbon-gallery__tile[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 12%, var(--surface));
+}
+
+.ribbon-gallery__tile:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.ribbon-gallery__sample {
+  font-size: 0.625rem;
+  line-height: 1.15;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ribbon-gallery__name {
+  font-size: 0.625rem;
+  line-height: 1.1;
+  color: var(--muted);
+}
+
+/* --- colour swatches ----------------------------------------------------- */
+
+/* The swatch colour is supplied by the consumer via --ribbon-swatch (a token
+   or a derived value); the ribbon never hardcodes a palette. */
+.ribbon-swatch {
+  display: inline-block;
+  inline-size: 1.15rem;
+  block-size: 1.15rem;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  background: var(--ribbon-swatch, var(--surface));
+  cursor: pointer;
+}
+
+.ribbon-swatch:hover {
+  border-color: color-mix(in srgb, var(--accent) 40%, var(--border));
+}
+
+.ribbon-swatch:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.ribbon-swatch[aria-pressed="true"],
+.ribbon-swatch.is-active {
+  box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--accent);
+}
+
+.ribbon-swatch[disabled] {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* A swatch carrying a glyph above a colour bar (font colour, highlight). */
+.ribbon-swatch--bar {
+  display: inline-grid;
+  place-items: center;
+  gap: 1px;
+  inline-size: auto;
+  block-size: auto;
+  padding: 1px 3px;
+  background: none;
+  border-color: transparent;
+}
+
+.ribbon-swatch--bar:hover {
+  background: var(--bg);
+  border-color: var(--border);
+}
+
+.ribbon-swatch--bar .ribbon-bar {
+  inline-size: 1rem;
+  block-size: 3px;
+  border-radius: 1px;
+  background: var(--ribbon-swatch, var(--accent));
+}
+
+/* --- responsive ---------------------------------------------------------- */
+
+@media (max-width: 700px) {
+  .ribbon__sep {
+    display: none;
+  }
+
+  .ribbon__group {
+    border-block-end: 1px solid var(--border);
+    border-inline-end: 0;
+  }
+}
+
+/* A ribbon used as an in-page toolbar (an editor strip above a block) drops
+   the outer frame so it reads as belonging to the thing it edits. */
+.ribbon--inline {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: stretch;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  overflow: visible;
+}
+
+.ribbon--inline .ribbon__group {
+  padding-block: 0;
+}

@@ -1,0 +1,22 @@
+# gpui/Cargo.toml
+# Native (GPUI + GPUI Kit) target of the RhoSocial web design system.
+# The CSS under ../src/rhosocial/webui/static stays the single source of truth:
+# the library's build script embeds it and parses it at runtime.
+
+[workspace]
+resolver = "2"
+members = ["crates/rhosocial-webui-gpui", "crates/rhosocial-webui-demo"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "Apache-2.0"
+publish = false
+
+[workspace.dependencies]
+gpui-kit = "1"
+gpui-webview = "1"
+rhosocial-webui-gpui = { path = "crates/rhosocial-webui-gpui" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+wry = "0.57"

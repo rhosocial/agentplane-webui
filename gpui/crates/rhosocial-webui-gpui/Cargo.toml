@@ -1,0 +1,16 @@
+# gpui/crates/rhosocial-webui-gpui/Cargo.toml
+# The native design system: tokens, themes, font packs, i18n and shared
+# primitives, rendered with GPUI + GPUI Kit.
+
+[package]
+name = "rhosocial-webui-gpui"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Native (GPUI + GPUI Kit) design system of the RhoSocial web surfaces"
+
+[dependencies]
+gpui-kit.workspace = true
+serde.workspace = true
+serde_json.workspace = true

@@ -1,0 +1,3 @@
+# gpui/rustfmt.toml
+# The organization's line width for Rust sources.
+max_width = 100
