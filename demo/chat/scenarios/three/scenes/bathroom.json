@@ -1,0 +1,287 @@
+{
+  "id": "bathroom",
+  "nameKey": "threejs.project.bathroom",
+  "descriptionKey": "threejs.project.bathroom.desc",
+  "version": 12,
+  "room": {
+    "width": 1.9,
+    "depth": 2.26,
+    "height": 2.8,
+    "area": 4.3
+  },
+  "materials": [
+    {
+      "id": "mat-floor",
+      "nameKey": "threejs.material.tileFloor",
+      "color": "#cfd6d8",
+      "roughness": 0.35,
+      "metalness": 0.05
+    },
+    {
+      "id": "mat-wall",
+      "nameKey": "threejs.material.tileWall",
+      "color": "#e4ecec",
+      "roughness": 0.4,
+      "metalness": 0.05
+    },
+    {
+      "id": "mat-window",
+      "nameKey": "threejs.material.windowGlass",
+      "color": "#bcd9ea",
+      "roughness": 0.2,
+      "metalness": 0.1
+    },
+    {
+      "id": "mat-dust",
+      "nameKey": "threejs.material.dust",
+      "color": "#ffe9c4",
+      "roughness": 0.4,
+      "metalness": 0.0
+    }
+  ],
+  "nodes": [
+    {
+      "id": "room",
+      "kind": "group",
+      "nameKey": "threejs.node.room",
+      "parentId": null,
+      "visible": true,
+      "locked": false,
+      "transform": {
+        "position": [0, 0, 0],
+        "rotation": [0, 0, 0],
+        "scale": [1, 1, 1]
+      },
+      "children": [
+        "floor",
+        "wall-back",
+        "wall-side",
+        "camera",
+        "window",
+        "bathtub",
+        "vanity",
+        "sink",
+        "mirror",
+        "toilet",
+        "ceiling-light",
+        "mirror-light",
+        "dust"
+      ]
+    },
+    {
+      "id": "floor",
+      "kind": "mesh",
+      "nameKey": "threejs.object.floor",
+      "parentId": "room",
+      "visible": true,
+      "locked": false,
+      "transform": {
+        "position": [0, -0.03, 0],
+        "rotation": [0, 0, 0],
+        "scale": [1.9, 0.06, 2.26]
+      },
+      "geometry": "box",
+      "materialId": "mat-floor"
+    },
+    {
+      "id": "wall-back",
+      "kind": "mesh",
+      "nameKey": "threejs.object.wall",
+      "parentId": "room",
+      "visible": true,
+      "locked": false,
+      "transform": {
+        "position": [0, 1.4, -1.09],
+        "rotation": [0, 0, 0],
+        "scale": [1.9, 2.8, 0.08]
+      },
+      "geometry": "box",
+      "materialId": "mat-wall"
+    },
+    {
+      "id": "wall-side",
+      "kind": "mesh",
+      "nameKey": "threejs.object.wall",
+      "parentId": "room",
+      "visible": true,
+      "locked": false,
+      "transform": {
+        "position": [-0.91, 1.4, -0.508],
+        "rotation": [0, 0, 0],
+        "scale": [0.08, 2.8, 1.243]
+      },
+      "geometry": "box",
+      "materialId": "mat-wall"
+    },
+    {
+      "id": "camera",
+      "kind": "camera",
+      "nameKey": "threejs.node.camera",
+      "parentId": "room",
+      "visible": true,
+      "locked": false,
+      "transform": {
+        "position": [0.95, 1.6, 1.13],
+        "rotation": [0, 0, 0],
+        "scale": [1, 1, 1]
+      },
+      "camera": {
+        "fov": 50
+      }
+    },
+    {
+      "id": "window",
+      "kind": "mesh",
+      "nameKey": "threejs.object.window",
+      "parentId": "room",
+      "visible": true,
+      "locked": false,
+      "transform": {
+        "position": [0.35, 1.7, -1.085],
+        "rotation": [0, 0, 0],
+        "scale": [0.7, 0.7, 0.03]
+      },
+      "geometry": "box",
+      "materialId": "mat-window"
+    },
+    {
+      "id": "bathtub",
+      "kind": "mesh",
+      "nameKey": "threejs.object.bathtub",
+      "parentId": "room",
+      "visible": true,
+      "locked": false,
+      "transform": {
+        "position": [-0.3, 0, -0.78],
+        "rotation": [0, 0, 0],
+        "scale": [1.3, 0.55, 0.7]
+      },
+      "modelId": "bathtub"
+    },
+    {
+      "id": "vanity",
+      "kind": "mesh",
+      "nameKey": "threejs.object.vanity",
+      "parentId": "room",
+      "visible": true,
+      "locked": false,
+      "transform": {
+        "position": [0.55, 0, -0.82],
+        "rotation": [0, 0, 0],
+        "scale": [0.7, 0.6, 0.45]
+      },
+      "modelId": "bathroomCabinet"
+    },
+    {
+      "id": "sink",
+      "kind": "mesh",
+      "nameKey": "threejs.object.sink",
+      "parentId": "room",
+      "visible": true,
+      "locked": false,
+      "transform": {
+        "position": [0.55, 0.6, -0.82],
+        "rotation": [0, 0, 0],
+        "scale": [0.55, 0.2, 0.4]
+      },
+      "modelId": "bathroomSink"
+    },
+    {
+      "id": "mirror",
+      "kind": "mesh",
+      "nameKey": "threejs.object.mirror",
+      "parentId": "room",
+      "visible": true,
+      "locked": false,
+      "transform": {
+        "position": [0.55, 1.35, -1.06],
+        "rotation": [0, 0, 0],
+        "scale": [0.55, 0.7, 0.05]
+      },
+      "modelId": "bathroomMirror"
+    },
+    {
+      "id": "toilet",
+      "kind": "mesh",
+      "nameKey": "threejs.object.toilet",
+      "parentId": "room",
+      "visible": true,
+      "locked": false,
+      "transform": {
+        "position": [-0.5, 0, 0.5],
+        "rotation": [0, 90, 0],
+        "scale": [0.45, 0.75, 0.6]
+      },
+      "modelId": "toilet"
+    },
+    {
+      "id": "ceiling-light",
+      "kind": "light",
+      "nameKey": "threejs.object.ceilingLight",
+      "parentId": "room",
+      "visible": true,
+      "locked": false,
+      "transform": {
+        "position": [0, 2.4, 0],
+        "rotation": [0, 0, 0],
+        "scale": [1, 1, 1]
+      },
+      "light": {
+        "type": "point",
+        "color": "#eef4ff",
+        "intensity": 1.0
+      }
+    },
+    {
+      "id": "mirror-light",
+      "kind": "light",
+      "nameKey": "threejs.object.mirrorLight",
+      "parentId": "room",
+      "visible": true,
+      "locked": false,
+      "transform": {
+        "position": [0.55, 1.8, -0.85],
+        "rotation": [0, 0, 0],
+        "scale": [1, 1, 1]
+      },
+      "light": {
+        "type": "point",
+        "color": "#dceaff",
+        "intensity": 0.35
+      }
+    },
+    {
+      "id": "dust",
+      "kind": "particles",
+      "nameKey": "threejs.object.dust",
+      "parentId": "room",
+      "visible": true,
+      "locked": false,
+      "transform": {
+        "position": [0, 1.3, 0],
+        "rotation": [0, 0, 0],
+        "scale": [1, 1, 1]
+      },
+      "count": 22,
+      "materialId": "mat-dust"
+    }
+  ],
+  "effects": [
+    {
+      "id": "fx-bloom",
+      "kind": "bloom",
+      "enabled": true,
+      "params": {
+        "strength": 0.3
+      }
+    },
+    {
+      "id": "fx-outline",
+      "kind": "outline",
+      "enabled": false,
+      "params": {
+        "width": 1.5
+      }
+    }
+  ]
+}

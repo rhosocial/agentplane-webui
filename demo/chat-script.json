@@ -1,0 +1,119 @@
+{
+  "pacing": {
+    "charsPerChunk": 3,
+    "chunkDelayMs": 30,
+    "thinkingCharsPerChunk": 2,
+    "thinkingDelayMs": 40,
+    "eventPauseMs": 120,
+    "toolPauseMs": 180,
+    "toolDurationMs": 1000,
+    "firstTokenDelayMs": 700,
+    "maxStreamSeconds": 12
+  },
+  "scenarios": {
+    "console": {
+      "presets": [
+        { "labelKey": "chatdemo.preset.merge", "promptKey": "chatdemo.user.merge" },
+        { "labelKey": "chatdemo.preset.settings", "promptKey": "chatdemo.user.settings" }
+      ],
+      "fallback": {
+        "metrics": { "inputTokens": 640, "outputTokens": 128, "cost": 0.0013, "firstTokenMs": 340, "durationMs": 4600 },
+        "blocks": [
+          { "kind": "thinking", "key": "chatdemo.thinking.unknown" },
+          { "kind": "text", "key": "chatdemo.answer.unknown" }
+        ],
+        "followUps": [
+          { "labelKey": "chatdemo.preset.merge", "promptKey": "chatdemo.user.merge" },
+          "chatdemo.user.settings"
+        ]
+      },
+      "rounds": [
+        {
+          "promptKeys": ["chatdemo.user.merge"],
+          "metrics": { "inputTokens": 812, "outputTokens": 356, "cost": 0.0042, "firstTokenMs": 420, "durationMs": 8400 },
+          "blocks": [
+            { "kind": "thinking", "key": "chatdemo.thinking.merge" },
+            { "kind": "tool", "tool": "tool", "server": "filesystem", "name": "run_tests", "args": { "file": "merge_intervals.py" }, "resultKey": "chatdemo.tool.tests.result", "durationMs": 1400 },
+            { "kind": "tool", "tool": "tool", "server": "filesystem", "name": "run_linter", "args": { "file": "merge_intervals.py" }, "state": "failed", "resultKey": "chatdemo.tool.lint.result", "durationMs": 900 },
+            { "kind": "text", "key": "chatdemo.answer.merge" }
+          ],
+          "followUps": ["chatdemo.user.tests", "chatdemo.user.artifact"]
+        },
+        {
+          "promptKeys": ["chatdemo.user.tests"],
+          "metrics": { "inputTokens": 940, "outputTokens": 148, "cost": 0.0018, "firstTokenMs": 300, "durationMs": 3200 },
+          "blocks": [
+            { "kind": "thinking", "key": "chatdemo.thinking.tests" },
+            { "kind": "tool", "tool": "tool", "server": "filesystem", "name": "run_tests", "args": { "file": "merge_intervals.py", "verbose": true }, "resultKey": "chatdemo.tool.tests.result", "durationMs": 1200 },
+            { "kind": "text", "key": "chatdemo.answer.tests" }
+          ],
+          "followUps": ["chatdemo.user.artifact"]
+        },
+        {
+          "promptKeys": ["chatdemo.user.artifact"],
+          "metrics": { "inputTokens": 1024, "outputTokens": 96, "cost": 0.0011, "firstTokenMs": 260, "durationMs": 2400 },
+          "blocks": [
+            { "kind": "thinking", "key": "chatdemo.thinking.artifact" },
+            { "kind": "artifact", "id": "merge", "titleKey": "chatdemo.artifact.merge.title", "artifactKind": "code", "language": "python", "contentKey": "chatdemo.code.merge" },
+            { "kind": "text", "key": "chatdemo.answer.artifact" }
+          ],
+          "followUps": ["chatdemo.user.settings"]
+        },
+        {
+          "promptKeys": ["chatdemo.user.settings"],
+          "metrics": { "inputTokens": 1180, "outputTokens": 210, "cost": 0.0026, "firstTokenMs": 380, "durationMs": 5600 },
+          "blocks": [
+            { "kind": "text", "key": "chatdemo.answer.settings" },
+            {
+              "kind": "elicitation",
+              "mode": "form",
+              "messageKey": "chatdemo.elicit.connection.message",
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "connection": { "type": "string", "titleKey": "chatdemo.elicit.connection.field", "enum": ["analytics-prod", "billing-prod"], "default": "analytics-prod" },
+                  "window": { "type": "string", "titleKey": "chatdemo.elicit.window.field", "enum": ["7d", "30d", "90d"], "default": "30d" },
+                  "includeArchived": { "type": "boolean", "titleKey": "chatdemo.elicit.archived.field", "descriptionKey": "chatdemo.elicit.archived.hint", "default": false }
+                },
+                "required": ["connection", "window"]
+              }
+            },
+            { "kind": "tool", "tool": "mcp", "server": "nlq", "name": "update_settings", "needsApproval": true, "args": { "connection": "analytics-prod", "window": "30d" }, "resultKey": "chatdemo.tool.settings.result", "durationMs": 1200 }
+          ],
+          "followUps": [
+            { "labelKey": "chatdemo.preset.merge", "promptKey": "chatdemo.user.merge" }
+          ]
+        }
+      ]
+    },
+    "copilot": {
+      "turns": [
+        {
+          "blocks": [
+            { "kind": "clarify", "questionKey": "chatdemo.clarify.window", "multiple": false, "options": [
+              { "value": "7d", "labelKey": "chatdemo.range.7d" },
+              { "value": "30d", "labelKey": "chatdemo.range.30d" },
+              { "value": "90d", "labelKey": "chatdemo.range.90d" }
+            ] },
+            { "kind": "tool", "tool": "mcp", "server": "nlq", "name": "introspect_schema", "args": { "connection": "analytics-prod" }, "resultKey": "chatdemo.tool.introspect.result", "durationMs": 800 },
+            { "kind": "text", "key": "chatdemo.answer.found" },
+            { "kind": "tool", "tool": "mcp", "server": "nlq", "name": "run_named_query", "needsApproval": true, "args": { "query": "quarterly-failures", "window": "30d" }, "resultKey": "chatdemo.tool.query.result", "durationMs": 1400 },
+            { "kind": "table", "captionKey": "chatdemo.table.caption", "columnKeys": ["chatdemo.table.subject", "chatdemo.table.status", "chatdemo.table.count"], "rows": [["service-billing", "failed", 18], ["user-2", "failed", 6], ["user-1", "rate_limited", 4]], "total": 28 },
+            { "kind": "receipt", "executionId": "exec_1042", "status": "succeeded", "rows": 3, "latencyMs": 412 },
+            { "kind": "text", "key": "chatdemo.answer.share" },
+            { "kind": "confirm", "actionKey": "chatdemo.confirm.save", "target": "saved-query/quarterly-failures", "scope": "analytics-prod", "permissionKey": "chatdemo.perm.analyst" },
+            { "kind": "delegated", "purposeKey": "chatdemo.delegated.purpose", "origin": "nlq.rho.im", "url": "https://nlq.rho.im/delegated/demo", "expiresIn": 300 }
+          ]
+        },
+        {
+          "blocks": [
+            { "kind": "text", "key": "chatdemo.answer.export" },
+            { "kind": "elicitation", "mode": "url", "messageKey": "chatdemo.elicit.url.message", "url": "https://login.example.com/device", "origin": "login.example.com" },
+            { "kind": "tool", "tool": "mcp", "server": "nlq", "name": "export_results", "requires": "analyst", "args": { "execution": "exec_1042", "format": "csv" }, "resultKey": "chatdemo.tool.export.result", "durationMs": 1100 },
+            { "kind": "error", "code": "export_too_large", "messageKey": "chatdemo.error.export", "retryable": true }
+          ]
+        }
+      ]
+    }
+  }
+}

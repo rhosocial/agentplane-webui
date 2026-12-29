@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="default" data-scheme="auto" data-font="sans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="article.page.title"></title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../src/rhosocial/webui/static/webui.css">
+  <link rel="stylesheet" href="../src/rhosocial/webui/static/themes/default.css" id="theme-default">
+  <link rel="stylesheet" href="../src/rhosocial/webui/static/themes/terminal.css" id="theme-terminal" disabled>
+  <link rel="stylesheet" href="../src/rhosocial/webui/static/themes/synthwave.css" id="theme-synthwave" disabled>
+  <link rel="stylesheet" href="../src/rhosocial/webui/static/themes/paper.css" id="theme-paper" disabled>
+  <link rel="stylesheet" href="../src/rhosocial/webui/static/themes/nord.css" id="theme-nord" disabled>
+  <link rel="stylesheet" href="../src/rhosocial/webui/static/themes/solarized.css" id="theme-solarized" disabled>
+  <link rel="stylesheet" href="../src/rhosocial/webui/static/themes/dracula.css" id="theme-dracula" disabled>
+  <link rel="stylesheet" href="../src/rhosocial/webui/static/themes/gruvbox.css" id="theme-gruvbox" disabled>
+  <link rel="stylesheet" href="../src/rhosocial/webui/static/themes/rose-pine.css" id="theme-rose-pine" disabled>
+  <link rel="stylesheet" href="../src/rhosocial/webui/static/themes/catppuccin.css" id="theme-catppuccin" disabled>
+  <link rel="stylesheet" href="../src/rhosocial/webui/static/themes/github.css" id="theme-github" disabled>
+  <link rel="stylesheet" href="../src/rhosocial/webui/static/themes/high-contrast.css" id="theme-high-contrast" disabled>
+  <link rel="stylesheet" href="../src/rhosocial/webui/static/fonts/serif.css" id="font-serif" disabled>
+  <link rel="stylesheet" href="../src/rhosocial/webui/static/fonts/mono.css" id="font-mono" disabled>
+  <link rel="stylesheet" href="../src/rhosocial/webui/static/fonts/display.css" id="font-display" disabled>
+  <link rel="stylesheet" href="../src/rhosocial/webui/static/fonts/bricolage.css" id="font-bricolage" disabled>
+  <link rel="stylesheet" href="../src/rhosocial/webui/static/fonts/pixel.css" id="font-pixel" disabled>
+  <link rel="stylesheet" href="../src/rhosocial/webui/static/fonts/slab.css" id="font-slab" disabled>
+  <link rel="stylesheet" href="../src/rhosocial/webui/static/fonts/condensed.css" id="font-condensed" disabled>
+  <link rel="stylesheet" href="chat/chat.css">
+  <link rel="stylesheet" href="chat/scenarios/article/article.css">
+</head>
+<body class="article-page" data-mode="copilot">
+<a class="skip-link" href="#editor-canvas" data-i18n="article.skip"></a>
+
+<header class="chat-topbar">
+  <span class="chat-brand">Tessera</span>
+    <div class="mode-switcher">
+    <button class="mode-trigger" type="button" data-menu aria-controls="mode-menu" aria-expanded="false">
+      <span class="mode-trigger__label" data-i18n="chatdemo.mode.copilot"></span>
+      <span class="mode-trigger__value" data-i18n="chatdemo.scenario.article"></span>
+      <span class="mode-trigger__caret" aria-hidden="true">▾</span>
+    </button>
+    <div class="menu" id="mode-menu" role="menu" hidden>
+      <a role="menuitem" href="chat-console.html" data-i18n="chatdemo.mode.console"></a>
+      <div class="menu__separator" role="separator"></div>
+      <div class="menu__label" data-i18n="chatdemo.mode.copilot"></div>
+      <a role="menuitem" href="chat-copilot.html" data-i18n="chatdemo.scenario.nlq"></a>
+      <a role="menuitem" href="chat-copilot-article.html" aria-current="page" data-i18n="chatdemo.scenario.article"></a>
+      <a role="menuitem" href="chat-copilot-cad.html" data-i18n="chatdemo.scenario.cad"></a>
+      <a role="menuitem" href="chat-copilot-three.html" data-i18n="chatdemo.scenario.three"></a>
+      <a role="menuitem" href="chat-copilot-slides.html" data-i18n="chatdemo.scenario.slides"></a>
+    </div>
+  </div>
+  <div class="project-picker">
+    <label class="project-picker__label" for="project-select" data-i18n="article.project.label"></label>
+    <select id="project-select"></select>
+    <span class="project-picker__meta" id="project-meta"></span>
+  </div>
+  <div class="chat-controls">
+    <label class="picker">
+      <span class="picker__icon" aria-hidden="true">🎨</span>
+      <span class="sr-only" data-i18n="demo.controls.theme"></span>
+      <select id="theme-select">
+        <option value="default" data-schemes="light dark" data-i18n="theme.default"></option>
+        <option value="terminal" data-schemes="dark" data-i18n="theme.terminal"></option>
+        <option value="synthwave" data-schemes="dark" data-i18n="theme.synthwave"></option>
+        <option value="paper" data-schemes="light" data-i18n="theme.paper"></option>
+        <option value="nord" data-schemes="dark" data-i18n="theme.nord"></option>
+        <option value="solarized" data-schemes="light dark" data-i18n="theme.solarized"></option>
+        <option value="dracula" data-schemes="dark" data-i18n="theme.dracula"></option>
+        <option value="gruvbox" data-schemes="light dark" data-i18n="theme.gruvbox"></option>
+        <option value="rose-pine" data-schemes="light dark" data-i18n="theme.rose-pine"></option>
+        <option value="catppuccin" data-schemes="light dark" data-i18n="theme.catppuccin"></option>
+        <option value="github" data-schemes="light dark" data-i18n="theme.github"></option>
+        <option value="high-contrast" data-schemes="light dark" data-i18n="theme.high-contrast"></option>
+      </select>
+    </label>
+    <label class="picker">
+      <span class="picker__icon" aria-hidden="true">◐</span>
+      <span class="sr-only" data-i18n="demo.controls.scheme"></span>
+      <select id="scheme-select">
+        <option value="auto" data-i18n="scheme.auto"></option>
+        <option value="light" data-i18n="scheme.light"></option>
+        <option value="dark" data-i18n="scheme.dark"></option>
+      </select>
+    </label>
+    <label class="picker">
+      <span class="picker__icon" aria-hidden="true">Aa</span>
+      <span class="sr-only" data-i18n="demo.controls.font"></span>
+      <select id="font-select">
+        <option value="sans" data-i18n="font.sans"></option>
+        <option value="serif" data-i18n="font.serif"></option>
+        <option value="mono" data-i18n="font.mono"></option>
+        <option value="display" data-i18n="font.display"></option>
+        <option value="bricolage" data-i18n="font.bricolage"></option>
+        <option value="pixel" data-i18n="font.pixel"></option>
+        <option value="slab" data-i18n="font.slab"></option>
+        <option value="condensed" data-i18n="font.condensed"></option>
+      </select>
+    </label>
+    <label class="picker">
+      <span class="picker__icon" aria-hidden="true">🌐</span>
+      <span class="sr-only" data-i18n="demo.controls.language"></span>
+      <select id="lang-select"></select>
+    </label>
+    <label class="picker" id="role-picker">
+      <span class="picker__icon" aria-hidden="true">👤</span>
+      <span class="sr-only" data-i18n="article.role.label"></span>
+      <select id="role-select">
+        <option value="author" selected data-i18n="article.role.author"></option>
+        <option value="editor" data-i18n="article.role.editor"></option>
+        <option value="reviewer" data-i18n="article.role.reviewer"></option>
+      </select>
+    </label>
+  </div>
+</header>
+
+<div class="article-shell" id="article-main">
+  <aside class="editor-outline" aria-labelledby="outline-title">
+    <h2 class="editor-outline__title" id="outline-title" data-i18n="article.outline.label"></h2>
+    <nav aria-labelledby="outline-title">
+      <ol class="outline-list" id="outline-list"></ol>
+    </nav>
+    <p class="editor-outline__hint small muted" data-i18n="article.outline.hint"></p>
+  </aside>
+
+  <main class="editor-canvas" id="editor-canvas" tabindex="-1">
+    <article class="doc" id="doc" lang="en" dir="auto" aria-labelledby="doc-title">
+      <header class="doc-head">
+        <p class="doc-eyebrow small muted" data-i18n="article.doc.eyebrow"></p>
+        <h1 class="doc-title" id="doc-title" contenteditable="true" spellcheck="true" aria-multiline="false" data-i18n-aria-label="article.doc.titleLabel"></h1>
+        <div class="doc-meta">
+          <span class="badge" id="doc-status"></span>
+          <span class="badge badge--muted numeric" id="doc-locale"></span>
+          <span class="badge badge--info numeric" id="doc-version" tabindex="0" data-tooltip data-tooltip-key="article.version.tooltip"></span>
+          <span class="small muted" id="doc-updated"></span>
+          <span class="small muted" id="doc-words"></span>
+        </div>
+      </header>
+      <div class="doc-blocks" id="doc-blocks"></div>
+    </article>
+  </main>
+
+  <div class="rail-resizer" id="rail-resizer"></div>
+
+  <aside class="editor-rail" aria-labelledby="rail-title">
+    <h2 class="sr-only" id="rail-title" data-i18n="article.rail.label"></h2>
+    <div class="tabs" role="tablist" data-tabs aria-label="Rail" data-i18n-aria-label="article.rail.label">
+      <button role="tab" id="tab-chat" type="button" aria-controls="panel-chat" aria-selected="true" data-i18n="article.tab.chat"></button>
+      <button role="tab" id="tab-inspector" type="button" aria-controls="panel-inspector" aria-selected="false" tabindex="-1" data-i18n="article.tab.inspector"></button>
+      <button role="tab" id="tab-meta" type="button" aria-controls="panel-meta" aria-selected="false" tabindex="-1" data-i18n="article.tab.meta"></button>
+      <button role="tab" id="tab-history" type="button" aria-controls="panel-history" aria-selected="false" tabindex="-1" data-i18n="article.tab.history"></button>
+    </div>
+
+    <section class="tabpanel rail-panel rail-panel--chat" id="panel-chat" role="tabpanel" aria-labelledby="tab-chat">
+      <header class="rail-chat-head">
+        <h3 class="rail-chat-head__title" data-i18n="article.chat.title"></h3>
+        <span class="badge" id="run-status" role="status"></span>
+      </header>
+      <ol class="chat-messages" id="messages" role="log" aria-live="off" aria-relevant="additions" tabindex="0" data-i18n-aria-label="article.chat.messages"></ol>
+      <p class="chat-empty" id="chat-empty">
+        <span class="chat-empty__title" data-i18n="article.chat.empty"></span>
+        <span data-i18n="article.chat.emptyHint"></span>
+      </p>
+      <form class="composer" id="composer">
+        <div class="composer-references" id="references" hidden></div>
+        <label class="sr-only" for="composer-input" data-i18n="article.composer.label"></label>
+        <textarea class="composer__input" id="composer-input" rows="2" data-i18n-placeholder="article.composer.placeholder"></textarea>
+        <div class="composer__bar">
+          <div class="composer__group">
+            <span class="chip" data-i18n="article.composer.model"></span>
+            <span class="small muted"><span data-shortcut="Mod+J"></span> <span data-i18n="article.composer.selectionHint"></span></span>
+          </div>
+          <div class="composer__group">
+            <button class="icon-button" type="button" id="stop-button" hidden data-i18n-aria-label="chat.composer.stop" data-i18n-title="chat.composer.stop">■</button>
+            <button class="icon-button icon-button--primary" type="submit" id="send-button" data-i18n-aria-label="chat.composer.send" data-i18n-title="chat.composer.send">↑</button>
+          </div>
+        </div>
+        <p class="composer__hint" data-i18n="chat.composer.disclaimer"></p>
+      </form>
+    </section>
+
+    <section class="tabpanel rail-panel rail-panel--inspector" id="panel-inspector" role="tabpanel" aria-labelledby="tab-inspector" tabindex="0" hidden>
+      <div id="inspector-body"></div>
+    </section>
+
+    <section class="tabpanel rail-panel rail-panel--meta" id="panel-meta" role="tabpanel" aria-labelledby="tab-meta" hidden>
+      <form class="form" id="metadata-form">
+        <div class="field">
+          <label for="meta-title" data-i18n="article.meta.title"></label>
+          <input class="input" id="meta-title" type="text">
+        </div>
+        <div class="field">
+          <label for="meta-slug" data-i18n="article.meta.slug"></label>
+          <input class="input mono" id="meta-slug" type="text" readonly>
+        </div>
+        <div class="field">
+          <label for="meta-summary" data-i18n="article.meta.summary"></label>
+          <textarea class="textarea" id="meta-summary" rows="3"></textarea>
+        </div>
+        <div class="field">
+          <label for="meta-language" data-i18n="article.meta.language"></label>
+          <select class="select" id="meta-language">
+            <option value="en">English</option>
+            <option value="zh-CN">简体中文</option>
+            <option value="fr">Français</option>
+            <option value="ar">العربية</option>
+          </select>
+        </div>
+        <div class="field">
+          <span class="field-heading" data-i18n="article.meta.tags"></span>
+          <div class="cluster" id="meta-tags"></div>
+        </div>
+        <p class="field__hint" data-i18n="article.meta.hint"></p>
+      </form>
+    </section>
+
+    <section class="tabpanel rail-panel rail-panel--history" id="panel-history" role="tabpanel" aria-labelledby="tab-history" tabindex="0" hidden>
+      <ol class="history-list" id="history-list"></ol>
+    </section>
+  </aside>
+
+  <footer class="editor-statusbar">
+    <span id="status-section"></span>
+    <span id="status-words" class="numeric"></span>
+    <span id="status-version" class="numeric"></span>
+    <span id="status-save" role="status" aria-live="polite"></span>
+    <button class="button button--ghost button--sm" type="button" id="save-reload" hidden data-i18n="article.save.reload"></button>
+  </footer>
+</div>
+
+<div class="selection-menu" id="selection-menu" role="toolbar" hidden data-i18n-aria-label="article.selection.label">
+  <button type="button" data-action="rewrite" data-i18n="article.action.rewrite"></button>
+  <button type="button" data-action="shorten" data-i18n="article.action.shorten"></button>
+  <button type="button" data-action="translate" data-i18n="article.action.translate"></button>
+  <span class="selection-menu__separator" aria-hidden="true"></span>
+  <button type="button" data-action="discuss" data-i18n="article.action.discuss"></button>
+</div>
+
+<div class="sr-only" id="status-live" role="status" aria-live="polite"></div>
+<div class="sr-only" id="alert-live" role="alert" aria-live="assertive"></div>
+
+<script type="module" src="chat/presentation.js"></script>
+<script type="module" src="chat/scenarios/article/article.js"></script>
+</body>
+</html>
